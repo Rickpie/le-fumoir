@@ -36,6 +36,7 @@ function AdminProduits() {
   const [recherche, setRecherche] = useState('')
   const [formulaire, setFormulaire] = useState(null) // null | 'nouveau' | produit objet
   const [form, setForm] = useState(FORM_VIDE)
+  const [photosSupp, setPhotosSupp] = useState([])
   const [prixSuggere, setPrixSuggere] = useState(null)
   const [sauvegarde, setSauvegarde] = useState(false)
   const [succes, setSucces] = useState(false)
@@ -128,8 +129,12 @@ function AdminProduits() {
   }
 
   async function ouvrirEdition(produit, eps = epices, ins = inserts) {
-    const { data: pe } = await supabase.from('produit_epices').select('epice_id').eq('produit_id', produit.id)
-    const { data: pi } = await supabase.from('produit_inserts').select('insert_id').eq('produit_id', produit.id)
+    const [{ data: pe }, { data: pi }, { data: ph }] = await Promise.all([
+      supabase.from('produit_epices').select('epice_id').eq('produit_id', produit.id),
+      supabase.from('produit_inserts').select('insert_id').eq('produit_id', produit.id),
+      supabase.from('produit_photos').select('photo_url, ordre').eq('produit_id', produit.id).order('ordre'),
+    ])
+    setPhotosSupp((ph || []).map(p => p.photo_url))
     setFormulaire(produit)
     setForm({
       nom: produit.nom,
@@ -150,6 +155,7 @@ function AdminProduits() {
   function annuler() {
     setFormulaire(null)
     setForm(FORM_VIDE)
+    setPhotosSupp([])
     setPrixSuggere(null)
   }
 
@@ -180,11 +186,16 @@ function AdminProduits() {
     if (produitId) {
       await supabase.from('produit_epices').delete().eq('produit_id', produitId)
       await supabase.from('produit_inserts').delete().eq('produit_id', produitId)
+      await supabase.from('produit_photos').delete().eq('produit_id', produitId)
       if (form.epicesSelectionnees.length > 0) {
         await supabase.from('produit_epices').insert(form.epicesSelectionnees.map(epice_id => ({ produit_id: produitId, epice_id })))
       }
       if (form.insertsSelectionnes.length > 0) {
         await supabase.from('produit_inserts').insert(form.insertsSelectionnes.map(insert_id => ({ produit_id: produitId, insert_id })))
+      }
+      const photosValides = photosSupp.filter(u => u)
+      if (photosValides.length > 0) {
+        await supabase.from('produit_photos').insert(photosValides.map((photo_url, ordre) => ({ produit_id: produitId, photo_url, ordre })))
       }
     }
 
@@ -336,8 +347,30 @@ function AdminProduits() {
           </div>
 
           <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Photo</label>
+            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Photo principale <span style={{ color: 'var(--f-muted)', fontWeight: 400 }}>(utilisée sur la card boutique)</span></label>
             <UploadPhoto valeur={form.photo_url} onChange={url => setForm({ ...form, photo_url: url })} />
+          </div>
+
+          <div>
+            <label className="block text-xs mb-2 font-medium" style={{ color: 'var(--f-text)' }}>
+              Photos supplémentaires <span style={{ color: 'var(--f-muted)', fontWeight: 400 }}>(carousel sur la fiche produit)</span>
+            </label>
+            <div className="flex flex-col gap-2">
+              {photosSupp.map((url, i) => (
+                <div key={i} className="flex items-center gap-2">
+                  <div className="flex-1">
+                    <UploadPhoto valeur={url} onChange={u => setPhotosSupp(prev => prev.map((x, j) => j === i ? u : x))} />
+                  </div>
+                  <button type="button" onClick={() => setPhotosSupp(prev => prev.filter((_, j) => j !== i))}
+                    style={{ color: 'var(--f-danger)', background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.3rem', lineHeight: 1, flexShrink: 0 }}>×</button>
+                </div>
+              ))}
+              <button type="button" onClick={() => setPhotosSupp(prev => [...prev, ''])}
+                className="text-xs px-3 py-1.5 rounded-lg self-start"
+                style={{ background: 'rgba(92,110,63,0.12)', color: 'var(--f-accent)', border: '1px dashed rgba(92,110,63,0.4)' }}>
+                + Ajouter une photo
+              </button>
+            </div>
           </div>
 
           <SelectMultiple

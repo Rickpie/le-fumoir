@@ -24,6 +24,7 @@ function AdminMiseEnVente() {
   const [chargement, setChargement] = useState(true)
   const [succes, setSucces] = useState(false)
   const [prixSuggere, setPrixSuggere] = useState(null)
+  const [photosSupp, setPhotosSupp] = useState([])
 
   const [form, setForm] = useState({
     nom: '', description: '', prix: '', photo_url: '', categorie_id: '',
@@ -162,6 +163,10 @@ function AdminMiseEnVente() {
         form.insertsSelectionnes.map(insert_id => ({ produit_id: produitId, insert_id }))
       )
     }
+    const photosValides = photosSupp.filter(u => u)
+    if (photosValides.length > 0) {
+      await supabase.from('produit_photos').insert(photosValides.map((photo_url, ordre) => ({ produit_id: produitId, photo_url, ordre })))
+    }
 
     setSucces(true)
     setForm({
@@ -170,6 +175,7 @@ function AdminMiseEnVente() {
       insertsSelectionnes: [],
       morceau_id: '',
     })
+    setPhotosSupp([])
     setPrixSuggere(null)
     setTimeout(() => setSucces(false), 3000)
   }
@@ -274,8 +280,30 @@ function AdminMiseEnVente() {
         </div>
 
         <div>
-          <label className="block text-xs mb-1 font-medium" style={labelStyle}>Photo</label>
+          <label className="block text-xs mb-1 font-medium" style={labelStyle}>Photo principale <span style={{ color: 'var(--f-muted)', fontWeight: 400 }}>(card boutique)</span></label>
           <UploadPhoto valeur={form.photo_url} onChange={url => setForm({ ...form, photo_url: url })} />
+        </div>
+
+        <div>
+          <label className="block text-xs mb-2 font-medium" style={labelStyle}>
+            Photos supplémentaires <span style={{ color: 'var(--f-muted)', fontWeight: 400 }}>(carousel sur la fiche)</span>
+          </label>
+          <div className="flex flex-col gap-2">
+            {photosSupp.map((url, i) => (
+              <div key={i} className="flex items-center gap-2">
+                <div className="flex-1">
+                  <UploadPhoto valeur={url} onChange={u => setPhotosSupp(prev => prev.map((x, j) => j === i ? u : x))} />
+                </div>
+                <button type="button" onClick={() => setPhotosSupp(prev => prev.filter((_, j) => j !== i))}
+                  style={{ color: 'var(--f-danger)', background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.3rem', lineHeight: 1, flexShrink: 0 }}>×</button>
+              </div>
+            ))}
+            <button type="button" onClick={() => setPhotosSupp(prev => [...prev, ''])}
+              className="text-xs px-3 py-1.5 rounded-lg self-start"
+              style={{ background: 'rgba(92,110,63,0.12)', color: 'var(--f-accent)', border: '1px dashed rgba(92,110,63,0.4)' }}>
+              + Ajouter une photo
+            </button>
+          </div>
         </div>
 
         <SelectMultiple
