@@ -50,7 +50,13 @@ function UploadPhoto({ valeur, onChange }) {
   return (
     <div>
       {valeur && (
-        <img src={valeur} alt="Aperçu" className="w-24 h-24 object-cover rounded-lg mb-2 border" style={{ borderColor: 'var(--f-border)' }} />
+        <div style={{ position: 'relative', display: 'inline-block', marginBottom: 8 }}>
+          <img src={valeur} alt="Aperçu" className="w-24 h-24 object-cover rounded-lg border" style={{ borderColor: 'var(--f-border)', display: 'block' }} />
+          <button type="button" onClick={() => onChange('')}
+            style={{ position: 'absolute', top: 3, right: 3, width: 18, height: 18, borderRadius: '50%', background: 'rgba(176,58,46,0.85)', border: 'none', color: '#fff', fontSize: '0.65rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', lineHeight: 1 }}>
+            ×
+          </button>
+        </div>
       )}
 
       <div className="flex gap-2 flex-wrap items-center">

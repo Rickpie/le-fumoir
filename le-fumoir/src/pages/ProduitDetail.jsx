@@ -23,12 +23,8 @@ function Carousel({ photos }) {
     <div style={{ marginBottom: 24 }}>
       <div style={{ position: 'relative' }}>
         <img src={photo.url} alt={photo.legende || ''} className="w-full h-56 object-cover rounded-xl" style={{ display: 'block' }} />
-        {idx > 0 && (
-          <button onClick={() => setIdx(i => i - 1)} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.55)', border: 'none', borderRadius: 6, color: '#fff', width: 34, height: 34, cursor: 'pointer', fontSize: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>‹</button>
-        )}
-        {idx < photos.length - 1 && (
-          <button onClick={() => setIdx(i => i + 1)} style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.55)', border: 'none', borderRadius: 6, color: '#fff', width: 34, height: 34, cursor: 'pointer', fontSize: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>›</button>
-        )}
+        <button onClick={() => setIdx(i => (i - 1 + photos.length) % photos.length)} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.55)', border: 'none', borderRadius: 6, color: '#fff', width: 34, height: 34, cursor: 'pointer', fontSize: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>‹</button>
+        <button onClick={() => setIdx(i => (i + 1) % photos.length)} style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.55)', border: 'none', borderRadius: 6, color: '#fff', width: 34, height: 34, cursor: 'pointer', fontSize: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>›</button>
         <div style={{ position: 'absolute', bottom: 10, left: '50%', transform: 'translateX(-50%)', display: 'flex', gap: 5 }}>
           {photos.map((_, i) => (
             <button key={i} onClick={() => setIdx(i)} style={{ width: i === idx ? 18 : 6, height: 6, borderRadius: 3, background: i === idx ? '#fff' : 'rgba(255,255,255,0.4)', border: 'none', cursor: 'pointer', transition: 'width 0.2s', padding: 0 }} />
@@ -78,7 +74,7 @@ function ProduitDetail() {
       supabase.from('produit_inserts')
         .select('insert_id, inserts:insert_id (id, nom, prix_supplement, visible)')
         .eq('produit_id', id),
-      supabase.from('produit_photos').select('photo_url, ordre').eq('produit_id', id).order('ordre'),
+      supabase.from('produit_photos').select('photo_url, legende, ordre').eq('produit_id', id).order('ordre'),
     ])
 
     setProduit(p)
@@ -193,7 +189,7 @@ function ProduitDetail() {
       <div className="rounded-2xl border p-6 sm:p-8" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
         {(produit.photo_url || photosSupp.length > 0) && (
           <Carousel photos={[
-            ...(produit.photo_url ? [{ url: produit.photo_url, legende: '' }] : []),
+            ...(produit.photo_url ? [{ url: produit.photo_url, legende: produit.photo_legende || '' }] : []),
             ...photosSupp
           ]} />
         )}

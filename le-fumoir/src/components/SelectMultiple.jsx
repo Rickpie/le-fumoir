@@ -2,7 +2,7 @@
 
 const MAX_CHIPS = 3
 
-function SelectMultiple({ label, options, selectionnes, onToggle, afficherPrix = true }) {
+function SelectMultiple({ label, options, selectionnes, onToggle, onSelectAll, onClearAll, afficherPrix = true }) {
   const [ouvert, setOuvert] = useState(false)
   const ref = useRef(null)
 
@@ -51,6 +51,22 @@ function SelectMultiple({ label, options, selectionnes, onToggle, afficherPrix =
       {ouvert && (
         <div className="absolute z-10 mt-1 w-full max-h-56 overflow-y-auto rounded-lg border shadow-lg"
           style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+          {(onSelectAll || onClearAll) && options.length > 0 && (
+            <div className="flex gap-3 px-3 py-2" style={{ borderBottom: '1px solid var(--f-border)' }}>
+              {onSelectAll && (
+                <button type="button" onClick={onSelectAll}
+                  className="text-xs" style={{ color: 'var(--f-accent)', textDecoration: 'underline' }}>
+                  Tout cocher
+                </button>
+              )}
+              {onClearAll && (
+                <button type="button" onClick={onClearAll}
+                  className="text-xs" style={{ color: 'var(--f-muted)', textDecoration: 'underline' }}>
+                  Tout décocher
+                </button>
+              )}
+            </div>
+          )}
           {options.length === 0 ? (
             <p className="text-xs p-3" style={{ color: 'var(--f-text)' }}>Aucune option disponible.</p>
           ) : options.map(opt => (

@@ -5,7 +5,7 @@ import UploadPhoto from '../../components/UploadPhoto'
 import SelectMultiple from '../../components/SelectMultiple'
 
 const FORM_VIDE = {
-  nom: '', description: '', prix: '', photo_url: '',
+  nom: '', description: '', prix: '', photo_url: '', photo_legende: '',
   categorie_id: '', morceau_id: '',
   epicesSelectionnees: [], insertsSelectionnes: [],
 }
@@ -141,6 +141,7 @@ function AdminProduits() {
       description: produit.description || '',
       prix: produit.prix,
       photo_url: produit.photo_url || '',
+      photo_legende: produit.photo_legende || '',
       categorie_id: produit.categorie_id || '',
       morceau_id: produit.morceau_id || '',
       epicesSelectionnees: (pe || []).map(e => e.epice_id),
@@ -169,6 +170,7 @@ function AdminProduits() {
       description: form.description,
       prix: parseFloat(form.prix) || 0,
       photo_url: form.photo_url || null,
+      photo_legende: form.photo_legende || null,
       categorie_id: form.categorie_id,
       morceau_id: form.morceau_id || null,
       visible: true,
@@ -349,6 +351,10 @@ function AdminProduits() {
           <div>
             <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Photo principale <span style={{ color: 'var(--f-muted)', fontWeight: 400 }}>(utilisée sur la card boutique)</span></label>
             <UploadPhoto valeur={form.photo_url} onChange={url => setForm({ ...form, photo_url: url })} />
+            <input value={form.photo_legende} onChange={e => setForm({ ...form, photo_legende: e.target.value })}
+              placeholder="Légende de la photo principale (optionnel)"
+              className="w-full mt-2 px-3 py-1.5 rounded-lg border text-xs outline-none"
+              style={{ borderColor: 'var(--f-border)', background: 'var(--f-card)', color: 'var(--f-heading)' }} />
           </div>
 
           <div>
@@ -389,6 +395,8 @@ function AdminProduits() {
                 ? f.epicesSelectionnees.filter(e => e !== id)
                 : [...f.epicesSelectionnees, id]
             }))}
+            onSelectAll={() => setForm(f => ({ ...f, epicesSelectionnees: epices.map(e => e.id) }))}
+            onClearAll={() => setForm(f => ({ ...f, epicesSelectionnees: [] }))}
           />
 
           <SelectMultiple
@@ -401,6 +409,8 @@ function AdminProduits() {
                 ? f.insertsSelectionnes.filter(i => i !== id)
                 : [...f.insertsSelectionnes, id]
             }))}
+            onSelectAll={() => setForm(f => ({ ...f, insertsSelectionnes: inserts.map(i => i.id) }))}
+            onClearAll={() => setForm(f => ({ ...f, insertsSelectionnes: [] }))}
           />
 
           <div className="flex gap-2 pt-2 border-t" style={{ borderColor: 'var(--f-border)' }}>

@@ -103,9 +103,18 @@ function EditeurTexte({ contenu, onChange }) {
         </label>
       </div>
 
-      <div className="p-3 prose prose-sm max-w-none min-h-[500px]" style={{ color: 'var(--f-heading)', background: 'var(--f-card)' }}>
+      <div className="p-3 min-h-[500px]" style={{ color: 'var(--f-heading)', background: 'var(--f-card)' }}>
         <EditorContent editor={editor} />
       </div>
+      <style>{`
+        .ProseMirror { color: var(--f-heading); outline: none; min-height: 460px; }
+        .ProseMirror p { margin: 0 0 10px; }
+        .ProseMirror h2 { font-size: 1.1rem; font-weight: 700; margin: 16px 0 8px; }
+        .ProseMirror ul { padding-left: 20px; margin: 0 0 10px; list-style: disc; }
+        .ProseMirror li { margin: 3px 0; }
+        .ProseMirror a { color: var(--f-accent); text-decoration: underline; }
+        .ProseMirror strong { color: var(--f-heading); }
+      `}</style>
     </div>
   )
 }

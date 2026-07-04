@@ -27,7 +27,7 @@ function AdminMiseEnVente() {
   const [photosSupp, setPhotosSupp] = useState([])
 
   const [form, setForm] = useState({
-    nom: '', description: '', prix: '', photo_url: '', categorie_id: '',
+    nom: '', description: '', prix: '', photo_url: '', photo_legende: '', categorie_id: '',
     epicesSelectionnees: [], insertsSelectionnes: [], morceau_id: '',
   })
 
@@ -145,6 +145,7 @@ function AdminMiseEnVente() {
       description: form.description,
       prix: parseFloat(form.prix) || 0,
       photo_url: form.photo_url,
+      photo_legende: form.photo_legende || null,
       categorie_id: form.categorie_id,
       morceau_id: form.morceau_id || null,
       visible: true,
@@ -283,6 +284,10 @@ function AdminMiseEnVente() {
         <div>
           <label className="block text-xs mb-1 font-medium" style={labelStyle}>Photo principale <span style={{ color: 'var(--f-muted)', fontWeight: 400 }}>(card boutique)</span></label>
           <UploadPhoto valeur={form.photo_url} onChange={url => setForm({ ...form, photo_url: url })} />
+          <input value={form.photo_legende} onChange={e => setForm({ ...form, photo_legende: e.target.value })}
+            placeholder="Légende de la photo principale (optionnel)"
+            className="w-full mt-2 px-3 py-1.5 rounded-lg border text-xs outline-none"
+            style={{ borderColor: 'var(--f-border)', background: 'var(--f-card)', color: 'var(--f-heading)' }} />
         </div>
 
         <div>
@@ -318,6 +323,8 @@ function AdminMiseEnVente() {
           options={epices}
           selectionnes={form.epicesSelectionnees}
           onToggle={toggleEpice}
+          onSelectAll={() => setForm(f => ({ ...f, epicesSelectionnees: epices.map(e => e.id) }))}
+          onClearAll={() => setForm(f => ({ ...f, epicesSelectionnees: [] }))}
         />
 
         <SelectMultiple
@@ -325,6 +332,8 @@ function AdminMiseEnVente() {
           options={inserts}
           selectionnes={form.insertsSelectionnes}
           onToggle={toggleInsert}
+          onSelectAll={() => setForm(f => ({ ...f, insertsSelectionnes: inserts.map(i => i.id) }))}
+          onClearAll={() => setForm(f => ({ ...f, insertsSelectionnes: [] }))}
         />
 
         <button type="submit" className="px-5 py-2.5 rounded-lg text-sm font-semibold self-start"
