@@ -9,23 +9,35 @@ import SEO from '../components/SEO'
 function Carousel({ photos }) {
   const [idx, setIdx] = useState(0)
   if (!photos.length) return null
+
+  const photo = photos[idx]
+
   if (photos.length === 1) return (
-    <img src={photos[0]} alt="" className="w-full h-56 object-cover rounded-xl mb-6" />
+    <div style={{ marginBottom: 24 }}>
+      <img src={photo.url} alt={photo.legende || ''} className="w-full h-56 object-cover rounded-xl" style={{ display: 'block' }} />
+      {photo.legende && <p style={{ fontSize: '.75rem', color: 'var(--f-muted)', textAlign: 'center', marginTop: 8, fontStyle: 'italic' }}>{photo.legende}</p>}
+    </div>
   )
+
   return (
-    <div style={{ position: 'relative', marginBottom: 24 }}>
-      <img src={photos[idx]} alt="" className="w-full h-56 object-cover rounded-xl" style={{ display: 'block' }} />
-      {idx > 0 && (
-        <button onClick={() => setIdx(i => i - 1)} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.55)', border: 'none', borderRadius: 6, color: '#fff', width: 34, height: 34, cursor: 'pointer', fontSize: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>‹</button>
-      )}
-      {idx < photos.length - 1 && (
-        <button onClick={() => setIdx(i => i + 1)} style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.55)', border: 'none', borderRadius: 6, color: '#fff', width: 34, height: 34, cursor: 'pointer', fontSize: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>›</button>
-      )}
-      <div style={{ position: 'absolute', bottom: 10, left: '50%', transform: 'translateX(-50%)', display: 'flex', gap: 5 }}>
-        {photos.map((_, i) => (
-          <button key={i} onClick={() => setIdx(i)} style={{ width: i === idx ? 18 : 6, height: 6, borderRadius: 3, background: i === idx ? '#fff' : 'rgba(255,255,255,0.4)', border: 'none', cursor: 'pointer', transition: 'width 0.2s', padding: 0 }} />
-        ))}
+    <div style={{ marginBottom: 24 }}>
+      <div style={{ position: 'relative' }}>
+        <img src={photo.url} alt={photo.legende || ''} className="w-full h-56 object-cover rounded-xl" style={{ display: 'block' }} />
+        {idx > 0 && (
+          <button onClick={() => setIdx(i => i - 1)} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.55)', border: 'none', borderRadius: 6, color: '#fff', width: 34, height: 34, cursor: 'pointer', fontSize: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>‹</button>
+        )}
+        {idx < photos.length - 1 && (
+          <button onClick={() => setIdx(i => i + 1)} style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.55)', border: 'none', borderRadius: 6, color: '#fff', width: 34, height: 34, cursor: 'pointer', fontSize: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>›</button>
+        )}
+        <div style={{ position: 'absolute', bottom: 10, left: '50%', transform: 'translateX(-50%)', display: 'flex', gap: 5 }}>
+          {photos.map((_, i) => (
+            <button key={i} onClick={() => setIdx(i)} style={{ width: i === idx ? 18 : 6, height: 6, borderRadius: 3, background: i === idx ? '#fff' : 'rgba(255,255,255,0.4)', border: 'none', cursor: 'pointer', transition: 'width 0.2s', padding: 0 }} />
+          ))}
+        </div>
       </div>
+      {photo.legende && (
+        <p style={{ fontSize: '.75rem', color: 'var(--f-muted)', textAlign: 'center', marginTop: 8, fontStyle: 'italic' }}>{photo.legende}</p>
+      )}
     </div>
   )
 }
@@ -70,7 +82,7 @@ function ProduitDetail() {
     ])
 
     setProduit(p)
-    setPhotosSupp((ph || []).map(x => x.photo_url))
+    setPhotosSupp((ph || []).map(x => ({ url: x.photo_url, legende: x.legende || '' })))
     setEpices((pe || []).map(x => x.epices).filter(e => e?.visible))
     setInserts((pi || []).map(x => x.inserts).filter(i => i?.visible))
     setChargement(false)
@@ -180,7 +192,10 @@ function ProduitDetail() {
 
       <div className="rounded-2xl border p-6 sm:p-8" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
         {(produit.photo_url || photosSupp.length > 0) && (
-          <Carousel photos={[...(produit.photo_url ? [produit.photo_url] : []), ...photosSupp]} />
+          <Carousel photos={[
+            ...(produit.photo_url ? [{ url: produit.photo_url, legende: '' }] : []),
+            ...photosSupp
+          ]} />
         )}
 
         {produit.categories?.nom && (

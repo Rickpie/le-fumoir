@@ -132,9 +132,9 @@ function AdminProduits() {
     const [{ data: pe }, { data: pi }, { data: ph }] = await Promise.all([
       supabase.from('produit_epices').select('epice_id').eq('produit_id', produit.id),
       supabase.from('produit_inserts').select('insert_id').eq('produit_id', produit.id),
-      supabase.from('produit_photos').select('photo_url, ordre').eq('produit_id', produit.id).order('ordre'),
+      supabase.from('produit_photos').select('photo_url, legende, ordre').eq('produit_id', produit.id).order('ordre'),
     ])
-    setPhotosSupp((ph || []).map(p => p.photo_url))
+    setPhotosSupp((ph || []).map(p => ({ url: p.photo_url, legende: p.legende || '' })))
     setFormulaire(produit)
     setForm({
       nom: produit.nom,
@@ -193,9 +193,9 @@ function AdminProduits() {
       if (form.insertsSelectionnes.length > 0) {
         await supabase.from('produit_inserts').insert(form.insertsSelectionnes.map(insert_id => ({ produit_id: produitId, insert_id })))
       }
-      const photosValides = photosSupp.filter(u => u)
+      const photosValides = photosSupp.filter(p => p.url)
       if (photosValides.length > 0) {
-        await supabase.from('produit_photos').insert(photosValides.map((photo_url, ordre) => ({ produit_id: produitId, photo_url, ordre })))
+        await supabase.from('produit_photos').insert(photosValides.map((p, ordre) => ({ produit_id: produitId, photo_url: p.url, legende: p.legende || null, ordre })))
       }
     }
 
@@ -356,16 +356,22 @@ function AdminProduits() {
               Photos supplémentaires <span style={{ color: 'var(--f-muted)', fontWeight: 400 }}>(carousel sur la fiche produit)</span>
             </label>
             <div className="flex flex-col gap-2">
-              {photosSupp.map((url, i) => (
-                <div key={i} className="flex items-center gap-2">
-                  <div className="flex-1">
-                    <UploadPhoto valeur={url} onChange={u => setPhotosSupp(prev => prev.map((x, j) => j === i ? u : x))} />
+              {photosSupp.map((photo, i) => (
+                <div key={i} className="flex flex-col gap-1 p-3 rounded-lg" style={{ background: 'var(--f-bg)', border: '1px solid var(--f-border)' }}>
+                  <div className="flex items-center gap-2">
+                    <div className="flex-1">
+                      <UploadPhoto valeur={photo.url} onChange={u => setPhotosSupp(prev => prev.map((x, j) => j === i ? { ...x, url: u } : x))} />
+                    </div>
+                    <button type="button" onClick={() => setPhotosSupp(prev => prev.filter((_, j) => j !== i))}
+                      style={{ color: 'var(--f-danger)', background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.3rem', lineHeight: 1, flexShrink: 0 }}>×</button>
                   </div>
-                  <button type="button" onClick={() => setPhotosSupp(prev => prev.filter((_, j) => j !== i))}
-                    style={{ color: 'var(--f-danger)', background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.3rem', lineHeight: 1, flexShrink: 0 }}>×</button>
+                  <input value={photo.legende} onChange={e => setPhotosSupp(prev => prev.map((x, j) => j === i ? { ...x, legende: e.target.value } : x))}
+                    placeholder="Légende (ex : tranche avec insert foie gras)"
+                    className="w-full px-3 py-1.5 rounded-lg border text-xs outline-none"
+                    style={{ borderColor: 'var(--f-border)', background: 'var(--f-card)', color: 'var(--f-heading)' }} />
                 </div>
               ))}
-              <button type="button" onClick={() => setPhotosSupp(prev => [...prev, ''])}
+              <button type="button" onClick={() => setPhotosSupp(prev => [...prev, { url: '', legende: '' }])}
                 className="text-xs px-3 py-1.5 rounded-lg self-start"
                 style={{ background: 'rgba(92,110,63,0.12)', color: 'var(--f-accent)', border: '1px dashed rgba(92,110,63,0.4)' }}>
                 + Ajouter une photo
