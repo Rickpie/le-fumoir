@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
 
-const inputStyle = { background: '#1E1912', borderColor: '#4A3820', color: '#EDD98A' }
-const FORM_VIDE = { nom: '', icone: '📖', couleur: '#F0B429', ordre: 0 }
-const COULEURS = ['#F0B429', '#E8954A', '#A78BFA', '#60A5FA', '#F87171', '#34D399', '#6B8E4E', '#FFFFFF']
+const inputStyle = { background: 'var(--f-bg)', borderColor: 'var(--f-border)', color: 'var(--f-heading)' }
+const FORM_VIDE = { nom: '', icone: '📖', couleur: 'var(--f-accent)', ordre: 0 }
+const COULEURS = ['var(--f-accent)', '#E8954A', '#A78BFA', '#60A5FA', '#F87171', '#34D399', 'var(--f-success)', '#FFFFFF']
 
 function AdminCategoriesTutoriels() {
   const [categories, setCategories] = useState([])
@@ -44,39 +44,39 @@ function AdminCategoriesTutoriels() {
 
   function commencerEdition(cat) {
     setEditId(cat.id)
-    setForm({ nom: cat.nom, icone: cat.icone || '📖', couleur: cat.couleur || '#F0B429', ordre: cat.ordre ?? 0 })
+    setForm({ nom: cat.nom, icone: cat.icone || '📖', couleur: cat.couleur || 'var(--f-accent)', ordre: cat.ordre ?? 0 })
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
     <div>
-      <h2 className="text-xl font-medium mb-6" style={{ color: '#EDD98A' }}>Catégories de tutoriels</h2>
+      <h2 className="text-xl font-medium mb-6" style={{ color: 'var(--f-heading)' }}>Catégories de tutoriels</h2>
 
       {/* Formulaire */}
-      <div className="rounded-xl border p-5 mb-8" style={{ background: '#2C2518', borderColor: editId ? '#F0B429' : '#4A3820' }}>
+      <div className="rounded-xl border p-5 mb-8" style={{ background: 'var(--f-card)', borderColor: editId ? 'var(--f-accent)' : 'var(--f-border)' }}>
         {editId && (
-          <div className="mb-3 text-xs px-2 py-1 rounded inline-block" style={{ background: 'rgba(240,180,41,0.15)', color: '#F0B429' }}>
+          <div className="mb-3 text-xs px-2 py-1 rounded inline-block" style={{ background: 'rgba(92,110,63,0.15)', color: 'var(--f-accent)' }}>
             Mode édition — <button onClick={() => { setEditId(null); setForm(FORM_VIDE) }} className="underline">Annuler</button>
           </div>
         )}
-        <h3 className="text-sm font-semibold mb-4" style={{ color: '#F0B429' }}>
+        <h3 className="text-sm font-semibold mb-4" style={{ color: 'var(--f-accent)' }}>
           {editId ? 'Modifier la catégorie' : 'Nouvelle catégorie'}
         </h3>
         <form onSubmit={soumettre} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Nom *</label>
+            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Nom *</label>
             <input value={form.nom} onChange={e => setForm(p => ({ ...p, nom: e.target.value }))} required
               placeholder="Ex: Salage, Fumage, Poisson..."
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
           <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Icone (emoji)</label>
+            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Icone (emoji)</label>
             <input value={form.icone} onChange={e => setForm(p => ({ ...p, icone: e.target.value }))}
               placeholder="🧂"
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
           <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Couleur</label>
+            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Couleur</label>
             <div className="flex gap-2 flex-wrap mt-1">
               {COULEURS.map(c => (
                 <button key={c} type="button" onClick={() => setForm(p => ({ ...p, couleur: c }))}
@@ -86,14 +86,14 @@ function AdminCategoriesTutoriels() {
             </div>
           </div>
           <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Ordre d'affichage</label>
+            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Ordre d'affichage</label>
             <input type="number" value={form.ordre} onChange={e => setForm(p => ({ ...p, ordre: e.target.value }))}
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
           <div className="sm:col-span-2 flex items-center gap-3">
             <button type="submit" disabled={sauvegarde}
               className="px-4 py-2 rounded-lg text-sm font-semibold transition-opacity"
-              style={{ background: '#F0B429', color: '#1E1912', opacity: sauvegarde ? 0.6 : 1 }}>
+              style={{ background: 'var(--f-accent)', color: '#FFFFFF', opacity: sauvegarde ? 0.6 : 1 }}>
               {sauvegarde ? 'Sauvegarde...' : editId ? 'Mettre à jour' : 'Créer la catégorie'}
             </button>
             {/* Prévisualisation */}
@@ -109,28 +109,28 @@ function AdminCategoriesTutoriels() {
 
       {/* Liste */}
       {chargement ? (
-        <p className="text-sm" style={{ color: '#FFFFFF' }}>Chargement...</p>
+        <p className="text-sm" style={{ color: 'var(--f-text)' }}>Chargement...</p>
       ) : categories.length === 0 ? (
-        <p className="text-sm" style={{ color: '#7A6A50' }}>Aucune catégorie. Créez-en une ci-dessus.</p>
+        <p className="text-sm" style={{ color: 'var(--f-muted)' }}>Aucune catégorie. Créez-en une ci-dessus.</p>
       ) : (
         <div className="flex flex-col gap-2">
           {categories.map(cat => (
             <div key={cat.id} className="rounded-xl border p-3 flex items-center gap-3"
-              style={{ background: '#2C2518', borderColor: editId === cat.id ? '#F0B429' : '#4A3820' }}>
+              style={{ background: 'var(--f-card)', borderColor: editId === cat.id ? 'var(--f-accent)' : 'var(--f-border)' }}>
               <span className="text-xl">{cat.icone}</span>
-              <span className="text-sm font-medium flex-1" style={{ color: '#EDD98A' }}>{cat.nom}</span>
+              <span className="text-sm font-medium flex-1" style={{ color: 'var(--f-heading)' }}>{cat.nom}</span>
               <span className="text-xs px-2 py-0.5 rounded-full"
                 style={{ background: `${cat.couleur}22`, color: cat.couleur, border: `1px solid ${cat.couleur}55` }}>
                 {cat.nom}
               </span>
-              <span className="text-xs" style={{ color: '#7A6A50' }}>#{cat.ordre}</span>
+              <span className="text-xs" style={{ color: 'var(--f-muted)' }}>#{cat.ordre}</span>
               <div className="flex gap-1">
                 <button onClick={() => commencerEdition(cat)} className="text-xs px-3 py-1 rounded-md"
-                  style={{ background: 'rgba(240,180,41,0.15)', color: '#F0B429', border: '1px solid rgba(240,180,41,0.3)' }}>
+                  style={{ background: 'rgba(92,110,63,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(92,110,63,0.3)' }}>
                   Modifier
                 </button>
                 <button onClick={() => supprimer(cat.id)} className="text-xs px-3 py-1 rounded-md"
-                  style={{ background: 'rgba(176,58,46,0.15)', color: '#B03A2E', border: '1px solid rgba(176,58,46,0.3)' }}>
+                  style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>
                   Supprimer
                 </button>
               </div>

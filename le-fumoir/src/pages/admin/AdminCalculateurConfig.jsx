@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
 
 function AdminCalculateurConfig() {
@@ -10,7 +10,6 @@ function AdminCalculateurConfig() {
   const [nouveauFraisCommande, setNouveauFraisCommande] = useState({ label: '', montant: '' })
   const [editFraisCommande, setEditFraisCommande] = useState({})
   const [nbPiecesDefault, setNbPiecesDefault] = useState('5')
-  const [supplementArtisanConfig, setSupplementArtisanConfig] = useState('0')
 
   useEffect(() => { charger() }, [])
 
@@ -20,8 +19,6 @@ function AdminCalculateurConfig() {
     setConfig(items)
     const nbRow = items.find(c => c.cle === 'nb_pieces_tournee')
     if (nbRow) setNbPiecesDefault(String(nbRow.valeur || 5))
-    const artisanRow = items.find(c => c.cle === 'supplement_artisan')
-    if (artisanRow) setSupplementArtisanConfig(String(artisanRow.valeur || 0))
     setChargement(false)
   }
 
@@ -40,9 +37,6 @@ function AdminCalculateurConfig() {
     await Promise.all(saves)
     await supabase.from('config_calculateur')
       .upsert({ cle: 'nb_pieces_tournee', valeur: nb, label: 'Pièces par défaut (mise en vente)', unite: 'pièces', type: 'general', supprimable: false },
-               { onConflict: 'cle' })
-    await supabase.from('config_calculateur')
-      .upsert({ cle: 'supplement_artisan', valeur: parseFloat(supplementArtisanConfig) || 0, label: 'Supplément réalisation par l\'artisan', unite: '€/pièce', type: 'general', supprimable: false },
                { onConflict: 'cle' })
     setSauvegarde(false)
     setSucces(true)
@@ -106,9 +100,9 @@ function AdminCalculateurConfig() {
     }
   }
 
-  if (chargement) return <p style={{ color: '#FFFFFF' }}>Chargement...</p>
+  if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement...</p>
 
-  const inputStyle = { borderColor: '#4A3820', background: '#1E1912', color: '#EDD98A' }
+  const inputStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
 
   const fraisTournee = config.filter(c => c.type === 'tournee').sort((a, b) => a.label.localeCompare(b.label, 'fr'))
   const mainOeuvre = config.filter(c => c.type === 'main_oeuvre')
@@ -118,7 +112,7 @@ function AdminCalculateurConfig() {
 
   const Ligne = ({ item, onDelete, deletable = false }) => (
     <div className="flex items-center gap-3">
-      <label className="text-sm flex-1" style={{ color: '#FFFFFF' }}>{item.label}</label>
+      <label className="text-sm flex-1" style={{ color: 'var(--f-text)' }}>{item.label}</label>
       <div className="flex items-center gap-2">
         <input
           type="number" step="0.01" min="0"
@@ -127,11 +121,11 @@ function AdminCalculateurConfig() {
           className="w-24 px-3 py-1.5 rounded-lg border text-sm outline-none text-right"
           style={inputStyle}
         />
-        <span className="text-xs w-16 shrink-0" style={{ color: '#7A6A50' }}>{item.unite}</span>
+        <span className="text-xs w-16 shrink-0" style={{ color: 'var(--f-muted)' }}>{item.unite}</span>
         {deletable && (
           <button onClick={() => onDelete(item.id)}
             className="text-xs px-1.5 py-1 rounded"
-            style={{ color: '#B03A2E', background: '#3A2E1A' }}>
+            style={{ color: 'var(--f-danger)', background: 'var(--f-bg-subtle)' }}>
             ✕
           </button>
         )}
@@ -141,13 +135,13 @@ function AdminCalculateurConfig() {
 
   return (
     <div>
-      <h2 className="text-lg font-medium mb-1" style={{ color: '#EDD98A' }}>⚙️ Configuration des frais</h2>
-      <p className="text-sm mb-6" style={{ color: '#FFFFFF' }}>
+      <h2 className="text-lg font-medium mb-1" style={{ color: 'var(--f-heading)' }}>⚙️ Configuration des frais</h2>
+      <p className="text-sm mb-6" style={{ color: 'var(--f-text)' }}>
         Ces valeurs servent de base à tous vos calculs de prix. Modifiez-les selon vos coûts réels.
       </p>
 
       {succes && (
-        <div className="mb-4 p-3 rounded-lg text-sm" style={{ background: 'rgba(107,142,78,0.15)', color: '#6B8E4E', border: '1px solid rgba(107,142,78,0.3)' }}>
+        <div className="mb-4 p-3 rounded-lg text-sm" style={{ background: 'rgba(107,142,78,0.15)', color: 'var(--f-success)', border: '1px solid rgba(107,142,78,0.3)' }}>
           ✓ Configuration enregistrée avec succès.
         </div>
       )}
@@ -155,10 +149,10 @@ function AdminCalculateurConfig() {
       <div className="max-w-lg flex flex-col gap-5">
 
         {/* Frais par tournée */}
-        <div className="rounded-xl border p-4" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-          <h3 className="text-sm font-semibold mb-1" style={{ color: '#F0B429' }}>Frais fixes par tournée</h3>
-          <p className="text-xs mb-4" style={{ color: '#7A6A50' }}>
-            Ces frais sont divisés par le nombre de pièces lors du calcul. Ajoutez tout ce que vous consommez par session.
+        <div className="rounded-xl border p-4" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+          <h3 className="text-sm font-semibold mb-1" style={{ color: 'var(--f-accent)' }}>Frais fixes par tournée</h3>
+          <p className="text-xs mb-4" style={{ color: 'var(--f-muted)' }}>
+            Tout ce que tu dépenses quand tu prépares une fournée : sel, épices, sachets, électricité… Ces coûts sont répartis sur chaque pièce produite.
           </p>
           <div className="flex flex-col gap-3">
             {fraisTournee.map(item => (
@@ -166,15 +160,15 @@ function AdminCalculateurConfig() {
             ))}
 
             {/* Total */}
-            <div className="pt-2 mt-1 border-t flex justify-between items-center" style={{ borderColor: '#4A3820' }}>
-              <span className="text-xs font-medium" style={{ color: '#FFFFFF' }}>Total par tournée</span>
-              <span className="text-base font-semibold" style={{ color: '#F0B429' }}>
+            <div className="pt-2 mt-1 border-t flex justify-between items-center" style={{ borderColor: 'var(--f-border)' }}>
+              <span className="text-xs font-medium" style={{ color: 'var(--f-text)' }}>Total par tournée</span>
+              <span className="text-base font-semibold" style={{ color: 'var(--f-accent)' }}>
                 {totalTournee.toFixed(2)} €
               </span>
             </div>
 
             {/* Ajouter un frais */}
-            <div className="pt-3 mt-1 border-t flex gap-2" style={{ borderColor: '#4A3820' }}>
+            <div className="pt-3 mt-1 border-t flex gap-2" style={{ borderColor: 'var(--f-border)' }}>
               <input
                 placeholder="Nom du frais (ex: Sel de nitrification)"
                 value={nouveauFrais.label}
@@ -194,7 +188,7 @@ function AdminCalculateurConfig() {
               <button
                 onClick={ajouterFraisTournee}
                 className="px-3 py-1.5 rounded-lg text-sm font-medium shrink-0"
-                style={{ background: '#F0B429', color: '#1E1912' }}
+                style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}
               >
                 + Ajouter
               </button>
@@ -203,8 +197,8 @@ function AdminCalculateurConfig() {
         </div>
 
         {/* Main d'oeuvre */}
-        <div className="rounded-xl border p-4" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-          <h3 className="text-sm font-semibold mb-3" style={{ color: '#F0B429' }}>Main d'œuvre</h3>
+        <div className="rounded-xl border p-4" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+          <h3 className="text-sm font-semibold mb-3" style={{ color: 'var(--f-accent)' }}>Main d'œuvre</h3>
           <div className="flex flex-col gap-3">
             {mainOeuvre.map(item => <Ligne key={item.id} item={item} onDelete={supprimerFrais} />)}
           </div>
@@ -212,24 +206,24 @@ function AdminCalculateurConfig() {
 
         {/* Marge */}
         {margeItem && (
-          <div className="rounded-xl border p-4" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-            <h3 className="text-sm font-semibold mb-3" style={{ color: '#F0B429' }}>Marge</h3>
+          <div className="rounded-xl border p-4" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+            <h3 className="text-sm font-semibold mb-3" style={{ color: 'var(--f-accent)' }}>Marge</h3>
             <Ligne item={margeItem} onDelete={supprimerFrais} />
-            <p className="text-xs mt-3" style={{ color: '#7A6A50' }}>
+            <p className="text-xs mt-3" style={{ color: 'var(--f-muted)' }}>
               Modifiable à la volée dans la calculatrice. Exemple : prix de revient 10€ + 30% = prix conseillé 13€.
             </p>
           </div>
         )}
 
         {/* Frais visibles par le client à la commande */}
-        <div className="rounded-xl border p-4" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-          <h3 className="text-sm font-semibold mb-1" style={{ color: '#F0B429' }}>Frais à la commande</h3>
-          <p className="text-xs mb-4" style={{ color: '#7A6A50' }}>
-            Ces frais sont affichés au client dans son panier et ajoutés au total. Facturés une seule fois par commande.
+        <div className="rounded-xl border p-4" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+          <h3 className="text-sm font-semibold mb-1" style={{ color: 'var(--f-accent)' }}>Frais à la commande</h3>
+          <p className="text-xs mb-4" style={{ color: 'var(--f-muted)' }}>
+            Ce que tu ajoutes sur chaque commande : frais de port, emballage… Le client voit ces frais dans son panier avant de payer.
           </p>
           <div className="flex flex-col gap-3">
             {fraisCommande.length === 0 && (
-              <p className="text-xs" style={{ color: '#7A6A50' }}>Aucun frais configuré. Ajoutez-en ci-dessous.</p>
+              <p className="text-xs" style={{ color: 'var(--f-muted)' }}>Aucun frais configuré. Ajoutez-en ci-dessous.</p>
             )}
             {fraisCommande.map(item => (
               <div key={item.id} className="flex items-center gap-2">
@@ -248,28 +242,28 @@ function AdminCalculateurConfig() {
                       className="w-24 px-2 py-1.5 rounded-lg border text-sm outline-none text-right"
                       style={inputStyle}
                     />
-                    <span className="text-xs w-20 shrink-0" style={{ color: '#7A6A50' }}>€/commande</span>
+                    <span className="text-xs w-20 shrink-0" style={{ color: 'var(--f-muted)' }}>€/commande</span>
                     <button onClick={() => sauvegarderFraisCommande(item.id)}
-                      className="text-xs px-2 py-1 rounded" style={{ background: '#6B8E4E', color: '#fff' }}>✓</button>
+                      className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-success)', color: '#fff' }}>✓</button>
                     <button onClick={() => setEditFraisCommande(prev => { const n = { ...prev }; delete n[item.id]; return n })}
-                      className="text-xs px-2 py-1 rounded" style={{ background: '#3A2E1A', color: '#7A6A50' }}>✕</button>
+                      className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-bg-subtle)', color: 'var(--f-muted)' }}>✕</button>
                   </>
                 ) : (
                   <>
-                    <label className="text-sm flex-1" style={{ color: '#FFFFFF' }}>{item.label}</label>
-                    <span className="text-sm font-semibold" style={{ color: '#EDD98A' }}>{parseFloat(item.valeur).toFixed(2)}</span>
-                    <span className="text-xs w-20 shrink-0" style={{ color: '#7A6A50' }}>€/commande</span>
+                    <label className="text-sm flex-1" style={{ color: 'var(--f-text)' }}>{item.label}</label>
+                    <span className="text-sm font-semibold" style={{ color: 'var(--f-heading)' }}>{parseFloat(item.valeur).toFixed(2)}</span>
+                    <span className="text-xs w-20 shrink-0" style={{ color: 'var(--f-muted)' }}>€/commande</span>
                     <button
                       onClick={() => setEditFraisCommande(prev => ({ ...prev, [item.id]: { label: item.label, valeur: item.valeur } }))}
-                      className="text-xs px-2 py-1 rounded" style={{ background: '#3A2E1A', color: '#EDD98A' }}>✏️</button>
+                      className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-bg-subtle)', color: 'var(--f-heading)' }}>✏️</button>
                     <button onClick={() => supprimerFrais(item.id)}
-                      className="text-xs px-1.5 py-1 rounded" style={{ color: '#B03A2E', background: '#3A2E1A' }}>✕</button>
+                      className="text-xs px-1.5 py-1 rounded" style={{ color: 'var(--f-danger)', background: 'var(--f-bg-subtle)' }}>✕</button>
                   </>
                 )}
               </div>
             ))}
 
-            <div className="pt-3 mt-1 border-t flex gap-2" style={{ borderColor: '#4A3820' }}>
+            <div className="pt-3 mt-1 border-t flex gap-2" style={{ borderColor: 'var(--f-border)' }}>
               <input
                 placeholder="Libellé (ex: Frais de port)"
                 value={nouveauFraisCommande.label}
@@ -289,7 +283,7 @@ function AdminCalculateurConfig() {
               <button
                 onClick={ajouterFraisCommande}
                 className="px-3 py-1.5 rounded-lg text-sm font-medium shrink-0"
-                style={{ background: '#F0B429', color: '#1E1912' }}
+                style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}
               >
                 + Ajouter
               </button>
@@ -298,10 +292,10 @@ function AdminCalculateurConfig() {
         </div>
 
         {/* Nombre de pièces par défaut */}
-        <div className="rounded-xl border p-4" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-          <h3 className="text-sm font-semibold mb-1" style={{ color: '#F0B429' }}>Mise en vente — pièces par défaut</h3>
-          <p className="text-xs mb-3" style={{ color: '#7A6A50' }}>
-            Nombre de pièces supposées dans une tournée lors du calcul automatique du prix suggéré dans "Mise en vente".
+        <div className="rounded-xl border p-4" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+          <h3 className="text-sm font-semibold mb-1" style={{ color: 'var(--f-accent)' }}>Combien de pièces par fournée ?</h3>
+          <p className="text-xs mb-3" style={{ color: 'var(--f-muted)' }}>
+            En général, combien de pièces prépares-tu en une seule session ? Ça sert à répartir les frais fixes dans le calcul de prix suggéré.
           </p>
           <div className="flex items-center gap-3">
             <input
@@ -311,26 +305,7 @@ function AdminCalculateurConfig() {
               className="w-24 px-3 py-1.5 rounded-lg border text-sm outline-none text-right"
               style={inputStyle}
             />
-            <span className="text-xs" style={{ color: '#7A6A50' }}>pièces / tournée</span>
-          </div>
-        </div>
-
-        {/* Supplément réalisation par l'artisan */}
-        <div className="rounded-xl border p-4" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-          <h3 className="text-sm font-semibold mb-1" style={{ color: '#F0B429' }}>Mode "réalisé par l'artisan" — supplément</h3>
-          <p className="text-xs mb-3" style={{ color: '#7A6A50' }}>
-            Prix supplémentaire affiché au client lorsqu'il choisit l'option "Réalisé par l'artisan" sur la fiche produit.
-            Mis à 0 pour ne pas afficher de supplément.
-          </p>
-          <div className="flex items-center gap-3">
-            <input
-              type="number" min="0" step="0.50"
-              value={supplementArtisanConfig}
-              onChange={e => setSupplementArtisanConfig(e.target.value)}
-              className="w-24 px-3 py-1.5 rounded-lg border text-sm outline-none text-right"
-              style={inputStyle}
-            />
-            <span className="text-xs" style={{ color: '#7A6A50' }}>€ / pièce</span>
+            <span className="text-xs" style={{ color: 'var(--f-muted)' }}>pièces / tournée</span>
           </div>
         </div>
 
@@ -338,7 +313,7 @@ function AdminCalculateurConfig() {
           onClick={sauvegarder}
           disabled={sauvegarde}
           className="px-5 py-2.5 rounded-lg text-sm font-semibold self-start transition-opacity"
-          style={{ background: '#F0B429', color: '#1E1912', opacity: sauvegarde ? 0.6 : 1 }}
+          style={{ background: 'var(--f-accent)', color: '#FFFFFF', opacity: sauvegarde ? 0.6 : 1 }}
         >
           {sauvegarde ? 'Enregistrement...' : 'Enregistrer la configuration'}
         </button>

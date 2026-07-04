@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { supabase } from '../../supabase'
 import UploadPhoto from '../../components/UploadPhoto'
@@ -33,6 +33,7 @@ function AdminProduits() {
   const [fraisParProfil, setFraisParProfil] = useState({})
   const [chargement, setChargement] = useState(true)
 
+  const [recherche, setRecherche] = useState('')
   const [formulaire, setFormulaire] = useState(null) // null | 'nouveau' | produit objet
   const [form, setForm] = useState(FORM_VIDE)
   const [prixSuggere, setPrixSuggere] = useState(null)
@@ -210,31 +211,31 @@ function AdminProduits() {
     ? morceaux.filter(m => m.categorie_id === form.categorie_id).sort((a, b) => a.nom.localeCompare(b.nom, 'fr'))
     : []
 
-  if (chargement) return <p style={{ color: '#FFFFFF' }}>Chargement...</p>
+  if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement...</p>
 
-  const inputStyle = { borderColor: '#4A3820', background: '#1E1912', color: '#EDD98A' }
+  const inputStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
 
   return (
     <div>
       {/* En-tête */}
       <div className="flex items-center justify-between mb-5">
-        <h2 className="text-lg font-medium" style={{ color: '#EDD98A' }}>
+        <h2 className="text-lg font-medium" style={{ color: 'var(--f-heading)' }}>
           Mes produits
-          <span className="text-sm font-normal ml-2" style={{ color: '#7A6A50' }}>
+          <span className="text-sm font-normal ml-2" style={{ color: 'var(--f-muted)' }}>
             {produits.filter(p => p.visible).length} en vente · {produits.length} au total
           </span>
         </h2>
         {!formulaire && (
           <button onClick={nouveauProduit}
             className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold"
-            style={{ background: '#F0B429', color: '#1E1912' }}>
+            style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>
             + Nouveau produit
           </button>
         )}
       </div>
 
       {succes && (
-        <div className="mb-4 p-3 rounded-lg text-sm" style={{ background: 'rgba(107,142,78,0.15)', color: '#6B8E4E', border: '1px solid rgba(107,142,78,0.3)' }}>
+        <div className="mb-4 p-3 rounded-lg text-sm" style={{ background: 'rgba(107,142,78,0.15)', color: 'var(--f-success)', border: '1px solid rgba(107,142,78,0.3)' }}>
           ✓ Produit enregistré avec succès.
         </div>
       )}
@@ -243,28 +244,28 @@ function AdminProduits() {
       {formulaire && (
         <form onSubmit={sauvegarder}
           className="rounded-xl border p-5 mb-6 max-w-2xl flex flex-col gap-4"
-          style={{ background: '#2C2518', borderColor: '#F0B429' }}>
+          style={{ background: 'var(--f-card)', borderColor: 'var(--f-accent)' }}>
 
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-semibold" style={{ color: '#F0B429' }}>
+            <h3 className="text-sm font-semibold" style={{ color: 'var(--f-accent)' }}>
               {formulaire === 'nouveau' ? '+ Nouveau produit' : `Modifier — ${formulaire.nom}`}
             </h3>
             <button type="button" onClick={annuler}
               className="text-xs px-3 py-1 rounded-md"
-              style={{ color: '#7A6A50', background: '#1E1912', border: '1px solid #4A3820' }}>
+              style={{ color: 'var(--f-muted)', background: 'var(--f-bg)', border: '1px solid var(--f-border)' }}>
               ✕ Annuler
             </button>
           </div>
 
           <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Nom du produit *</label>
+            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Nom du produit *</label>
             <input value={form.nom} onChange={e => setForm({ ...form, nom: e.target.value })} required
               placeholder="ex : Poitrine de porc fumée"
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
 
           <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Description</label>
+            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Description</label>
             <textarea value={form.description} onChange={e => setForm({ ...form, description: e.target.value })}
               rows={2} placeholder="Décrivez le produit…"
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none resize-none" style={inputStyle} />
@@ -272,7 +273,7 @@ function AdminProduits() {
 
           <div className={morceauxPourCat.length > 0 ? 'flex gap-3' : ''}>
             <div className="flex-1">
-              <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Catégorie *</label>
+              <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Catégorie *</label>
               <select value={form.categorie_id}
                 onChange={e => {
                   setForm({ ...form, categorie_id: e.target.value, morceau_id: '' })
@@ -286,8 +287,8 @@ function AdminProduits() {
 
             {morceauxPourCat.length > 0 && (
               <div className="flex-1">
-                <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>
-                  Morceau <span style={{ color: '#7A6A50' }}>(suggère un prix)</span>
+                <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>
+                  Morceau <span style={{ color: 'var(--f-muted)' }}>(suggère un prix)</span>
                 </label>
                 <select value={form.morceau_id}
                   onChange={e => {
@@ -304,37 +305,37 @@ function AdminProduits() {
           </div>
 
           {prixSuggere && (
-            <div className="p-3 rounded-lg" style={{ background: 'rgba(240,180,41,0.1)', border: '1px solid rgba(240,180,41,0.3)' }}>
+            <div className="p-3 rounded-lg" style={{ background: 'rgba(92,110,63,0.1)', border: '1px solid rgba(92,110,63,0.3)' }}>
               <div className="flex items-center justify-between mb-2">
                 <div>
-                  <p className="text-xs" style={{ color: '#7A6A50' }}>
+                  <p className="text-xs" style={{ color: 'var(--f-muted)' }}>
                     Revient {prixSuggere.prixRevient.toFixed(2)} € + marge {prixSuggere.marge}%
                   </p>
-                  <p className="text-lg font-bold" style={{ color: '#F0B429' }}>{prixSuggere.prix} €</p>
+                  <p className="text-lg font-bold" style={{ color: 'var(--f-accent)' }}>{prixSuggere.prix} €</p>
                 </div>
                 <button type="button"
                   onClick={() => setForm(f => ({ ...f, prix: prixSuggere.prix }))}
                   className="text-xs px-3 py-1.5 rounded-lg font-semibold"
-                  style={{ background: '#F0B429', color: '#1E1912' }}>
+                  style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>
                   Utiliser →
                 </button>
               </div>
-              <div className="flex gap-4 text-xs pt-2 border-t" style={{ borderColor: 'rgba(240,180,41,0.2)', color: '#7A6A50' }}>
-                {prixSuggere.avgPrixKg > 0 && <span>Marché : <strong style={{ color: '#EDD98A' }}>{prixSuggere.avgPrixKg.toFixed(2)} €/kg</strong></span>}
-                {prixSuggere.avgPoidsG > 0 && <span>Poids estimé : <strong style={{ color: '#EDD98A' }}>{fourchettePoids(prixSuggere.avgPoidsG)}</strong></span>}
+              <div className="flex gap-4 text-xs pt-2 border-t" style={{ borderColor: 'rgba(92,110,63,0.2)', color: 'var(--f-muted)' }}>
+                {prixSuggere.avgPrixKg > 0 && <span>Marché : <strong style={{ color: 'var(--f-heading)' }}>{prixSuggere.avgPrixKg.toFixed(2)} €/kg</strong></span>}
+                {prixSuggere.avgPoidsG > 0 && <span>Poids estimé : <strong style={{ color: 'var(--f-heading)' }}>{fourchettePoids(prixSuggere.avgPoidsG)}</strong></span>}
               </div>
             </div>
           )}
 
           <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Prix de vente (€) *</label>
+            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Prix de vente (€) *</label>
             <input type="number" step="0.01" min="0" value={form.prix}
               onChange={e => setForm({ ...form, prix: e.target.value })} required
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
 
           <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Photo</label>
+            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Photo</label>
             <UploadPhoto valeur={form.photo_url} onChange={url => setForm({ ...form, photo_url: url })} />
           </div>
 
@@ -362,15 +363,15 @@ function AdminProduits() {
             }))}
           />
 
-          <div className="flex gap-2 pt-2 border-t" style={{ borderColor: '#4A3820' }}>
+          <div className="flex gap-2 pt-2 border-t" style={{ borderColor: 'var(--f-border)' }}>
             <button type="submit" disabled={sauvegarde}
               className="px-5 py-2.5 rounded-lg text-sm font-semibold transition-opacity"
-              style={{ background: '#F0B429', color: '#1E1912', opacity: sauvegarde ? 0.6 : 1 }}>
+              style={{ background: 'var(--f-accent)', color: '#FFFFFF', opacity: sauvegarde ? 0.6 : 1 }}>
               {sauvegarde ? 'Enregistrement...' : formulaire === 'nouveau' ? 'Mettre en vente' : 'Enregistrer les modifications'}
             </button>
             <button type="button" onClick={annuler}
               className="px-4 py-2.5 rounded-lg text-sm font-medium"
-              style={{ background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>
+              style={{ background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
               Annuler
             </button>
           </div>
@@ -379,39 +380,54 @@ function AdminProduits() {
 
       {/* Liste */}
       {produits.length === 0 ? (
-        <div className="text-center py-16 rounded-xl border" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
+        <div className="text-center py-16 rounded-xl border" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
           <p className="text-3xl mb-3">🥩</p>
-          <p className="text-sm font-medium mb-1" style={{ color: '#EDD98A' }}>Aucun produit en vente</p>
-          <p className="text-xs" style={{ color: '#7A6A50' }}>Cliquez sur "+ Nouveau produit" pour commencer.</p>
+          <p className="text-sm font-medium mb-1" style={{ color: 'var(--f-heading)' }}>Aucun produit en vente</p>
+          <p className="text-xs" style={{ color: 'var(--f-muted)' }}>Cliquez sur "+ Nouveau produit" pour commencer.</p>
         </div>
       ) : (
         <div className="flex flex-col gap-2 max-w-2xl">
-          {produits.map(p => (
+          {/* Barre de recherche */}
+          <div className="relative mb-1">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm" style={{ color: 'var(--f-muted)' }}>🔍</span>
+            <input
+              type="text"
+              placeholder="Rechercher un produit…"
+              value={recherche}
+              onChange={e => setRecherche(e.target.value)}
+              className="w-full pl-9 pr-9 py-2 rounded-lg border text-sm outline-none"
+              style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)', color: 'var(--f-heading)' }}
+            />
+            {recherche && (
+              <button onClick={() => setRecherche('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-xs" style={{ color: 'var(--f-muted)' }}>✕</button>
+            )}
+          </div>
+          {produits.filter(p => !recherche.trim() || p.nom.toLowerCase().includes(recherche.toLowerCase())).map(p => (
             <div key={p.id}
               className="flex items-center gap-3 rounded-xl border px-3 py-3"
               style={{
-                background: '#2C2518',
-                borderColor: formulaire?.id === p.id ? '#F0B429' : '#4A3820',
+                background: 'var(--f-card)',
+                borderColor: formulaire?.id === p.id ? 'var(--f-accent)' : 'var(--f-border)',
                 opacity: p.visible ? 1 : 0.55,
               }}>
               {p.photo_url
                 ? <img src={p.photo_url} alt="" className="w-11 h-11 rounded-lg object-cover shrink-0" />
                 : <div className="w-11 h-11 rounded-lg shrink-0 flex items-center justify-center"
-                    style={{ background: '#1E1912', fontSize: '1.2rem' }}>🥩</div>
+                    style={{ background: 'var(--f-bg)', fontSize: '1.2rem' }}>🥩</div>
               }
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium truncate" style={{ color: '#EDD98A' }}>{p.nom}</p>
+                <p className="text-sm font-medium truncate" style={{ color: 'var(--f-heading)' }}>{p.nom}</p>
                 <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-                  <span className="text-xs font-semibold" style={{ color: '#F0B429' }}>
+                  <span className="text-xs font-semibold" style={{ color: 'var(--f-accent)' }}>
                     {parseFloat(p.prix).toFixed(2)} €
                   </span>
                   {p.categories?.nom && (
                     <span className="text-xs px-1.5 py-0.5 rounded-full"
-                      style={{ background: 'rgba(240,180,41,0.12)', color: '#F0B429', border: '1px solid rgba(240,180,41,0.2)' }}>
+                      style={{ background: 'rgba(92,110,63,0.12)', color: 'var(--f-accent)', border: '1px solid rgba(92,110,63,0.2)' }}>
                       {p.categories.nom}
                     </span>
                   )}
-                  {!p.visible && <span className="text-xs" style={{ color: '#7A6A50' }}>masqué</span>}
+                  {!p.visible && <span className="text-xs" style={{ color: 'var(--f-muted)' }}>masqué</span>}
                 </div>
               </div>
               <div className="flex items-center gap-1.5 shrink-0">
@@ -419,20 +435,20 @@ function AdminProduits() {
                   className="text-xs px-2 py-1 rounded-md"
                   title={p.visible ? 'Cacher de la boutique' : 'Remettre en vente'}
                   style={{
-                    background: p.visible ? 'rgba(107,142,78,0.15)' : '#1E1912',
-                    color: p.visible ? '#6B8E4E' : '#7A6A50',
-                    border: `1px solid ${p.visible ? 'rgba(107,142,78,0.3)' : '#4A3820'}`,
+                    background: p.visible ? 'rgba(107,142,78,0.15)' : 'var(--f-bg)',
+                    color: p.visible ? 'var(--f-success)' : 'var(--f-muted)',
+                    border: `1px solid ${p.visible ? 'rgba(107,142,78,0.3)' : 'var(--f-border)'}`,
                   }}>
                   {p.visible ? '👁 Visible' : '🚫 Caché'}
                 </button>
                 <button onClick={() => ouvrirEdition(p)}
                   className="text-xs px-2 py-1 rounded-md"
-                  style={{ background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>
+                  style={{ background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
                   ✏️ Modifier
                 </button>
                 <button onClick={() => supprimer(p.id)}
                   className="text-xs px-2 py-1 rounded-md"
-                  style={{ background: 'rgba(176,58,46,0.12)', color: '#B03A2E', border: '1px solid rgba(176,58,46,0.25)' }}>
+                  style={{ background: 'rgba(176,58,46,0.12)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.25)' }}>
                   🗑
                 </button>
               </div>

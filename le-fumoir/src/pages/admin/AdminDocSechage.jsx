@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react'
+﻿import { useEffect, useState, useRef } from 'react'
 import { supabase } from '../../supabase'
 import EditeurTexte from '../../components/EditeurTexte'
 
@@ -55,30 +55,30 @@ function AdminDocSechage() {
     setGenerationPdf(false)
   }
 
-  if (chargement) return <p style={{ color: '#FFFFFF' }}>Chargement...</p>
+  if (chargement) return <p style={{ color: '#2C1F0E' }}>Chargement...</p>
 
   return (
     <div>
-      <h2 className="text-lg font-medium mb-1" style={{ color: '#EDD98A' }}>📄 Guide de séchage</h2>
-      <p className="text-sm mb-4" style={{ color: '#FFFFFF' }}>
-        Ce document sera automatiquement envoyé par email au client lors du paiement d'un produit "à sécher soi-même".
+      <h2 className="text-lg font-medium mb-1" style={{ color: '#3D2B1A' }}>📄 Guide de séchage</h2>
+      <p className="text-sm mb-4" style={{ color: '#2C1F0E' }}>
+        Ce document sera automatiquement joint à l'email de confirmation envoyé au client à chaque commande.
       </p>
 
       <div className="flex flex-col gap-6 max-w-4xl">
         {/* Éditeur */}
-        <div className="rounded-xl border p-4 flex flex-col gap-3" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-          <p className="text-xs font-medium" style={{ color: '#FFFFFF' }}>Contenu du document</p>
+        <div className="rounded-xl border p-4 flex flex-col gap-3" style={{ background: '#FDFAF5', borderColor: '#C4B0A0' }}>
+          <p className="text-xs font-medium" style={{ color: '#2C1F0E' }}>Contenu du document</p>
           <EditeurTexte contenu={contenu} onChange={setContenu} />
 
           <div className="flex items-center gap-3 flex-wrap">
             <button onClick={enregistrer} disabled={enregistrement}
               className="px-4 py-2 rounded-lg text-sm font-semibold transition-opacity"
-              style={{ background: '#F0B429', color: '#1E1912', opacity: enregistrement ? 0.6 : 1 }}>
+              style={{ background: '#5C6E3F', color: '#FFFFFF', opacity: enregistrement ? 0.6 : 1 }}>
               {enregistrement ? 'Enregistrement...' : 'Enregistrer'}
             </button>
             <button onClick={telechargerPdf} disabled={generationPdf || !contenu.trim()}
               className="px-4 py-2 rounded-lg text-sm font-semibold transition-opacity"
-              style={{ background: '#2C2518', color: '#EDD98A', border: '1px solid #4A3820', opacity: (generationPdf || !contenu.trim()) ? 0.5 : 1 }}>
+              style={{ background: '#FDFAF5', color: '#3D2B1A', border: '1px solid #C4B0A0', opacity: (generationPdf || !contenu.trim()) ? 0.5 : 1 }}>
               {generationPdf ? 'Génération...' : '⬇ Télécharger PDF'}
             </button>
             {succes && <p className="text-xs" style={{ color: '#6B8E4E' }}>✓ Enregistré</p>}
@@ -87,8 +87,8 @@ function AdminDocSechage() {
 
         {/* Aperçu rendu (utilisé pour la génération PDF) */}
         {contenu.replace(/<[^>]*>/g, '').trim().length > 0 && (
-          <div className="rounded-xl border p-6" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-            <p className="text-xs font-medium mb-4" style={{ color: '#FFFFFF' }}>Aperçu du document</p>
+          <div className="rounded-xl border p-6" style={{ background: '#FDFAF5', borderColor: '#C4B0A0' }}>
+            <p className="text-xs font-medium mb-4" style={{ color: '#2C1F0E' }}>Aperçu du document</p>
             <div
               ref={apercuRef}
               style={{

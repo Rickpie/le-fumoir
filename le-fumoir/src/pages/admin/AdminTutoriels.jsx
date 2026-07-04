@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { supabase } from '../../supabase'
 import UploadPhoto from '../../components/UploadPhoto'
@@ -295,34 +295,34 @@ function AdminTutoriels() {
     chargerTutoriels()
   }
 
-  if (chargement) return <p style={{ color: '#FFFFFF' }}>Chargement...</p>
+  if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement...</p>
 
-  const inputStyle = { borderColor: '#4A3820', background: '#1E1912', color: '#EDD98A' }
-  const labelStyle = { color: '#FFFFFF' }
+  const inputStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
+  const labelStyle = { color: 'var(--f-text)' }
 
   const gratuits = [...tutoriels].filter(t => t.gratuit).sort((a, b) => a.ordre - b.ordre)
   const payants = [...tutoriels].filter(t => !t.gratuit).sort((a, b) => a.ordre - b.ordre)
 
   function ListeTutos({ liste, label }) {
     if (liste.length === 0) return (
-      <p className="text-xs italic mb-6" style={{ color: '#FFFFFF' }}>Aucun tutoriel {label.toLowerCase()}.</p>
+      <p className="text-xs italic mb-6" style={{ color: 'var(--f-text)' }}>Aucun tutoriel {label.toLowerCase()}.</p>
     )
     return (
       <div className="flex flex-col gap-2 mb-6">
         {liste.map((t, idx) => (
           <div key={t.id} className="flex items-center gap-2 rounded-lg p-3 border"
-            style={{ background: '#2C2518', borderColor: '#4A3820', opacity: t.visible ? 1 : 0.5 }}>
+            style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)', opacity: t.visible ? 1 : 0.5 }}>
 
             {/* Flèches ordre */}
             <div className="flex flex-col gap-0.5">
               <button onClick={() => deplacer(t, 'haut')} disabled={idx === 0}
                 className="w-6 h-6 rounded flex items-center justify-center text-xs transition-opacity"
-                style={{ background: '#1E1912', color: '#EDD98A', border: '1px solid #4A3820', opacity: idx === 0 ? 0.3 : 1 }}>
+                style={{ background: 'var(--f-bg)', color: 'var(--f-heading)', border: '1px solid var(--f-border)', opacity: idx === 0 ? 0.3 : 1 }}>
                 ▲
               </button>
               <button onClick={() => deplacer(t, 'bas')} disabled={idx === liste.length - 1}
                 className="w-6 h-6 rounded flex items-center justify-center text-xs transition-opacity"
-                style={{ background: '#1E1912', color: '#EDD98A', border: '1px solid #4A3820', opacity: idx === liste.length - 1 ? 0.3 : 1 }}>
+                style={{ background: 'var(--f-bg)', color: 'var(--f-heading)', border: '1px solid var(--f-border)', opacity: idx === liste.length - 1 ? 0.3 : 1 }}>
                 ▼
               </button>
             </div>
@@ -330,35 +330,35 @@ function AdminTutoriels() {
             {/* Miniature */}
             {t.photo_url
               ? <img src={t.photo_url} alt="" className="w-10 h-10 object-cover rounded-md flex-shrink-0" />
-              : <div className="w-10 h-10 rounded-md flex items-center justify-center flex-shrink-0 text-lg" style={{ background: '#1E1912' }}>📖</div>
+              : <div className="w-10 h-10 rounded-md flex items-center justify-center flex-shrink-0 text-lg" style={{ background: 'var(--f-bg)' }}>📖</div>
             }
 
             {/* Infos */}
             <div className="flex-1 min-w-0">
-              <span className="text-sm font-medium block truncate" style={{ color: '#EDD98A' }}>{t.titre}</span>
-              {t.sous_titre && <span className="text-xs truncate block" style={{ color: '#FFFFFF' }}>{t.sous_titre}</span>}
+              <span className="text-sm font-medium block truncate" style={{ color: 'var(--f-heading)' }}>{t.titre}</span>
+              {t.sous_titre && <span className="text-xs truncate block" style={{ color: 'var(--f-text)' }}>{t.sous_titre}</span>}
             </div>
 
             {/* Badge */}
             <span className="text-xs px-2 py-0.5 rounded-full flex-shrink-0"
               style={t.gratuit
-                ? { background: 'rgba(107,142,78,0.2)', color: '#6B8E4E' }
-                : { background: 'rgba(240,180,41,0.15)', color: '#F0B429' }}>
+                ? { background: 'rgba(107,142,78,0.2)', color: 'var(--f-success)' }
+                : { background: 'rgba(92,110,63,0.15)', color: 'var(--f-accent)' }}>
               {t.gratuit ? 'Gratuit' : `${t.prix} €`}
             </span>
 
             {/* Actions */}
             <div className="flex gap-1 flex-shrink-0">
               <button onClick={() => ouvrirEdition(t)} className="text-xs px-2 py-1 rounded-md"
-                style={{ background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>
+                style={{ background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
                 Modifier
               </button>
               <button onClick={() => toggleVisibilite(t)} className="text-xs px-2 py-1 rounded-md"
-                style={{ background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>
+                style={{ background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
                 {t.visible ? 'Cacher' : 'Afficher'}
               </button>
               <button onClick={() => supprimer(t.id)} className="text-xs px-2 py-1 rounded-md"
-                style={{ background: 'rgba(176,58,46,0.15)', color: '#B03A2E', border: '1px solid rgba(176,58,46,0.3)' }}>
+                style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>
                 Suppr.
               </button>
             </div>
@@ -371,17 +371,17 @@ function AdminTutoriels() {
   return (
     <div>
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-medium" style={{ color: '#EDD98A' }}>📖 Tutoriels</h2>
+        <h2 className="text-lg font-medium" style={{ color: 'var(--f-heading)' }}>📖 Tutoriels</h2>
         <button onClick={ouvrirNouveau} className="px-4 py-2 rounded-lg text-sm font-semibold"
-          style={{ background: '#F0B429', color: '#1E1912' }}>
+          style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>
           + Nouveau tutoriel
         </button>
       </div>
 
       {formulaireOuvert && (
         <form onSubmit={enregistrer} className="rounded-xl border p-4 mb-6 flex flex-col gap-3"
-          style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-          <h3 className="font-medium" style={{ color: '#EDD98A' }}>
+          style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+          <h3 className="font-medium" style={{ color: 'var(--f-heading)' }}>
             {tutoEnEdition ? 'Modifier le tutoriel' : 'Nouveau tutoriel'}
           </h3>
 
@@ -417,7 +417,7 @@ function AdminTutoriels() {
             />
           )}
 
-          <label className="flex items-center gap-2 text-sm cursor-pointer" style={{ color: '#EDD98A' }}>
+          <label className="flex items-center gap-2 text-sm cursor-pointer" style={{ color: 'var(--f-heading)' }}>
             <input type="checkbox" checked={form.gratuit} onChange={e => setForm({ ...form, gratuit: e.target.checked })} />
             Tutoriel gratuit
           </label>
@@ -433,12 +433,12 @@ function AdminTutoriels() {
           <div className="flex gap-2 mt-2">
             <button type="submit" disabled={generationPdf}
               className="px-4 py-2 rounded-lg text-sm font-semibold transition-opacity"
-              style={{ background: '#F0B429', color: '#1E1912', opacity: generationPdf ? 0.6 : 1 }}>
+              style={{ background: 'var(--f-accent)', color: '#FFFFFF', opacity: generationPdf ? 0.6 : 1 }}>
               {generationPdf ? 'Génération du PDF...' : tutoEnEdition ? 'Enregistrer' : 'Créer le tutoriel'}
             </button>
             <button type="button" onClick={() => setFormulaireOuvert(false)}
               className="px-4 py-2 rounded-lg text-sm font-semibold"
-              style={{ background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>
+              style={{ background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
               Annuler
             </button>
           </div>
@@ -448,15 +448,15 @@ function AdminTutoriels() {
       {/* Section gratuits */}
       <div className="max-w-3xl">
         <div className="flex items-center gap-2 mb-3">
-          <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: '#6B8E4E' }}>Tutoriels gratuits</span>
-          <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'rgba(107,142,78,0.15)', color: '#6B8E4E' }}>{gratuits.length}</span>
+          <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--f-success)' }}>Tutoriels gratuits</span>
+          <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'rgba(107,142,78,0.15)', color: 'var(--f-success)' }}>{gratuits.length}</span>
         </div>
         <ListeTutos liste={gratuits} label="gratuit" />
 
         {/* Section payants */}
         <div className="flex items-center gap-2 mb-3">
-          <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: '#F0B429' }}>Tutoriels payants</span>
-          <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'rgba(240,180,41,0.15)', color: '#F0B429' }}>{payants.length}</span>
+          <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--f-accent)' }}>Tutoriels payants</span>
+          <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'rgba(92,110,63,0.15)', color: 'var(--f-accent)' }}>{payants.length}</span>
         </div>
         <ListeTutos liste={payants} label="payant" />
       </div>

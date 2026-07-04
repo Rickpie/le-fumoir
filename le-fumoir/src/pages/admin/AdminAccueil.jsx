@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
 import EditeurTexte from '../../components/EditeurTexte'
 
@@ -37,23 +37,23 @@ function AdminAccueil() {
     setEnregistrement(false)
   }
 
-  if (chargement) return <p style={{ color: '#FFFFFF' }}>Chargement...</p>
+  if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement...</p>
 
   return (
     <div>
-      <h2 className="text-lg font-medium mb-1" style={{ color: '#EDD98A' }}>🏠 Bloc texte — Page d'accueil</h2>
-      <p className="text-sm mb-4" style={{ color: '#FFFFFF' }}>
+      <h2 className="text-lg font-medium mb-1" style={{ color: 'var(--f-heading)' }}>🏠 Bloc texte — Page d'accueil</h2>
+      <p className="text-sm mb-4" style={{ color: 'var(--f-text)' }}>
         Ce texte apparaît sous le bandeau principal sur la page d'accueil.
       </p>
 
-      <div className="rounded-xl border p-4 max-w-4xl flex flex-col gap-3" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
+      <div className="rounded-xl border p-4 max-w-4xl flex flex-col gap-3" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
         <EditeurTexte contenu={contenu} onChange={setContenu} />
 
-        {succes && <p className="text-xs" style={{ color: '#6B8E4E' }}>✓ Enregistré</p>}
+        {succes && <p className="text-xs" style={{ color: 'var(--f-success)' }}>✓ Enregistré</p>}
 
         <button onClick={enregistrer} disabled={enregistrement}
           className="px-4 py-2 rounded-lg text-sm font-semibold self-start transition-opacity"
-          style={{ background: '#F0B429', color: '#1E1912', opacity: enregistrement ? 0.6 : 1 }}>
+          style={{ background: 'var(--f-accent)', color: '#FFFFFF', opacity: enregistrement ? 0.6 : 1 }}>
           {enregistrement ? 'Enregistrement...' : 'Enregistrer'}
         </button>
       </div>

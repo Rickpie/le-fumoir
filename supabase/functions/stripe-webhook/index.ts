@@ -148,26 +148,21 @@ Deno.serve(async (req) => {
         console.log(`Commande ${commandeId} autorisée (paiement non encore encaissé)`)
 
         if (email) {
-          // Vérifier si la commande contient des articles "soi-même" pour joindre le guide
+          // Joindre le guide de séchage à toutes les commandes
           let guideHtml = ''
-          const { data: commandeData } = await supabase
-            .from('commandes').select('lignes').eq('id', commandeId).single()
-          const hasSoiMeme = (commandeData?.lignes || []).some((l: any) => l.mode_realisation === 'soi-meme')
-          if (hasSoiMeme) {
-            const { data: guide } = await supabase
-              .from('doc_sechage').select('contenu').limit(1).single()
-            if (guide?.contenu?.trim()) {
-              guideHtml = `
-                <div style="margin-top:32px;padding-top:24px;border-top:1px solid #e8e0d0">
-                  <h2 style="color:#4A3820;font-size:16px;margin-bottom:8px">📄 Votre guide de séchage</h2>
-                  <p style="color:#666;font-size:0.9em;margin-bottom:16px">
-                    Vous avez choisi de sécher votre viande vous-même. Voici votre guide complet :
-                  </p>
-                  <div style="font-family:Georgia,serif;color:#2a2a2a;font-size:13px;line-height:1.7">
-                    ${guide.contenu}
-                  </div>
-                </div>`
-            }
+          const { data: guide } = await supabase
+            .from('doc_sechage').select('contenu').limit(1).single()
+          if (guide?.contenu?.trim()) {
+            guideHtml = `
+              <div style="margin-top:32px;padding-top:24px;border-top:1px solid #e8e0d0">
+                <h2 style="color:#4A3820;font-size:16px;margin-bottom:8px">📄 Votre guide de séchage</h2>
+                <p style="color:#666;font-size:0.9em;margin-bottom:16px">
+                  Vous recevrez votre pièce assaisonnée, prête à affiner chez vous. Voici le guide complet pour réussir votre séchage :
+                </p>
+                <div style="font-family:Georgia,serif;color:#2a2a2a;font-size:13px;line-height:1.7">
+                  ${guide.contenu}
+                </div>
+              </div>`
           }
 
           await envoyerEmail(

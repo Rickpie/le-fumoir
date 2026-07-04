@@ -42,16 +42,16 @@ function Inscription() {
     setChargement(false)
   }
 
-  const inputStyle = { borderColor: '#4A3820', background: '#1E1912', color: '#EDD98A' }
-  const labelStyle = { color: '#FFFFFF' }
+  const inputStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
+  const labelStyle = { color: 'var(--f-text)' }
 
   return (
     <div className="max-w-md mx-auto mt-10">
       <SEO titre="Créer un compte — PC Le Fumoir" noindex />
-      <h1 className="text-2xl font-medium mb-6" style={{ color: '#EDD98A' }}>Créer un compte</h1>
+      <h1 className="text-2xl font-medium mb-6" style={{ color: 'var(--f-heading)' }}>Créer un compte</h1>
 
       {erreur && (
-        <div className="mb-4 p-3 rounded-lg text-sm" style={{ background: 'rgba(176,58,46,0.15)', color: '#B03A2E', border: '1px solid rgba(176,58,46,0.3)' }}>
+        <div className="mb-4 p-3 rounded-lg text-sm" style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>
           {erreur}
         </div>
       )}
@@ -83,7 +83,7 @@ function Inscription() {
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none pr-10" style={inputStyle} />
             <button type="button" onClick={() => setVisible(v => !v)} tabIndex={-1}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-xs"
-              style={{ color: '#7A6A50', background: 'none', border: 'none', cursor: 'pointer' }}>
+              style={{ color: 'var(--f-muted)', background: 'none', border: 'none', cursor: 'pointer' }}>
               {visible ? 'Masquer' : 'Afficher'}
             </button>
           </div>
@@ -112,15 +112,15 @@ function Inscription() {
           type="submit"
           disabled={chargement}
           className="py-2 px-4 rounded-lg text-sm font-semibold transition-opacity"
-          style={{ background: '#F0B429', color: '#1E1912', opacity: chargement ? 0.6 : 1 }}
+          style={{ background: 'var(--f-accent)', color: '#FFFFFF', opacity: chargement ? 0.6 : 1 }}
         >
           {chargement ? 'Inscription...' : 'Créer mon compte'}
         </button>
       </form>
 
-      <p className="mt-4 text-sm" style={{ color: '#FFFFFF' }}>
+      <p className="mt-4 text-sm" style={{ color: 'var(--f-text)' }}>
         Déjà un compte ?{' '}
-        <Link to="/connexion" style={{ color: '#F0B429', fontWeight: 500 }}>Se connecter</Link>
+        <Link to="/connexion" style={{ color: 'var(--f-accent)', fontWeight: 500 }}>Se connecter</Link>
       </p>
     </div>
   )

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+﻿import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
 
 function APropos() {
@@ -10,19 +10,19 @@ function APropos() {
       />
 
       <div className="max-w-2xl mx-auto">
-        <h1 className="text-2xl font-medium mb-2" style={{ color: '#EDD98A' }}>À propos</h1>
-        <p className="text-sm mb-8" style={{ color: '#7A6A50' }}>PC Le Fumoir</p>
+        <h1 className="text-2xl font-medium mb-2" style={{ color: 'var(--f-heading)' }}>À propos</h1>
+        <p className="text-sm mb-8" style={{ color: 'var(--f-muted)' }}>PC Le Fumoir</p>
 
         {/* Photo + intro */}
         <div className="rounded-2xl border p-6 sm:p-8 mb-6 flex flex-col sm:flex-row gap-6 items-start"
-          style={{ background: '#2C2518', borderColor: '#4A3820' }}>
+          style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
           <div className="shrink-0 w-28 h-28 rounded-full overflow-hidden flex items-center justify-center text-5xl"
-            style={{ background: '#3A2E1A', border: '2px solid #F0B429' }}>
+            style={{ background: 'var(--f-bg-subtle)', border: '2px solid var(--f-accent)' }}>
             🔥
           </div>
           <div>
-            <h2 className="text-lg font-semibold mb-2" style={{ color: '#EDD98A' }}>Bonjour, moi c'est PC</h2>
-            <p className="text-sm leading-relaxed" style={{ color: '#FFFFFF' }}>
+            <h2 className="text-lg font-semibold mb-2" style={{ color: 'var(--f-heading)' }}>Bonjour, moi c'est PC</h2>
+            <p className="text-sm leading-relaxed" style={{ color: 'var(--f-text)' }}>
               Passionné de fumage et de salaison depuis de nombreuses années, j'ai développé
               au fil du temps des techniques et des recettes que j'ai envie de partager.
               Ce site est le prolongement naturel de cette passion artisanale.
@@ -31,11 +31,11 @@ function APropos() {
         </div>
 
         {/* Mon histoire */}
-        <div className="rounded-2xl border p-6 sm:p-8 mb-6" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-          <h2 className="text-base font-semibold mb-4 flex items-center gap-2" style={{ color: '#F0B429' }}>
+        <div className="rounded-2xl border p-6 sm:p-8 mb-6" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+          <h2 className="text-base font-semibold mb-4 flex items-center gap-2" style={{ color: 'var(--f-accent)' }}>
             📖 Mon histoire
           </h2>
-          <div className="text-sm leading-relaxed space-y-3" style={{ color: '#FFFFFF' }}>
+          <div className="text-sm leading-relaxed space-y-3" style={{ color: 'var(--f-text)' }}>
             <p>
               Tout a commencé avec une simple envie de contrôler ce que je mets dans mon assiette —
               connaître l'origine, la qualité, et maîtriser chaque étape du processus.
@@ -49,8 +49,8 @@ function APropos() {
         </div>
 
         {/* Mes valeurs */}
-        <div className="rounded-2xl border p-6 sm:p-8 mb-6" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-          <h2 className="text-base font-semibold mb-4 flex items-center gap-2" style={{ color: '#F0B429' }}>
+        <div className="rounded-2xl border p-6 sm:p-8 mb-6" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+          <h2 className="text-base font-semibold mb-4 flex items-center gap-2" style={{ color: 'var(--f-accent)' }}>
             ✦ Mes engagements
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -59,18 +59,18 @@ function APropos() {
               { icone: '🧂', titre: 'Techniques éprouvées', texte: 'Salaison traditionnelle, temps de repos respectés, aucune triche.' },
               { icone: '🤝', titre: 'Transparence totale', texte: 'Je partage mes méthodes pour que vous puissiez reproduire chez vous.' },
             ].map(v => (
-              <div key={v.titre} className="rounded-xl p-4 text-center" style={{ background: '#1E1912', border: '1px solid #4A3820' }}>
+              <div key={v.titre} className="rounded-xl p-4 text-center" style={{ background: 'var(--f-bg)', border: '1px solid var(--f-border)' }}>
                 <p className="text-2xl mb-2">{v.icone}</p>
-                <p className="text-xs font-semibold mb-1" style={{ color: '#EDD98A' }}>{v.titre}</p>
-                <p className="text-xs" style={{ color: '#FFFFFF' }}>{v.texte}</p>
+                <p className="text-xs font-semibold mb-1" style={{ color: 'var(--f-heading)' }}>{v.titre}</p>
+                <p className="text-xs" style={{ color: 'var(--f-text)' }}>{v.texte}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* Ce que je propose */}
-        <div className="rounded-2xl border p-6 sm:p-8 mb-6" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-          <h2 className="text-base font-semibold mb-4 flex items-center gap-2" style={{ color: '#F0B429' }}>
+        <div className="rounded-2xl border p-6 sm:p-8 mb-6" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+          <h2 className="text-base font-semibold mb-4 flex items-center gap-2" style={{ color: 'var(--f-accent)' }}>
             🛒 Ce que je propose
           </h2>
           <div className="flex flex-col gap-3">
@@ -80,13 +80,13 @@ function APropos() {
               { titre: 'Calculatrice de salaison', desc: 'Outil gratuit pour calculer vos quantités de sel et d\'épices.', lien: '/calculatrice', label: 'Utiliser la calculatrice' },
             ].map(item => (
               <div key={item.titre} className="flex items-center justify-between gap-4 rounded-xl p-4"
-                style={{ background: '#1E1912', border: '1px solid #4A3820' }}>
+                style={{ background: 'var(--f-bg)', border: '1px solid var(--f-border)' }}>
                 <div>
-                  <p className="text-sm font-medium" style={{ color: '#EDD98A' }}>{item.titre}</p>
-                  <p className="text-xs mt-0.5" style={{ color: '#FFFFFF' }}>{item.desc}</p>
+                  <p className="text-sm font-medium" style={{ color: 'var(--f-heading)' }}>{item.titre}</p>
+                  <p className="text-xs mt-0.5" style={{ color: 'var(--f-text)' }}>{item.desc}</p>
                 </div>
                 <Link to={item.lien} className="shrink-0 text-xs px-3 py-1.5 rounded-lg font-semibold"
-                  style={{ background: 'rgba(240,180,41,0.15)', color: '#F0B429', border: '1px solid rgba(240,180,41,0.3)', textDecoration: 'none' }}>
+                  style={{ background: 'rgba(92,110,63,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(92,110,63,0.3)', textDecoration: 'none' }}>
                   {item.label} →
                 </Link>
               </div>
@@ -95,10 +95,10 @@ function APropos() {
         </div>
 
         {/* Contact CTA */}
-        <div className="rounded-2xl border p-6 text-center" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-          <p className="text-sm mb-3" style={{ color: '#FFFFFF' }}>Une question ? Une commande spéciale ?</p>
+        <div className="rounded-2xl border p-6 text-center" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+          <p className="text-sm mb-3" style={{ color: 'var(--f-text)' }}>Une question ? Une commande spéciale ?</p>
           <Link to="/contact" className="inline-block px-5 py-2.5 rounded-xl text-sm font-semibold"
-            style={{ background: '#F0B429', color: '#1E1912', textDecoration: 'none' }}>
+            style={{ background: 'var(--f-accent)', color: '#FFFFFF', textDecoration: 'none' }}>
             Me contacter →
           </Link>
         </div>

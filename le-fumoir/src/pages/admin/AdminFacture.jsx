@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { supabase } from '../../supabase'
 
 const inputStyle = {
-  border: '1px solid #4A3820',
-  background: '#1E1912',
-  color: '#EDD98A',
+  border: '1px solid #C4B0A0',
+  background: '#F4EFE6',
+  color: '#3D2B1A',
   borderRadius: '8px',
   padding: '6px 10px',
   fontSize: '0.875rem',
@@ -18,7 +18,7 @@ const labelStyle = {
   fontWeight: '700',
   letterSpacing: '0.08em',
   textTransform: 'uppercase',
-  color: '#FFFFFF',
+  color: '#2C1F0E',
   marginBottom: '4px',
   display: 'block',
 }
@@ -130,8 +130,8 @@ function AdminFacture() {
     setEnregistrement(false)
   }
 
-  if (chargement) return <p style={{ color: '#FFFFFF' }}>Chargement...</p>
-  if (!facture) return <p style={{ color: '#FFFFFF' }}>Commande introuvable.</p>
+  if (chargement) return <p style={{ color: '#2C1F0E' }}>Chargement...</p>
+  if (!facture) return <p style={{ color: '#2C1F0E' }}>Commande introuvable.</p>
 
   const totalHT = (facture.lignes || []).reduce((sum, l) =>
     sum + ((parseFloat(l.prix_ht) || 0) * (parseInt(l.quantite) || 1)), 0)
@@ -147,19 +147,19 @@ function AdminFacture() {
       {/* ─── Zone édition (masquée à l'impression) ─── */}
       <div className="no-print">
         <div className="flex items-center gap-3 mb-5 flex-wrap">
-          <button onClick={() => navigate('/admin/commandes')} style={{ color: '#FFFFFF', fontSize: '0.875rem', background: 'none', border: 'none', cursor: 'pointer' }}>
+          <button onClick={() => navigate('/admin/commandes')} style={{ color: '#2C1F0E', fontSize: '0.875rem', background: 'none', border: 'none', cursor: 'pointer' }}>
             ← Retour
           </button>
-          <h2 className="text-lg font-medium" style={{ color: '#EDD98A' }}>Facture {facture.numero}</h2>
-          <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: '#2C2518', color: '#FFFFFF', border: '1px solid #4A3820' }}>
+          <h2 className="text-lg font-medium" style={{ color: '#3D2B1A' }}>Facture {facture.numero}</h2>
+          <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: '#FDFAF5', color: '#2C1F0E', border: '1px solid #C4B0A0' }}>
             {facture.statut === 'brouillon' ? 'Brouillon' : 'Envoyée'}
           </span>
         </div>
 
         {/* Grille vendeur / client */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-          <div className="rounded-xl border p-4 flex flex-col gap-3" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-            <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: '#F0B429' }}>Vendeur</p>
+          <div className="rounded-xl border p-4 flex flex-col gap-3" style={{ background: '#FDFAF5', borderColor: '#C4B0A0' }}>
+            <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: '#5C6E3F' }}>Vendeur</p>
             <Champ label="Nom / Raison sociale" value={facture.vendeur_nom} onChange={v => maj('vendeur_nom', v)} />
             <Champ label="Adresse" value={facture.vendeur_adresse} onChange={v => maj('vendeur_adresse', v)} multiline />
             <Champ label="SIRET" value={facture.vendeur_siret} onChange={v => maj('vendeur_siret', v)} placeholder="XXX XXX XXX XXXXX" />
@@ -167,8 +167,8 @@ function AdminFacture() {
             <Champ label="Téléphone" value={facture.vendeur_telephone} onChange={v => maj('vendeur_telephone', v)} />
           </div>
 
-          <div className="rounded-xl border p-4 flex flex-col gap-3" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-            <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: '#F0B429' }}>Client &amp; Référence</p>
+          <div className="rounded-xl border p-4 flex flex-col gap-3" style={{ background: '#FDFAF5', borderColor: '#C4B0A0' }}>
+            <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: '#5C6E3F' }}>Client &amp; Référence</p>
             <Champ label="Nom complet" value={facture.client_nom} onChange={v => maj('client_nom', v)} />
             <Champ label="Adresse de facturation" value={facture.client_adresse} onChange={v => maj('client_adresse', v)} multiline placeholder="Adresse complète du client" />
             <Champ label="Email" value={facture.client_email} onChange={v => maj('client_email', v)} type="email" />
@@ -178,11 +178,11 @@ function AdminFacture() {
         </div>
 
         {/* Lignes */}
-        <div className="rounded-xl border p-4 mb-4" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
+        <div className="rounded-xl border p-4 mb-4" style={{ background: '#FDFAF5', borderColor: '#C4B0A0' }}>
           <div className="flex items-center justify-between mb-3">
-            <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: '#F0B429' }}>Lignes de la facture</p>
+            <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: '#5C6E3F' }}>Lignes de la facture</p>
             <button onClick={ajouterLigne} className="text-xs px-3 py-1.5 rounded-lg font-medium"
-              style={{ background: '#1E1912', color: '#EDD98A', border: '1px solid #4A3820' }}>
+              style={{ background: '#F4EFE6', color: '#3D2B1A', border: '1px solid #C4B0A0' }}>
               + Ajouter une ligne
             </button>
           </div>
@@ -213,19 +213,19 @@ function AdminFacture() {
             ))}
           </div>
 
-          <div className="flex items-center gap-4 mt-4 pt-4 border-t" style={{ borderColor: '#4A3820' }}>
+          <div className="flex items-center gap-4 mt-4 pt-4 border-t" style={{ borderColor: '#C4B0A0' }}>
             <label className="flex items-center gap-2 cursor-pointer">
               <input type="checkbox" checked={!!facture.tva_applicable}
                 onChange={e => maj('tva_applicable', e.target.checked)} />
-              <span className="text-sm" style={{ color: '#FFFFFF' }}>TVA applicable</span>
+              <span className="text-sm" style={{ color: '#2C1F0E' }}>TVA applicable</span>
             </label>
             {facture.tva_applicable && (
               <div className="flex items-center gap-2">
-                <span className="text-sm" style={{ color: '#FFFFFF' }}>Taux :</span>
+                <span className="text-sm" style={{ color: '#2C1F0E' }}>Taux :</span>
                 <input type="number" step="0.1" value={facture.tva_taux ?? 5.5}
                   onChange={e => maj('tva_taux', parseFloat(e.target.value))}
                   style={{ ...inputStyle, width: '80px' }} />
-                <span className="text-sm" style={{ color: '#FFFFFF' }}>%</span>
+                <span className="text-sm" style={{ color: '#2C1F0E' }}>%</span>
               </div>
             )}
           </div>
@@ -242,18 +242,18 @@ function AdminFacture() {
         <div className="flex gap-3 items-center flex-wrap mb-8">
           <button onClick={enregistrer} disabled={enregistrement}
             className="px-4 py-2 rounded-lg text-sm font-semibold"
-            style={{ background: '#F0B429', color: '#1E1912', opacity: enregistrement ? 0.6 : 1 }}>
+            style={{ background: '#5C6E3F', color: '#FFFFFF', opacity: enregistrement ? 0.6 : 1 }}>
             {enregistrement ? 'Enregistrement...' : 'Enregistrer'}
           </button>
           <button onClick={() => window.print()}
             className="px-4 py-2 rounded-lg text-sm font-semibold"
-            style={{ background: '#2C2518', color: '#EDD98A', border: '1px solid #4A3820' }}>
+            style={{ background: '#FDFAF5', color: '#3D2B1A', border: '1px solid #C4B0A0' }}>
             🖨️ Imprimer / PDF
           </button>
           {succes && <span className="text-xs" style={{ color: '#6B8E4E' }}>✓ Enregistré</span>}
         </div>
 
-        <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: '#FFFFFF' }}>Aperçu</p>
+        <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: '#2C1F0E' }}>Aperçu</p>
       </div>
 
       {/* ─── FACTURE IMPRIMABLE ─── */}

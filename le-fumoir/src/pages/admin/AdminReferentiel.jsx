@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
 
 const TODAY = new Date().toISOString().split('T')[0]
@@ -295,9 +295,9 @@ function AdminReferentiel() {
     setter(prev => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n })
   }
 
-  if (chargement) return <p style={{ color: '#FFFFFF' }}>Chargement...</p>
+  if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement...</p>
 
-  const inputStyle = { borderColor: '#4A3820', background: '#1E1912', color: '#EDD98A' }
+  const inputStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
   const inputSm = { ...inputStyle, fontSize: '0.8rem', padding: '4px 8px' }
 
   const catsSorted = [...categories].sort((a, b) => (a.ordre || 0) - (b.ordre || 0) || a.nom.localeCompare(b.nom, 'fr'))
@@ -305,7 +305,7 @@ function AdminReferentiel() {
 
   return (
     <div>
-      <h2 className="text-lg font-medium mb-4" style={{ color: '#EDD98A' }}>📋 Référentiel produits</h2>
+      <h2 className="text-lg font-medium mb-4" style={{ color: 'var(--f-heading)' }}>📋 Référentiel produits</h2>
 
       {/* Onglets */}
       <div className="flex gap-2 mb-6">
@@ -316,8 +316,8 @@ function AdminReferentiel() {
           <button key={t.id} onClick={() => setOnglet(t.id)}
             className="px-4 py-2 rounded-lg text-sm font-medium"
             style={onglet === t.id
-              ? { background: '#F0B429', color: '#1E1912' }
-              : { background: '#2C2518', color: '#FFFFFF', border: '1px solid #4A3820' }}>
+              ? { background: 'var(--f-accent)', color: '#FFFFFF' }
+              : { background: 'var(--f-card)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
             {t.label}
           </button>
         ))}
@@ -328,7 +328,7 @@ function AdminReferentiel() {
         <div className="flex flex-col gap-3 max-w-3xl">
 
           {catsSorted.length === 0 && (
-            <p className="text-sm text-center py-8" style={{ color: '#7A6A50' }}>
+            <p className="text-sm text-center py-8" style={{ color: 'var(--f-muted)' }}>
               Aucune catégorie. Créez-en une ci-dessous (ex : Canard, Porc, Bœuf…)
             </p>
           )}
@@ -338,7 +338,7 @@ function AdminReferentiel() {
             const isOpen = catOuverte.has(cat.id)
 
             return (
-              <div key={cat.id} className="rounded-xl border" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
+              <div key={cat.id} className="rounded-xl border" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
                 {/* Header catégorie */}
                 <div className="flex items-center gap-2 p-3 cursor-pointer" onClick={() => toggle(setCatOuverte, cat.id)}>
                   {editCat?.id === cat.id ? (
@@ -346,7 +346,7 @@ function AdminReferentiel() {
                       <input value={editCat.nom} onChange={e => setEditCat(p => ({ ...p, nom: e.target.value }))}
                         className="flex-1 px-2 py-1 rounded border text-sm outline-none" style={inputStyle} placeholder="Nom" />
                       <div className="flex items-center gap-1">
-                        <span className="text-xs shrink-0" style={{ color: '#7A6A50' }}>Ordre</span>
+                        <span className="text-xs shrink-0" style={{ color: 'var(--f-muted)' }}>Ordre</span>
                         <input type="number" value={editCat.ordre} onChange={e => setEditCat(p => ({ ...p, ordre: e.target.value }))}
                           className="w-14 px-2 py-1 rounded border text-sm outline-none text-center" style={inputStyle} />
                       </div>
@@ -354,23 +354,23 @@ function AdminReferentiel() {
                         onClick={() => setEditCat(p => ({ ...p, est_viande: !p.est_viande }))}
                         className="text-xs px-2 py-1 rounded font-medium"
                         style={editCat.est_viande
-                          ? { background: 'rgba(107,142,78,0.25)', color: '#6B8E4E', border: '1px solid rgba(107,142,78,0.5)' }
-                          : { background: 'rgba(176,58,46,0.2)', color: '#E07060', border: '1px solid rgba(176,58,46,0.4)' }}>
+                          ? { background: 'rgba(107,142,78,0.25)', color: 'var(--f-success)', border: '1px solid rgba(107,142,78,0.5)' }
+                          : { background: 'rgba(176,58,46,0.2)', color: 'var(--f-soft-danger)', border: '1px solid rgba(176,58,46,0.4)' }}>
                         🥩 Viande
                       </button>
-                      <button onClick={sauvegarderCat} className="text-xs px-2 py-1 rounded" style={{ background: '#6B8E4E', color: '#fff' }}>✓</button>
-                      <button onClick={() => setEditCat(null)} className="text-xs px-2 py-1 rounded" style={{ background: '#3A2E1A', color: '#7A6A50' }}>✕</button>
+                      <button onClick={sauvegarderCat} className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-success)', color: '#fff' }}>✓</button>
+                      <button onClick={() => setEditCat(null)} className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-bg-subtle)', color: 'var(--f-muted)' }}>✕</button>
                     </div>
                   ) : (
                     <div className="flex-1 flex items-center gap-2">
-                      <span className="font-semibold text-sm" style={{ color: '#EDD98A' }}>{cat.nom}</span>
-                      <span className="text-xs px-1.5 py-0.5 rounded" style={{ background: '#1E1912', color: '#7A6A50', fontVariantNumeric: 'tabular-nums' }}>
+                      <span className="font-semibold text-sm" style={{ color: 'var(--f-heading)' }}>{cat.nom}</span>
+                      <span className="text-xs px-1.5 py-0.5 rounded" style={{ background: 'var(--f-bg)', color: 'var(--f-muted)', fontVariantNumeric: 'tabular-nums' }}>
                         #{cat.ordre ?? '—'}
                       </span>
                       {cat.est_viande && (
-                        <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'rgba(176,58,46,0.15)', color: '#E07060', border: '1px solid rgba(176,58,46,0.3)' }}>🥩</span>
+                        <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-soft-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>🥩</span>
                       )}
-                      <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: '#1E1912', color: '#7A6A50' }}>
+                      <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'var(--f-bg)', color: 'var(--f-muted)' }}>
                         {morceauxCat.length} morceau{morceauxCat.length !== 1 ? 'x' : ''}
                       </span>
                     </div>
@@ -378,20 +378,20 @@ function AdminReferentiel() {
                   {editCat?.id !== cat.id && (
                     <div className="flex gap-1" onClick={e => e.stopPropagation()}>
                       <button onClick={() => setEditCat({ id: cat.id, nom: cat.nom, ordre: cat.ordre || 0, est_viande: cat.est_viande || false })}
-                        className="text-xs px-2 py-1 rounded" style={{ background: '#3A2E1A', color: '#EDD98A' }}>✏️</button>
+                        className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-bg-subtle)', color: 'var(--f-heading)' }}>✏️</button>
                       <button onClick={() => supprimerCat(cat.id)}
-                        className="text-xs px-2 py-1 rounded" style={{ background: '#3A2E1A', color: '#B03A2E' }}>🗑️</button>
+                        className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-bg-subtle)', color: 'var(--f-danger)' }}>🗑️</button>
                     </div>
                   )}
-                  <span style={{ color: '#7A6A50', fontSize: '0.7rem' }}>{isOpen ? '▲' : '▼'}</span>
+                  <span style={{ color: 'var(--f-muted)', fontSize: '0.7rem' }}>{isOpen ? '▲' : '▼'}</span>
                 </div>
 
                 {isOpen && (
-                  <div className="border-t px-3 pb-3" style={{ borderColor: '#4A3820' }}>
+                  <div className="border-t px-3 pb-3" style={{ borderColor: 'var(--f-border)' }}>
                     <div className="flex flex-col gap-2 mt-3">
 
                       {morceauxCat.length === 0 && (
-                        <p className="text-xs py-1" style={{ color: '#7A6A50' }}>Aucun morceau. Ajoutez-en un ci-dessous.</p>
+                        <p className="text-xs py-1" style={{ color: 'var(--f-muted)' }}>Aucun morceau. Ajoutez-en un ci-dessous.</p>
                       )}
 
                       {morceauxCat.map(m => {
@@ -403,7 +403,7 @@ function AdminReferentiel() {
                         const prixIdeal = calculerPrixIdeal(m)
 
                         return (
-                          <div key={m.id} className="rounded-lg border" style={{ background: '#1E1912', borderColor: '#3A2E1A' }}>
+                          <div key={m.id} className="rounded-lg border" style={{ background: 'var(--f-bg)', borderColor: 'var(--f-bg-subtle)' }}>
                             {/* Header morceau */}
                             <div className="flex items-center gap-2 p-2.5 cursor-pointer" onClick={() => toggle(setMorceauOuvert, m.id)}>
                               {editMorceau?.id === m.id ? (
@@ -419,73 +419,73 @@ function AdminReferentiel() {
                                     <input type="number" placeholder="Min prépa" value={editMorceau.temps_prep_min}
                                       onChange={e => setEditMorceau(p => ({ ...p, temps_prep_min: e.target.value }))}
                                       className="flex-1 px-2 py-1 rounded border text-xs outline-none" style={inputStyle} />
-                                    <span className="text-xs shrink-0" style={{ color: '#7A6A50' }}>min</span>
+                                    <span className="text-xs shrink-0" style={{ color: 'var(--f-muted)' }}>min</span>
                                   </div>
                                   <button type="button"
                                     onClick={() => setEditMorceau(p => ({ ...p, actif: !(p.actif !== false) }))}
                                     className="px-2 py-1 rounded text-xs font-medium"
                                     style={editMorceau.actif !== false
-                                      ? { background: 'rgba(107,142,78,0.25)', color: '#6B8E4E', border: '1px solid rgba(107,142,78,0.5)' }
-                                      : { background: 'rgba(176,58,46,0.2)', color: '#E07060', border: '1px solid rgba(176,58,46,0.4)' }}>
+                                      ? { background: 'rgba(107,142,78,0.25)', color: 'var(--f-success)', border: '1px solid rgba(107,142,78,0.5)' }
+                                      : { background: 'rgba(176,58,46,0.2)', color: 'var(--f-soft-danger)', border: '1px solid rgba(176,58,46,0.4)' }}>
                                     {editMorceau.actif !== false ? 'Actif' : 'Inactif'}
                                   </button>
                                 </div>
                               ) : (
                                 <div className="flex-1 min-w-0 flex flex-wrap items-center gap-x-2 gap-y-1">
-                                  <span className="text-sm font-medium" style={{ color: m.actif === false ? '#7A6A50' : '#EDD98A' }}>{m.nom}</span>
+                                  <span className="text-sm font-medium" style={{ color: m.actif === false ? 'var(--f-muted)' : 'var(--f-amber)' }}>{m.nom}</span>
                                   {m.actif === false && (
-                                    <span className="text-xs px-1.5 py-0.5 rounded-full" style={{ background: 'rgba(176,58,46,0.15)', color: '#E07060', border: '1px solid rgba(176,58,46,0.3)' }}>désactivé</span>
+                                    <span className="text-xs px-1.5 py-0.5 rounded-full" style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-soft-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>désactivé</span>
                                   )}
                                   {profilNom && (
-                                    <span className="text-xs px-1.5 py-0.5 rounded-full" style={{ background: 'rgba(240,180,41,0.15)', color: '#F0B429', border: '1px solid rgba(240,180,41,0.3)' }}>
+                                    <span className="text-xs px-1.5 py-0.5 rounded-full" style={{ background: 'rgba(92,110,63,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(92,110,63,0.3)' }}>
                                       🔥 {profilNom}
                                     </span>
                                   )}
                                   {obs.length > 0 && (
-                                    <span className="text-xs" style={{ color: '#6B8E4E' }}>
+                                    <span className="text-xs" style={{ color: 'var(--f-success)' }}>
                                       {obs.length} obs · {avgKg.toFixed(2)} €/kg · {Math.round(avgPoids)}g
                                     </span>
                                   )}
                                   {prixIdeal && (
-                                    <span className="text-xs font-semibold" style={{ color: '#F0B429' }}>→ {prixIdeal} €</span>
+                                    <span className="text-xs font-semibold" style={{ color: 'var(--f-accent)' }}>→ {prixIdeal} €</span>
                                   )}
                                 </div>
                               )}
                               {editMorceau?.id === m.id ? (
                                 <div className="flex gap-1 shrink-0" onClick={e => e.stopPropagation()}>
-                                  <button onClick={sauvegarderMorceau} className="text-xs px-2 py-1 rounded" style={{ background: '#6B8E4E', color: '#fff' }}>✓</button>
-                                  <button onClick={() => setEditMorceau(null)} className="text-xs px-2 py-1 rounded" style={{ background: '#3A2E1A', color: '#7A6A50' }}>✕</button>
+                                  <button onClick={sauvegarderMorceau} className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-success)', color: '#fff' }}>✓</button>
+                                  <button onClick={() => setEditMorceau(null)} className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-bg-subtle)', color: 'var(--f-muted)' }}>✕</button>
                                 </div>
                               ) : (
                                 <div className="flex gap-1 shrink-0" onClick={e => e.stopPropagation()}>
                                   <button onClick={() => setEditMorceau({ id: m.id, nom: m.nom, profil_id: m.profil_id || '', temps_prep_min: m.temps_prep_min || '', actif: m.actif !== false })}
-                                    className="text-xs px-2 py-1 rounded" style={{ background: '#2C2518', color: '#EDD98A' }}>✏️</button>
+                                    className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-card)', color: 'var(--f-heading)' }}>✏️</button>
                                   <button onClick={() => supprimerMorceau(m.id)}
-                                    className="text-xs px-2 py-1 rounded" style={{ background: '#2C2518', color: '#B03A2E' }}>🗑️</button>
+                                    className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-card)', color: 'var(--f-danger)' }}>🗑️</button>
                                 </div>
                               )}
-                              <span style={{ color: '#7A6A50', fontSize: '0.7rem' }}>{isMOpen ? '▲' : '▼'}</span>
+                              <span style={{ color: 'var(--f-muted)', fontSize: '0.7rem' }}>{isMOpen ? '▲' : '▼'}</span>
                             </div>
 
                             {/* Détail morceau : observations */}
                             {isMOpen && (
-                              <div className="border-t px-3 pb-3" style={{ borderColor: '#3A2E1A' }}>
+                              <div className="border-t px-3 pb-3" style={{ borderColor: 'var(--f-bg-subtle)' }}>
                                 <div className="mt-3">
                                   <div className="flex items-center justify-between mb-2 flex-wrap gap-2">
-                                    <p className="text-xs font-semibold" style={{ color: '#F0B429' }}>Relevés de marché</p>
+                                    <p className="text-xs font-semibold" style={{ color: 'var(--f-accent)' }}>Relevés de marché</p>
                                     {prixIdeal ? (
-                                      <div className="text-xs px-2 py-1 rounded-lg font-medium" style={{ background: 'rgba(240,180,41,0.12)', color: '#F0B429', border: '1px solid rgba(240,180,41,0.25)' }}>
+                                      <div className="text-xs px-2 py-1 rounded-lg font-medium" style={{ background: 'rgba(92,110,63,0.12)', color: 'var(--f-accent)', border: '1px solid rgba(92,110,63,0.25)' }}>
                                         Prix idéal estimé : <strong>{prixIdeal} €</strong>
                                       </div>
                                     ) : obs.length > 0 && !m.profil_id ? (
-                                      <p className="text-xs" style={{ color: '#7A6A50' }}>⚠️ Assigne un profil pour voir le prix idéal</p>
+                                      <p className="text-xs" style={{ color: 'var(--f-muted)' }}>⚠️ Assigne un profil pour voir le prix idéal</p>
                                     ) : null}
                                   </div>
 
                                   {obs.length > 0 ? (
                                     <table className="w-full text-xs mb-3" style={{ borderCollapse: 'collapse' }}>
                                       <thead>
-                                        <tr style={{ color: '#7A6A50' }}>
+                                        <tr style={{ color: 'var(--f-muted)' }}>
                                           <th className="text-left pb-1 pr-2">Date</th>
                                           <th className="text-left pb-1 pr-2">Magasin</th>
                                           <th className="text-right pb-1 pr-2">€/kg</th>
@@ -496,30 +496,30 @@ function AdminReferentiel() {
                                       </thead>
                                       <tbody>
                                         {obs.map(o => (
-                                          <tr key={o.id} style={{ borderTop: '1px solid #2C2518' }}>
-                                            <td className="py-1 pr-2" style={{ color: '#FFFFFF' }}>{o.date_observation}</td>
-                                            <td className="py-1 pr-2" style={{ color: '#FFFFFF' }}>{o.magasin || '—'}</td>
-                                            <td className="py-1 pr-2 text-right" style={{ color: '#EDD98A' }}>{o.prix_kg ? `${parseFloat(o.prix_kg).toFixed(2)} €` : '—'}</td>
-                                            <td className="py-1 pr-2 text-right" style={{ color: '#EDD98A' }}>{o.poids_g ? `${o.poids_g} g` : '—'}</td>
-                                            <td className="py-1 pr-2 text-right" style={{ color: '#F0B429' }}>{o.prix_piece ? `${parseFloat(o.prix_piece).toFixed(2)} €` : '—'}</td>
+                                          <tr key={o.id} style={{ borderTop: '1px solid var(--f-card)' }}>
+                                            <td className="py-1 pr-2" style={{ color: 'var(--f-text)' }}>{o.date_observation}</td>
+                                            <td className="py-1 pr-2" style={{ color: 'var(--f-text)' }}>{o.magasin || '—'}</td>
+                                            <td className="py-1 pr-2 text-right" style={{ color: 'var(--f-heading)' }}>{o.prix_kg ? `${parseFloat(o.prix_kg).toFixed(2)} €` : '—'}</td>
+                                            <td className="py-1 pr-2 text-right" style={{ color: 'var(--f-heading)' }}>{o.poids_g ? `${o.poids_g} g` : '—'}</td>
+                                            <td className="py-1 pr-2 text-right" style={{ color: 'var(--f-accent)' }}>{o.prix_piece ? `${parseFloat(o.prix_piece).toFixed(2)} €` : '—'}</td>
                                             <td>
-                                              <button onClick={() => supprimerObservation(o.id, m.id)} style={{ color: '#B03A2E', fontSize: '0.75rem' }}>✕</button>
+                                              <button onClick={() => supprimerObservation(o.id, m.id)} style={{ color: 'var(--f-danger)', fontSize: '0.75rem' }}>✕</button>
                                             </td>
                                           </tr>
                                         ))}
                                         {obs.length > 1 && (
-                                          <tr style={{ borderTop: '1px solid #3A2E1A' }}>
-                                            <td colSpan={2} className="py-1 font-semibold" style={{ color: '#FFFFFF' }}>Moyennes ({obs.length})</td>
-                                            <td className="py-1 text-right font-semibold" style={{ color: '#F0B429' }}>{avgKg.toFixed(2)} €/kg</td>
-                                            <td className="py-1 text-right font-semibold" style={{ color: '#F0B429' }}>{Math.round(avgPoids)} g</td>
-                                            <td className="py-1 text-right font-semibold" style={{ color: '#F0B429' }}>{((avgKg * avgPoids) / 1000).toFixed(2)} €</td>
+                                          <tr style={{ borderTop: '1px solid var(--f-border)' }}>
+                                            <td colSpan={2} className="py-1 font-semibold" style={{ color: 'var(--f-text)' }}>Moyennes ({obs.length})</td>
+                                            <td className="py-1 text-right font-semibold" style={{ color: 'var(--f-accent)' }}>{avgKg.toFixed(2)} €/kg</td>
+                                            <td className="py-1 text-right font-semibold" style={{ color: 'var(--f-accent)' }}>{Math.round(avgPoids)} g</td>
+                                            <td className="py-1 text-right font-semibold" style={{ color: 'var(--f-accent)' }}>{((avgKg * avgPoids) / 1000).toFixed(2)} €</td>
                                             <td></td>
                                           </tr>
                                         )}
                                       </tbody>
                                     </table>
                                   ) : (
-                                    <p className="text-xs mb-3" style={{ color: '#7A6A50' }}>Aucun relevé. Ajoutez vos prix après votre passage en magasin.</p>
+                                    <p className="text-xs mb-3" style={{ color: 'var(--f-muted)' }}>Aucun relevé. Ajoutez vos prix après votre passage en magasin.</p>
                                   )}
 
                                   {/* Formulaire ajout observation */}
@@ -535,28 +535,28 @@ function AdminReferentiel() {
                                         value={obsForm[m.id]?.prix_kg || ''}
                                         onChange={e => handleObsChange(m.id, 'prix_kg', e.target.value)}
                                         className="px-2 py-1 rounded border text-xs outline-none text-right" style={{ ...inputSm, width: '70px' }} />
-                                      <span className="text-xs" style={{ color: '#7A6A50' }}>€/kg</span>
+                                      <span className="text-xs" style={{ color: 'var(--f-muted)' }}>€/kg</span>
                                     </div>
                                     <div className="flex items-center gap-1">
                                       <input type="number" placeholder="Poids"
                                         value={obsForm[m.id]?.poids_g || ''}
                                         onChange={e => handleObsChange(m.id, 'poids_g', e.target.value)}
                                         className="px-2 py-1 rounded border text-xs outline-none text-right" style={{ ...inputSm, width: '65px' }} />
-                                      <span className="text-xs" style={{ color: '#7A6A50' }}>g</span>
+                                      <span className="text-xs" style={{ color: 'var(--f-muted)' }}>g</span>
                                     </div>
                                     <div className="flex items-center gap-1">
                                       <input type="number" step="0.01" placeholder="€/pièce"
                                         value={obsForm[m.id]?.prix_piece || ''}
                                         onChange={e => handleObsChange(m.id, 'prix_piece', e.target.value)}
                                         className="px-2 py-1 rounded border text-xs outline-none text-right" style={{ ...inputSm, width: '70px' }} />
-                                      <span className="text-xs" style={{ color: '#7A6A50' }}>€</span>
+                                      <span className="text-xs" style={{ color: 'var(--f-muted)' }}>€</span>
                                     </div>
                                     <button onClick={() => ajouterObservation(m.id)}
-                                      className="px-3 py-1 rounded text-xs font-medium" style={{ background: '#F0B429', color: '#1E1912' }}>
+                                      className="px-3 py-1 rounded text-xs font-medium" style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>
                                       + Relever
                                     </button>
                                   </div>
-                                  <p className="text-xs mt-1" style={{ color: '#7A6A50' }}>
+                                  <p className="text-xs mt-1" style={{ color: 'var(--f-muted)' }}>
                                     Astuce : entrez 2 champs sur 3 (€/kg + poids ou €/pièce + poids) et le 3ème se calcule.
                                   </p>
                                 </div>
@@ -569,8 +569,8 @@ function AdminReferentiel() {
 
                     {/* Ajouter un morceau */}
                     {showFormMorceau.has(cat.id) ? (
-                      <div className="mt-3 p-3 rounded-lg border" style={{ background: '#1E1912', borderColor: '#3A2E1A' }}>
-                        <p className="text-xs font-medium mb-2" style={{ color: '#F0B429' }}>Nouveau morceau dans {cat.nom}</p>
+                      <div className="mt-3 p-3 rounded-lg border" style={{ background: 'var(--f-bg)', borderColor: 'var(--f-bg-subtle)' }}>
+                        <p className="text-xs font-medium mb-2" style={{ color: 'var(--f-accent)' }}>Nouveau morceau dans {cat.nom}</p>
                         <div className="grid grid-cols-2 gap-2">
                           <input placeholder="Nom (ex : Magret de canard)"
                             value={nouveauMorceau[cat.id]?.nom || ''}
@@ -587,16 +587,16 @@ function AdminReferentiel() {
                               value={nouveauMorceau[cat.id]?.temps_prep_min || ''}
                               onChange={e => setNouveauMorceau(p => ({ ...p, [cat.id]: { ...p[cat.id], temps_prep_min: e.target.value } }))}
                               className="flex-1 px-2 py-1.5 rounded border text-xs outline-none" style={inputStyle} />
-                            <span className="text-xs shrink-0" style={{ color: '#7A6A50' }}>min</span>
+                            <span className="text-xs shrink-0" style={{ color: 'var(--f-muted)' }}>min</span>
                           </div>
                         </div>
                         <div className="flex gap-2 mt-2">
                           <button onClick={() => ajouterMorceau(cat.id)}
-                            className="px-3 py-1.5 rounded text-xs font-medium" style={{ background: '#F0B429', color: '#1E1912' }}>
+                            className="px-3 py-1.5 rounded text-xs font-medium" style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>
                             Créer le morceau
                           </button>
                           <button onClick={() => setShowFormMorceau(prev => { const n = new Set(prev); n.delete(cat.id); return n })}
-                            className="px-3 py-1.5 rounded text-xs" style={{ background: '#3A2E1A', color: '#FFFFFF' }}>
+                            className="px-3 py-1.5 rounded text-xs" style={{ background: 'var(--f-bg-subtle)', color: 'var(--f-text)' }}>
                             Annuler
                           </button>
                         </div>
@@ -605,7 +605,7 @@ function AdminReferentiel() {
                       <button
                         onClick={() => setShowFormMorceau(prev => { const n = new Set(prev); n.add(cat.id); return n })}
                         className="mt-3 text-xs px-3 py-1.5 rounded-lg font-medium"
-                        style={{ background: '#1E1912', color: '#F0B429', border: '1px solid rgba(240,180,41,0.3)' }}>
+                        style={{ background: 'var(--f-bg)', color: 'var(--f-accent)', border: '1px solid rgba(92,110,63,0.3)' }}>
                         + Ajouter un morceau
                       </button>
                     )}
@@ -618,7 +618,7 @@ function AdminReferentiel() {
           {/* Nouvelle catégorie */}
           <div className="flex gap-2 items-end mt-2">
             <div className="flex-1">
-              <label className="block text-xs mb-1" style={{ color: '#FFFFFF' }}>Nouvelle catégorie (Canard, Épicerie, Bœuf…)</label>
+              <label className="block text-xs mb-1" style={{ color: 'var(--f-text)' }}>Nouvelle catégorie (Canard, Épicerie, Bœuf…)</label>
               <input placeholder="Nom"
                 value={nouvelleCat.nom}
                 onChange={e => setNouvelleCat(p => ({ ...p, nom: e.target.value }))}
@@ -626,7 +626,7 @@ function AdminReferentiel() {
                 className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
             </div>
             <div style={{ width: '80px' }}>
-              <label className="block text-xs mb-1" style={{ color: '#FFFFFF' }}>Ordre</label>
+              <label className="block text-xs mb-1" style={{ color: 'var(--f-text)' }}>Ordre</label>
               <input type="number" placeholder="1"
                 value={nouvelleCat.ordre}
                 onChange={e => setNouvelleCat(p => ({ ...p, ordre: e.target.value }))}
@@ -636,12 +636,12 @@ function AdminReferentiel() {
               onClick={() => setNouvelleCat(p => ({ ...p, est_viande: !p.est_viande }))}
               className="text-xs px-2 py-2 rounded-lg font-medium shrink-0"
               style={nouvelleCat.est_viande
-                ? { background: 'rgba(107,142,78,0.25)', color: '#6B8E4E', border: '1px solid rgba(107,142,78,0.5)' }
-                : { background: 'rgba(176,58,46,0.2)', color: '#E07060', border: '1px solid rgba(176,58,46,0.4)' }}>
+                ? { background: 'rgba(107,142,78,0.25)', color: 'var(--f-success)', border: '1px solid rgba(107,142,78,0.5)' }
+                : { background: 'rgba(176,58,46,0.2)', color: 'var(--f-soft-danger)', border: '1px solid rgba(176,58,46,0.4)' }}>
               🥩 Viande
             </button>
             <button onClick={ajouterCategorie}
-              className="px-4 py-2 rounded-lg text-sm font-medium shrink-0" style={{ background: '#F0B429', color: '#1E1912' }}>
+              className="px-4 py-2 rounded-lg text-sm font-medium shrink-0" style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>
               + Catégorie
             </button>
           </div>
@@ -651,7 +651,7 @@ function AdminReferentiel() {
       {/* ═══════════ ONGLET 2 : PROFILS DE PRÉPARATION ═══════════ */}
       {onglet === 'profils' && (
         <div className="flex flex-col gap-3 max-w-2xl">
-          <p className="text-xs mb-2" style={{ color: '#7A6A50' }}>
+          <p className="text-xs mb-2" style={{ color: 'var(--f-muted)' }}>
             Un profil regroupe les frais variables d'un type de préparation (sel, épices, traitement…). Chaque morceau y est associé.
           </p>
 
@@ -663,19 +663,19 @@ function AdminReferentiel() {
             const nbFraisPoids = frais.filter(f => f.type_calcul === 'poids').length
 
             return (
-              <div key={profil.id} className="rounded-xl border" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
+              <div key={profil.id} className="rounded-xl border" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
                 <div className="flex items-center gap-2 p-3 cursor-pointer" onClick={() => toggle(setProfilOuvert, profil.id)}>
                   {editProfil?.id === profil.id ? (
                     <div className="flex-1 flex gap-2" onClick={e => e.stopPropagation()}>
                       <input value={editProfil.nom} onChange={e => setEditProfil(p => ({ ...p, nom: e.target.value }))}
                         className="flex-1 px-2 py-1 rounded border text-sm outline-none" style={inputStyle} />
-                      <button onClick={sauvegarderProfil} className="text-xs px-2 py-1 rounded" style={{ background: '#6B8E4E', color: '#fff' }}>✓</button>
-                      <button onClick={() => setEditProfil(null)} className="text-xs px-2 py-1 rounded" style={{ background: '#3A2E1A', color: '#7A6A50' }}>✕</button>
+                      <button onClick={sauvegarderProfil} className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-success)', color: '#fff' }}>✓</button>
+                      <button onClick={() => setEditProfil(null)} className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-bg-subtle)', color: 'var(--f-muted)' }}>✕</button>
                     </div>
                   ) : (
                     <div className="flex-1 flex items-center gap-2">
-                      <span className="font-semibold text-sm" style={{ color: '#EDD98A' }}>🔥 {profil.nom}</span>
-                      <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: '#1E1912', color: '#7A6A50' }}>
+                      <span className="font-semibold text-sm" style={{ color: 'var(--f-heading)' }}>🔥 {profil.nom}</span>
+                      <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'var(--f-bg)', color: 'var(--f-muted)' }}>
                         {frais.length} poste{frais.length !== 1 ? 's' : ''} · {totalFixe.toFixed(2)} €/pièce{nbFraisPoids > 0 ? ' +var.' : ''} · {nbMorceaux} morceau{nbMorceaux !== 1 ? 'x' : ''}
                       </span>
                     </div>
@@ -683,19 +683,19 @@ function AdminReferentiel() {
                   {editProfil?.id !== profil.id && (
                     <div className="flex gap-1" onClick={e => e.stopPropagation()}>
                       <button onClick={() => setEditProfil({ id: profil.id, nom: profil.nom })}
-                        className="text-xs px-2 py-1 rounded" style={{ background: '#3A2E1A', color: '#EDD98A' }}>✏️</button>
+                        className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-bg-subtle)', color: 'var(--f-heading)' }}>✏️</button>
                       <button onClick={() => supprimerProfil(profil.id)}
-                        className="text-xs px-2 py-1 rounded" style={{ background: '#3A2E1A', color: '#B03A2E' }}>🗑️</button>
+                        className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-bg-subtle)', color: 'var(--f-danger)' }}>🗑️</button>
                     </div>
                   )}
-                  <span style={{ color: '#7A6A50', fontSize: '0.7rem' }}>{isOpen ? '▲' : '▼'}</span>
+                  <span style={{ color: 'var(--f-muted)', fontSize: '0.7rem' }}>{isOpen ? '▲' : '▼'}</span>
                 </div>
 
                 {isOpen && (
-                  <div className="border-t px-3 pb-3" style={{ borderColor: '#4A3820' }}>
+                  <div className="border-t px-3 pb-3" style={{ borderColor: 'var(--f-border)' }}>
                     <div className="flex flex-col gap-2 mt-3">
                       {frais.length === 0 && (
-                        <p className="text-xs" style={{ color: '#7A6A50' }}>Aucun frais. Ajoutez-en ci-dessous.</p>
+                        <p className="text-xs" style={{ color: 'var(--f-muted)' }}>Aucun frais. Ajoutez-en ci-dessous.</p>
                       )}
                       {frais.map(f => (
                         <div key={f.id} className="flex items-center gap-2">
@@ -708,7 +708,7 @@ function AdminReferentiel() {
                                 onChange={e => setEditFrais(p => ({ ...p, [f.id]: { ...p[f.id], montant: e.target.value } }))}
                                 className="w-16 px-2 py-1 rounded border text-xs outline-none text-right" style={inputStyle} />
                               <div className="flex items-center gap-1">
-                                <span className="text-xs shrink-0" style={{ color: '#7A6A50' }}>×</span>
+                                <span className="text-xs shrink-0" style={{ color: 'var(--f-muted)' }}>×</span>
                                 <input type="number" min="1" value={editFrais[f.id].quantite || '1'}
                                   onChange={e => setEditFrais(p => ({ ...p, [f.id]: { ...p[f.id], quantite: e.target.value } }))}
                                   className="w-10 px-1 py-1 rounded border text-xs outline-none text-center" style={inputStyle} />
@@ -719,22 +719,22 @@ function AdminReferentiel() {
                                 <option value="fixe">€/pièce</option>
                                 <option value="poids">€/kg</option>
                               </select>
-                              <button onClick={() => sauvegarderFrais(f.id)} className="text-xs px-2 py-1 rounded" style={{ background: '#6B8E4E', color: '#fff' }}>✓</button>
-                              <button onClick={() => setEditFrais(p => { const n = { ...p }; delete n[f.id]; return n })} className="text-xs px-2 py-1 rounded" style={{ background: '#3A2E1A', color: '#7A6A50' }}>✕</button>
+                              <button onClick={() => sauvegarderFrais(f.id)} className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-success)', color: '#fff' }}>✓</button>
+                              <button onClick={() => setEditFrais(p => { const n = { ...p }; delete n[f.id]; return n })} className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-bg-subtle)', color: 'var(--f-muted)' }}>✕</button>
                             </>
                           ) : (
                             <>
-                              <span className="flex-1 text-xs" style={{ color: '#FFFFFF' }}>{f.label}</span>
-                              <span className="text-xs font-medium" style={{ color: '#F0B429' }}>
+                              <span className="flex-1 text-xs" style={{ color: 'var(--f-text)' }}>{f.label}</span>
+                              <span className="text-xs font-medium" style={{ color: 'var(--f-accent)' }}>
                                 {(parseInt(f.quantite) || 1) > 1
                                   ? <>{parseFloat(f.montant).toFixed(2)} × {parseInt(f.quantite)} = {(parseFloat(f.montant) * parseInt(f.quantite)).toFixed(2)} {f.type_calcul === 'poids' ? '€/kg' : '€/pièce'}</>
                                   : <>{parseFloat(f.montant).toFixed(2)} {f.type_calcul === 'poids' ? '€/kg' : '€/pièce'}</>
                                 }
                               </span>
                               <button onClick={() => setEditFrais(p => ({ ...p, [f.id]: { label: f.label, montant: f.montant, quantite: String(f.quantite || 1), type_calcul: f.type_calcul || 'fixe' } }))}
-                                className="text-xs px-1.5 py-0.5 rounded" style={{ background: '#3A2E1A', color: '#EDD98A' }}>✏️</button>
+                                className="text-xs px-1.5 py-0.5 rounded" style={{ background: 'var(--f-bg-subtle)', color: 'var(--f-heading)' }}>✏️</button>
                               <button onClick={() => supprimerFrais(f.id, profil.id)}
-                                className="text-xs px-1.5 py-0.5 rounded" style={{ background: '#3A2E1A', color: '#B03A2E' }}>✕</button>
+                                className="text-xs px-1.5 py-0.5 rounded" style={{ background: 'var(--f-bg-subtle)', color: 'var(--f-danger)' }}>✕</button>
                             </>
                           )}
                         </div>
@@ -743,16 +743,16 @@ function AdminReferentiel() {
 
                     {/* Total */}
                     {frais.length > 0 && (
-                      <div className="flex justify-between items-center pt-2 mt-1 border-t" style={{ borderColor: '#4A3820' }}>
-                        <span className="text-xs font-semibold" style={{ color: '#FFFFFF' }}>Total frais variables</span>
-                        <span className="text-sm font-bold" style={{ color: '#F0B429' }}>
+                      <div className="flex justify-between items-center pt-2 mt-1 border-t" style={{ borderColor: 'var(--f-border)' }}>
+                        <span className="text-xs font-semibold" style={{ color: 'var(--f-text)' }}>Total frais variables</span>
+                        <span className="text-sm font-bold" style={{ color: 'var(--f-accent)' }}>
                           {totalFixe.toFixed(2)} €/pièce{nbFraisPoids > 0 ? ` + ${nbFraisPoids} frais €/kg` : ''}
                         </span>
                       </div>
                     )}
 
                     {/* Ajouter un frais */}
-                    <div className="flex gap-2 mt-3 pt-2 border-t flex-wrap" style={{ borderColor: '#4A3820' }}>
+                    <div className="flex gap-2 mt-3 pt-2 border-t flex-wrap" style={{ borderColor: 'var(--f-border)' }}>
                       <input placeholder="Libellé (ex : Sel de salaison)"
                         value={fraisForm[profil.id]?.label || ''}
                         onChange={e => setFraisForm(p => ({ ...p, [profil.id]: { ...p[profil.id], label: e.target.value } }))}
@@ -762,7 +762,7 @@ function AdminReferentiel() {
                         onChange={e => setFraisForm(p => ({ ...p, [profil.id]: { ...p[profil.id], montant: e.target.value } }))}
                         className="w-16 px-2 py-1.5 rounded border text-xs outline-none text-right" style={inputStyle} />
                       <div className="flex items-center gap-1">
-                        <span className="text-xs" style={{ color: '#7A6A50' }}>×</span>
+                        <span className="text-xs" style={{ color: 'var(--f-muted)' }}>×</span>
                         <input type="number" min="1" placeholder="1"
                           value={fraisForm[profil.id]?.quantite || ''}
                           onChange={e => setFraisForm(p => ({ ...p, [profil.id]: { ...p[profil.id], quantite: e.target.value } }))}
@@ -775,7 +775,7 @@ function AdminReferentiel() {
                         <option value="poids">€/kg</option>
                       </select>
                       <button onClick={() => ajouterFrais(profil.id)}
-                        className="px-3 py-1.5 rounded text-xs font-medium" style={{ background: '#F0B429', color: '#1E1912' }}>
+                        className="px-3 py-1.5 rounded text-xs font-medium" style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>
                         + Ajouter
                       </button>
                     </div>
@@ -793,7 +793,7 @@ function AdminReferentiel() {
               onKeyDown={e => e.key === 'Enter' && ajouterProfil()}
               className="flex-1 px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
             <button onClick={ajouterProfil}
-              className="px-4 py-2 rounded-lg text-sm font-medium shrink-0" style={{ background: '#F0B429', color: '#1E1912' }}>
+              className="px-4 py-2 rounded-lg text-sm font-medium shrink-0" style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>
               + Profil
             </button>
           </div>

@@ -48,32 +48,32 @@ function AdminContact() {
     setEnregistrement(false)
   }
 
-  if (chargement) return <p style={{ color: '#FFFFFF' }}>Chargement...</p>
+  if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement...</p>
 
-  const inputStyle = { borderColor: '#4A3820', background: '#1E1912', color: '#EDD98A' }
+  const inputStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
 
   return (
     <div>
-      <h2 className="text-lg font-medium mb-4" style={{ color: '#EDD98A' }}>✉️ Page Infos & Contact</h2>
+      <h2 className="text-lg font-medium mb-4" style={{ color: 'var(--f-heading)' }}>✉️ Page Infos & Contact</h2>
 
-      <div className="rounded-xl border p-4 mb-8 max-w-2xl flex flex-col gap-3" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
+      <div className="rounded-xl border p-4 mb-8 max-w-2xl flex flex-col gap-3" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
         <div>
-          <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Email de contact affiché</label>
+          <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Email de contact affiché</label>
           <input value={emailContact} onChange={e => setEmailContact(e.target.value)}
             placeholder="contact@lefumoir.fr"
             className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
         </div>
 
         <div>
-          <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Texte explicatif</label>
+          <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Texte explicatif</label>
           <EditeurTexte contenu={contenu} onChange={setContenu} />
         </div>
 
-        {succes && <p className="text-xs" style={{ color: '#6B8E4E' }}>✓ Enregistré</p>}
+        {succes && <p className="text-xs" style={{ color: 'var(--f-success)' }}>✓ Enregistré</p>}
 
         <button onClick={enregistrer} disabled={enregistrement}
           className="px-4 py-2 rounded-lg text-sm font-semibold self-start transition-opacity"
-          style={{ background: '#F0B429', color: '#1E1912', opacity: enregistrement ? 0.6 : 1 }}>
+          style={{ background: 'var(--f-accent)', color: '#FFFFFF', opacity: enregistrement ? 0.6 : 1 }}>
           {enregistrement ? 'Enregistrement...' : 'Enregistrer'}
         </button>
       </div>

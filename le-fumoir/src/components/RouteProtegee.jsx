@@ -7,7 +7,7 @@ function RouteProtegee({ children }) {
   if (chargement) {
     return (
       <div className="flex items-center justify-center h-40">
-        <p style={{ color: '#7a4010' }}>Chargement...</p>
+        <p style={{ color: 'var(--f-heading)' }}>Chargement...</p>
       </div>
     )
   }

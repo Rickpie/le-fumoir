@@ -37,18 +37,17 @@ function UploadPhoto({ valeur, onChange }) {
     setEnUpload(false)
   }
 
-  const inputStyle = { borderColor: '#d6bfa0', background: '#fff', color: '#3d1e06' }
+  const inputStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
 
   return (
     <div>
-      {/* Aperçu */}
       {valeur && (
-        <img src={valeur} alt="Aperçu" className="w-24 h-24 object-cover rounded-lg mb-2 border" style={{ borderColor: '#d6bfa0' }} />
+        <img src={valeur} alt="Aperçu" className="w-24 h-24 object-cover rounded-lg mb-2 border" style={{ borderColor: 'var(--f-border)' }} />
       )}
 
       <div className="flex gap-2 flex-wrap items-center">
         <label className="text-xs px-3 py-2 rounded-lg font-medium cursor-pointer flex items-center gap-2"
-          style={{ background: '#5a2e0e', color: '#fdf0d0', opacity: enUpload ? 0.7 : 1, cursor: enUpload ? 'not-allowed' : 'pointer' }}>
+          style={{ background: 'var(--f-accent)', color: '#FFFFFF', opacity: enUpload ? 0.7 : 1, cursor: enUpload ? 'not-allowed' : 'pointer' }}>
           {enUpload
             ? <><span className="inline-block w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" />Envoi en cours...</>
             : '📤 Uploader une photo'}
@@ -57,30 +56,29 @@ function UploadPhoto({ valeur, onChange }) {
 
         <button type="button" onClick={() => setBibliothequeOuverte(!bibliothequeOuverte)}
           className="text-xs px-3 py-2 rounded-lg font-medium"
-          style={{ background: '#f5e2c0', color: '#7a4010' }}>
+          style={{ background: 'var(--f-bg-subtle)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>
           🖼️ Choisir dans la bibliothèque
         </button>
 
         {valeur && (
           <button type="button" onClick={() => onChange('')}
             className="text-xs px-3 py-2 rounded-lg font-medium"
-            style={{ background: '#fde8e8', color: '#c0392b' }}>
+            style={{ background: 'rgba(176,58,46,0.12)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>
             Retirer
           </button>
         )}
       </div>
 
-      {/* Bibliothèque */}
       {bibliothequeOuverte && (
-        <div className="mt-3 p-3 rounded-lg border max-h-48 overflow-y-auto" style={{ borderColor: '#d6bfa0', background: '#fdf6ec' }}>
+        <div className="mt-3 p-3 rounded-lg border max-h-48 overflow-y-auto" style={{ borderColor: 'var(--f-border)', background: 'var(--f-card)' }}>
           {photosExistantes.length === 0 ? (
-            <p className="text-xs" style={{ color: '#a07050' }}>Aucune photo dans la bibliothèque pour l'instant.</p>
+            <p className="text-xs" style={{ color: 'var(--f-muted)' }}>Aucune photo dans la bibliothèque pour l'instant.</p>
           ) : (
             <div className="grid grid-cols-4 gap-2">
               {photosExistantes.map(url => (
                 <img key={url} src={url} alt="" onClick={() => { onChange(url); setBibliothequeOuverte(false) }}
                   className="w-full h-16 object-cover rounded-md cursor-pointer border hover:opacity-80"
-                  style={{ borderColor: '#d6bfa0' }} />
+                  style={{ borderColor: 'var(--f-border)' }} />
               ))}
             </div>
           )}

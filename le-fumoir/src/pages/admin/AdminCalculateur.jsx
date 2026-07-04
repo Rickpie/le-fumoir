@@ -1,11 +1,11 @@
-import { useEffect, useState, useMemo } from 'react'
+﻿import { useEffect, useState, useMemo } from 'react'
 import { supabase } from '../../supabase'
 
 function Ligne({ label, valeur, color, bold }) {
   return (
     <div className="flex justify-between items-center py-1">
-      <span className="text-sm" style={{ color: '#FFFFFF' }}>{label}</span>
-      <span className={`text-sm ${bold ? 'font-semibold' : ''}`} style={{ color: color || '#EDD98A' }}>
+      <span className="text-sm" style={{ color: 'var(--f-text)' }}>{label}</span>
+      <span className={`text-sm ${bold ? 'font-semibold' : ''}`} style={{ color: color || 'var(--f-amber)' }}>
         {valeur}
       </span>
     </div>
@@ -142,9 +142,9 @@ function AdminCalculateur() {
     setPoidsOverride('')
   }
 
-  const inputStyle = { borderColor: '#4A3820', background: '#1E1912', color: '#EDD98A' }
+  const inputStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
 
-  if (chargement) return <p style={{ color: '#FFFFFF' }}>Chargement...</p>
+  if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement...</p>
 
   // Grouper les morceaux par catégorie animal
   const morceauxParCat = {}
@@ -158,8 +158,8 @@ function AdminCalculateur() {
 
   return (
     <div>
-      <h2 className="text-lg font-medium mb-1" style={{ color: '#EDD98A' }}>🧮 Calculatrice de prix</h2>
-      <p className="text-sm mb-5" style={{ color: '#FFFFFF' }}>Calcul instantané du prix de revient et du prix de vente conseillé.</p>
+      <h2 className="text-lg font-medium mb-1" style={{ color: 'var(--f-heading)' }}>🧮 Calculatrice de prix</h2>
+      <p className="text-sm mb-5" style={{ color: 'var(--f-text)' }}>Calcul instantané du prix de revient et du prix de vente conseillé.</p>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-4xl">
 
@@ -167,29 +167,29 @@ function AdminCalculateur() {
         <div className="flex flex-col gap-4">
 
           {/* Mode */}
-          <div className="rounded-xl border p-4" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-            <p className="text-xs font-semibold mb-3" style={{ color: '#F0B429' }}>Paramètres</p>
+          <div className="rounded-xl border p-4" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+            <p className="text-xs font-semibold mb-3" style={{ color: 'var(--f-accent)' }}>Paramètres</p>
             <div className="flex gap-2 mb-4">
               <button onClick={() => setModeAmi(false)}
                 className="flex-1 py-2 rounded-lg text-sm font-medium"
-                style={!modeAmi ? { background: '#F0B429', color: '#1E1912' } : { background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>
+                style={!modeAmi ? { background: 'var(--f-accent)', color: '#FFFFFF' } : { background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
                 Prix normal
               </button>
               <button onClick={() => setModeAmi(true)}
                 className="flex-1 py-2 rounded-lg text-sm font-medium"
-                style={modeAmi ? { background: '#6B8E4E', color: '#fff' } : { background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>
+                style={modeAmi ? { background: 'var(--f-success)', color: '#fff' } : { background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
                 Prix ami 🤝
               </button>
             </div>
 
             <div className="flex gap-3">
               <div className="flex-1">
-                <label className="block text-xs mb-1" style={{ color: '#FFFFFF' }}>Pièces dans la tournée</label>
+                <label className="block text-xs mb-1" style={{ color: 'var(--f-text)' }}>Pièces dans la tournée</label>
                 <input type="number" min="1" value={nbPieces} onChange={e => setNbPieces(Math.max(1, parseInt(e.target.value) || 1))}
                   className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
               </div>
               <div className="flex-1">
-                <label className="block text-xs mb-1" style={{ color: '#FFFFFF' }}>Marge (%)</label>
+                <label className="block text-xs mb-1" style={{ color: 'var(--f-text)' }}>Marge (%)</label>
                 <input type="number" min="0" max="200" placeholder={config.marge_defaut || '30'}
                   value={margeOverride}
                   onChange={e => setMargeOverride(e.target.value)}
@@ -199,8 +199,8 @@ function AdminCalculateur() {
           </div>
 
           {/* Sélecteur produit */}
-          <div className="rounded-xl border p-4" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-            <label className="block text-xs font-semibold mb-2" style={{ color: '#F0B429' }}>Morceau</label>
+          <div className="rounded-xl border p-4" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+            <label className="block text-xs font-semibold mb-2" style={{ color: 'var(--f-accent)' }}>Morceau</label>
             <select value={selectedId} onChange={e => selectionnerMorceau(e.target.value)}
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle}>
               <option value="">— Sélectionner un morceau —</option>
@@ -216,15 +216,15 @@ function AdminCalculateur() {
             {morceau && (
               <div className="mt-3 flex gap-2 flex-wrap">
                 {profilNom && (
-                  <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'rgba(240,180,41,0.15)', color: '#F0B429', border: '1px solid rgba(240,180,41,0.3)' }}>
+                  <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'rgba(92,110,63,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(92,110,63,0.3)' }}>
                     🔥 {profilNom}
                   </span>
                 )}
-                <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: '#1E1912', color: '#7A6A50' }}>
+                <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'var(--f-bg)', color: 'var(--f-muted)' }}>
                   ⏱ {morceau.temps_prep_min || 0} min
                 </span>
                 {nbObsMap[selectedId] && (
-                  <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: '#1E1912', color: '#6B8E4E' }}>
+                  <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'var(--f-bg)', color: 'var(--f-success)' }}>
                     {nbObsMap[selectedId]} observation{nbObsMap[selectedId] > 1 ? 's' : ''}
                   </span>
                 )}
@@ -234,13 +234,13 @@ function AdminCalculateur() {
 
           {/* Overrides matière */}
           {morceau && (
-            <div className="rounded-xl border p-4" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-              <p className="text-xs font-semibold mb-3" style={{ color: '#F0B429' }}>Matière première</p>
+            <div className="rounded-xl border p-4" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+              <p className="text-xs font-semibold mb-3" style={{ color: 'var(--f-accent)' }}>Matière première</p>
               <div className="flex gap-3">
                 <div className="flex-1">
-                  <label className="block text-xs mb-1" style={{ color: '#FFFFFF' }}>
+                  <label className="block text-xs mb-1" style={{ color: 'var(--f-text)' }}>
                     Prix/kg
-                    {calcul?.avgPrix > 0 && <span className="ml-1" style={{ color: '#7A6A50' }}>(moy : {calcul.avgPrix.toFixed(2)} €)</span>}
+                    {calcul?.avgPrix > 0 && <span className="ml-1" style={{ color: 'var(--f-muted)' }}>(moy : {calcul.avgPrix.toFixed(2)} €)</span>}
                   </label>
                   <input type="number" step="0.01" placeholder={calcul?.avgPrix.toFixed(2) || '0.00'}
                     value={prixKgOverride}
@@ -248,9 +248,9 @@ function AdminCalculateur() {
                     className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
                 </div>
                 <div className="flex-1">
-                  <label className="block text-xs mb-1" style={{ color: '#FFFFFF' }}>
+                  <label className="block text-xs mb-1" style={{ color: 'var(--f-text)' }}>
                     Poids (g)
-                    {calcul?.avgPoids > 0 && <span className="ml-1" style={{ color: '#7A6A50' }}>(moy : {Math.round(calcul.avgPoids)}g)</span>}
+                    {calcul?.avgPoids > 0 && <span className="ml-1" style={{ color: 'var(--f-muted)' }}>(moy : {Math.round(calcul.avgPoids)}g)</span>}
                   </label>
                   <input type="number" placeholder={Math.round(calcul?.avgPoids || 0)}
                     value={poidsOverride}
@@ -259,7 +259,7 @@ function AdminCalculateur() {
                 </div>
               </div>
               {!avgPrixKgMap[selectedId] && !avgPoidsMap[selectedId] && (
-                <p className="text-xs mt-2" style={{ color: '#B03A2E' }}>
+                <p className="text-xs mt-2" style={{ color: 'var(--f-danger)' }}>
                   ⚠ Aucune observation de marché. Entrez les valeurs manuellement ou ajoutez des relevés dans le Référentiel.
                 </p>
               )}
@@ -270,32 +270,32 @@ function AdminCalculateur() {
         {/* ── Résultat ── */}
         <div>
           {!morceau ? (
-            <div className="rounded-xl border p-8 text-center" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
+            <div className="rounded-xl border p-8 text-center" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
               <p className="text-3xl mb-3">🧮</p>
-              <p className="text-sm" style={{ color: '#7A6A50' }}>Sélectionnez un morceau pour voir le calcul.</p>
+              <p className="text-sm" style={{ color: 'var(--f-muted)' }}>Sélectionnez un morceau pour voir le calcul.</p>
             </div>
           ) : calcul ? (
-            <div className="rounded-xl border p-4" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-              <p className="text-sm font-semibold mb-1" style={{ color: '#F0B429' }}>{morceau.nom}</p>
-              {modeAmi && <p className="text-xs mb-3 px-2 py-1 rounded" style={{ background: 'rgba(107,142,78,0.15)', color: '#6B8E4E' }}>🤝 Mode prix ami — taux horaire {calcul.tauxH} €/h</p>}
+            <div className="rounded-xl border p-4" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+              <p className="text-sm font-semibold mb-1" style={{ color: 'var(--f-accent)' }}>{morceau.nom}</p>
+              {modeAmi && <p className="text-xs mb-3 px-2 py-1 rounded" style={{ background: 'rgba(107,142,78,0.15)', color: 'var(--f-success)' }}>🤝 Mode prix ami — taux horaire {calcul.tauxH} €/h</p>}
 
               {/* Matière */}
-              <div className="mb-3 pb-3 border-b" style={{ borderColor: '#4A3820' }}>
-                <p className="text-xs font-semibold mb-2 uppercase tracking-wide" style={{ color: '#7A6A50' }}>Matière première</p>
+              <div className="mb-3 pb-3 border-b" style={{ borderColor: 'var(--f-border)' }}>
+                <p className="text-xs font-semibold mb-2 uppercase tracking-wide" style={{ color: 'var(--f-muted)' }}>Matière première</p>
                 <Ligne label="Prix/kg × poids" valeur={`${calcul.prixKgEffectif.toFixed(2)} € × ${Math.round(calcul.poidsEffectif)}g`} />
-                <Ligne label="Coût matière" valeur={`${calcul.coutMatiere.toFixed(2)} €`} color="#F0B429" bold />
+                <Ligne label="Coût matière" valeur={`${calcul.coutMatiere.toFixed(2)} €`} color="var(--f-accent)" bold />
               </div>
 
               {/* Frais fixes */}
-              <div className="mb-3 pb-3 border-b" style={{ borderColor: '#4A3820' }}>
-                <p className="text-xs font-semibold mb-2 uppercase tracking-wide" style={{ color: '#7A6A50' }}>Frais fixes de tournée</p>
+              <div className="mb-3 pb-3 border-b" style={{ borderColor: 'var(--f-border)' }}>
+                <p className="text-xs font-semibold mb-2 uppercase tracking-wide" style={{ color: 'var(--f-muted)' }}>Frais fixes de tournée</p>
                 <Ligne label={`${calcul.totalFixesTournee.toFixed(2)} € ÷ ${nbPieces} pièce${nbPieces > 1 ? 's' : ''}`} valeur={`${calcul.fraisFixesPiece.toFixed(2)} €`} />
               </div>
 
               {/* Frais variables profil */}
               {fraisVariables.length > 0 && (
-                <div className="mb-3 pb-3 border-b" style={{ borderColor: '#4A3820' }}>
-                  <p className="text-xs font-semibold mb-2 uppercase tracking-wide" style={{ color: '#7A6A50' }}>
+                <div className="mb-3 pb-3 border-b" style={{ borderColor: 'var(--f-border)' }}>
+                  <p className="text-xs font-semibold mb-2 uppercase tracking-wide" style={{ color: 'var(--f-muted)' }}>
                     Frais variables {profilNom ? `— ${profilNom}` : ''}
                   </p>
                   {fraisVariables.map(f => {
@@ -306,10 +306,10 @@ function AdminCalculateur() {
                       : 'fixe'
                     return (
                       <div key={f.id} className="flex justify-between items-center py-0.5">
-                        <span className="text-sm" style={{ color: '#FFFFFF' }}>{f.label}</span>
+                        <span className="text-sm" style={{ color: 'var(--f-text)' }}>{f.label}</span>
                         <div className="text-right">
-                          <span className="text-xs mr-2" style={{ color: '#7A6A50' }}>{detail}</span>
-                          <span className="text-sm" style={{ color: '#EDD98A' }}>{cout.toFixed(2)} €</span>
+                          <span className="text-xs mr-2" style={{ color: 'var(--f-muted)' }}>{detail}</span>
+                          <span className="text-sm" style={{ color: 'var(--f-heading)' }}>{cout.toFixed(2)} €</span>
                         </div>
                       </div>
                     )
@@ -319,30 +319,30 @@ function AdminCalculateur() {
               )}
 
               {!profilNom && (
-                <div className="mb-3 pb-3 border-b" style={{ borderColor: '#4A3820' }}>
-                  <p className="text-xs" style={{ color: '#7A6A50' }}>⚠️ Aucun profil de préparation assigné à ce morceau. Les frais variables ne sont pas inclus.</p>
+                <div className="mb-3 pb-3 border-b" style={{ borderColor: 'var(--f-border)' }}>
+                  <p className="text-xs" style={{ color: 'var(--f-muted)' }}>⚠️ Aucun profil de préparation assigné à ce morceau. Les frais variables ne sont pas inclus.</p>
                 </div>
               )}
 
               {/* Main d'oeuvre */}
-              <div className="mb-3 pb-3 border-b" style={{ borderColor: '#4A3820' }}>
-                <p className="text-xs font-semibold mb-2 uppercase tracking-wide" style={{ color: '#7A6A50' }}>Main d'œuvre</p>
+              <div className="mb-3 pb-3 border-b" style={{ borderColor: 'var(--f-border)' }}>
+                <p className="text-xs font-semibold mb-2 uppercase tracking-wide" style={{ color: 'var(--f-muted)' }}>Main d'œuvre</p>
                 <Ligne label={`${morceau.temps_prep_min || 0} min × ${calcul.tauxH} €/h`} valeur={`${calcul.coutMain.toFixed(2)} €`} />
               </div>
 
               {/* Totaux */}
-              <div className="rounded-lg p-3 mt-2" style={{ background: '#1E1912', border: '1px solid #4A3820' }}>
+              <div className="rounded-lg p-3 mt-2" style={{ background: 'var(--f-bg)', border: '1px solid var(--f-border)' }}>
                 <div className="flex justify-between items-center mb-1">
-                  <span className="text-sm font-medium" style={{ color: '#FFFFFF' }}>Prix de revient</span>
-                  <span className="text-base font-semibold" style={{ color: '#EDD98A' }}>{calcul.prixRevient.toFixed(2)} €</span>
+                  <span className="text-sm font-medium" style={{ color: 'var(--f-text)' }}>Prix de revient</span>
+                  <span className="text-base font-semibold" style={{ color: 'var(--f-heading)' }}>{calcul.prixRevient.toFixed(2)} €</span>
                 </div>
-                <div className="flex justify-between items-center mb-3 text-xs" style={{ color: '#7A6A50' }}>
+                <div className="flex justify-between items-center mb-3 text-xs" style={{ color: 'var(--f-muted)' }}>
                   <span>Marge {calcul.marge}% appliquée</span>
                   <span>+ {(calcul.prixConseille - calcul.prixRevient).toFixed(2)} €</span>
                 </div>
-                <div className="flex justify-between items-center pt-2 border-t" style={{ borderColor: '#4A3820' }}>
-                  <span className="text-base font-semibold" style={{ color: '#FFFFFF' }}>Prix conseillé</span>
-                  <span className="text-2xl font-bold" style={{ color: '#F0B429' }}>{calcul.prixConseille} €</span>
+                <div className="flex justify-between items-center pt-2 border-t" style={{ borderColor: 'var(--f-border)' }}>
+                  <span className="text-base font-semibold" style={{ color: 'var(--f-text)' }}>Prix conseillé</span>
+                  <span className="text-2xl font-bold" style={{ color: 'var(--f-accent)' }}>{calcul.prixConseille} €</span>
                 </div>
                 </div>
             </div>

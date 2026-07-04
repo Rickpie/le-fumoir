@@ -118,25 +118,25 @@ function AdminPacks() {
     chargerDonnees()
   }
 
-  if (chargement) return <p style={{ color: '#FFFFFF' }}>Chargement...</p>
+  if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement...</p>
 
-  const inputStyle = { borderColor: '#4A3820', background: '#1E1912', color: '#EDD98A' }
-  const labelStyle = { color: '#FFFFFF' }
+  const inputStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
+  const labelStyle = { color: 'var(--f-text)' }
 
   return (
     <div>
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-medium" style={{ color: '#EDD98A' }}>📦 Packs</h2>
+        <h2 className="text-lg font-medium" style={{ color: 'var(--f-heading)' }}>📦 Packs</h2>
         <button onClick={ouvrirNouveau} className="px-4 py-2 rounded-lg text-sm font-semibold"
-          style={{ background: '#F0B429', color: '#1E1912' }}>
+          style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>
           + Nouveau pack
         </button>
       </div>
 
       {formulaireOuvert && (
         <form onSubmit={enregistrer} className="rounded-xl border p-4 mb-6 max-w-2xl flex flex-col gap-3"
-          style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-          <h3 className="font-medium" style={{ color: '#EDD98A' }}>
+          style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+          <h3 className="font-medium" style={{ color: 'var(--f-heading)' }}>
             {packEnEdition ? 'Modifier le pack' : 'Nouveau pack'}
           </h3>
 
@@ -189,12 +189,12 @@ function AdminPacks() {
 
           <div className="flex gap-2 mt-2">
             <button type="submit" className="px-4 py-2 rounded-lg text-sm font-semibold"
-              style={{ background: '#F0B429', color: '#1E1912' }}>
+              style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>
               {packEnEdition ? 'Enregistrer' : 'Créer le pack'}
             </button>
             <button type="button" onClick={() => setFormulaireOuvert(false)}
               className="px-4 py-2 rounded-lg text-sm font-semibold"
-              style={{ background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>
+              style={{ background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
               Annuler
             </button>
           </div>
@@ -204,31 +204,31 @@ function AdminPacks() {
       <div className="flex flex-col gap-2 max-w-2xl">
         {packs.map(p => (
           <div key={p.id} className="flex items-center justify-between rounded-lg p-3 border"
-            style={{ background: '#2C2518', borderColor: '#4A3820', opacity: p.visible ? 1 : 0.5 }}>
+            style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)', opacity: p.visible ? 1 : 0.5 }}>
             <div className="flex items-center gap-3">
               {p.photo_url && <img src={p.photo_url} alt="" className="w-10 h-10 object-cover rounded-md" />}
               <div>
-                <span className="text-sm font-medium" style={{ color: '#EDD98A' }}>{p.titre}</span>
-                <span className="text-xs ml-2" style={{ color: '#F0B429' }}>{p.prix} €</span>
+                <span className="text-sm font-medium" style={{ color: 'var(--f-heading)' }}>{p.titre}</span>
+                <span className="text-xs ml-2" style={{ color: 'var(--f-accent)' }}>{p.prix} €</span>
               </div>
             </div>
             <div className="flex gap-2">
               <button onClick={() => ouvrirEdition(p)} className="text-xs px-2 py-1 rounded-md"
-                style={{ background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>
+                style={{ background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
                 Modifier
               </button>
               <button onClick={() => toggleVisibilite(p)} className="text-xs px-2 py-1 rounded-md"
-                style={{ background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>
+                style={{ background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
                 {p.visible ? 'Cacher' : 'Afficher'}
               </button>
               <button onClick={() => supprimer(p.id)} className="text-xs px-2 py-1 rounded-md"
-                style={{ background: 'rgba(176,58,46,0.15)', color: '#B03A2E', border: '1px solid rgba(176,58,46,0.3)' }}>
+                style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>
                 Suppr.
               </button>
             </div>
           </div>
         ))}
-        {packs.length === 0 && <p className="text-sm" style={{ color: '#FFFFFF' }}>Aucun pack pour l'instant.</p>}
+        {packs.length === 0 && <p className="text-sm" style={{ color: 'var(--f-text)' }}>Aucun pack pour l'instant.</p>}
       </div>
     </div>
   )

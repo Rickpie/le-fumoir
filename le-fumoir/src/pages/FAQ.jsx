@@ -1,18 +1,18 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { supabase } from '../supabase'
 import SEO from '../components/SEO'
 
 function AccordionItem({ question, reponse }) {
   const [ouvert, setOuvert] = useState(false)
   return (
-    <div className="border-b" style={{ borderColor: '#4A3820' }}>
+    <div className="border-b" style={{ borderColor: 'var(--f-border)' }}>
       <button type="button" onClick={() => setOuvert(v => !v)}
         className="w-full text-left flex items-center justify-between py-4 gap-3 text-sm font-medium"
-        style={{ color: '#EDD98A', background: 'none', border: 'none', cursor: 'pointer' }}>
+        style={{ color: 'var(--f-heading)', background: 'none', border: 'none', cursor: 'pointer' }}>
         <span>{question}</span>
-        <span className="shrink-0 text-xs transition-transform" style={{ color: '#F0B429', transform: ouvert ? 'rotate(180deg)' : 'none' }}>▼</span>
+        <span className="shrink-0 text-xs transition-transform" style={{ color: 'var(--f-accent)', transform: ouvert ? 'rotate(180deg)' : 'none' }}>▼</span>
       </button>
-      {ouvert && <p className="pb-4 text-sm leading-relaxed" style={{ color: '#FFFFFF' }}>{reponse}</p>}
+      {ouvert && <p className="pb-4 text-sm leading-relaxed" style={{ color: 'var(--f-text)' }}>{reponse}</p>}
     </div>
   )
 }
@@ -36,7 +36,7 @@ function FAQ() {
 
   if (chargement) return (
     <div className="flex items-center justify-center h-40">
-      <p style={{ color: '#FFFFFF' }}>Chargement...</p>
+      <p style={{ color: 'var(--f-text)' }}>Chargement...</p>
     </div>
   )
 
@@ -44,20 +44,20 @@ function FAQ() {
     <>
       <SEO titre="FAQ — PC Le Fumoir" description="Questions fréquentes sur nos produits, nos tutoriels de salaison et fumage, les commandes et la livraison." />
       <div className="max-w-2xl mx-auto">
-        <h1 className="text-2xl font-medium mb-6" style={{ color: '#EDD98A' }}>FAQ</h1>
+        <h1 className="text-2xl font-medium mb-6" style={{ color: 'var(--f-heading)' }}>FAQ</h1>
 
         {/* Bloc informatif (géré depuis l'admin) */}
         {contenu && (
-          <div className="rounded-2xl border p-6 sm:p-8 mb-8" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-            <div className="prose prose-base max-w-none article-tutoriel" style={{ color: '#EDD98A' }}
+          <div className="rounded-2xl border p-6 sm:p-8 mb-8" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+            <div className="prose prose-base max-w-none article-tutoriel" style={{ color: 'var(--f-heading)' }}
               dangerouslySetInnerHTML={{ __html: contenu }} />
           </div>
         )}
 
         {/* Accordion FAQ */}
         {items.length > 0 ? (
-          <div className="rounded-2xl border p-6 sm:p-8" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-            <h2 className="text-base font-semibold mb-4" style={{ color: '#F0B429' }}>Questions fréquentes</h2>
+          <div className="rounded-2xl border p-6 sm:p-8" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+            <h2 className="text-base font-semibold mb-4" style={{ color: 'var(--f-accent)' }}>Questions fréquentes</h2>
             <div>
               {items.map(item => (
                 <AccordionItem key={item.id} question={item.question} reponse={item.reponse} />
@@ -66,7 +66,7 @@ function FAQ() {
           </div>
         ) : (
           !contenu && (
-            <div className="text-center py-16" style={{ color: '#7A6A50' }}>
+            <div className="text-center py-16" style={{ color: 'var(--f-muted)' }}>
               <p className="text-4xl mb-3">❓</p>
               <p className="text-sm">Aucune question pour le moment.</p>
             </div>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
 import UploadPhoto from '../../components/UploadPhoto'
 import SelectMultiple from '../../components/SelectMultiple'
@@ -174,10 +174,10 @@ function AdminMiseEnVente() {
     setTimeout(() => setSucces(false), 3000)
   }
 
-  if (chargement) return <p style={{ color: '#FFFFFF' }}>Chargement...</p>
+  if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement...</p>
 
-  const inputStyle = { borderColor: '#4A3820', background: '#1E1912', color: '#EDD98A' }
-  const labelStyle = { color: '#FFFFFF' }
+  const inputStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
+  const labelStyle = { color: 'var(--f-text)' }
 
   const morceauxPourCat = form.categorie_id
     ? morceaux.filter(m => m.categorie_id === form.categorie_id).sort((a, b) => a.nom.localeCompare(b.nom, 'fr'))
@@ -185,16 +185,16 @@ function AdminMiseEnVente() {
 
   return (
     <div>
-      <h2 className="text-lg font-medium mb-4" style={{ color: '#EDD98A' }}>🆕 Mettre un produit en vente</h2>
+      <h2 className="text-lg font-medium mb-4" style={{ color: 'var(--f-heading)' }}>🆕 Mettre un produit en vente</h2>
 
       {succes && (
-        <div className="mb-4 p-3 rounded-lg text-sm" style={{ background: 'rgba(107,142,78,0.15)', color: '#6B8E4E', border: '1px solid rgba(107,142,78,0.3)' }}>
+        <div className="mb-4 p-3 rounded-lg text-sm" style={{ background: 'rgba(107,142,78,0.15)', color: 'var(--f-success)', border: '1px solid rgba(107,142,78,0.3)' }}>
           ✓ Produit créé et mis en vente avec succès.
         </div>
       )}
 
       <form onSubmit={enregistrer} className="rounded-xl border p-5 max-w-2xl flex flex-col gap-4"
-        style={{ background: '#2C2518', borderColor: '#4A3820' }}>
+        style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
 
         <div>
           <label className="block text-xs mb-1 font-medium" style={labelStyle}>Nom du produit *</label>
@@ -214,11 +214,11 @@ function AdminMiseEnVente() {
         <div>
           <label className="block text-xs mb-1 font-medium" style={labelStyle}>
             Catégorie *
-            {!form.categorie_id && <span className="ml-1 text-xs" style={{ color: '#B03A2E' }}>obligatoire</span>}
+            {!form.categorie_id && <span className="ml-1 text-xs" style={{ color: 'var(--f-danger)' }}>obligatoire</span>}
           </label>
           <select value={form.categorie_id} onChange={e => selectionnerCategorie(e.target.value)}
             className="w-full px-3 py-2 rounded-lg border text-sm outline-none"
-            style={{ ...inputStyle, borderColor: !form.categorie_id ? '#B03A2E' : '#4A3820' }}>
+            style={{ ...inputStyle, borderColor: !form.categorie_id ? 'var(--f-danger)' : 'var(--f-border)' }}>
             <option value="">— Choisir une catégorie —</option>
             {categories.map(c => <option key={c.id} value={c.id}>{c.nom}</option>)}
           </select>
@@ -228,7 +228,7 @@ function AdminMiseEnVente() {
         {morceauxPourCat.length > 0 && (
           <div>
             <label className="block text-xs mb-1 font-medium" style={labelStyle}>
-              Morceau <span style={{ color: '#7A6A50' }}>(sélectionnez pour obtenir un prix suggéré)</span>
+              Morceau <span style={{ color: 'var(--f-muted)' }}>(sélectionnez pour obtenir un prix suggéré)</span>
             </label>
             <select value={form.morceau_id} onChange={e => selectionnerMorceau(e.target.value)}
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle}>
@@ -239,27 +239,27 @@ function AdminMiseEnVente() {
             </select>
 
             {prixSuggere && (
-              <div className="mt-2 p-3 rounded-lg" style={{ background: 'rgba(240,180,41,0.1)', border: '1px solid rgba(240,180,41,0.3)' }}>
+              <div className="mt-2 p-3 rounded-lg" style={{ background: 'rgba(92,110,63,0.1)', border: '1px solid rgba(92,110,63,0.3)' }}>
                 <div className="flex items-center justify-between mb-2">
                   <div>
-                    <p className="text-xs mb-0.5" style={{ color: '#7A6A50' }}>
+                    <p className="text-xs mb-0.5" style={{ color: 'var(--f-muted)' }}>
                       Prix de revient {prixSuggere.prixRevient.toFixed(2)} € + marge {prixSuggere.marge}%
                     </p>
-                    <p className="text-lg font-bold" style={{ color: '#F0B429' }}>{prixSuggere.prix} €</p>
+                    <p className="text-lg font-bold" style={{ color: 'var(--f-accent)' }}>{prixSuggere.prix} €</p>
                   </div>
                   <button type="button"
                     onClick={() => setForm(f => ({ ...f, prix: prixSuggere.prix }))}
                     className="text-xs px-3 py-1.5 rounded-lg font-medium"
-                    style={{ background: '#F0B429', color: '#1E1912' }}>
+                    style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>
                     Utiliser ce prix →
                   </button>
                 </div>
-                <div className="flex gap-4 text-xs pt-2 border-t" style={{ borderColor: 'rgba(240,180,41,0.2)', color: '#7A6A50' }}>
+                <div className="flex gap-4 text-xs pt-2 border-t" style={{ borderColor: 'rgba(92,110,63,0.2)', color: 'var(--f-muted)' }}>
                   {prixSuggere.avgPrixKg > 0 && (
-                    <span>Prix marché : <strong style={{ color: '#EDD98A' }}>{prixSuggere.avgPrixKg.toFixed(2)} €/kg</strong></span>
+                    <span>Prix marché : <strong style={{ color: 'var(--f-heading)' }}>{prixSuggere.avgPrixKg.toFixed(2)} €/kg</strong></span>
                   )}
                   {prixSuggere.poids > 0 && (
-                    <span>Poids estimé : <strong style={{ color: '#EDD98A' }}>{fourchettePoids(prixSuggere.poids)}</strong></span>
+                    <span>Poids estimé : <strong style={{ color: 'var(--f-heading)' }}>{fourchettePoids(prixSuggere.poids)}</strong></span>
                   )}
                 </div>
               </div>
@@ -293,7 +293,7 @@ function AdminMiseEnVente() {
         />
 
         <button type="submit" className="px-5 py-2.5 rounded-lg text-sm font-semibold self-start"
-          style={{ background: '#F0B429', color: '#1E1912' }}>
+          style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>
           Mettre en vente
         </button>
       </form>

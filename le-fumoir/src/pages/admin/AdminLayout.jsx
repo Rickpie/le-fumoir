@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { supabase } from '../../supabase'
 
@@ -81,18 +81,18 @@ function AdminLayout() {
     fontWeight: '500',
     textDecoration: 'none',
     transition: 'background 0.15s',
-    background: isActive ? '#F0B429' : 'transparent',
-    color: isActive ? '#1E1912' : '#FFFFFF',
+    background: isActive ? 'var(--f-accent)' : 'transparent',
+    color: isActive ? '#FFFFFF' : 'var(--f-heading)',
   })
 
   return (
     <div>
       {/* Titre + bouton menu mobile */}
       <div className="flex items-center justify-between mb-4">
-        <h1 className="text-2xl font-medium" style={{ color: '#EDD98A' }}>Panel Admin</h1>
+        <h1 className="text-2xl font-medium" style={{ color: 'var(--f-heading)' }}>Panel Admin</h1>
         <button
           className="sm:hidden px-3 py-1.5 rounded-lg text-sm font-medium"
-          style={{ background: '#2C2518', color: '#FFFFFF', border: '1px solid #4A3820' }}
+          style={{ background: 'var(--f-card)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}
           onClick={() => setSidebarOuverte(v => !v)}
         >
           {sidebarOuverte ? '✕ Fermer' : '☰ Menu'}
@@ -105,8 +105,8 @@ function AdminLayout() {
           style={{
             width: '210px',
             minWidth: '210px',
-            background: '#1a1610',
-            borderRight: '1px solid #4A3820',
+            background: 'var(--f-sidebar)',
+            borderRight: '1px solid var(--f-border)',
             borderRadius: '1rem 0 0 1rem',
             padding: '1rem 0.75rem',
             display: 'flex',
@@ -120,13 +120,13 @@ function AdminLayout() {
               {section.groupe && (
                 <p style={{
                   fontSize: '0.65rem', fontWeight: '700', letterSpacing: '0.1em',
-                  textTransform: 'uppercase', color: '#7A6A50', padding: '12px 14px 4px', margin: 0,
+                  textTransform: 'uppercase', color: 'var(--f-muted)', padding: '12px 14px 4px', margin: 0,
                 }}>
                   {section.groupe}
                 </p>
               )}
               {!section.groupe && si > 0 && (
-                <div style={{ height: '1px', background: '#4A3820', margin: '8px 4px' }} />
+                <div style={{ height: '1px', background: 'var(--f-border)', margin: '8px 4px' }} />
               )}
               {section.items.map(item => (
                 <NavLink
@@ -141,7 +141,7 @@ function AdminLayout() {
                   {item.badge && messagesNonLus > 0 && (
                     <span style={{
                       fontSize: '0.7rem', padding: '1px 7px', borderRadius: '999px',
-                      background: '#B03A2E', color: '#fff', fontWeight: '600',
+                      background: 'var(--f-danger)', color: '#fff', fontWeight: '600',
                     }}>
                       {messagesNonLus}
                     </span>
@@ -155,8 +155,8 @@ function AdminLayout() {
         {/* Contenu */}
         <main style={{
           flex: 1, minWidth: 0, padding: '1.5rem 1.75rem',
-          background: '#1E1912', borderRadius: '0 1rem 1rem 0',
-          border: '1px solid #4A3820', borderLeft: 'none',
+          background: 'var(--f-bg)', borderRadius: '0 1rem 1rem 0',
+          border: '1px solid var(--f-border)', borderLeft: 'none',
         }}>
           <Outlet />
         </main>

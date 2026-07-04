@@ -43,14 +43,13 @@ function EditeurTexte({ contenu, onChange }) {
   if (!editor) return null
 
   const btnStyle = (actif) => ({
-    background: actif ? '#5a2e0e' : '#f5e2c0',
-    color: actif ? '#fdf0d0' : '#7a4010',
+    background: actif ? 'var(--f-heading)' : 'var(--f-bg-subtle)',
+    color: actif ? '#FFFFFF' : 'var(--f-heading)',
   })
 
   return (
-    <div className="border rounded-lg overflow-hidden" style={{ borderColor: '#d6bfa0' }}>
-      {/* Barre d'outils */}
-      <div className="flex gap-1 p-2 flex-wrap items-center" style={{ background: '#fdf6ec', borderBottom: '1px solid #d6bfa0' }}>
+    <div className="border rounded-lg overflow-hidden" style={{ borderColor: 'var(--f-border)' }}>
+      <div className="flex gap-1 p-2 flex-wrap items-center" style={{ background: 'var(--f-card)', borderBottom: '1px solid var(--f-border)' }}>
         <button type="button" onClick={() => editor.chain().focus().toggleBold().run()}
           className="text-xs px-2 py-1 rounded-md font-bold" style={btnStyle(editor.isActive('bold'))}>
           Gras
@@ -80,8 +79,8 @@ function EditeurTexte({ contenu, onChange }) {
           {editor.isActive('link') ? 'Suppr. lien' : 'Lien'}
         </button>
 
-        <div className="flex items-center gap-1 ml-1 pl-2" style={{ borderLeft: '1px solid #d6bfa0' }}>
-          <span className="text-xs mr-1" style={{ color: '#7a4010' }}>Couleur :</span>
+        <div className="flex items-center gap-1 ml-1 pl-2" style={{ borderLeft: '1px solid var(--f-border)' }}>
+          <span className="text-xs mr-1" style={{ color: 'var(--f-muted)' }}>Couleur :</span>
           {COULEURS.map(c => (
             <button
               key={c.valeur}
@@ -89,23 +88,22 @@ function EditeurTexte({ contenu, onChange }) {
               onClick={() => editor.chain().focus().setColor(c.valeur).run()}
               title={c.nom}
               className="w-5 h-5 rounded-full border"
-              style={{ background: c.valeur, borderColor: '#d6bfa0' }}
+              style={{ background: c.valeur, borderColor: 'var(--f-border)' }}
             />
           ))}
           <button type="button" onClick={() => editor.chain().focus().unsetColor().run()}
-            className="text-xs px-2 py-1 rounded-md ml-1" style={{ background: '#f5e2c0', color: '#7a4010' }}>
+            className="text-xs px-2 py-1 rounded-md ml-1" style={{ background: 'var(--f-bg-subtle)', color: 'var(--f-heading)' }}>
             Réinitialiser
           </button>
         </div>
 
-        <label className="text-xs px-2 py-1 rounded-md cursor-pointer ml-1" style={{ background: '#f5e2c0', color: '#7a4010' }}>
+        <label className="text-xs px-2 py-1 rounded-md cursor-pointer ml-1" style={{ background: 'var(--f-bg-subtle)', color: 'var(--f-heading)' }}>
           📷 Insérer une image
           <input type="file" accept="image/*" onChange={insererImage} className="hidden" />
         </label>
       </div>
 
-      {/* Zone d'édition */}
-      <div className="p-3 prose prose-sm max-w-none min-h-[500px]" style={{ color: '#3d1e06', background: '#fdf6ec' }}>
+      <div className="p-3 prose prose-sm max-w-none min-h-[500px]" style={{ color: 'var(--f-heading)', background: 'var(--f-card)' }}>
         <EditorContent editor={editor} />
       </div>
     </div>

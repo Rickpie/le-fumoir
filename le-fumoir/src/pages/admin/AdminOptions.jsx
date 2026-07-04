@@ -83,16 +83,16 @@ function AdminOptions() {
     chargerDonnees()
   }
 
-  if (chargement) return <p style={{ color: '#FFFFFF' }}>Chargement...</p>
+  if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement...</p>
 
-  const inputStyle = { borderColor: '#4A3820', background: '#1E1912', color: '#EDD98A' }
+  const inputStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
 
   return (
     <div className="grid md:grid-cols-2 gap-6">
 
       {/* ÉPICES */}
       <div>
-        <h2 className="text-lg font-medium mb-3" style={{ color: '#EDD98A' }}>🧂 Épices</h2>
+        <h2 className="text-lg font-medium mb-3" style={{ color: 'var(--f-heading)' }}>🧂 Épices</h2>
 
         <form onSubmit={ajouterEpice} className="flex gap-2 mb-4">
           <input
@@ -112,7 +112,7 @@ function AdminOptions() {
             style={inputStyle}
           />
           <button type="submit" className="px-4 py-2 rounded-lg text-sm font-semibold"
-            style={{ background: '#F0B429', color: '#1E1912' }}>
+            style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>
             Ajouter
           </button>
         </form>
@@ -120,7 +120,7 @@ function AdminOptions() {
         <div className="flex flex-col gap-2">
           {epices.map(epice => (
             <div key={epice.id} className="rounded-lg border overflow-hidden"
-              style={{ background: '#2C2518', borderColor: enEdition === epice.id ? '#F0B429' : '#4A3820', opacity: epice.visible ? 1 : 0.5 }}>
+              style={{ background: 'var(--f-card)', borderColor: enEdition === epice.id ? 'var(--f-accent)' : 'var(--f-border)', opacity: epice.visible ? 1 : 0.5 }}>
 
               {enEdition === epice.id ? (
                 <div className="flex items-center gap-2 p-2">
@@ -131,31 +131,31 @@ function AdminOptions() {
                     className="w-20 px-2 py-1 rounded-md border text-sm outline-none" style={inputStyle} placeholder="+€" />
                   <button onClick={() => enregistrerEdition('epices', epice.id)}
                     className="text-xs px-2 py-1 rounded-md font-medium"
-                    style={{ background: '#F0B429', color: '#1E1912' }}>✓</button>
+                    style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>✓</button>
                   <button onClick={annulerEdition}
                     className="text-xs px-2 py-1 rounded-md"
-                    style={{ background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>✕</button>
+                    style={{ background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>✕</button>
                 </div>
               ) : (
                 <div className="flex items-center justify-between p-3">
                   <div>
-                    <span className="text-sm font-medium" style={{ color: '#EDD98A' }}>{epice.nom}</span>
-                    <span className="text-xs ml-2" style={{ color: '#F0B429' }}>+{epice.prix_supplement} €</span>
+                    <span className="text-sm font-medium" style={{ color: 'var(--f-heading)' }}>{epice.nom}</span>
+                    <span className="text-xs ml-2" style={{ color: 'var(--f-accent)' }}>+{epice.prix_supplement} €</span>
                   </div>
                   <div className="flex gap-2">
                     <button onClick={() => ouvrirEdition(epice)}
                       className="text-xs px-2 py-1 rounded-md"
-                      style={{ background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>
+                      style={{ background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
                       Modifier
                     </button>
                     <button onClick={() => toggleVisibilite('epices', epice.id, epice.visible)}
                       className="text-xs px-2 py-1 rounded-md"
-                      style={{ background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>
+                      style={{ background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
                       {epice.visible ? 'Cacher' : 'Afficher'}
                     </button>
                     <button onClick={() => supprimer('epices', epice.id)}
                       className="text-xs px-2 py-1 rounded-md"
-                      style={{ background: 'rgba(176,58,46,0.15)', color: '#B03A2E', border: '1px solid rgba(176,58,46,0.3)' }}>
+                      style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>
                       Suppr.
                     </button>
                   </div>
@@ -163,13 +163,13 @@ function AdminOptions() {
               )}
             </div>
           ))}
-          {epices.length === 0 && <p className="text-sm" style={{ color: '#FFFFFF' }}>Aucune épice pour l'instant.</p>}
+          {epices.length === 0 && <p className="text-sm" style={{ color: 'var(--f-text)' }}>Aucune épice pour l'instant.</p>}
         </div>
       </div>
 
       {/* INSERTS */}
       <div>
-        <h2 className="text-lg font-medium mb-3" style={{ color: '#EDD98A' }}>🧀 Inserts</h2>
+        <h2 className="text-lg font-medium mb-3" style={{ color: 'var(--f-heading)' }}>🧀 Inserts</h2>
 
         <form onSubmit={ajouterInsert} className="flex gap-2 mb-4">
           <input
@@ -189,7 +189,7 @@ function AdminOptions() {
             style={inputStyle}
           />
           <button type="submit" className="px-4 py-2 rounded-lg text-sm font-semibold"
-            style={{ background: '#F0B429', color: '#1E1912' }}>
+            style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>
             Ajouter
           </button>
         </form>
@@ -197,7 +197,7 @@ function AdminOptions() {
         <div className="flex flex-col gap-2">
           {inserts.map(insert => (
             <div key={insert.id} className="rounded-lg border overflow-hidden"
-              style={{ background: '#2C2518', borderColor: enEdition === insert.id ? '#F0B429' : '#4A3820', opacity: insert.visible ? 1 : 0.5 }}>
+              style={{ background: 'var(--f-card)', borderColor: enEdition === insert.id ? 'var(--f-accent)' : 'var(--f-border)', opacity: insert.visible ? 1 : 0.5 }}>
 
               {enEdition === insert.id ? (
                 <div className="flex items-center gap-2 p-2">
@@ -208,31 +208,31 @@ function AdminOptions() {
                     className="w-20 px-2 py-1 rounded-md border text-sm outline-none" style={inputStyle} placeholder="+€" />
                   <button onClick={() => enregistrerEdition('inserts', insert.id)}
                     className="text-xs px-2 py-1 rounded-md font-medium"
-                    style={{ background: '#F0B429', color: '#1E1912' }}>✓</button>
+                    style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>✓</button>
                   <button onClick={annulerEdition}
                     className="text-xs px-2 py-1 rounded-md"
-                    style={{ background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>✕</button>
+                    style={{ background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>✕</button>
                 </div>
               ) : (
                 <div className="flex items-center justify-between p-3">
                   <div>
-                    <span className="text-sm font-medium" style={{ color: '#EDD98A' }}>{insert.nom}</span>
-                    <span className="text-xs ml-2" style={{ color: '#F0B429' }}>+{insert.prix_supplement} €</span>
+                    <span className="text-sm font-medium" style={{ color: 'var(--f-heading)' }}>{insert.nom}</span>
+                    <span className="text-xs ml-2" style={{ color: 'var(--f-accent)' }}>+{insert.prix_supplement} €</span>
                   </div>
                   <div className="flex gap-2">
                     <button onClick={() => ouvrirEdition(insert)}
                       className="text-xs px-2 py-1 rounded-md"
-                      style={{ background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>
+                      style={{ background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
                       Modifier
                     </button>
                     <button onClick={() => toggleVisibilite('inserts', insert.id, insert.visible)}
                       className="text-xs px-2 py-1 rounded-md"
-                      style={{ background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>
+                      style={{ background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
                       {insert.visible ? 'Cacher' : 'Afficher'}
                     </button>
                     <button onClick={() => supprimer('inserts', insert.id)}
                       className="text-xs px-2 py-1 rounded-md"
-                      style={{ background: 'rgba(176,58,46,0.15)', color: '#B03A2E', border: '1px solid rgba(176,58,46,0.3)' }}>
+                      style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>
                       Suppr.
                     </button>
                   </div>
@@ -240,7 +240,7 @@ function AdminOptions() {
               )}
             </div>
           ))}
-          {inserts.length === 0 && <p className="text-sm" style={{ color: '#FFFFFF' }}>Aucun insert pour l'instant.</p>}
+          {inserts.length === 0 && <p className="text-sm" style={{ color: 'var(--f-text)' }}>Aucun insert pour l'instant.</p>}
         </div>
       </div>
 

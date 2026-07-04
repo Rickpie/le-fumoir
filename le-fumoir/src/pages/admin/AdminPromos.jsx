@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
 
-const inputStyle = { background: '#1E1912', borderColor: '#4A3820', color: '#EDD98A' }
+const inputStyle = { background: 'var(--f-bg)', borderColor: 'var(--f-border)', color: 'var(--f-heading)' }
 
 function AdminPromos() {
   const [promos, setPromos] = useState([])
@@ -53,27 +53,27 @@ function AdminPromos() {
 
   return (
     <div>
-      <h2 className="text-xl font-medium mb-6" style={{ color: '#EDD98A' }}>Codes promo</h2>
+      <h2 className="text-xl font-medium mb-6" style={{ color: 'var(--f-heading)' }}>Codes promo</h2>
 
       {/* Formulaire création */}
-      <div className="rounded-xl border p-5 mb-8" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-        <h3 className="text-sm font-semibold mb-4" style={{ color: '#F0B429' }}>Créer un code promo</h3>
+      <div className="rounded-xl border p-5 mb-8" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+        <h3 className="text-sm font-semibold mb-4" style={{ color: 'var(--f-accent)' }}>Créer un code promo</h3>
         {erreur && <p className="text-xs mb-3 p-2 rounded" style={{ background: 'rgba(176,58,46,0.15)', color: '#E74C3C' }}>{erreur}</p>}
         <form onSubmit={creer} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Code *</label>
+            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Code *</label>
             <input value={form.code} onChange={e => setForm(p => ({ ...p, code: e.target.value.toUpperCase() }))}
               placeholder="EX: BIENVENUE10" required
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none font-mono" style={inputStyle} />
           </div>
           <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Description (interne)</label>
+            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Description (interne)</label>
             <input value={form.description} onChange={e => setForm(p => ({ ...p, description: e.target.value }))}
               placeholder="Ex: Code bienvenue nouveaux clients"
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
           <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Type de réduction *</label>
+            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Type de réduction *</label>
             <select value={form.type} onChange={e => setForm(p => ({ ...p, type: e.target.value }))}
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle}>
               <option value="percent">Pourcentage (%)</option>
@@ -81,7 +81,7 @@ function AdminPromos() {
             </select>
           </div>
           <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>
+            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>
               Valeur * {form.type === 'percent' ? '(%)' : '(€)'}
             </label>
             <input type="number" min="1" max={form.type === 'percent' ? 100 : undefined} step="0.01"
@@ -89,7 +89,7 @@ function AdminPromos() {
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
           <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Nb max d'utilisations (vide = illimité)</label>
+            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Nb max d'utilisations (vide = illimité)</label>
             <input type="number" min="1" value={form.max_utilisations}
               onChange={e => setForm(p => ({ ...p, max_utilisations: e.target.value }))}
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
@@ -97,7 +97,7 @@ function AdminPromos() {
           <div className="flex items-end">
             <button type="submit" disabled={creation}
               className="px-4 py-2 rounded-lg text-sm font-semibold transition-opacity"
-              style={{ background: '#F0B429', color: '#1E1912', opacity: creation ? 0.6 : 1 }}>
+              style={{ background: 'var(--f-accent)', color: '#FFFFFF', opacity: creation ? 0.6 : 1 }}>
               {creation ? 'Création...' : 'Créer le code'}
             </button>
           </div>
@@ -106,36 +106,36 @@ function AdminPromos() {
 
       {/* Liste codes existants */}
       <div>
-        <h3 className="text-sm font-semibold mb-3" style={{ color: '#F0B429' }}>Codes actifs</h3>
+        <h3 className="text-sm font-semibold mb-3" style={{ color: 'var(--f-accent)' }}>Codes actifs</h3>
         {chargement ? (
-          <p className="text-sm" style={{ color: '#FFFFFF' }}>Chargement...</p>
+          <p className="text-sm" style={{ color: 'var(--f-text)' }}>Chargement...</p>
         ) : promos.length === 0 ? (
-          <p className="text-sm" style={{ color: '#7A6A50' }}>Aucun code promo actif pour le moment.</p>
+          <p className="text-sm" style={{ color: 'var(--f-muted)' }}>Aucun code promo actif pour le moment.</p>
         ) : (
-          <div className="rounded-xl border overflow-hidden" style={{ borderColor: '#4A3820' }}>
+          <div className="rounded-xl border overflow-hidden" style={{ borderColor: 'var(--f-border)' }}>
             <table className="w-full text-sm">
               <thead>
-                <tr style={{ background: '#1a1610', borderBottom: '1px solid #4A3820' }}>
+                <tr style={{ background: 'var(--f-sidebar)', borderBottom: '1px solid var(--f-border)' }}>
                   {['Code', 'Réduction', 'Utilisations', 'Statut', 'Action'].map(h => (
-                    <th key={h} className="text-left px-4 py-2.5 text-xs font-semibold" style={{ color: '#7A6A50' }}>{h}</th>
+                    <th key={h} className="text-left px-4 py-2.5 text-xs font-semibold" style={{ color: 'var(--f-muted)' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {promos.map((p, i) => (
-                  <tr key={p.id} style={{ borderBottom: i < promos.length - 1 ? '1px solid #4A3820' : 'none', background: i % 2 ? '#1E1912' : 'transparent' }}>
-                    <td className="px-4 py-3 font-mono font-semibold" style={{ color: '#F0B429' }}>{p.code}</td>
-                    <td className="px-4 py-3" style={{ color: '#EDD98A' }}>
+                  <tr key={p.id} style={{ borderBottom: i < promos.length - 1 ? '1px solid var(--f-border)' : 'none', background: i % 2 ? 'var(--f-bg)' : 'transparent' }}>
+                    <td className="px-4 py-3 font-mono font-semibold" style={{ color: 'var(--f-accent)' }}>{p.code}</td>
+                    <td className="px-4 py-3" style={{ color: 'var(--f-heading)' }}>
                       {p.coupon?.percent_off ? `${p.coupon.percent_off}%` : p.coupon?.amount_off ? `${(p.coupon.amount_off / 100).toFixed(2)} €` : '—'}
                     </td>
-                    <td className="px-4 py-3" style={{ color: '#FFFFFF' }}>
+                    <td className="px-4 py-3" style={{ color: 'var(--f-text)' }}>
                       {p.times_redeemed ?? 0}{p.max_redemptions ? ` / ${p.max_redemptions}` : ''}
                     </td>
                     <td className="px-4 py-3">
                       <span className="text-xs px-2 py-0.5 rounded-full"
                         style={p.active
-                          ? { background: 'rgba(107,142,78,0.2)', color: '#6B8E4E', border: '1px solid rgba(107,142,78,0.3)' }
-                          : { background: 'rgba(176,58,46,0.2)', color: '#B03A2E', border: '1px solid rgba(176,58,46,0.3)' }}>
+                          ? { background: 'rgba(107,142,78,0.2)', color: 'var(--f-success)', border: '1px solid rgba(107,142,78,0.3)' }
+                          : { background: 'rgba(176,58,46,0.2)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>
                         {p.active ? 'Actif' : 'Inactif'}
                       </span>
                     </td>
@@ -143,7 +143,7 @@ function AdminPromos() {
                       {p.active && (
                         <button onClick={() => desactiver(p.id)}
                           className="text-xs px-3 py-1 rounded-md"
-                          style={{ background: 'rgba(176,58,46,0.15)', color: '#B03A2E', border: '1px solid rgba(176,58,46,0.3)' }}>
+                          style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>
                           Désactiver
                         </button>
                       )}

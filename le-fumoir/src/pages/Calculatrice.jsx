@@ -1,235 +1,237 @@
-﻿import { useState } from 'react'
+import { useState, useEffect, Fragment } from 'react'
 import SEO from '../components/SEO'
 
 const CALCULATRICES = [
-  { id: 'viande', label: 'Salaison sous-vide' },
-  { id: 'ssv', label: 'Temps de salage SSV' },
-  { id: 'saumon', label: 'Saumon fumé' },
+  { id: 'viande',   label: 'Salaison sous-vide' },
+  { id: 'ssv',      label: 'Temps SSV' },
+  { id: 'saumon',   label: 'Saumon fumé' },
   { id: 'foiegras', label: 'Foie gras' },
-  { id: 'saumure', label: 'Saumure légère' },
+  { id: 'saumure',  label: 'Saumure légère' },
 ]
 
 const POURCENTAGES_SEL = [3, 3.5, 4, 4.5, 5, 5.5, 6]
 
-const inputStyle = { borderColor: '#4A3820', background: '#1E1912', color: '#EDD98A' }
+function SliderInput({ label, value, onChange, min, max, step, unit }) {
+  const [draft, setDraft] = useState(String(value))
+  useEffect(() => { setDraft(String(value)) }, [value])
 
-function ligneIngredient(nom, valeur, unite) {
+  const fillPct = Math.max(0, Math.min(100, Math.round(((value - min) / (max - min)) * 100)))
+
+  function applyDraft() {
+    const v = parseFloat(draft)
+    if (!isNaN(v)) onChange(Math.min(Math.max(v, min), max))
+    else setDraft(String(value))
+  }
+
   return (
-    <div className="flex items-center justify-between py-2.5 border-b last:border-b-0" style={{ borderColor: '#4A3820' }}>
-      <span className="text-sm" style={{ color: '#FFFFFF' }}>{nom}</span>
-      <span className="text-sm font-semibold px-3 py-1 rounded-lg" style={{ background: '#2C2518', color: '#F0B429' }}>
-        {valeur} {unite}
-      </span>
+    <div style={{ marginBottom: 16 }}>
+      <label style={{ fontSize: '.58rem', fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--f-muted)', display: 'block', marginBottom: 8 }}>
+        {label}
+      </label>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 78px', gap: 10, alignItems: 'center' }}>
+        <input
+          type="range" min={min} max={max} step={step} value={value}
+          className="calc-slider"
+          style={{ background: `linear-gradient(to right, var(--f-heading) ${fillPct}%, var(--f-border) ${fillPct}%)` }}
+          onChange={e => onChange(+e.target.value)}
+        />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 4, background: 'var(--f-card)', border: '1px solid var(--f-border)', borderRadius: 6, padding: '6px 8px' }}>
+          <input
+            type="number" min={min} max={max} step={step} value={draft}
+            className="calc-num"
+            onChange={e => setDraft(e.target.value)}
+            onBlur={applyDraft}
+            onKeyDown={e => e.key === 'Enter' && applyDraft()}
+            style={{ width: '100%', background: 'none', border: 'none', outline: 'none', fontSize: '.86rem', fontWeight: 600, color: 'var(--f-heading)', textAlign: 'right', fontVariantNumeric: 'tabular-nums', fontFamily: "ui-monospace,'SF Mono',Consolas,monospace" }}
+          />
+          <span style={{ fontSize: '.64rem', color: 'var(--f-muted)', whiteSpace: 'nowrap', flexShrink: 0 }}>{unit}</span>
+        </div>
+      </div>
     </div>
   )
 }
 
-function CarteCalculatrice({ titre, sousTitre, enfants }) {
+function PctButtons({ value, onChange }) {
   return (
-    <div className="rounded-2xl border p-6 sm:p-8" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-      <h2 className="text-xl font-medium mb-1" style={{ color: '#EDD98A' }}>{titre}</h2>
-      {sousTitre && <p className="text-sm mb-6" style={{ color: '#FFFFFF' }}>{sousTitre}</p>}
-      {enfants}
+    <div style={{ marginBottom: 16 }}>
+      <label style={{ fontSize: '.58rem', fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--f-muted)', display: 'block', marginBottom: 8 }}>
+        Teneur en sel
+      </label>
+      <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+        {POURCENTAGES_SEL.map(p => (
+          <button key={p} onClick={() => onChange(p)} style={{
+            padding: '4px 10px', borderRadius: 4, fontSize: '.7rem', fontWeight: 500,
+            border: '1px solid',
+            borderColor: value === p ? 'var(--f-heading)' : 'var(--f-border)',
+            background: value === p ? 'var(--f-heading)' : 'none',
+            color: value === p ? 'var(--f-bg)' : 'var(--f-muted)',
+            cursor: 'pointer',
+          }}>
+            {p.toString().replace('.', ',')} %
+          </button>
+        ))}
+      </div>
     </div>
   )
 }
+
+function IngCard({ rows }) {
+  return (
+    <div style={{ border: '1px solid var(--f-border)', borderRadius: 8, overflow: 'hidden', marginTop: 18 }}>
+      {rows.map((r, i) => (
+        <Fragment key={i}>
+          {i === 1 && <div style={{ height: 1, background: 'var(--f-border)' }} />}
+          <div className="calc-ing-row" style={{
+            display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+            padding: '11px 14px',
+            background: i === 0 ? 'var(--f-bg-subtle)' : 'transparent',
+          }}>
+            <span style={{
+              fontSize: i === 0 ? '.78rem' : '.76rem',
+              fontWeight: i === 0 ? 600 : 400,
+              color: i === 0 ? 'var(--f-heading)' : 'var(--f-text)',
+            }}>
+              {r.nom}
+            </span>
+            <span style={{
+              fontFamily: "ui-monospace,'SF Mono',Consolas,monospace",
+              fontSize: i === 0 ? '1.3rem' : '.88rem',
+              fontWeight: i === 0 ? 700 : 600,
+              color: i === 0 ? 'var(--f-heading)' : 'var(--f-text)',
+              fontVariantNumeric: 'tabular-nums',
+            }}>
+              {r.valeur}{' '}
+              <span style={{ fontSize: '.62rem', fontWeight: 400, color: i === 0 ? 'var(--f-muted)' : 'var(--f-text)', fontFamily: 'system-ui,sans-serif' }}>
+                {r.unite}
+              </span>
+            </span>
+          </div>
+        </Fragment>
+      ))}
+    </div>
+  )
+}
+
 
 function CalculatriceViande() {
   const [poids, setPoids] = useState(1000)
-  const [pourcentageSel, setPourcentageSel] = useState(4)
-
-  const sel = (poids * pourcentageSel) / 100
-  const sucre = (poids * pourcentageSel) / 200
-  const poivre = (poids * 0.1) / 100
-  const genievre = (poids * 0.1) / 100
-  const quatreEpices = (poids * 0.05) / 100
-
+  const [pct, setPct] = useState(4)
+  const sel      = poids * pct / 100
+  const sucre    = poids * pct / 200
+  const poivre   = poids * 0.1 / 100
+  const genievre = poids * 0.1 / 100
+  const qepi     = poids * 0.05 / 100
+  const laurier  = Math.max(1, Math.floor(poids / 500))
   return (
-    <CarteCalculatrice
-      titre="Salaison sous-vide"
-      sousTitre="Pour une pièce de viande à saler avant fumage."
-      enfants={
-        <>
-          <div className="mb-4">
-            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Poids de la viande (g)</label>
-            <input type="number" value={poids} onChange={e => setPoids(parseFloat(e.target.value) || 0)}
-              className="w-full px-3 py-2 rounded-lg border text-sm outline-none"
-              style={inputStyle} />
-          </div>
+    <>
+      <SliderInput label="Poids de la viande" value={poids} onChange={setPoids} min={100} max={5000} step={50} unit="g" />
+      <PctButtons value={pct} onChange={setPct} />
+      <IngCard rows={[
+        { nom: 'Sel fin',           valeur: sel.toFixed(1),      unite: 'g' },
+        { nom: 'Sucre roux',        valeur: sucre.toFixed(1),    unite: 'g' },
+        { nom: 'Poivre moulu',      valeur: poivre.toFixed(2),   unite: 'g' },
+        { nom: 'Baie de genièvre',  valeur: genievre.toFixed(2), unite: 'g' },
+        { nom: '4 épices',          valeur: qepi.toFixed(2),     unite: 'g' },
+        { nom: 'Laurier',           valeur: String(laurier),     unite: laurier > 1 ? 'feuilles' : 'feuille' },
+      ]} />
+    </>
+  )
+}
 
-          <div className="mb-6">
-            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Pourcentage de sel</label>
-            <select value={pourcentageSel} onChange={e => setPourcentageSel(parseFloat(e.target.value))}
-              className="w-full px-3 py-2 rounded-lg border text-sm outline-none"
-              style={inputStyle}>
-              {POURCENTAGES_SEL.map(p => <option key={p} value={p}>{p}%</option>)}
-            </select>
-          </div>
-
-          <div className="rounded-xl p-4" style={{ background: '#1E1912', border: '1px solid #4A3820' }}>
-            {ligneIngredient('Sel fin (ou nitrité)', sel.toFixed(1), 'g')}
-            {ligneIngredient('Sucre roux', sucre.toFixed(1), 'g')}
-            {ligneIngredient('Poivre moulu', poivre.toFixed(2), 'g')}
-            {ligneIngredient('Baie de genièvre', genievre.toFixed(2), 'g')}
-            {ligneIngredient('4 épices', quatreEpices.toFixed(2), 'g')}
-            {ligneIngredient('Laurier', 2, 'feuilles')}
-          </div>
-        </>
-      }
-    />
+function CalculatriceSSV() {
+  const [mesure, setMesure] = useState(8)
+  const jours = mesure > 0 ? mesure / 2 + 1 : null
+  const joursTexte = jours === null ? null
+    : Number.isInteger(jours) ? `${jours}` : `${jours.toFixed(1).replace('.', ',')}`
+  return (
+    <>
+      <SliderInput label="Diamètre ou épaisseur de la pièce" value={mesure} onChange={setMesure} min={1} max={30} step={0.5} unit="cm" />
+      <div style={{ padding: '18px 0 8px', textAlign: 'center' }}>
+        <div style={{ fontSize: '.58rem', fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--f-muted)', marginBottom: 5 }}>
+          Temps de salage sous vide
+        </div>
+        {joursTexte ? (
+          <>
+            <div>
+              <span style={{ fontSize: '3.5rem', fontWeight: 700, color: 'var(--f-heading)', lineHeight: 1, fontVariantNumeric: 'tabular-nums', letterSpacing: '-.04em', fontFamily: "ui-monospace,'SF Mono',Consolas,monospace" }}>
+                {joursTexte}
+              </span>
+              <span style={{ fontSize: '.9rem', color: 'var(--f-muted)', marginLeft: 6 }}>jours</span>
+            </div>
+            <p style={{ fontSize: '.72rem', color: 'var(--f-muted)', marginTop: 7 }}>
+              Pour {mesure} cm · règle Ø ÷ 2 + 1
+            </p>
+          </>
+        ) : (
+          <p style={{ fontSize: '.82rem', color: 'var(--f-muted)', paddingTop: 8 }}>Entrez une mesure ci-dessus</p>
+        )}
+      </div>
+    </>
   )
 }
 
 function CalculatriceSaumon() {
   const [poids, setPoids] = useState(1000)
-
-  const sel = (poids * 3.4) / 100
-  const sucre = (poids * 1.7) / 100
-  const genievre = (poids * 0.1) / 100
-
+  const sel     = poids * 3.4 / 100
+  const sucre   = poids * 1.7 / 100
+  const genievre = poids * 0.1 / 100
   return (
-    <CarteCalculatrice
-      titre="Saumon fumé"
-      sousTitre="Pour une pièce de saumon ou de truite à saler avant fumage."
-      enfants={
-        <>
-          <div className="mb-6">
-            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Poids du poisson (g)</label>
-            <input type="number" value={poids} onChange={e => setPoids(parseFloat(e.target.value) || 0)}
-              className="w-full px-3 py-2 rounded-lg border text-sm outline-none"
-              style={inputStyle} />
-          </div>
-
-          <div className="rounded-xl p-4" style={{ background: '#1E1912', border: '1px solid #4A3820' }}>
-            {ligneIngredient('Gros sel ou sel fin', sel.toFixed(1), 'g')}
-            {ligneIngredient('Sucre', sucre.toFixed(1), 'g')}
-            {ligneIngredient('Baie de genièvre moulue', genievre.toFixed(2), 'g')}
-          </div>
-        </>
-      }
-    />
+    <>
+      <SliderInput label="Poids du poisson" value={poids} onChange={setPoids} min={100} max={4000} step={50} unit="g" />
+      <IngCard rows={[
+        { nom: 'Sel fin ou gros sel', valeur: sel.toFixed(1),      unite: 'g' },
+        { nom: 'Sucre',               valeur: sucre.toFixed(1),    unite: 'g' },
+        { nom: 'Baie de genièvre',    valeur: genievre.toFixed(2), unite: 'g' },
+      ]} />
+    </>
   )
 }
 
 function CalculatriceFoieGras() {
-  const [poids, setPoids] = useState(1000)
-
-  const sel = (poids * 1.2) / 100
-  const poivre = (poids * 0.2) / 100
-  const quatreEpices = (poids * 0.1) / 100
-  const liquoreux = (poids * 3) / 100
-  const sucre = (poids * 0.6) / 100
-
+  const [poids, setPoids] = useState(600)
+  const sel    = poids * 1.2 / 100
+  const poivre = poids * 0.2 / 100
+  const sucre  = poids * 0.6 / 100
+  const qepi   = poids * 0.1 / 100
+  const liq    = poids * 3   / 100
   return (
-    <CarteCalculatrice
-      titre="Foie gras"
-      sousTitre="Pour un foie gras à préparer en terrine ou torchon."
-      enfants={
-        <>
-          <div className="mb-6">
-            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Poids du foie gras (g)</label>
-            <input type="number" value={poids} onChange={e => setPoids(parseFloat(e.target.value) || 0)}
-              className="w-full px-3 py-2 rounded-lg border text-sm outline-none"
-              style={inputStyle} />
-          </div>
-
-          <div className="rounded-xl p-4" style={{ background: '#1E1912', border: '1px solid #4A3820' }}>
-            {ligneIngredient('Sel', sel.toFixed(1), 'g')}
-            {ligneIngredient('Poivre', poivre.toFixed(2), 'g')}
-            {ligneIngredient('4 épices', quatreEpices.toFixed(2), 'g')}
-            {ligneIngredient('Liquoreux', liquoreux.toFixed(1), 'g')}
-            {ligneIngredient('Sucre', sucre.toFixed(2), 'g')}
-          </div>
-        </>
-      }
-    />
-  )
-}
-
-function CalculatriceSSV() {
-  const [mesure, setMesure] = useState('')
-
-  const valeur = parseFloat(mesure) || 0
-  const jours = valeur > 0 ? valeur / 2 + 1 : null
-  const joursTexte = jours === null ? null : Number.isInteger(jours) ? `${jours}` : `${jours.toFixed(1).replace('.', ',')}`
-
-  return (
-    <CarteCalculatrice
-      titre="Temps de salage SSV"
-      sousTitre="Entrez le diamètre ou l'épaisseur de votre pièce de viande en centimètres."
-      enfants={
-        <>
-          <div className="mb-6">
-            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Diamètre / épaisseur (cm)</label>
-            <input
-              type="number"
-              step="0.5"
-              min="0"
-              value={mesure}
-              onChange={e => setMesure(e.target.value)}
-              placeholder="ex : 10"
-              className="w-full px-3 py-2 rounded-lg border text-sm outline-none"
-              style={inputStyle}
-            />
-          </div>
-
-          <div className="rounded-xl p-5" style={{ background: '#1E1912', border: '1px solid #4A3820' }}>
-            {jours !== null ? (
-              <p className="text-base leading-relaxed" style={{ color: '#EDD98A' }}>
-                Il faut compter{' '}
-                <span className="font-semibold text-xl" style={{ color: '#F0B429' }}>{joursTexte} jours</span>
-                {' '}sous vide pour ce morceau de viande.
-              </p>
-            ) : (
-              <p className="text-sm" style={{ color: '#FFFFFF' }}>
-                Entrez une mesure pour obtenir le temps de salage.
-              </p>
-            )}
-          </div>
-        </>
-      }
-    />
+    <>
+      <SliderInput label="Poids du foie gras" value={poids} onChange={setPoids} min={200} max={2000} step={50} unit="g" />
+      <IngCard rows={[
+        { nom: 'Sel',          valeur: sel.toFixed(1),    unite: 'g' },
+        { nom: 'Poivre',       valeur: poivre.toFixed(2), unite: 'g' },
+        { nom: 'Sucre',        valeur: sucre.toFixed(1),  unite: 'g' },
+        { nom: '4 épices',     valeur: qepi.toFixed(2),   unite: 'g' },
+        { nom: 'Vin liquoreux', valeur: liq.toFixed(1),   unite: 'g' },
+      ]} />
+    </>
   )
 }
 
 function CalculatriceSaumure() {
-  const [volume, setVolume] = useState(1)
-
-  const sel = volume * 60
-  const sucre = volume * 30
-  const poivre = volume * 5
-  const genievre = volume * 10
-  const sauge = volume * 2
-  const thym = volume * 1
+  const [volume, setVolume] = useState(2)
+  const sel     = volume * 60
+  const sucre   = volume * 30
+  const geni    = volume * 10
+  const poivre  = volume * 5
+  const sauge   = volume * 2
+  const thym    = volume * 1
   const girofle = volume * 1
   const laurier = volume * 2
-
   return (
-    <CarteCalculatrice
-      titre="Saumure légère"
-      sousTitre="Pour un volume d'eau donné, à adapter selon la pièce à immerger."
-      enfants={
-        <>
-          <div className="mb-6">
-            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Volume d'eau (L)</label>
-            <input type="number" step="0.1" value={volume} onChange={e => setVolume(parseFloat(e.target.value) || 0)}
-              className="w-full px-3 py-2 rounded-lg border text-sm outline-none"
-              style={inputStyle} />
-          </div>
-
-          <div className="rounded-xl p-4" style={{ background: '#1E1912', border: '1px solid #4A3820' }}>
-            {ligneIngredient('Sel fin', sel.toFixed(1), 'g')}
-            {ligneIngredient('Sucre roux', sucre.toFixed(1), 'g')}
-            {ligneIngredient('Poivre en grain', poivre.toFixed(1), 'g')}
-            {ligneIngredient('Baie de genièvre', genievre.toFixed(1), 'g')}
-            {ligneIngredient('Sauge', sauge.toFixed(1), 'g')}
-            {ligneIngredient('Thym', thym.toFixed(1), 'branche(s)')}
-            {ligneIngredient('Clou de girofle', girofle.toFixed(1), 'clou(s)')}
-            {ligneIngredient('Laurier', laurier.toFixed(1), 'feuille(s)')}
-          </div>
-        </>
-      }
-    />
+    <>
+      <SliderInput label="Volume d'eau" value={volume} onChange={setVolume} min={0.5} max={15} step={0.5} unit="L" />
+      <IngCard rows={[
+        { nom: 'Sel fin',          valeur: sel.toFixed(1),     unite: 'g' },
+        { nom: 'Sucre roux',       valeur: sucre.toFixed(1),   unite: 'g' },
+        { nom: 'Baie de genièvre', valeur: geni.toFixed(1),    unite: 'g' },
+        { nom: 'Poivre en grain',  valeur: poivre.toFixed(1),  unite: 'g' },
+        { nom: 'Sauge',            valeur: sauge.toFixed(1),   unite: 'g' },
+        { nom: 'Thym',             valeur: thym.toFixed(1),    unite: 'branche(s)' },
+        { nom: 'Clou de girofle',  valeur: girofle.toFixed(1), unite: 'clou(s)' },
+        { nom: 'Laurier',          valeur: laurier.toFixed(1), unite: 'feuille(s)' },
+      ]} />
+    </>
   )
 }
 
@@ -237,34 +239,42 @@ function Calculatrice() {
   const [actif, setActif] = useState('viande')
 
   return (
-    <div className="max-w-3xl mx-auto">
+    <div style={{ maxWidth: 540, margin: '0 auto' }}>
       <SEO
         titre="Calculatrice de salaison — Sel, épices & temps de séchage | PC Le Fumoir"
         description="Calculez précisément les quantités de sel, d'épices et le temps de salage pour vos charcuteries maison : viandes sous-vide, saumon fumé, foie gras, saumure."
         url="/calculatrice"
       />
-      <h1 className="text-2xl font-medium mb-2" style={{ color: '#EDD98A' }}>Calculatrice de salaison</h1>
-      <p className="text-sm mb-6" style={{ color: '#FFFFFF' }}>
-        Choisissez une recette et entrez le poids pour obtenir les quantités exactes.
+
+      <h1 style={{ fontSize: '1.35rem', fontWeight: 600, color: 'var(--f-heading)', letterSpacing: '-.025em', marginBottom: 2, textWrap: 'balance' }}>
+        Calculatrice de salaison
+      </h1>
+      <p style={{ fontSize: '.76rem', color: 'var(--f-muted)', marginBottom: 22 }}>
+        Entrez un poids — les quantités s'ajustent en temps réel.
       </p>
 
-      <div className="flex gap-2 flex-wrap mb-6">
+      {/* Navigation par onglets */}
+      <div style={{ display: 'flex', borderBottom: '1px solid var(--f-border)', marginBottom: 22, overflowX: 'auto', scrollbarWidth: 'none' }}>
         {CALCULATRICES.map(c => (
-          <button key={c.id} onClick={() => setActif(c.id)}
-            className="px-4 py-2 rounded-full text-sm font-medium transition-all"
-            style={actif === c.id
-              ? { background: '#F0B429', color: '#1E1912' }
-              : { background: '#2C2518', color: '#FFFFFF', border: '1px solid #4A3820' }}>
+          <button key={c.id} onClick={() => setActif(c.id)} style={{
+            padding: '7px 12px 6px',
+            fontSize: '.73rem',
+            fontWeight: actif === c.id ? 600 : 500,
+            color: actif === c.id ? 'var(--f-heading)' : 'var(--f-muted)',
+            background: 'none', border: 'none',
+            borderBottom: `2px solid ${actif === c.id ? 'var(--f-heading)' : 'transparent'}`,
+            marginBottom: -1, cursor: 'pointer', whiteSpace: 'nowrap',
+          }}>
             {c.label}
           </button>
         ))}
       </div>
 
-      {actif === 'viande' && <CalculatriceViande />}
-      {actif === 'ssv' && <CalculatriceSSV />}
-      {actif === 'saumon' && <CalculatriceSaumon />}
+      {actif === 'viande'   && <CalculatriceViande />}
+      {actif === 'ssv'      && <CalculatriceSSV />}
+      {actif === 'saumon'   && <CalculatriceSaumon />}
       {actif === 'foiegras' && <CalculatriceFoieGras />}
-      {actif === 'saumure' && <CalculatriceSaumure />}
+      {actif === 'saumure'  && <CalculatriceSaumure />}
     </div>
   )
 }

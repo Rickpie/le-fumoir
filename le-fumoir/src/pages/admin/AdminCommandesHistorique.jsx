@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../supabase'
 
 const STATUTS = [
-  { valeur: 'expediee', label: 'Expédiée',  couleur: '#4A90D9', bg: '#4A90D918' },
-  { valeur: 'annulee',  label: 'Annulée',   couleur: '#B03A2E', bg: '#B03A2E18' },
+  { valeur: 'expediee', label: 'Expédiée',  couleur: 'var(--f-blue)', bg: 'rgba(74,144,217,0.09)' },
+  { valeur: 'annulee',  label: 'Annulée',   couleur: 'var(--f-danger)', bg: '#B03A2E18' },
 ]
 
 function getStatut(valeur) {
@@ -67,7 +67,7 @@ function AdminCommandesHistorique() {
   const caRealise = commandes.filter(c => c.statut === 'expediee').reduce((s, c) => s + (parseFloat(c.total) || 0), 0)
   const nbExpediees = commandes.filter(c => c.statut === 'expediee').length
 
-  if (chargement) return <div className="flex items-center justify-center h-48"><p style={{ color: '#7A6A50', fontSize: '0.875rem' }}>Chargement…</p></div>
+  if (chargement) return <div className="flex items-center justify-center h-48"><p style={{ color: 'var(--f-muted)', fontSize: '0.875rem' }}>Chargement…</p></div>
 
   return (
     <div className="flex flex-col gap-6">
@@ -75,14 +75,14 @@ function AdminCommandesHistorique() {
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3">
         {[
-          { label: 'CA réalisé', valeur: `${caRealise.toFixed(2)} €`, sous: `${nbExpediees} commande${nbExpediees > 1 ? 's' : ''} expédiée${nbExpediees > 1 ? 's' : ''}`, couleur: '#6B8E4E' },
-          { label: 'Total historique', valeur: commandes.length, sous: 'commandes terminées', couleur: '#EDD98A' },
+          { label: 'CA réalisé', valeur: `${caRealise.toFixed(2)} €`, sous: `${nbExpediees} commande${nbExpediees > 1 ? 's' : ''} expédiée${nbExpediees > 1 ? 's' : ''}`, couleur: 'var(--f-success)' },
+          { label: 'Total historique', valeur: commandes.length, sous: 'commandes terminées', couleur: 'var(--f-amber)' },
         ].map(({ label, valeur, sous, couleur }) => (
-          <div key={label} className="rounded-xl p-4 border relative overflow-hidden" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
+          <div key={label} className="rounded-xl p-4 border relative overflow-hidden" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
             <div style={{ position: 'absolute', top: 0, left: 0, width: 3, bottom: 0, background: couleur, borderRadius: '12px 0 0 12px' }} />
-            <p className="text-xs font-semibold uppercase tracking-widest mb-2 ml-1" style={{ color: '#7A6A50' }}>{label}</p>
+            <p className="text-xs font-semibold uppercase tracking-widest mb-2 ml-1" style={{ color: 'var(--f-muted)' }}>{label}</p>
             <p className="text-3xl font-bold ml-1" style={{ color: couleur }}>{valeur}</p>
-            <p className="text-xs mt-1 ml-1" style={{ color: '#7A6A50' }}>{sous}</p>
+            <p className="text-xs mt-1 ml-1" style={{ color: 'var(--f-muted)' }}>{sous}</p>
           </div>
         ))}
       </div>
@@ -93,17 +93,17 @@ function AdminCommandesHistorique() {
           <input type="text" placeholder="Rechercher par nom ou numéro de commande..."
             value={recherche} onChange={e => setRecherche(e.target.value)}
             className="w-full px-3 py-2 pl-8 rounded-lg border text-sm outline-none"
-            style={{ background: '#2C2518', borderColor: '#4A3820', color: '#EDD98A' }} />
-          <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs" style={{ color: '#7A6A50' }}>🔍</span>
+            style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)', color: 'var(--f-heading)' }} />
+          <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs" style={{ color: 'var(--f-muted)' }}>🔍</span>
           {recherche && (
-            <button onClick={() => setRecherche('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs" style={{ color: '#7A6A50' }}>✕</button>
+            <button onClick={() => setRecherche('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs" style={{ color: 'var(--f-muted)' }}>✕</button>
           )}
         </div>
         <div className="flex gap-2">
           {[['', 'Tout'], ['expediee', 'Expédiées'], ['annulee', 'Annulées']].map(([v, l]) => (
             <button key={v} onClick={() => setFiltreStatut(v)}
               className="text-xs px-3 py-1.5 rounded-full font-medium whitespace-nowrap"
-              style={filtreStatut === v ? { background: '#F0B429', color: '#1E1912' } : { background: '#2C2518', color: '#FFFFFF', border: '1px solid #4A3820' }}>
+              style={filtreStatut === v ? { background: 'var(--f-accent)', color: '#FFFFFF' } : { background: 'var(--f-card)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
               {l}
             </button>
           ))}
@@ -112,10 +112,10 @@ function AdminCommandesHistorique() {
 
       {/* Liste */}
       {commandesFiltrees.length === 0 ? (
-        <div className="text-center py-16" style={{ color: '#7A6A50' }}>
+        <div className="text-center py-16" style={{ color: 'var(--f-muted)' }}>
           <p className="text-4xl mb-3">{terme ? '🔍' : '📭'}</p>
           <p className="text-sm">{terme ? `Aucun résultat pour « ${recherche} »` : 'Aucune commande dans l\'historique.'}</p>
-          {terme && <button onClick={() => setRecherche('')} className="mt-2 text-xs underline" style={{ color: '#F0B429' }}>Effacer la recherche</button>}
+          {terme && <button onClick={() => setRecherche('')} className="mt-2 text-xs underline" style={{ color: 'var(--f-accent)' }}>Effacer la recherche</button>}
         </div>
       ) : (
         <div className="flex flex-col gap-3">
@@ -126,7 +126,7 @@ function AdminCommandesHistorique() {
 
             return (
               <div key={c.id} className="rounded-xl border overflow-hidden"
-                style={{ background: '#2C2518', borderColor: ouvert ? s.couleur + '80' : '#4A3820', transition: 'border-color 0.2s' }}>
+                style={{ background: 'var(--f-card)', borderColor: ouvert ? s.couleur + '80' : 'var(--f-border)', transition: 'border-color 0.2s' }}>
                 <div style={{ height: 3, background: s.couleur }} />
                 <button onClick={() => setOuvertes(prev => ({ ...prev, [c.id]: !prev[c.id] }))}
                   className="w-full px-4 py-3 flex items-center gap-3 text-left hover:bg-white/5 transition-all">
@@ -136,61 +136,61 @@ function AdminCommandesHistorique() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-sm font-semibold" style={{ color: '#EDD98A' }}>
+                      <span className="text-sm font-semibold" style={{ color: 'var(--f-heading)' }}>
                         {c.profils ? `${c.profils.prenom || ''} ${c.profils.nom || ''}`.trim() || 'Client' : 'Client anonyme'}
                       </span>
                       <span className="text-xs px-2 py-0.5 rounded-full font-medium"
                         style={{ background: s.bg, color: s.couleur, border: `1px solid ${s.couleur}33` }}>{s.label}</span>
-                      {nbLignes > 0 && <span className="text-xs" style={{ color: '#7A6A50' }}>{nbLignes} produit{nbLignes > 1 ? 's' : ''}</span>}
+                      {nbLignes > 0 && <span className="text-xs" style={{ color: 'var(--f-muted)' }}>{nbLignes} produit{nbLignes > 1 ? 's' : ''}</span>}
                     </div>
-                    <p className="text-xs mt-0.5" style={{ color: '#7A6A50' }}>#{c.id.slice(0, 8).toUpperCase()}</p>
+                    <p className="text-xs mt-0.5" style={{ color: 'var(--f-muted)' }}>#{c.id.slice(0, 8).toUpperCase()}</p>
                   </div>
                   <div className="flex-shrink-0 text-right">
-                    <p className="text-base font-bold" style={{ color: '#F0B429' }}>{c.total != null ? `${parseFloat(c.total).toFixed(2)} €` : '—'}</p>
-                    <p className="text-xs" style={{ color: '#7A6A50' }}>{new Date(c.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
+                    <p className="text-base font-bold" style={{ color: 'var(--f-accent)' }}>{c.total != null ? `${parseFloat(c.total).toFixed(2)} €` : '—'}</p>
+                    <p className="text-xs" style={{ color: 'var(--f-muted)' }}>{new Date(c.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
                   </div>
-                  <span style={{ color: '#7A6A50', fontSize: '0.65rem', marginLeft: 4 }}>{ouvert ? '▲' : '▼'}</span>
+                  <span style={{ color: 'var(--f-muted)', fontSize: '0.65rem', marginLeft: 4 }}>{ouvert ? '▲' : '▼'}</span>
                 </button>
 
                 {ouvert && (
-                  <div className="border-t px-4 pt-4 pb-5 flex flex-col gap-4" style={{ borderColor: '#4A3820' }}>
+                  <div className="border-t px-4 pt-4 pb-5 flex flex-col gap-4" style={{ borderColor: 'var(--f-border)' }}>
                     {c.lignes?.length > 0 && (
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: '#7A6A50' }}>Produits commandés</p>
-                        <div className="rounded-lg overflow-hidden border" style={{ borderColor: '#4A3820' }}>
+                        <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: 'var(--f-muted)' }}>Produits commandés</p>
+                        <div className="rounded-lg overflow-hidden border" style={{ borderColor: 'var(--f-border)' }}>
                           {c.lignes.map((l, i) => (
                             <div key={i} className="flex items-center gap-3 px-3 py-2.5 border-b last:border-b-0"
-                              style={{ borderColor: '#4A3820', background: i % 2 === 0 ? '#1E1912' : '#2C2518' }}>
-                              <span className="flex-1 text-sm font-medium" style={{ color: '#EDD98A' }}>{l.nom || '—'}</span>
-                              <span className="text-xs font-medium px-2" style={{ color: '#FFFFFF' }}>× {l.quantite || 1}</span>
-                              <span className="text-sm font-semibold" style={{ color: '#F0B429', minWidth: 60, textAlign: 'right' }}>
+                              style={{ borderColor: 'var(--f-border)', background: i % 2 === 0 ? 'var(--f-bg)' : 'var(--f-card)' }}>
+                              <span className="flex-1 text-sm font-medium" style={{ color: 'var(--f-heading)' }}>{l.nom || '—'}</span>
+                              <span className="text-xs font-medium px-2" style={{ color: 'var(--f-text)' }}>× {l.quantite || 1}</span>
+                              <span className="text-sm font-semibold" style={{ color: 'var(--f-accent)', minWidth: 60, textAlign: 'right' }}>
                                 {l.prix_unitaire != null ? `${parseFloat(l.prix_unitaire).toFixed(2)} €` : ''}
                               </span>
                             </div>
                           ))}
-                          <div className="flex justify-end px-3 py-2.5" style={{ background: '#1a1610', borderTop: '1px solid #4A3820' }}>
-                            <span className="text-sm font-bold" style={{ color: '#F0B429' }}>Total : {parseFloat(c.total || 0).toFixed(2)} €</span>
+                          <div className="flex justify-end px-3 py-2.5" style={{ background: 'var(--f-sidebar)', borderTop: '1px solid var(--f-border)' }}>
+                            <span className="text-sm font-bold" style={{ color: 'var(--f-accent)' }}>Total : {parseFloat(c.total || 0).toFixed(2)} €</span>
                           </div>
                         </div>
                       </div>
                     )}
 
                     {c.adresse_livraison && (
-                      <div className="rounded-lg px-3 py-2" style={{ background: '#1E1912', border: '1px solid #4A3820' }}>
-                        <p className="text-xs font-semibold uppercase tracking-widest mb-1" style={{ color: '#7A6A50' }}>Adresse de livraison</p>
-                        <p className="text-sm" style={{ color: '#EDD98A' }}>{c.adresse_livraison}</p>
+                      <div className="rounded-lg px-3 py-2" style={{ background: 'var(--f-bg)', border: '1px solid var(--f-border)' }}>
+                        <p className="text-xs font-semibold uppercase tracking-widest mb-1" style={{ color: 'var(--f-muted)' }}>Adresse de livraison</p>
+                        <p className="text-sm" style={{ color: 'var(--f-heading)' }}>{c.adresse_livraison}</p>
                       </div>
                     )}
 
-                    <div className="flex items-center gap-2 flex-wrap pt-1" style={{ borderTop: '1px solid #4A3820' }}>
+                    <div className="flex items-center gap-2 flex-wrap pt-1" style={{ borderTop: '1px solid var(--f-border)' }}>
                       <button onClick={() => navigate(`/admin/facture/${c.id}`)} className="text-sm px-3 py-1.5 rounded-lg font-medium"
-                        style={{ background: '#1E1912', color: '#EDD98A', border: '1px solid #4A3820' }}>📄 Facture</button>
+                        style={{ background: 'var(--f-bg)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>📄 Facture</button>
                       {c.statut === 'annulee' && (
                         <>
                           <button onClick={() => reactiver(c.id)} className="text-sm px-3 py-1.5 rounded-lg font-medium"
-                            style={{ background: '#1E1912', color: '#EDD98A', border: '1px solid #4A3820' }}>↺ Réactiver</button>
+                            style={{ background: 'var(--f-bg)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>↺ Réactiver</button>
                           <button onClick={() => supprimer(c.id)} className="text-sm px-3 py-1.5 rounded-lg font-medium"
-                            style={{ background: 'rgba(176,58,46,0.15)', color: '#B03A2E', border: '1px solid rgba(176,58,46,0.5)' }}>🗑️ Supprimer</button>
+                            style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.5)' }}>🗑️ Supprimer</button>
                         </>
                       )}
                     </div>

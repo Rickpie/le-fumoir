@@ -64,7 +64,7 @@ function Accueil() {
             Le sel, la fumée,<br />le temps qui fait son œuvre
           </h1>
           <p className="accueil-soustitre anim anim-3">
-            Des viandes salées et fumées à la main, prêtes à déguster ou confiées à votre patience pour terminer le séchage chez vous.
+            Des viandes salées, fumées et affinées à la main — livrées prêtes à déguster ou assaisonnées pour un affinage chez vous.
           </p>
           <div className="accueil-cta anim anim-4">
             <Link to="/boutique" className="accueil-bouton">Découvrir la boutique</Link>

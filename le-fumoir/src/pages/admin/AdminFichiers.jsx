@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
 
 const FORM_VIDE = { nom: '', description: '', prix: '', fichier_url: '' }
@@ -80,20 +80,20 @@ function AdminFichiers() {
     chargerFichiers()
   }
 
-  if (chargement) return <p style={{ color: '#FFFFFF' }}>Chargement...</p>
+  if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement...</p>
 
-  const inputStyle = { borderColor: '#4A3820', background: '#1E1912', color: '#EDD98A' }
-  const labelStyle = { color: '#FFFFFF' }
+  const inputStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
+  const labelStyle = { color: 'var(--f-text)' }
 
   return (
     <div>
-      <h2 className="text-lg font-medium mb-4" style={{ color: '#EDD98A' }}>📄 Fichiers téléchargeables</h2>
+      <h2 className="text-lg font-medium mb-4" style={{ color: 'var(--f-heading)' }}>📄 Fichiers téléchargeables</h2>
 
       <form onSubmit={soumettre} className="rounded-xl border p-4 mb-6 max-w-xl flex flex-col gap-3"
-        style={{ background: '#2C2518', borderColor: editId ? 'rgba(240,180,41,0.5)' : '#4A3820' }}>
+        style={{ background: 'var(--f-card)', borderColor: editId ? 'rgba(92,110,63,0.5)' : 'var(--f-border)' }}>
 
         {editId && (
-          <p className="text-xs font-semibold" style={{ color: '#F0B429' }}>
+          <p className="text-xs font-semibold" style={{ color: 'var(--f-accent)' }}>
             ✏️ Mode édition — modifie les champs puis enregistre
           </p>
         )}
@@ -120,7 +120,7 @@ function AdminFichiers() {
         <div>
           <label className="block text-xs mb-1 font-medium" style={labelStyle}>Fichier (PDF, etc.)</label>
           <label className="inline-block text-xs px-3 py-2 rounded-lg font-semibold cursor-pointer"
-            style={{ background: '#F0B429', color: '#1E1912' }}>
+            style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>
             {enUpload ? 'Upload...' : (form.fichier_url ? '✓ Fichier prêt — changer' : '📤 Choisir un fichier')}
             <input type="file" onChange={handleUploadFichier} className="hidden" disabled={enUpload} />
           </label>
@@ -128,13 +128,13 @@ function AdminFichiers() {
 
         <div className="flex gap-2">
           <button type="submit" className="px-4 py-2 rounded-lg text-sm font-semibold"
-            style={{ background: '#F0B429', color: '#1E1912' }}>
+            style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>
             {editId ? 'Enregistrer les modifications' : 'Ajouter le fichier'}
           </button>
           {editId && (
             <button type="button" onClick={annulerEdition}
               className="px-4 py-2 rounded-lg text-sm font-semibold"
-              style={{ background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>
+              style={{ background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
               Annuler
             </button>
           )}
@@ -145,31 +145,31 @@ function AdminFichiers() {
         {fichiers.map(f => (
           <div key={f.id} className="flex items-center justify-between rounded-lg p-3 border"
             style={{
-              background: editId === f.id ? 'rgba(240,180,41,0.08)' : '#2C2518',
-              borderColor: editId === f.id ? 'rgba(240,180,41,0.4)' : '#4A3820',
+              background: editId === f.id ? 'rgba(92,110,63,0.08)' : 'var(--f-card)',
+              borderColor: editId === f.id ? 'rgba(92,110,63,0.4)' : 'var(--f-border)',
               opacity: f.visible ? 1 : 0.5,
             }}>
             <div>
-              <span className="text-sm font-medium" style={{ color: '#EDD98A' }}>{f.nom}</span>
-              {f.prix > 0 && <span className="text-xs ml-2" style={{ color: '#F0B429' }}>{f.prix} €</span>}
+              <span className="text-sm font-medium" style={{ color: 'var(--f-heading)' }}>{f.nom}</span>
+              {f.prix > 0 && <span className="text-xs ml-2" style={{ color: 'var(--f-accent)' }}>{f.prix} €</span>}
             </div>
             <div className="flex gap-2">
               <button onClick={() => commencerEdition(f)} className="text-xs px-2 py-1 rounded-md"
-                style={{ background: 'rgba(240,180,41,0.15)', color: '#F0B429', border: '1px solid rgba(240,180,41,0.3)' }}>
+                style={{ background: 'rgba(92,110,63,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(92,110,63,0.3)' }}>
                 Éditer
               </button>
               <button onClick={() => toggleVisibilite(f)} className="text-xs px-2 py-1 rounded-md"
-                style={{ background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>
+                style={{ background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
                 {f.visible ? 'Cacher' : 'Afficher'}
               </button>
               <button onClick={() => supprimer(f.id)} className="text-xs px-2 py-1 rounded-md"
-                style={{ background: 'rgba(176,58,46,0.15)', color: '#B03A2E', border: '1px solid rgba(176,58,46,0.3)' }}>
+                style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>
                 Suppr.
               </button>
             </div>
           </div>
         ))}
-        {fichiers.length === 0 && <p className="text-sm" style={{ color: '#FFFFFF' }}>Aucun fichier pour l'instant.</p>}
+        {fichiers.length === 0 && <p className="text-sm" style={{ color: 'var(--f-text)' }}>Aucun fichier pour l'instant.</p>}
       </div>
     </div>
   )

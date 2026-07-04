@@ -1,15 +1,36 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
 :root {
-  --f-bg: #1E1912;
-  --f-card: #2C2518;
-  --f-border: #4A3820;
-  --f-text: #EDD98A;
-  --f-gold: #F0B429;
-  --f-muted: #FFFFFF;
-  --f-danger: #B03A2E;
-  --f-success: #6B8E4E;
+  /* Fonds — Cendres tièdes */
+  --f-bg: #1C1A16;
+  --f-card: #262420;
+  --f-bg-subtle: #201C18;
+  --f-sidebar: #201E1A;
+
+  /* Bordures */
+  --f-border: #383430;
+
+  /* Textes */
+  --f-text: #D0CCC0;
+  --f-heading: #EEE8DC;
+  --f-muted: #7C7468;
+
+  /* Accents */
+  --f-accent: #7AAE52;
+  --f-amber: #C09030;
+
+  /* États */
+  --f-danger: #D44A3A;
+  --f-success: #82BA5E;
+  --f-blue: #5AA0E8;
+  --f-purple: #B09BFF;
+  --f-soft-danger: #E08070;
+}
+
+body {
+  background: var(--f-bg);
+  color: var(--f-text);
 }
 
 .article-tutoriel img {
@@ -43,7 +64,7 @@
   font-weight: 600;
   margin-top: 0;
   margin-bottom: 1rem;
-  color: #F0B429;
+  color: var(--f-accent);
 }
 
 .article-tutoriel h2 {
@@ -51,7 +72,7 @@
   font-weight: 600;
   margin-top: 1.5rem;
   margin-bottom: 0.6rem;
-  color: #F0B429;
+  color: var(--f-accent);
 }
 
 .article-tutoriel h3 {
@@ -59,11 +80,16 @@
   font-weight: 600;
   margin-top: 1.2rem;
   margin-bottom: 0.5rem;
-  color: #EDD98A;
+  color: var(--f-heading);
 }
 
 .article-tutoriel strong {
-  color: #F0B429;
+  color: var(--f-accent);
+}
+
+.article-tutoriel p,
+.article-tutoriel li {
+  color: var(--f-text);
 }
 
 .accueil-hero {
@@ -93,7 +119,7 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 30% 20%, rgba(240, 180, 41, 0.18), transparent 55%),
+    radial-gradient(ellipse at 30% 20%, rgba(92, 110, 63, 0.2), transparent 55%),
     linear-gradient(to bottom, rgba(28, 22, 14, 0.55) 0%, rgba(28, 22, 14, 0.35) 40%, rgba(28, 22, 14, 0.72) 100%);
 }
 
@@ -107,11 +133,12 @@
   font-size: 0.8rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #F0B429;
+  color: #A8C080;
   font-weight: 600;
   margin-bottom: 0.75rem;
 }
 
+/* Titre hero sur fond photo sombre — couleurs intentionnellement claires */
 .accueil-titre {
   font-size: 2.4rem;
   line-height: 1.15;
@@ -131,8 +158,8 @@
   display: inline-block;
   padding: 0.85rem 1.75rem;
   border-radius: 0.75rem;
-  background: #F0B429;
-  color: #1E1912;
+  background: var(--f-accent);
+  color: #FFFFFF;
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;
@@ -141,13 +168,13 @@
 
 .accueil-bouton:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(240, 180, 41, 0.4);
+  box-shadow: 0 8px 20px rgba(92, 110, 63, 0.4);
 }
 
 .accueil-section {
   border-radius: 1.5rem;
-  border: 1px solid #4A3820;
-  background: #2C2518;
+  border: 1px solid var(--f-border);
+  background: var(--f-card);
   padding: 2.5rem 2rem;
   position: relative;
   overflow: hidden;
@@ -157,20 +184,20 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 80% 10%, rgba(240,180,41,0.08), transparent 55%);
+  background: radial-gradient(ellipse at 80% 10%, rgba(92,110,63,0.06), transparent 55%);
   pointer-events: none;
 }
 
 .accueil-section-barre {
   width: 3rem;
   height: 2px;
-  background: linear-gradient(to right, #F0B429, transparent);
+  background: linear-gradient(to right, var(--f-accent), transparent);
   margin-bottom: 1.5rem;
   border-radius: 1px;
 }
 
 .accueil-section-contenu {
-  color: #EDD98A;
+  color: var(--f-heading);
   font-size: 1rem;
   line-height: 1.75;
 }
@@ -217,3 +244,43 @@
     font-size: 1.8rem;
   }
 }
+
+/* ─── Calculatrice ─── */
+.calc-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  border-radius: 1px;
+  outline: none;
+  cursor: pointer;
+  width: 100%;
+}
+.calc-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--f-bg);
+  border: 2px solid var(--f-heading);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: box-shadow 0.12s;
+}
+.calc-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--f-bg);
+  border: 2px solid var(--f-heading);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.calc-slider:hover::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px var(--f-bg-subtle);
+}
+.calc-ing-row:not(:last-child) {
+  border-bottom: 1px solid var(--f-border);
+}
+.calc-num::-webkit-outer-spin-button,
+.calc-num::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+.calc-num { -moz-appearance: textfield; }

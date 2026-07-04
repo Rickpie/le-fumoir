@@ -1,14 +1,14 @@
-import { useState, useEffect } from 'react'
+﻿import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../supabase'
 
 const STATUTS = {
-  en_attente:    { label: 'En attente de traitement', couleur: '#EDD98A', info: 'Votre commande a bien été reçue et sera traitée prochainement.' },
-  confirmee:     { label: 'Confirmée',                couleur: '#F0B429', info: 'Votre commande est confirmée et va être préparée.' },
-  en_preparation:{ label: 'En préparation',           couleur: '#6B8E4E', info: 'Votre commande est en cours de préparation.' },
-  expediee:      { label: 'Expédiée',                 couleur: '#4A90D9', info: 'Votre commande est en route !' },
-  annulee:       { label: 'Annulée',                  couleur: '#B03A2E', info: 'Cette commande a été annulée.' },
+  en_attente:    { label: 'En attente de traitement', couleur: 'var(--f-amber)', info: 'Votre commande a bien été reçue et sera traitée prochainement.' },
+  confirmee:     { label: 'Confirmée',                couleur: 'var(--f-accent)', info: 'Votre commande est confirmée et va être préparée.' },
+  en_preparation:{ label: 'En préparation',           couleur: 'var(--f-success)', info: 'Votre commande est en cours de préparation.' },
+  expediee:      { label: 'Expédiée',                 couleur: 'var(--f-blue)', info: 'Votre commande est en route !' },
+  annulee:       { label: 'Annulée',                  couleur: 'var(--f-danger)', info: 'Cette commande a été annulée.' },
 }
 
 function badgeStatut(statut) {
@@ -104,17 +104,17 @@ function Profil() {
     navigate('/')
   }
 
-  const labelStyle = { color: '#FFFFFF' }
-  const inputStyle = { borderColor: '#4A3820', background: '#1E1912', color: '#EDD98A' }
+  const labelStyle = { color: 'var(--f-text)' }
+  const inputStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
 
   return (
     <div className="max-w-2xl mx-auto flex flex-col gap-8">
 
       {/* Infos personnelles */}
       <div>
-        <h1 className="text-2xl font-medium mb-4" style={{ color: '#EDD98A' }}>Mon profil</h1>
+        <h1 className="text-2xl font-medium mb-4" style={{ color: 'var(--f-heading)' }}>Mon profil</h1>
         <form onSubmit={enregistrer} className="rounded-xl border p-4 flex flex-col gap-3"
-          style={{ background: '#2C2518', borderColor: '#4A3820' }}>
+          style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
           <div>
             <label className="block text-xs mb-1 font-medium" style={labelStyle}>Email</label>
             <input value={utilisateur?.email || ''} disabled
@@ -149,10 +149,10 @@ function Profil() {
                 className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
             </div>
           </div>
-          {succes && <p className="text-xs" style={{ color: '#6B8E4E' }}>✓ Profil mis à jour</p>}
+          {succes && <p className="text-xs" style={{ color: 'var(--f-success)' }}>✓ Profil mis à jour</p>}
           <button type="submit" disabled={enregistrement}
             className="px-4 py-2 rounded-lg text-sm font-semibold self-start transition-opacity"
-            style={{ background: '#F0B429', color: '#1E1912', opacity: enregistrement ? 0.6 : 1 }}>
+            style={{ background: 'var(--f-accent)', color: '#FFFFFF', opacity: enregistrement ? 0.6 : 1 }}>
             {enregistrement ? 'Enregistrement...' : 'Enregistrer'}
           </button>
         </form>
@@ -160,9 +160,9 @@ function Profil() {
 
       {/* Changer le mot de passe */}
       <div>
-        <h2 className="text-lg font-medium mb-4" style={{ color: '#EDD98A' }}>Changer le mot de passe</h2>
+        <h2 className="text-lg font-medium mb-4" style={{ color: 'var(--f-heading)' }}>Changer le mot de passe</h2>
         <form onSubmit={changerMotDePasse} className="rounded-xl border p-4 flex flex-col gap-3"
-          style={{ background: '#2C2518', borderColor: '#4A3820' }}>
+          style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
           {[
             { label: 'Mot de passe actuel', val: mdpActuel, set: setMdpActuel },
             { label: 'Nouveau mot de passe', val: mdpNouveau, set: setMdpNouveau },
@@ -175,17 +175,17 @@ function Profil() {
                   className="w-full px-3 py-2 rounded-lg border text-sm outline-none pr-20" style={inputStyle} />
                 <button type="button" onClick={() => setVisibleMdp(v => !v)} tabIndex={-1}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-xs"
-                  style={{ color: '#7A6A50', background: 'none', border: 'none', cursor: 'pointer' }}>
+                  style={{ color: 'var(--f-muted)', background: 'none', border: 'none', cursor: 'pointer' }}>
                   {visibleMdp ? 'Masquer' : 'Afficher'}
                 </button>
               </div>
             </div>
           ))}
-          {mdpErreur && <p className="text-xs" style={{ color: '#B03A2E' }}>{mdpErreur}</p>}
-          {mdpSucces && <p className="text-xs" style={{ color: '#6B8E4E' }}>✓ {mdpSucces}</p>}
+          {mdpErreur && <p className="text-xs" style={{ color: 'var(--f-danger)' }}>{mdpErreur}</p>}
+          {mdpSucces && <p className="text-xs" style={{ color: 'var(--f-success)' }}>✓ {mdpSucces}</p>}
           <button type="submit" disabled={mdpChargement}
             className="px-4 py-2 rounded-lg text-sm font-semibold self-start transition-opacity"
-            style={{ background: '#2C2518', color: '#EDD98A', border: '1px solid #4A3820', opacity: mdpChargement ? 0.6 : 1 }}>
+            style={{ background: 'var(--f-card)', color: 'var(--f-heading)', border: '1px solid var(--f-border)', opacity: mdpChargement ? 0.6 : 1 }}>
             {mdpChargement ? 'Modification...' : 'Changer le mot de passe'}
           </button>
         </form>
@@ -193,19 +193,19 @@ function Profil() {
 
       {/* Mes achats tutoriels */}
       <div>
-        <h2 className="text-lg font-medium mb-2" style={{ color: '#EDD98A' }}>Mes tutoriels achetés</h2>
+        <h2 className="text-lg font-medium mb-2" style={{ color: 'var(--f-heading)' }}>Mes tutoriels achetés</h2>
         <TutorielsAchetes utilisateurId={utilisateur?.id} />
       </div>
 
       {/* Historique des commandes */}
       <div>
-        <h2 className="text-lg font-medium mb-4" style={{ color: '#EDD98A' }}>Mes commandes</h2>
+        <h2 className="text-lg font-medium mb-4" style={{ color: 'var(--f-heading)' }}>Mes commandes</h2>
         {chargementCommandes ? (
-          <p className="text-sm" style={{ color: '#FFFFFF' }}>Chargement...</p>
+          <p className="text-sm" style={{ color: 'var(--f-text)' }}>Chargement...</p>
         ) : commandes.length === 0 ? (
-          <div className="rounded-xl border p-6 text-center" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
+          <div className="rounded-xl border p-6 text-center" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
             <p className="text-3xl mb-2">🛍️</p>
-            <p className="text-sm" style={{ color: '#FFFFFF' }}>Vous n'avez pas encore de commande.</p>
+            <p className="text-sm" style={{ color: 'var(--f-text)' }}>Vous n'avez pas encore de commande.</p>
           </div>
         ) : (
           <div className="flex flex-col gap-2">
@@ -214,51 +214,48 @@ function Profil() {
               const ouvert = commandeOuverte === c.id
               return (
                 <div key={c.id} className="rounded-xl border overflow-hidden"
-                  style={{ background: '#2C2518', borderColor: ouvert ? '#F0B429' : '#4A3820' }}>
+                  style={{ background: 'var(--f-card)', borderColor: ouvert ? 'var(--f-accent)' : 'var(--f-border)' }}>
                   <div style={{ height: 3, background: s.couleur }} />
                   <button onClick={() => setCommandeOuverte(ouvert ? null : c.id)}
                     className="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-white/5 transition-all">
                     <div className="flex items-center gap-3">
-                      <span className="text-sm font-medium" style={{ color: '#EDD98A' }}>
+                      <span className="text-sm font-medium" style={{ color: 'var(--f-heading)' }}>
                         {new Date(c.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
                       </span>
                       {badgeStatut(c.statut)}
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="text-sm font-semibold" style={{ color: '#F0B429' }}>
+                      <span className="text-sm font-semibold" style={{ color: 'var(--f-accent)' }}>
                         {c.total != null ? `${parseFloat(c.total).toFixed(2)} €` : '—'}
                       </span>
-                      <span style={{ color: '#FFFFFF', fontSize: '0.7rem' }}>{ouvert ? '▲' : '▼'}</span>
+                      <span style={{ color: 'var(--f-text)', fontSize: '0.7rem' }}>{ouvert ? '▲' : '▼'}</span>
                     </div>
                   </button>
                   {ouvert && (
-                    <div className="border-t px-4 py-4 flex flex-col gap-3" style={{ borderColor: '#4A3820' }}>
+                    <div className="border-t px-4 py-4 flex flex-col gap-3" style={{ borderColor: 'var(--f-border)' }}>
                       <p className="text-xs rounded-lg px-3 py-2" style={{ background: s.couleur + '15', color: s.couleur, border: `1px solid ${s.couleur}33` }}>
                         {s.info}
                       </p>
                       {c.lignes && c.lignes.length > 0 && (
                         <div>
-                          <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: '#7A6A50' }}>
+                          <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: 'var(--f-muted)' }}>
                             Produits commandés
                           </p>
                           <div className="flex flex-col gap-1">
                             {c.lignes.map((l, i) => (
                               <div key={i} className="flex items-center justify-between text-sm py-1.5 border-b last:border-0"
-                                style={{ borderColor: '#4A3820' }}>
+                                style={{ borderColor: 'var(--f-border)' }}>
                                 <div>
-                                  <span style={{ color: '#EDD98A' }}>{l.nom}</span>
-                                  {l.mode_realisation === 'soi-meme' && (
-                                    <span className="text-xs ml-2" style={{ color: '#7A6A50' }}>· À sécher soi-même</span>
-                                  )}
+                                  <span style={{ color: 'var(--f-heading)' }}>{l.nom}</span>
                                   {l.epices?.length > 0 && (
-                                    <span className="text-xs ml-2" style={{ color: '#7A6A50' }}>
+                                    <span className="text-xs ml-2" style={{ color: 'var(--f-muted)' }}>
                                       · {l.epices.map(e => e.nom).join(', ')}
                                     </span>
                                   )}
                                 </div>
                                 <div className="flex items-center gap-3 flex-shrink-0">
-                                  <span style={{ color: '#FFFFFF' }}>× {l.quantite ?? 1}</span>
-                                  <span style={{ color: '#F0B429' }}>
+                                  <span style={{ color: 'var(--f-text)' }}>× {l.quantite ?? 1}</span>
+                                  <span style={{ color: 'var(--f-accent)' }}>
                                     {l.prix_unitaire != null ? `${parseFloat(l.prix_unitaire).toFixed(2)} €` : ''}
                                   </span>
                                 </div>
@@ -268,7 +265,7 @@ function Profil() {
                         </div>
                       )}
                       {c.adresse_livraison && (
-                        <p className="text-xs" style={{ color: '#7A6A50' }}>
+                        <p className="text-xs" style={{ color: 'var(--f-muted)' }}>
                           Livraison : {c.adresse_livraison}
                         </p>
                       )}
@@ -282,14 +279,14 @@ function Profil() {
       </div>
       {/* Zone danger — Suppression du compte */}
       <div>
-        <h2 className="text-lg font-medium mb-4" style={{ color: '#B03A2E' }}>Zone danger</h2>
+        <h2 className="text-lg font-medium mb-4" style={{ color: 'var(--f-danger)' }}>Zone danger</h2>
         <div className="rounded-xl border p-4" style={{ background: 'rgba(176,58,46,0.08)', borderColor: 'rgba(176,58,46,0.3)' }}>
-          <p className="text-sm mb-3" style={{ color: '#FFFFFF' }}>
+          <p className="text-sm mb-3" style={{ color: 'var(--f-text)' }}>
             La suppression de votre compte est <strong>irréversible</strong>. Toutes vos données (profil, historique de commandes, accès aux tutoriels) seront définitivement effacées.
           </p>
           <button onClick={supprimerCompte} disabled={suppressionEnCours}
             className="px-4 py-2 rounded-lg text-sm font-semibold transition-opacity"
-            style={{ background: 'rgba(176,58,46,0.15)', color: '#B03A2E', border: '1px solid rgba(176,58,46,0.4)', opacity: suppressionEnCours ? 0.6 : 1 }}>
+            style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.4)', opacity: suppressionEnCours ? 0.6 : 1 }}>
             {suppressionEnCours ? 'Suppression...' : 'Supprimer mon compte'}
           </button>
         </div>
@@ -313,10 +310,10 @@ function TutorielsAchetes({ utilisateurId }) {
       .then(({ data }) => { setAchats(data || []); setChargement(false) })
   }, [utilisateurId])
 
-  if (chargement) return <p className="text-sm" style={{ color: '#FFFFFF' }}>Chargement...</p>
+  if (chargement) return <p className="text-sm" style={{ color: 'var(--f-text)' }}>Chargement...</p>
   if (achats.length === 0) return (
-    <div className="rounded-xl border p-4 text-center" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-      <p className="text-sm" style={{ color: '#FFFFFF' }}>Aucun tutoriel acheté pour l'instant.</p>
+    <div className="rounded-xl border p-4 text-center" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+      <p className="text-sm" style={{ color: 'var(--f-text)' }}>Aucun tutoriel acheté pour l'instant.</p>
     </div>
   )
 
@@ -324,13 +321,13 @@ function TutorielsAchetes({ utilisateurId }) {
     <div className="flex flex-col gap-2">
       {achats.map(a => (
         <div key={a.id} className="rounded-lg border px-4 py-3 flex items-center gap-3"
-          style={{ background: '#2C2518', borderColor: '#4A3820' }}>
-          <span style={{ color: '#6B8E4E', fontSize: '1.1rem' }}>✓</span>
+          style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+          <span style={{ color: 'var(--f-success)', fontSize: '1.1rem' }}>✓</span>
           <div className="flex-1">
-            <p className="text-sm font-medium" style={{ color: '#EDD98A' }}>
+            <p className="text-sm font-medium" style={{ color: 'var(--f-heading)' }}>
               {a.tutoriels?.titre || a.packs?.titre || 'Produit supprimé'}
             </p>
-            <p className="text-xs" style={{ color: '#7A6A50' }}>
+            <p className="text-xs" style={{ color: 'var(--f-muted)' }}>
               {a.pack_id ? 'Pack' : 'Tutoriel'} — acheté le {new Date(a.created_at).toLocaleDateString('fr-FR')}
             </p>
           </div>
