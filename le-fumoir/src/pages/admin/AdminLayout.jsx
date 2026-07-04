@@ -14,7 +14,6 @@ const adminNav = [
   {
     groupe: 'Boutique',
     items: [
-      { path: '/admin/mise-en-vente', label: 'Créer un produit', icon: '🆕' },
       { path: '/admin/produits', label: 'Mes produits', icon: '🥩' },
       { path: '/admin/calculateur', label: 'Calculer un prix', icon: '🧮' },
       { path: '/admin/historique-commandes', label: 'Commandes passées', icon: '📋' },

@@ -1,50 +1,135 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { supabase } from '../../supabase'
 import UploadPhoto from '../../components/UploadPhoto'
 import SelectMultiple from '../../components/SelectMultiple'
 
+const FORM_VIDE = {
+  nom: '', description: '', prix: '', photo_url: '',
+  categorie_id: '', morceau_id: '',
+  epicesSelectionnees: [], insertsSelectionnes: [],
+}
+
+function fourchettePoids(g) {
+  if (!g || g <= 0) return null
+  const step = g < 200 ? 50 : 100
+  const bas = Math.floor(g / step) * step
+  const haut = bas + step
+  if (bas >= 1000) return `${(bas / 1000).toFixed(1)}–${(haut / 1000).toFixed(1)} kg`
+  return `${bas}–${haut} g`
+}
+
 function AdminProduits() {
   const [searchParams, setSearchParams] = useSearchParams()
+
   const [produits, setProduits] = useState([])
   const [categories, setCategories] = useState([])
   const [epices, setEpices] = useState([])
   const [inserts, setInserts] = useState([])
+  const [morceaux, setMorceaux] = useState([])
+  const [obsParMorceau, setObsParMorceau] = useState({})
+  const [configItems, setConfigItems] = useState([])
+  const [configCalc, setConfigCalc] = useState({})
+  const [fraisParProfil, setFraisParProfil] = useState({})
   const [chargement, setChargement] = useState(true)
-  const [produitEnEdition, setProduitEnEdition] = useState(null)
 
-  const [form, setForm] = useState({
-    nom: '', description: '', prix: '', photo_url: '', categorie_id: '', morceau_id: '',
-    epicesSelectionnees: [], insertsSelectionnes: [],
-  })
+  const [formulaire, setFormulaire] = useState(null) // null | 'nouveau' | produit objet
+  const [form, setForm] = useState(FORM_VIDE)
+  const [prixSuggere, setPrixSuggere] = useState(null)
+  const [sauvegarde, setSauvegarde] = useState(false)
+  const [succes, setSucces] = useState(false)
 
-  useEffect(() => {
-    chargerDonnees()
-  }, [])
+  useEffect(() => { chargerDonnees() }, [])
 
   async function chargerDonnees() {
-    const { data: prods } = await supabase.from('produits').select('*, categories(nom)').order('nom')
-    const { data: cats } = await supabase.from('categories').select('*').order('ordre', { nullsFirst: false })
-    const { data: eps } = await supabase.from('epices').select('*').eq('visible', true).order('nom')
-    const { data: ins } = await supabase.from('inserts').select('*').eq('visible', true).order('nom')
+    const [
+      { data: prods },
+      { data: cats },
+      { data: eps },
+      { data: ins },
+      { data: morcs },
+      { data: obs },
+      { data: cfg },
+      { data: frais },
+    ] = await Promise.all([
+      supabase.from('produits').select('*, categories(nom)').order('nom'),
+      supabase.from('categories').select('*').order('ordre', { nullsFirst: false }).order('nom'),
+      supabase.from('epices').select('*').eq('visible', true).order('nom'),
+      supabase.from('inserts').select('*').eq('visible', true).order('nom'),
+      supabase.from('morceaux').select('*').eq('actif', true).order('nom'),
+      supabase.from('observations_marche').select('morceau_id, prix_kg, poids_g'),
+      supabase.from('config_calculateur').select('*'),
+      supabase.from('frais_variables_profil').select('*'),
+    ])
+
     setProduits(prods || [])
     setCategories(cats || [])
     setEpices(eps || [])
     setInserts(ins || [])
+    setMorceaux(morcs || [])
+
+    const om = {}
+    ;(obs || []).forEach(o => { om[o.morceau_id] = [...(om[o.morceau_id] || []), o] })
+    setObsParMorceau(om)
+
+    const cfgItems = cfg || []
+    setConfigItems(cfgItems)
+    const cfgMap = {}
+    cfgItems.forEach(c => { cfgMap[c.cle] = parseFloat(c.valeur) || 0 })
+    setConfigCalc(cfgMap)
+
+    const fp = {}
+    ;(frais || []).forEach(f => { fp[f.profil_id] = [...(fp[f.profil_id] || []), f] })
+    setFraisParProfil(fp)
+
     setChargement(false)
 
-    // Auto-ouvrir l'édition si ?edit=ID dans l'URL (venant de la boutique)
     const editId = searchParams.get('edit')
     if (editId && prods) {
-      const produit = prods.find(p => p.id === editId)
-      if (produit) ouvrirEdition(produit, eps, ins)
+      const p = prods.find(x => x.id === editId)
+      if (p) await ouvrirEdition(p, eps || [], ins || [])
     }
   }
 
-  async function ouvrirEdition(produit, eps, ins) {
+  function calculerPrixSuggere(morceauId) {
+    const m = morceaux.find(x => x.id === morceauId)
+    if (!m) { setPrixSuggere(null); return }
+
+    const obs = obsParMorceau[morceauId] || []
+    const obsKg = obs.filter(o => o.prix_kg)
+    const obsPoids = obs.filter(o => o.poids_g)
+    const avgPrixKg = obsKg.length > 0 ? obsKg.reduce((s, o) => s + parseFloat(o.prix_kg), 0) / obsKg.length : 0
+    const avgPoidsG = obsPoids.length > 0 ? obsPoids.reduce((s, o) => s + parseInt(o.poids_g), 0) / obsPoids.length : 0
+    const coutMatiere = (avgPrixKg * avgPoidsG) / 1000
+
+    const fraisVariables = fraisParProfil[m.profil_id] || []
+    const totalVariables = fraisVariables.reduce((s, f) => {
+      const montant = parseFloat(f.montant || 0)
+      return s + (f.type_calcul === 'poids' ? (avgPoidsG / 1000) * montant : montant)
+    }, 0)
+
+    const totalTournee = configItems.filter(c => c.type === 'tournee').reduce((s, c) => s + parseFloat(c.valeur || 0), 0)
+    const nbPieces = configCalc['nb_pieces_tournee'] || 5
+    const fraisFixesPiece = nbPieces > 0 ? totalTournee / nbPieces : 0
+    const coutMain = ((m.temps_prep_min || 0) / 60) * (configCalc['taux_horaire'] || 0)
+    const marge = configCalc['marge_defaut'] || 30
+    const prixRevient = coutMatiere + fraisFixesPiece + totalVariables + coutMain
+    const prix = Math.ceil(prixRevient * (1 + marge / 100))
+
+    setPrixSuggere({ prix, prixRevient, marge, avgPrixKg, avgPoidsG: Math.round(avgPoidsG) })
+  }
+
+  function nouveauProduit() {
+    setFormulaire('nouveau')
+    setForm({ ...FORM_VIDE, epicesSelectionnees: epices.map(e => e.id) })
+    setPrixSuggere(null)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  async function ouvrirEdition(produit, eps = epices, ins = inserts) {
     const { data: pe } = await supabase.from('produit_epices').select('epice_id').eq('produit_id', produit.id)
     const { data: pi } = await supabase.from('produit_inserts').select('insert_id').eq('produit_id', produit.id)
-    setProduitEnEdition(produit)
+    setFormulaire(produit)
     setForm({
       nom: produit.nom,
       description: produit.description || '',
@@ -55,141 +140,236 @@ function AdminProduits() {
       epicesSelectionnees: (pe || []).map(e => e.epice_id),
       insertsSelectionnes: (pi || []).map(i => i.insert_id),
     })
+    setPrixSuggere(null)
     setSearchParams({})
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  function toggleEpice(id) {
-    setForm(f => ({
-      ...f,
-      epicesSelectionnees: f.epicesSelectionnees.includes(id)
-        ? f.epicesSelectionnees.filter(e => e !== id)
-        : [...f.epicesSelectionnees, id]
-    }))
+  function annuler() {
+    setFormulaire(null)
+    setForm(FORM_VIDE)
+    setPrixSuggere(null)
   }
 
-  function toggleInsert(id) {
-    setForm(f => ({
-      ...f,
-      insertsSelectionnes: f.insertsSelectionnes.includes(id)
-        ? f.insertsSelectionnes.filter(i => i !== id)
-        : [...f.insertsSelectionnes, id]
-    }))
-  }
-
-  async function enregistrer(e) {
+  async function sauvegarder(e) {
     e.preventDefault()
+    if (!form.categorie_id) { alert('Choisissez une catégorie.'); return }
+    setSauvegarde(true)
+
     const payload = {
       nom: form.nom,
       description: form.description,
       prix: parseFloat(form.prix) || 0,
-      photo_url: form.photo_url,
-      categorie_id: form.categorie_id || null,
+      photo_url: form.photo_url || null,
+      categorie_id: form.categorie_id,
       morceau_id: form.morceau_id || null,
+      visible: true,
     }
 
-    const produitId = produitEnEdition.id
-    await supabase.from('produits').update(payload).eq('id', produitId)
-
-    await supabase.from('produit_epices').delete().eq('produit_id', produitId)
-    await supabase.from('produit_inserts').delete().eq('produit_id', produitId)
-
-    if (form.epicesSelectionnees.length > 0) {
-      await supabase.from('produit_epices').insert(
-        form.epicesSelectionnees.map(epice_id => ({ produit_id: produitId, epice_id }))
-      )
-    }
-    if (form.insertsSelectionnes.length > 0) {
-      await supabase.from('produit_inserts').insert(
-        form.insertsSelectionnes.map(insert_id => ({ produit_id: produitId, insert_id }))
-      )
+    let produitId
+    if (formulaire === 'nouveau') {
+      const { data } = await supabase.from('produits').insert(payload).select().single()
+      produitId = data?.id
+    } else {
+      produitId = formulaire.id
+      await supabase.from('produits').update(payload).eq('id', produitId)
     }
 
-    setProduitEnEdition(null)
+    if (produitId) {
+      await supabase.from('produit_epices').delete().eq('produit_id', produitId)
+      await supabase.from('produit_inserts').delete().eq('produit_id', produitId)
+      if (form.epicesSelectionnees.length > 0) {
+        await supabase.from('produit_epices').insert(form.epicesSelectionnees.map(epice_id => ({ produit_id: produitId, epice_id })))
+      }
+      if (form.insertsSelectionnes.length > 0) {
+        await supabase.from('produit_inserts').insert(form.insertsSelectionnes.map(insert_id => ({ produit_id: produitId, insert_id })))
+      }
+    }
+
+    setSauvegarde(false)
+    setSucces(true)
+    setTimeout(() => setSucces(false), 3000)
+    annuler()
     chargerDonnees()
   }
 
-  async function toggleVisibilite(produit) {
-    await supabase.from('produits').update({ visible: !produit.visible }).eq('id', produit.id)
-    chargerDonnees()
+  async function toggleVisible(produit) {
+    const newVisible = !produit.visible
+    await supabase.from('produits').update({ visible: newVisible }).eq('id', produit.id)
+    setProduits(prev => prev.map(p => p.id === produit.id ? { ...p, visible: newVisible } : p))
   }
 
   async function supprimer(id) {
-    if (!confirm('Supprimer définitivement ce produit ?')) return
+    if (!confirm('Supprimer ce produit définitivement ?')) return
     await supabase.from('produits').delete().eq('id', id)
-    chargerDonnees()
+    setProduits(prev => prev.filter(p => p.id !== id))
+    if (formulaire?.id === id) annuler()
   }
+
+  const morceauxPourCat = form.categorie_id
+    ? morceaux.filter(m => m.categorie_id === form.categorie_id).sort((a, b) => a.nom.localeCompare(b.nom, 'fr'))
+    : []
 
   if (chargement) return <p style={{ color: '#FFFFFF' }}>Chargement...</p>
 
   const inputStyle = { borderColor: '#4A3820', background: '#1E1912', color: '#EDD98A' }
-  const labelStyle = { color: '#FFFFFF' }
 
   return (
     <div>
-      <h2 className="text-lg font-medium mb-4" style={{ color: '#EDD98A' }}>🥩 Ventes en cours</h2>
+      {/* En-tête */}
+      <div className="flex items-center justify-between mb-5">
+        <h2 className="text-lg font-medium" style={{ color: '#EDD98A' }}>
+          Mes produits
+          <span className="text-sm font-normal ml-2" style={{ color: '#7A6A50' }}>
+            {produits.filter(p => p.visible).length} en vente · {produits.length} au total
+          </span>
+        </h2>
+        {!formulaire && (
+          <button onClick={nouveauProduit}
+            className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold"
+            style={{ background: '#F0B429', color: '#1E1912' }}>
+            + Nouveau produit
+          </button>
+        )}
+      </div>
 
-      {/* Formulaire d'édition inline */}
-      {produitEnEdition && (
-        <form onSubmit={enregistrer} className="rounded-xl border p-4 mb-6 max-w-2xl flex flex-col gap-3"
+      {succes && (
+        <div className="mb-4 p-3 rounded-lg text-sm" style={{ background: 'rgba(107,142,78,0.15)', color: '#6B8E4E', border: '1px solid rgba(107,142,78,0.3)' }}>
+          ✓ Produit enregistré avec succès.
+        </div>
+      )}
+
+      {/* Formulaire créer / modifier */}
+      {formulaire && (
+        <form onSubmit={sauvegarder}
+          className="rounded-xl border p-5 mb-6 max-w-2xl flex flex-col gap-4"
           style={{ background: '#2C2518', borderColor: '#F0B429' }}>
-          <h3 className="font-medium text-sm" style={{ color: '#F0B429' }}>
-            ✏️ Modifier — {produitEnEdition.nom}
-          </h3>
+
+          <div className="flex items-center justify-between">
+            <h3 className="text-sm font-semibold" style={{ color: '#F0B429' }}>
+              {formulaire === 'nouveau' ? '+ Nouveau produit' : `Modifier — ${formulaire.nom}`}
+            </h3>
+            <button type="button" onClick={annuler}
+              className="text-xs px-3 py-1 rounded-md"
+              style={{ color: '#7A6A50', background: '#1E1912', border: '1px solid #4A3820' }}>
+              ✕ Annuler
+            </button>
+          </div>
 
           <div>
-            <label className="block text-xs mb-1 font-medium" style={labelStyle}>Nom</label>
+            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Nom du produit *</label>
             <input value={form.nom} onChange={e => setForm({ ...form, nom: e.target.value })} required
+              placeholder="ex : Poitrine de porc fumée"
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
 
           <div>
-            <label className="block text-xs mb-1 font-medium" style={labelStyle}>Description</label>
+            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Description</label>
             <textarea value={form.description} onChange={e => setForm({ ...form, description: e.target.value })}
-              rows={2} className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
+              rows={2} placeholder="Décrivez le produit…"
+              className="w-full px-3 py-2 rounded-lg border text-sm outline-none resize-none" style={inputStyle} />
           </div>
 
-          <div className="flex gap-3">
+          <div className={morceauxPourCat.length > 0 ? 'flex gap-3' : ''}>
             <div className="flex-1">
-              <label className="block text-xs mb-1 font-medium" style={labelStyle}>Prix (€)</label>
-              <input type="number" step="0.01" value={form.prix} onChange={e => setForm({ ...form, prix: e.target.value })} required
-                className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
-            </div>
-            <div className="flex-1">
-              <label className="block text-xs mb-1 font-medium" style={labelStyle}>Catégorie</label>
-              <select value={form.categorie_id} onChange={e => setForm({ ...form, categorie_id: e.target.value })}
+              <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Catégorie *</label>
+              <select value={form.categorie_id}
+                onChange={e => {
+                  setForm({ ...form, categorie_id: e.target.value, morceau_id: '' })
+                  setPrixSuggere(null)
+                }}
                 className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle}>
-                <option value="">— Choisir —</option>
+                <option value="">— Choisir une catégorie —</option>
                 {categories.map(c => <option key={c.id} value={c.id}>{c.nom}</option>)}
               </select>
             </div>
+
+            {morceauxPourCat.length > 0 && (
+              <div className="flex-1">
+                <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>
+                  Morceau <span style={{ color: '#7A6A50' }}>(suggère un prix)</span>
+                </label>
+                <select value={form.morceau_id}
+                  onChange={e => {
+                    setForm({ ...form, morceau_id: e.target.value })
+                    if (e.target.value) calculerPrixSuggere(e.target.value)
+                    else setPrixSuggere(null)
+                  }}
+                  className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle}>
+                  <option value="">— Optionnel —</option>
+                  {morceauxPourCat.map(m => <option key={m.id} value={m.id}>{m.nom}</option>)}
+                </select>
+              </div>
+            )}
+          </div>
+
+          {prixSuggere && (
+            <div className="p-3 rounded-lg" style={{ background: 'rgba(240,180,41,0.1)', border: '1px solid rgba(240,180,41,0.3)' }}>
+              <div className="flex items-center justify-between mb-2">
+                <div>
+                  <p className="text-xs" style={{ color: '#7A6A50' }}>
+                    Revient {prixSuggere.prixRevient.toFixed(2)} € + marge {prixSuggere.marge}%
+                  </p>
+                  <p className="text-lg font-bold" style={{ color: '#F0B429' }}>{prixSuggere.prix} €</p>
+                </div>
+                <button type="button"
+                  onClick={() => setForm(f => ({ ...f, prix: prixSuggere.prix }))}
+                  className="text-xs px-3 py-1.5 rounded-lg font-semibold"
+                  style={{ background: '#F0B429', color: '#1E1912' }}>
+                  Utiliser →
+                </button>
+              </div>
+              <div className="flex gap-4 text-xs pt-2 border-t" style={{ borderColor: 'rgba(240,180,41,0.2)', color: '#7A6A50' }}>
+                {prixSuggere.avgPrixKg > 0 && <span>Marché : <strong style={{ color: '#EDD98A' }}>{prixSuggere.avgPrixKg.toFixed(2)} €/kg</strong></span>}
+                {prixSuggere.avgPoidsG > 0 && <span>Poids estimé : <strong style={{ color: '#EDD98A' }}>{fourchettePoids(prixSuggere.avgPoidsG)}</strong></span>}
+              </div>
+            </div>
+          )}
+
+          <div>
+            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Prix de vente (€) *</label>
+            <input type="number" step="0.01" min="0" value={form.prix}
+              onChange={e => setForm({ ...form, prix: e.target.value })} required
+              className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
 
           <div>
-            <label className="block text-xs mb-1 font-medium" style={labelStyle}>Photo</label>
+            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Photo</label>
             <UploadPhoto valeur={form.photo_url} onChange={url => setForm({ ...form, photo_url: url })} />
           </div>
 
           <SelectMultiple
-            label="Épices proposées"
+            label="Épices proposées au client (toutes cochées par défaut)"
             options={epices}
             selectionnes={form.epicesSelectionnees}
-            onToggle={toggleEpice}
+            onToggle={id => setForm(f => ({
+              ...f,
+              epicesSelectionnees: f.epicesSelectionnees.includes(id)
+                ? f.epicesSelectionnees.filter(e => e !== id)
+                : [...f.epicesSelectionnees, id]
+            }))}
           />
 
           <SelectMultiple
-            label="Inserts proposés"
+            label="Inserts proposés au client"
             options={inserts}
             selectionnes={form.insertsSelectionnes}
-            onToggle={toggleInsert}
+            onToggle={id => setForm(f => ({
+              ...f,
+              insertsSelectionnes: f.insertsSelectionnes.includes(id)
+                ? f.insertsSelectionnes.filter(i => i !== id)
+                : [...f.insertsSelectionnes, id]
+            }))}
           />
 
-          <div className="flex gap-2 mt-1">
-            <button type="submit" className="px-4 py-2 rounded-lg text-sm font-semibold"
-              style={{ background: '#F0B429', color: '#1E1912' }}>
-              Enregistrer
+          <div className="flex gap-2 pt-2 border-t" style={{ borderColor: '#4A3820' }}>
+            <button type="submit" disabled={sauvegarde}
+              className="px-5 py-2.5 rounded-lg text-sm font-semibold transition-opacity"
+              style={{ background: '#F0B429', color: '#1E1912', opacity: sauvegarde ? 0.6 : 1 }}>
+              {sauvegarde ? 'Enregistrement...' : formulaire === 'nouveau' ? 'Mettre en vente' : 'Enregistrer les modifications'}
             </button>
-            <button type="button" onClick={() => setProduitEnEdition(null)}
-              className="px-4 py-2 rounded-lg text-sm font-semibold"
+            <button type="button" onClick={annuler}
+              className="px-4 py-2.5 rounded-lg text-sm font-medium"
               style={{ background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>
               Annuler
             </button>
@@ -197,41 +377,69 @@ function AdminProduits() {
         </form>
       )}
 
-      <div className="flex flex-col gap-2 max-w-2xl">
-        {produits.map(p => (
-          <div key={p.id} className="flex items-center justify-between rounded-lg p-3 border"
-            style={{ background: '#2C2518', borderColor: '#4A3820', opacity: p.visible ? 1 : 0.5 }}>
-            <div className="flex items-center gap-3">
-              {p.photo_url && <img src={p.photo_url} alt="" className="w-10 h-10 object-cover rounded-md" />}
-              <div>
-                <span className="text-sm font-medium" style={{ color: '#EDD98A' }}>{p.nom}</span>
-                <span className="text-xs ml-2" style={{ color: '#F0B429' }}>{p.prix} €</span>
-                {p.categories?.nom && (
-                  <span className="text-xs ml-2 px-2 py-0.5 rounded-full" style={{ background: 'rgba(240,180,41,0.15)', color: '#F0B429' }}>
-                    {p.categories.nom}
+      {/* Liste */}
+      {produits.length === 0 ? (
+        <div className="text-center py-16 rounded-xl border" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
+          <p className="text-3xl mb-3">🥩</p>
+          <p className="text-sm font-medium mb-1" style={{ color: '#EDD98A' }}>Aucun produit en vente</p>
+          <p className="text-xs" style={{ color: '#7A6A50' }}>Cliquez sur "+ Nouveau produit" pour commencer.</p>
+        </div>
+      ) : (
+        <div className="flex flex-col gap-2 max-w-2xl">
+          {produits.map(p => (
+            <div key={p.id}
+              className="flex items-center gap-3 rounded-xl border px-3 py-3"
+              style={{
+                background: '#2C2518',
+                borderColor: formulaire?.id === p.id ? '#F0B429' : '#4A3820',
+                opacity: p.visible ? 1 : 0.55,
+              }}>
+              {p.photo_url
+                ? <img src={p.photo_url} alt="" className="w-11 h-11 rounded-lg object-cover shrink-0" />
+                : <div className="w-11 h-11 rounded-lg shrink-0 flex items-center justify-center"
+                    style={{ background: '#1E1912', fontSize: '1.2rem' }}>🥩</div>
+              }
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-medium truncate" style={{ color: '#EDD98A' }}>{p.nom}</p>
+                <div className="flex items-center gap-2 mt-0.5 flex-wrap">
+                  <span className="text-xs font-semibold" style={{ color: '#F0B429' }}>
+                    {parseFloat(p.prix).toFixed(2)} €
                   </span>
-                )}
-                {!p.visible && <span className="text-xs ml-2" style={{ color: '#FFFFFF' }}>— masqué</span>}
+                  {p.categories?.nom && (
+                    <span className="text-xs px-1.5 py-0.5 rounded-full"
+                      style={{ background: 'rgba(240,180,41,0.12)', color: '#F0B429', border: '1px solid rgba(240,180,41,0.2)' }}>
+                      {p.categories.nom}
+                    </span>
+                  )}
+                  {!p.visible && <span className="text-xs" style={{ color: '#7A6A50' }}>masqué</span>}
+                </div>
+              </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button onClick={() => toggleVisible(p)}
+                  className="text-xs px-2 py-1 rounded-md"
+                  title={p.visible ? 'Cacher de la boutique' : 'Remettre en vente'}
+                  style={{
+                    background: p.visible ? 'rgba(107,142,78,0.15)' : '#1E1912',
+                    color: p.visible ? '#6B8E4E' : '#7A6A50',
+                    border: `1px solid ${p.visible ? 'rgba(107,142,78,0.3)' : '#4A3820'}`,
+                  }}>
+                  {p.visible ? '👁 Visible' : '🚫 Caché'}
+                </button>
+                <button onClick={() => ouvrirEdition(p)}
+                  className="text-xs px-2 py-1 rounded-md"
+                  style={{ background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>
+                  ✏️ Modifier
+                </button>
+                <button onClick={() => supprimer(p.id)}
+                  className="text-xs px-2 py-1 rounded-md"
+                  style={{ background: 'rgba(176,58,46,0.12)', color: '#B03A2E', border: '1px solid rgba(176,58,46,0.25)' }}>
+                  🗑
+                </button>
               </div>
             </div>
-            <div className="flex gap-2">
-              <button onClick={() => ouvrirEdition(p, epices, inserts)} className="text-xs px-2 py-1 rounded-md"
-                style={{ background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>
-                Modifier
-              </button>
-              <button onClick={() => toggleVisibilite(p)} className="text-xs px-2 py-1 rounded-md"
-                style={{ background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>
-                {p.visible ? 'Cacher' : 'Afficher'}
-              </button>
-              <button onClick={() => supprimer(p.id)} className="text-xs px-2 py-1 rounded-md"
-                style={{ background: 'rgba(176,58,46,0.15)', color: '#B03A2E', border: '1px solid rgba(176,58,46,0.3)' }}>
-                Suppr.
-              </button>
-            </div>
-          </div>
-        ))}
-        {produits.length === 0 && <p className="text-sm" style={{ color: '#FFFFFF' }}>Aucun produit pour l'instant.</p>}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

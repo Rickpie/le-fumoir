@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
 
 const inputStyle = { background: '#1E1912', borderColor: '#4A3820', color: '#EDD98A' }
-const FORM_VIDE = { question: '', reponse: '', ordre: 0 }
+const FORM_VIDE = { question: '', reponse: '' }
 
 function AdminFAQ() {
   const [items, setItems] = useState([])
@@ -24,13 +24,28 @@ function AdminFAQ() {
     if (!form.question.trim() || !form.reponse.trim()) return
     setSauvegarde(true)
     if (editId) {
-      await supabase.from('faq_items').update({ question: form.question, reponse: form.reponse, ordre: Number(form.ordre) }).eq('id', editId)
+      await supabase.from('faq_items').update({ question: form.question, reponse: form.reponse }).eq('id', editId)
     } else {
-      await supabase.from('faq_items').insert({ question: form.question, reponse: form.reponse, ordre: Number(form.ordre), actif: true })
+      const maxOrdre = items.length > 0 ? Math.max(...items.map(i => i.ordre ?? 0)) : -1
+      await supabase.from('faq_items').insert({ question: form.question, reponse: form.reponse, ordre: maxOrdre + 1, actif: true })
     }
-    setForm(FORM_VIDE); setEditId(null)
+    setForm(FORM_VIDE)
+    setEditId(null)
     await charger()
     setSauvegarde(false)
+  }
+
+  async function deplacer(id, direction) {
+    const idx = items.findIndex(i => i.id === id)
+    if (direction === 'up' && idx <= 0) return
+    if (direction === 'down' && idx >= items.length - 1) return
+    const newItems = [...items]
+    const otherIdx = direction === 'up' ? idx - 1 : idx + 1
+    ;[newItems[idx], newItems[otherIdx]] = [newItems[otherIdx], newItems[idx]]
+    await Promise.all(newItems.map((item, i) =>
+      supabase.from('faq_items').update({ ordre: i }).eq('id', item.id)
+    ))
+    setItems(newItems.map((item, i) => ({ ...item, ordre: i })))
   }
 
   async function toggleActif(item) {
@@ -47,36 +62,34 @@ function AdminFAQ() {
 
   function commencerEdition(item) {
     setEditId(item.id)
-    setForm({ question: item.question, reponse: item.reponse, ordre: item.ordre ?? 0 })
+    setForm({ question: item.question, reponse: item.reponse })
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
     <div>
-      <h2 className="text-xl font-medium mb-6" style={{ color: '#EDD98A' }}>FAQ</h2>
+      <h2 className="text-lg font-medium mb-5" style={{ color: '#EDD98A' }}>Questions fréquentes</h2>
 
       {/* Formulaire */}
-      <div className="rounded-xl border p-5 mb-8" style={{ background: '#2C2518', borderColor: editId ? '#F0B429' : '#4A3820' }}>
+      <div className="rounded-xl border p-5 mb-6 max-w-2xl"
+        style={{ background: '#2C2518', borderColor: editId ? '#F0B429' : '#4A3820' }}>
         {editId && (
-          <div className="mb-3 text-xs px-2 py-1 rounded inline-block" style={{ background: 'rgba(240,180,41,0.15)', color: '#F0B429' }}>
-            Mode édition — <button onClick={() => { setEditId(null); setForm(FORM_VIDE) }} className="underline">Annuler</button>
+          <div className="mb-3 text-xs px-2 py-1 rounded inline-block"
+            style={{ background: 'rgba(240,180,41,0.15)', color: '#F0B429' }}>
+            Mode édition —{' '}
+            <button onClick={() => { setEditId(null); setForm(FORM_VIDE) }} className="underline">
+              Annuler
+            </button>
           </div>
         )}
         <h3 className="text-sm font-semibold mb-4" style={{ color: '#F0B429' }}>
           {editId ? 'Modifier la question' : 'Ajouter une question'}
         </h3>
         <form onSubmit={soumettre} className="flex flex-col gap-3">
-          <div className="flex gap-3">
-            <div className="flex-1">
-              <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Question *</label>
-              <input value={form.question} onChange={e => setForm(p => ({ ...p, question: e.target.value }))} required
-                className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
-            </div>
-            <div style={{ width: '80px' }}>
-              <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Ordre</label>
-              <input type="number" value={form.ordre} onChange={e => setForm(p => ({ ...p, ordre: e.target.value }))}
-                className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
-            </div>
+          <div>
+            <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Question *</label>
+            <input value={form.question} onChange={e => setForm(p => ({ ...p, question: e.target.value }))} required
+              className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
           <div>
             <label className="block text-xs mb-1 font-medium" style={{ color: '#FFFFFF' }}>Réponse *</label>
@@ -95,38 +108,54 @@ function AdminFAQ() {
       {chargement ? (
         <p className="text-sm" style={{ color: '#FFFFFF' }}>Chargement...</p>
       ) : items.length === 0 ? (
-        <p className="text-sm" style={{ color: '#7A6A50' }}>Aucune question pour le moment. Ajoutez-en une ci-dessus.</p>
+        <p className="text-sm" style={{ color: '#7A6A50' }}>Aucune question. Ajoutez-en une ci-dessus.</p>
       ) : (
-        <div className="flex flex-col gap-3">
-          {items.map(item => (
-            <div key={item.id} className="rounded-xl border p-4" style={{ background: '#2C2518', borderColor: editId === item.id ? '#F0B429' : '#4A3820' }}>
-              <div className="flex items-start justify-between gap-2 mb-1">
-                <p className="text-sm font-semibold" style={{ color: '#EDD98A' }}>{item.question}</p>
-                <span className="text-xs shrink-0" style={{ color: '#7A6A50' }}>#{item.ordre ?? 0}</span>
-              </div>
-              <p className="text-xs mb-3 line-clamp-2" style={{ color: '#FFFFFF' }}>{item.reponse}</p>
-              <div className="flex items-center gap-2">
-                <span className="text-xs px-2 py-0.5 rounded-full"
-                  style={item.actif
-                    ? { background: 'rgba(107,142,78,0.2)', color: '#6B8E4E', border: '1px solid rgba(107,142,78,0.3)' }
-                    : { background: 'rgba(176,58,46,0.15)', color: '#B03A2E', border: '1px solid rgba(176,58,46,0.3)' }}>
-                  {item.actif ? 'Visible' : 'Masqué'}
-                </span>
-                <button onClick={() => toggleActif(item)}
-                  className="text-xs px-3 py-1 rounded-md"
-                  style={{ background: 'rgba(255,255,255,0.05)', color: '#FFFFFF', border: '1px solid #4A3820' }}>
-                  {item.actif ? 'Masquer' : 'Afficher'}
-                </button>
-                <button onClick={() => commencerEdition(item)}
-                  className="text-xs px-3 py-1 rounded-md"
-                  style={{ background: 'rgba(240,180,41,0.15)', color: '#F0B429', border: '1px solid rgba(240,180,41,0.3)' }}>
-                  Modifier
-                </button>
-                <button onClick={() => supprimer(item.id)}
-                  className="text-xs px-3 py-1 rounded-md"
-                  style={{ background: 'rgba(176,58,46,0.15)', color: '#B03A2E', border: '1px solid rgba(176,58,46,0.3)' }}>
-                  Supprimer
-                </button>
+        <div className="flex flex-col gap-2 max-w-2xl">
+          {items.map((item, idx) => (
+            <div key={item.id} className="rounded-xl border p-4"
+              style={{ background: '#2C2518', borderColor: editId === item.id ? '#F0B429' : '#4A3820' }}>
+              <div className="flex items-start gap-3">
+                {/* Flèches de tri */}
+                <div className="flex flex-col gap-0.5 shrink-0 mt-0.5">
+                  <button onClick={() => deplacer(item.id, 'up')} disabled={idx === 0}
+                    className="w-6 h-6 rounded flex items-center justify-center text-xs transition-opacity"
+                    style={{ background: '#1E1912', color: '#7A6A50', border: '1px solid #4A3820', opacity: idx === 0 ? 0.3 : 1 }}>
+                    ▲
+                  </button>
+                  <button onClick={() => deplacer(item.id, 'down')} disabled={idx === items.length - 1}
+                    className="w-6 h-6 rounded flex items-center justify-center text-xs transition-opacity"
+                    style={{ background: '#1E1912', color: '#7A6A50', border: '1px solid #4A3820', opacity: idx === items.length - 1 ? 0.3 : 1 }}>
+                    ▼
+                  </button>
+                </div>
+
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-semibold mb-1" style={{ color: '#EDD98A' }}>{item.question}</p>
+                  <p className="text-xs line-clamp-2 mb-3" style={{ color: '#FFFFFF' }}>{item.reponse}</p>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-xs px-2 py-0.5 rounded-full"
+                      style={item.actif
+                        ? { background: 'rgba(107,142,78,0.2)', color: '#6B8E4E', border: '1px solid rgba(107,142,78,0.3)' }
+                        : { background: 'rgba(176,58,46,0.15)', color: '#B03A2E', border: '1px solid rgba(176,58,46,0.3)' }}>
+                      {item.actif ? 'Visible' : 'Masqué'}
+                    </span>
+                    <button onClick={() => toggleActif(item)}
+                      className="text-xs px-2 py-1 rounded-md"
+                      style={{ background: 'rgba(255,255,255,0.05)', color: '#FFFFFF', border: '1px solid #4A3820' }}>
+                      {item.actif ? 'Masquer' : 'Afficher'}
+                    </button>
+                    <button onClick={() => commencerEdition(item)}
+                      className="text-xs px-2 py-1 rounded-md"
+                      style={{ background: 'rgba(240,180,41,0.15)', color: '#F0B429', border: '1px solid rgba(240,180,41,0.3)' }}>
+                      Modifier
+                    </button>
+                    <button onClick={() => supprimer(item.id)}
+                      className="text-xs px-2 py-1 rounded-md"
+                      style={{ background: 'rgba(176,58,46,0.15)', color: '#B03A2E', border: '1px solid rgba(176,58,46,0.3)' }}>
+                      Supprimer
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           ))}
