@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../supabase'
 
@@ -30,6 +30,11 @@ function Admin() {
   }
 
   async function chargerStats() {
+    const now = new Date()
+    const debutJour = new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString()
+    const debutSemaine = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString()
+    const debutMois = new Date(now.getFullYear(), now.getMonth(), 1).toISOString()
+
     const [
       { count: produitsActifs },
       { count: produits },
@@ -41,6 +46,13 @@ function Admin() {
       { count: inscrits },
       { count: messagesNonLus },
       { count: avisEnAttente },
+      { count: visitesTotales },
+      { count: visitesJour },
+      { count: visitesSemaine },
+      { count: visitesMois },
+      { data: visitesRaw },
+      { data: topProduits },
+      { data: commandesCA },
     ] = await Promise.all([
       supabase.from('produits').select('*', { count: 'exact', head: true }).eq('visible', true),
       supabase.from('produits').select('*', { count: 'exact', head: true }),
@@ -52,7 +64,32 @@ function Admin() {
       supabase.from('profils').select('*', { count: 'exact', head: true }),
       supabase.from('messages_contact').select('*', { count: 'exact', head: true }).eq('lu', false),
       supabase.from('avis').select('*', { count: 'exact', head: true }).eq('approuve', false),
+      supabase.from('visites').select('*', { count: 'exact', head: true }),
+      supabase.from('visites').select('*', { count: 'exact', head: true }).gte('created_at', debutJour),
+      supabase.from('visites').select('*', { count: 'exact', head: true }).gte('created_at', debutSemaine),
+      supabase.from('visites').select('*', { count: 'exact', head: true }).gte('created_at', debutMois),
+      supabase.from('visites').select('visiteur_id, created_at').gte('created_at', debutSemaine),
+      supabase.from('produits').select('nom, clics').eq('visible', true).order('clics', { ascending: false }).limit(5),
+      supabase.from('commandes').select('montant_total').eq('statut', 'confirmee'),
     ])
+
+    // Visiteurs uniques (semaine)
+    const uniquesSet = new Set((visitesRaw || []).map(v => v.visiteur_id))
+    const visiteursUniques = uniquesSet.size
+
+    // Sparkline 7 jours
+    const jours = Array.from({ length: 7 }, (_, i) => {
+      const d = new Date(now.getTime() - (6 - i) * 24 * 60 * 60 * 1000)
+      return d.toISOString().slice(0, 10)
+    })
+    const visitesParJour = jours.map(j => ({
+      jour: j,
+      label: new Date(j).toLocaleDateString('fr-FR', { weekday: 'short' }),
+      count: (visitesRaw || []).filter(v => v.created_at?.slice(0, 10) === j).length,
+    }))
+
+    // CA total
+    const caTotal = (commandesCA || []).reduce((s, c) => s + (parseFloat(c.montant_total) || 0), 0)
 
     setStats({
       produitsActifs: produitsActifs || 0,
@@ -65,6 +102,14 @@ function Admin() {
       inscrits: inscrits || 0,
       messagesNonLus: messagesNonLus || 0,
       avisEnAttente: avisEnAttente || 0,
+      visitesTotales: visitesTotales || 0,
+      visitesJour: visitesJour || 0,
+      visitesSemaine: visitesSemaine || 0,
+      visitesMois: visitesMois || 0,
+      visiteursUniques,
+      visitesParJour,
+      topProduits: topProduits || [],
+      caTotal,
     })
   }
 
@@ -75,27 +120,29 @@ function Admin() {
   )
 
   const totalActif = stats.commandesEnAttente + stats.commandesAutorisees + stats.commandesEnPrepa
+  const maxVisites = Math.max(...stats.visitesParJour.map(j => j.count), 1)
+
   const alertes = [
     stats.commandesAutorisees > 0 && {
       couleur: 'var(--f-purple)', bg: 'rgba(167,139,250,0.1)', border: 'rgba(167,139,250,0.35)',
       texte: `${stats.commandesAutorisees} commande${stats.commandesAutorisees > 1 ? 's' : ''} à encaisser`,
       sousTitre: 'Le client a payé — tu dois valider le paiement',
-      lien: '/admin/commandes', cta: 'Voir les commandes →',
+      lien: '/admin/commandes', cta: 'Voir →',
     },
     stats.commandesEnAttente > 0 && {
       couleur: 'var(--f-amber)', bg: 'rgba(139,111,32,0.1)', border: 'rgba(139,111,32,0.35)',
-      texte: `${stats.commandesEnAttente} commande${stats.commandesEnAttente > 1 ? 's' : ''} en attente`,
-      sousTitre: 'Commande créée — le client n\'a pas encore finalisé le paiement',
-      lien: '/admin/commandes', cta: 'Voir les commandes →',
+      texte: `${stats.commandesEnAttente} commande${stats.commandesEnAttente > 1 ? 's' : ''} en attente de paiement`,
+      sousTitre: 'Commande créée mais paiement non finalisé',
+      lien: '/admin/commandes', cta: 'Voir →',
     },
     stats.messagesNonLus > 0 && {
       couleur: 'var(--f-blue)', bg: 'rgba(74,144,217,0.1)', border: 'rgba(74,144,217,0.35)',
       texte: `${stats.messagesNonLus} message${stats.messagesNonLus > 1 ? 's' : ''} non lu${stats.messagesNonLus > 1 ? 's' : ''}`,
       sousTitre: 'Des clients ont écrit via le formulaire de contact',
-      lien: '/admin/messages', cta: 'Lire les messages →',
+      lien: '/admin/messages', cta: 'Lire →',
     },
     stats.avisEnAttente > 0 && {
-      couleur: 'var(--f-amber)', bg: 'rgba(92,110,63,0.08)', border: 'rgba(92,110,63,0.3)',
+      couleur: 'var(--f-accent)', bg: 'rgba(92,110,63,0.08)', border: 'rgba(92,110,63,0.3)',
       texte: `${stats.avisEnAttente} avis à modérer`,
       sousTitre: 'Des clients ont laissé un avis sur tes tutoriels',
       lien: '/admin/avis', cta: 'Modérer →',
@@ -105,7 +152,7 @@ function Admin() {
   return (
     <div className="flex flex-col gap-7 max-w-3xl">
 
-      {/* Alertes / actions urgentes */}
+      {/* Alertes */}
       {alertes.length > 0 && (
         <div className="flex flex-col gap-2">
           {alertes.map((a, i) => (
@@ -122,7 +169,7 @@ function Admin() {
         </div>
       )}
 
-      {/* Raccourcis */}
+      {/* Accès rapide */}
       <div>
         <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: 'var(--f-muted)' }}>Accès rapide</p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -133,7 +180,7 @@ function Admin() {
             { label: 'Calculer un prix', icon: '🧮', lien: '/admin/calculateur' },
           ].map(item => (
             <button key={item.lien} onClick={() => navigate(item.lien)}
-              className="relative rounded-xl border p-4 text-left hover:border-yellow-500/40 transition-colors"
+              className="relative rounded-xl border p-4 text-left transition-colors"
               style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
               <span className="text-2xl block mb-2">{item.icon}</span>
               <span className="text-xs font-medium" style={{ color: 'var(--f-text)' }}>{item.label}</span>
@@ -148,17 +195,53 @@ function Admin() {
         </div>
       </div>
 
-      {/* Stats */}
+      {/* Visites — sparkline 7 jours */}
+      <div className="rounded-xl border p-4" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+        <div className="flex items-start justify-between mb-4 flex-wrap gap-2">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest mb-1" style={{ color: 'var(--f-muted)' }}>Visites</p>
+            <div className="flex items-baseline gap-3 flex-wrap">
+              <span className="text-3xl font-bold" style={{ color: 'var(--f-accent)' }}>{stats.visitesJour}</span>
+              <span className="text-xs" style={{ color: 'var(--f-muted)' }}>aujourd'hui</span>
+              <span className="text-xl font-semibold" style={{ color: 'var(--f-heading)' }}>{stats.visitesSemaine}</span>
+              <span className="text-xs" style={{ color: 'var(--f-muted)' }}>cette semaine</span>
+              <span className="text-xl font-semibold" style={{ color: 'var(--f-heading)' }}>{stats.visitesMois}</span>
+              <span className="text-xs" style={{ color: 'var(--f-muted)' }}>ce mois</span>
+            </div>
+          </div>
+          <div className="text-right">
+            <p className="text-xs" style={{ color: 'var(--f-muted)' }}>Total</p>
+            <p className="text-lg font-bold" style={{ color: 'var(--f-heading)' }}>{stats.visitesTotales}</p>
+            <p className="text-xs mt-0.5" style={{ color: 'var(--f-muted)' }}>{stats.visiteursUniques} uniques / 7j</p>
+          </div>
+        </div>
+
+        {/* Barres 7 jours */}
+        <div className="flex items-end gap-1.5" style={{ height: 56 }}>
+          {stats.visitesParJour.map((j, i) => (
+            <div key={i} className="flex flex-col items-center flex-1 gap-1">
+              <div className="w-full rounded-t-sm transition-all"
+                style={{
+                  height: j.count === 0 ? 3 : Math.max(6, Math.round((j.count / maxVisites) * 44)),
+                  background: i === 6 ? 'var(--f-accent)' : 'rgba(92,110,63,0.35)',
+                }} />
+              <span className="text-center" style={{ fontSize: '0.6rem', color: 'var(--f-muted)' }}>{j.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Stats boutique + commandes */}
       <div>
-        <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: 'var(--f-muted)' }}>Vue d'ensemble</p>
+        <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: 'var(--f-muted)' }}>Boutique & commandes</p>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {[
             { label: 'Produits en vente', val: stats.produitsActifs, sous: `${stats.produits} au total`, couleur: 'var(--f-accent)' },
             { label: 'Tutoriels publiés', val: stats.tutoriels, couleur: 'var(--f-amber)' },
             { label: 'Clients inscrits', val: stats.inscrits, couleur: 'var(--f-amber)' },
             { label: 'Commandes confirmées', val: stats.commandesConfirmees, sous: 'payées et validées', couleur: 'var(--f-success)' },
-            { label: 'En cours de préparation', val: stats.commandesEnPrepa, couleur: 'var(--f-success)' },
-            { label: 'Messages non lus', val: stats.messagesNonLus, couleur: stats.messagesNonLus > 0 ? 'var(--f-blue)' : 'var(--f-muted)' },
+            { label: 'En préparation', val: stats.commandesEnPrepa, couleur: 'var(--f-success)' },
+            { label: 'CA total', val: stats.caTotal.toFixed(2) + ' €', couleur: stats.caTotal > 0 ? 'var(--f-success)' : 'var(--f-muted)' },
           ].map(s => (
             <div key={s.label} className="rounded-xl border p-4" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
               <p className="text-xs font-medium mb-2" style={{ color: 'var(--f-muted)' }}>{s.label}</p>
@@ -168,6 +251,30 @@ function Admin() {
           ))}
         </div>
       </div>
+
+      {/* Top produits par clics */}
+      {stats.topProduits.length > 0 && (
+        <div className="rounded-xl border p-4" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+          <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: 'var(--f-muted)' }}>Produits les plus consultés</p>
+          <div className="flex flex-col gap-2">
+            {stats.topProduits.map((p, i) => {
+              const maxClics = Math.max(...stats.topProduits.map(x => x.clics || 0), 1)
+              return (
+                <div key={i} className="flex items-center gap-3">
+                  <span className="text-xs w-4 text-right shrink-0" style={{ color: 'var(--f-muted)' }}>{i + 1}</span>
+                  <span className="text-sm flex-1 truncate" style={{ color: 'var(--f-heading)' }}>{p.nom}</span>
+                  <div className="flex items-center gap-2">
+                    <div className="h-1.5 rounded-full" style={{ width: 80, background: 'var(--f-bg-subtle)' }}>
+                      <div className="h-full rounded-full" style={{ width: `${Math.round(((p.clics || 0) / maxClics) * 100)}%`, background: 'var(--f-accent)' }} />
+                    </div>
+                    <span className="text-xs w-8 text-right" style={{ color: 'var(--f-muted)' }}>{p.clics || 0}</span>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Zone lancement */}
       <div className="rounded-xl border p-5" style={{ borderColor: 'var(--f-border)', background: 'var(--f-sidebar)' }}>
@@ -189,7 +296,7 @@ function Admin() {
         )}
       </div>
 
-      {/* Modale de confirmation reset */}
+      {/* Modale reset */}
       {showResetModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
           style={{ background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(4px)' }}>

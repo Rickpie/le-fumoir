@@ -1,12 +1,12 @@
-import { useState, useEffect, Fragment } from 'react'
+import { useState, useEffect, Fragment, useRef } from 'react'
 import SEO from '../components/SEO'
 
 const CALCULATRICES = [
-  { id: 'viande',   label: 'Salaison sous-vide' },
-  { id: 'ssv',      label: 'Temps SSV' },
-  { id: 'saumon',   label: 'Saumon fumé' },
-  { id: 'foiegras', label: 'Foie gras' },
-  { id: 'saumure',  label: 'Saumure légère' },
+  { id: 'viande',   label: 'Salaison sous-vide', icon: '🥩' },
+  { id: 'ssv',      label: 'Temps SSV',           icon: '⏱️' },
+  { id: 'saumon',   label: 'Saumon fumé',          icon: '🐟' },
+  { id: 'foiegras', label: 'Foie gras',             icon: '🍾' },
+  { id: 'saumure',  label: 'Saumure légère',        icon: '💧' },
 ]
 
 const POURCENTAGES_SEL = [3, 3.5, 4, 4.5, 5, 5.5, 6]
@@ -24,27 +24,27 @@ function SliderInput({ label, value, onChange, min, max, step, unit }) {
   }
 
   return (
-    <div style={{ marginBottom: 16 }}>
-      <label style={{ fontSize: '.58rem', fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--f-muted)', display: 'block', marginBottom: 8 }}>
+    <div style={{ marginBottom: 20 }}>
+      <label style={{ fontSize: '.65rem', fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--f-muted)', display: 'block', marginBottom: 10 }}>
         {label}
       </label>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 78px', gap: 10, alignItems: 'center' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 86px', gap: 12, alignItems: 'center' }}>
         <input
           type="range" min={min} max={max} step={step} value={value}
           className="calc-slider"
-          style={{ background: `linear-gradient(to right, var(--f-heading) ${fillPct}%, var(--f-border) ${fillPct}%)` }}
+          style={{ background: `linear-gradient(to right, var(--f-accent) ${fillPct}%, var(--f-border) ${fillPct}%)` }}
           onChange={e => onChange(+e.target.value)}
         />
-        <div style={{ display: 'flex', alignItems: 'center', gap: 4, background: 'var(--f-card)', border: '1px solid var(--f-border)', borderRadius: 6, padding: '6px 8px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 4, background: 'var(--f-bg)', border: '1px solid var(--f-border)', borderRadius: 8, padding: '7px 10px' }}>
           <input
             type="number" min={min} max={max} step={step} value={draft}
             className="calc-num"
             onChange={e => setDraft(e.target.value)}
             onBlur={applyDraft}
             onKeyDown={e => e.key === 'Enter' && applyDraft()}
-            style={{ width: '100%', background: 'none', border: 'none', outline: 'none', fontSize: '.86rem', fontWeight: 600, color: 'var(--f-heading)', textAlign: 'right', fontVariantNumeric: 'tabular-nums', fontFamily: "ui-monospace,'SF Mono',Consolas,monospace" }}
+            style={{ width: '100%', background: 'none', border: 'none', outline: 'none', fontSize: '.9rem', fontWeight: 700, color: 'var(--f-heading)', textAlign: 'right', fontVariantNumeric: 'tabular-nums', fontFamily: "ui-monospace,'SF Mono',Consolas,monospace" }}
           />
-          <span style={{ fontSize: '.64rem', color: 'var(--f-muted)', whiteSpace: 'nowrap', flexShrink: 0 }}>{unit}</span>
+          <span style={{ fontSize: '.65rem', color: 'var(--f-muted)', whiteSpace: 'nowrap', flexShrink: 0 }}>{unit}</span>
         </div>
       </div>
     </div>
@@ -53,19 +53,20 @@ function SliderInput({ label, value, onChange, min, max, step, unit }) {
 
 function PctButtons({ value, onChange }) {
   return (
-    <div style={{ marginBottom: 16 }}>
-      <label style={{ fontSize: '.58rem', fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--f-muted)', display: 'block', marginBottom: 8 }}>
+    <div style={{ marginBottom: 20 }}>
+      <label style={{ fontSize: '.65rem', fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--f-muted)', display: 'block', marginBottom: 10 }}>
         Teneur en sel
       </label>
-      <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
         {POURCENTAGES_SEL.map(p => (
           <button key={p} onClick={() => onChange(p)} style={{
-            padding: '4px 10px', borderRadius: 4, fontSize: '.7rem', fontWeight: 500,
+            padding: '5px 11px', borderRadius: 6, fontSize: '.72rem', fontWeight: 600,
             border: '1px solid',
-            borderColor: value === p ? 'var(--f-heading)' : 'var(--f-border)',
-            background: value === p ? 'var(--f-heading)' : 'none',
-            color: value === p ? 'var(--f-bg)' : 'var(--f-muted)',
+            borderColor: value === p ? 'var(--f-accent)' : 'var(--f-border)',
+            background: value === p ? 'var(--f-accent)' : 'var(--f-bg)',
+            color: value === p ? '#fff' : 'var(--f-muted)',
             cursor: 'pointer',
+            transition: 'all 0.15s ease',
           }}>
             {p.toString().replace('.', ',')} %
           </button>
@@ -77,34 +78,38 @@ function PctButtons({ value, onChange }) {
 
 function IngCard({ rows }) {
   return (
-    <div style={{ border: '1px solid var(--f-border)', borderRadius: 8, overflow: 'hidden', marginTop: 18 }}>
+    <div style={{ border: '1px solid var(--f-border)', borderRadius: 12, overflow: 'hidden', marginTop: 20 }}>
       {rows.map((r, i) => (
         <Fragment key={i}>
           {i === 1 && <div style={{ height: 1, background: 'var(--f-border)' }} />}
-          <div className="calc-ing-row" style={{
+          <div style={{
             display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-            padding: '11px 14px',
-            background: i === 0 ? 'var(--f-bg-subtle)' : 'transparent',
+            padding: i === 0 ? '14px 16px' : '11px 16px',
+            background: i === 0 ? 'rgba(92,110,63,0.1)' : 'var(--f-card)',
+            borderBottom: i < rows.length - 1 && i !== 0 ? '1px solid var(--f-border)' : 'none',
+            transition: 'background 0.15s',
           }}>
             <span style={{
-              fontSize: i === 0 ? '.78rem' : '.76rem',
-              fontWeight: i === 0 ? 600 : 400,
+              fontSize: i === 0 ? '.82rem' : '.78rem',
+              fontWeight: i === 0 ? 700 : 400,
               color: i === 0 ? 'var(--f-heading)' : 'var(--f-text)',
             }}>
               {r.nom}
             </span>
-            <span style={{
-              fontFamily: "ui-monospace,'SF Mono',Consolas,monospace",
-              fontSize: i === 0 ? '1.3rem' : '.88rem',
-              fontWeight: i === 0 ? 700 : 600,
-              color: i === 0 ? 'var(--f-heading)' : 'var(--f-text)',
-              fontVariantNumeric: 'tabular-nums',
-            }}>
-              {r.valeur}{' '}
-              <span style={{ fontSize: '.62rem', fontWeight: 400, color: i === 0 ? 'var(--f-muted)' : 'var(--f-text)', fontFamily: 'system-ui,sans-serif' }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
+              <span style={{
+                fontFamily: "ui-monospace,'SF Mono',Consolas,monospace",
+                fontSize: i === 0 ? '1.4rem' : '.95rem',
+                fontWeight: i === 0 ? 800 : 600,
+                color: i === 0 ? 'var(--f-accent)' : 'var(--f-heading)',
+                fontVariantNumeric: 'tabular-nums',
+              }}>
+                {r.valeur}
+              </span>
+              <span style={{ fontSize: '.65rem', fontWeight: 400, color: 'var(--f-muted)', fontFamily: 'system-ui,sans-serif' }}>
                 {r.unite}
               </span>
-            </span>
+            </div>
           </div>
         </Fragment>
       ))}
@@ -112,6 +117,13 @@ function IngCard({ rows }) {
   )
 }
 
+function AnimatedPanel({ children, id }) {
+  return (
+    <div key={id} style={{ animation: 'calcFadeIn 0.22s ease both' }}>
+      {children}
+    </div>
+  )
+}
 
 function CalculatriceViande() {
   const [poids, setPoids] = useState(1000)
@@ -146,24 +158,24 @@ function CalculatriceSSV() {
   return (
     <>
       <SliderInput label="Diamètre ou épaisseur de la pièce" value={mesure} onChange={setMesure} min={1} max={30} step={0.5} unit="cm" />
-      <div style={{ padding: '18px 0 8px', textAlign: 'center' }}>
-        <div style={{ fontSize: '.58rem', fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--f-muted)', marginBottom: 5 }}>
+      <div style={{ marginTop: 24, border: '1px solid var(--f-border)', borderRadius: 12, padding: '28px 20px', textAlign: 'center', background: 'var(--f-card)' }}>
+        <div style={{ fontSize: '.65rem', fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--f-muted)', marginBottom: 12 }}>
           Temps de salage sous vide
         </div>
         {joursTexte ? (
           <>
-            <div>
-              <span style={{ fontSize: '3.5rem', fontWeight: 700, color: 'var(--f-heading)', lineHeight: 1, fontVariantNumeric: 'tabular-nums', letterSpacing: '-.04em', fontFamily: "ui-monospace,'SF Mono',Consolas,monospace" }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: 8 }}>
+              <span style={{ fontSize: '4rem', fontWeight: 800, color: 'var(--f-accent)', lineHeight: 1, fontVariantNumeric: 'tabular-nums', letterSpacing: '-.04em', fontFamily: "ui-monospace,'SF Mono',Consolas,monospace" }}>
                 {joursTexte}
               </span>
-              <span style={{ fontSize: '.9rem', color: 'var(--f-muted)', marginLeft: 6 }}>jours</span>
+              <span style={{ fontSize: '1rem', color: 'var(--f-muted)' }}>jours</span>
             </div>
-            <p style={{ fontSize: '.72rem', color: 'var(--f-muted)', marginTop: 7 }}>
+            <p style={{ fontSize: '.72rem', color: 'var(--f-muted)', marginTop: 10 }}>
               Pour {mesure} cm · règle Ø ÷ 2 + 1
             </p>
           </>
         ) : (
-          <p style={{ fontSize: '.82rem', color: 'var(--f-muted)', paddingTop: 8 }}>Entrez une mesure ci-dessus</p>
+          <p style={{ fontSize: '.82rem', color: 'var(--f-muted)' }}>Entrez une mesure ci-dessus</p>
         )}
       </div>
     </>
@@ -172,8 +184,8 @@ function CalculatriceSSV() {
 
 function CalculatriceSaumon() {
   const [poids, setPoids] = useState(1000)
-  const sel     = poids * 3.4 / 100
-  const sucre   = poids * 1.7 / 100
+  const sel      = poids * 3.4 / 100
+  const sucre    = poids * 1.7 / 100
   const genievre = poids * 0.1 / 100
   return (
     <>
@@ -198,11 +210,11 @@ function CalculatriceFoieGras() {
     <>
       <SliderInput label="Poids du foie gras" value={poids} onChange={setPoids} min={200} max={2000} step={50} unit="g" />
       <IngCard rows={[
-        { nom: 'Sel',          valeur: sel.toFixed(1),    unite: 'g' },
-        { nom: 'Poivre',       valeur: poivre.toFixed(2), unite: 'g' },
-        { nom: 'Sucre',        valeur: sucre.toFixed(1),  unite: 'g' },
-        { nom: '4 épices',     valeur: qepi.toFixed(2),   unite: 'g' },
-        { nom: 'Vin liquoreux', valeur: liq.toFixed(1),   unite: 'g' },
+        { nom: 'Sel',           valeur: sel.toFixed(1),    unite: 'g' },
+        { nom: 'Poivre',        valeur: poivre.toFixed(2), unite: 'g' },
+        { nom: 'Sucre',         valeur: sucre.toFixed(1),  unite: 'g' },
+        { nom: '4 épices',      valeur: qepi.toFixed(2),   unite: 'g' },
+        { nom: 'Vin liquoreux', valeur: liq.toFixed(1),    unite: 'g' },
       ]} />
     </>
   )
@@ -210,14 +222,14 @@ function CalculatriceFoieGras() {
 
 function CalculatriceSaumure() {
   const [volume, setVolume] = useState(2)
-  const sel     = volume * 60
-  const sucre   = volume * 30
-  const geni    = volume * 10
-  const poivre  = volume * 5
-  const sauge   = volume * 2
-  const thym    = volume * 1
-  const girofle = volume * 1
-  const laurier = volume * 2
+  const sel      = volume * 60
+  const sucre    = volume * 30
+  const geni     = volume * 10
+  const poivre   = volume * 5
+  const sauge    = volume * 2
+  const thym     = volume * 1
+  const girofle  = volume * 1
+  const laurier  = volume * 2
   return (
     <>
       <SliderInput label="Volume d'eau" value={volume} onChange={setVolume} min={0.5} max={15} step={0.5} unit="L" />
@@ -237,44 +249,80 @@ function CalculatriceSaumure() {
 
 function Calculatrice() {
   const [actif, setActif] = useState('viande')
+  const calc = CALCULATRICES.find(c => c.id === actif)
 
   return (
-    <div style={{ maxWidth: 540, margin: '0 auto' }}>
+    <div style={{ maxWidth: 560, margin: '0 auto' }}>
       <SEO
         titre="Calculatrice de salaison — Sel, épices & temps de séchage | PC Le Fumoir"
         description="Calculez précisément les quantités de sel, d'épices et le temps de salage pour vos charcuteries maison : viandes sous-vide, saumon fumé, foie gras, saumure."
         url="/calculatrice"
       />
 
-      <h1 style={{ fontSize: '1.35rem', fontWeight: 600, color: 'var(--f-heading)', letterSpacing: '-.025em', marginBottom: 2, textWrap: 'balance' }}>
+      <h1 style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--f-heading)', letterSpacing: '-.025em', marginBottom: 4, textWrap: 'balance' }}>
         Calculatrice de salaison
       </h1>
-      <p style={{ fontSize: '.76rem', color: 'var(--f-muted)', marginBottom: 22 }}>
+      <p style={{ fontSize: '.78rem', color: 'var(--f-muted)', marginBottom: 24 }}>
         Entrez un poids — les quantités s'ajustent en temps réel.
       </p>
 
-      {/* Navigation par onglets */}
-      <div style={{ display: 'flex', borderBottom: '1px solid var(--f-border)', marginBottom: 22, overflowX: 'auto', scrollbarWidth: 'none' }}>
+      {/* Onglets pill */}
+      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 20 }}>
         {CALCULATRICES.map(c => (
           <button key={c.id} onClick={() => setActif(c.id)} style={{
-            padding: '7px 12px 6px',
+            display: 'flex', alignItems: 'center', gap: 5,
+            padding: '6px 13px',
+            borderRadius: 20,
             fontSize: '.73rem',
-            fontWeight: actif === c.id ? 600 : 500,
-            color: actif === c.id ? 'var(--f-heading)' : 'var(--f-muted)',
-            background: 'none', border: 'none',
-            borderBottom: `2px solid ${actif === c.id ? 'var(--f-heading)' : 'transparent'}`,
-            marginBottom: -1, cursor: 'pointer', whiteSpace: 'nowrap',
+            fontWeight: actif === c.id ? 700 : 500,
+            border: '1px solid',
+            borderColor: actif === c.id ? 'var(--f-accent)' : 'var(--f-border)',
+            background: actif === c.id ? 'var(--f-accent)' : 'var(--f-card)',
+            color: actif === c.id ? '#fff' : 'var(--f-muted)',
+            cursor: 'pointer',
+            transition: 'all 0.18s ease',
+            whiteSpace: 'nowrap',
           }}>
+            <span style={{ fontSize: '.85rem' }}>{c.icon}</span>
             {c.label}
           </button>
         ))}
       </div>
 
-      {actif === 'viande'   && <CalculatriceViande />}
-      {actif === 'ssv'      && <CalculatriceSSV />}
-      {actif === 'saumon'   && <CalculatriceSaumon />}
-      {actif === 'foiegras' && <CalculatriceFoieGras />}
-      {actif === 'saumure'  && <CalculatriceSaumure />}
+      {/* Carte principale */}
+      <div style={{
+        background: 'var(--f-card)',
+        border: '1px solid var(--f-border)',
+        borderTop: '2px solid var(--f-accent)',
+        borderRadius: 14,
+        padding: '24px 20px',
+        boxShadow: '0 4px 24px rgba(0,0,0,0.25)',
+      }}>
+        {/* Header de la carte */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 22, paddingBottom: 16, borderBottom: '1px solid var(--f-border)' }}>
+          <span style={{ fontSize: '1.4rem' }}>{calc.icon}</span>
+          <div>
+            <p style={{ fontSize: '.6rem', fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--f-muted)', marginBottom: 1 }}>Calculatrice</p>
+            <p style={{ fontSize: '.95rem', fontWeight: 700, color: 'var(--f-heading)' }}>{calc.label}</p>
+          </div>
+        </div>
+
+        {/* Contenu animé */}
+        <AnimatedPanel id={actif}>
+          {actif === 'viande'   && <CalculatriceViande />}
+          {actif === 'ssv'      && <CalculatriceSSV />}
+          {actif === 'saumon'   && <CalculatriceSaumon />}
+          {actif === 'foiegras' && <CalculatriceFoieGras />}
+          {actif === 'saumure'  && <CalculatriceSaumure />}
+        </AnimatedPanel>
+      </div>
+
+      <style>{`
+        @keyframes calcFadeIn {
+          from { opacity: 0; transform: translateY(8px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
     </div>
   )
 }
