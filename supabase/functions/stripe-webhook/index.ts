@@ -148,6 +148,28 @@ Deno.serve(async (req) => {
         console.log(`Commande ${commandeId} autorisée (paiement non encore encaissé)`)
 
         if (email) {
+          // Vérifier si la commande contient des articles "soi-même" pour joindre le guide
+          let guideHtml = ''
+          const { data: commandeData } = await supabase
+            .from('commandes').select('lignes').eq('id', commandeId).single()
+          const hasSoiMeme = (commandeData?.lignes || []).some((l: any) => l.mode_realisation === 'soi-meme')
+          if (hasSoiMeme) {
+            const { data: guide } = await supabase
+              .from('doc_sechage').select('contenu').limit(1).single()
+            if (guide?.contenu?.trim()) {
+              guideHtml = `
+                <div style="margin-top:32px;padding-top:24px;border-top:1px solid #e8e0d0">
+                  <h2 style="color:#4A3820;font-size:16px;margin-bottom:8px">📄 Votre guide de séchage</h2>
+                  <p style="color:#666;font-size:0.9em;margin-bottom:16px">
+                    Vous avez choisi de sécher votre viande vous-même. Voici votre guide complet :
+                  </p>
+                  <div style="font-family:Georgia,serif;color:#2a2a2a;font-size:13px;line-height:1.7">
+                    ${guide.contenu}
+                  </div>
+                </div>`
+            }
+          }
+
           await envoyerEmail(
             email,
             'Votre commande Le Fumoir est bien reçue',
@@ -156,6 +178,7 @@ Deno.serve(async (req) => {
               <p style="color:#666;margin-top:0">Merci ! Votre commande a bien été reçue et votre paiement est pré-autorisé.</p>
               <p style="color:#666">Votre carte <strong>ne sera débitée qu'à la validation</strong> de votre commande par notre équipe (sous 48h).</p>
               <p style="color:#666;font-size:0.85em;margin-top:24px">Pour toute question : <a href="mailto:contact@lefumoir.fr" style="color:#4A3820">contact@lefumoir.fr</a></p>
+              ${guideHtml}
             </div>`
           )
         }

@@ -14,13 +14,13 @@ function ProduitDetail() {
   const [epices, setEpices] = useState([])
   const [inserts, setInserts] = useState([])
   const [chargement, setChargement] = useState(true)
-  const [tauxHoraire, setTauxHoraire] = useState(0)
+  const [supplementArtisan, setSupplementArtisan] = useState(0)
 
-  const [modeRealisation, setModeRealisation] = useState('soi-meme')
   const [epicesSlots, setEpicesSlots] = useState([''])
   const [insertsChoisis, setInsertsChoisis] = useState([])
   const [quantite, setQuantite] = useState(1)
   const [ajoute, setAjoute] = useState(false)
+  const [showModalMode, setShowModalMode] = useState(false)
 
   useEffect(() => {
     chargerProduit()
@@ -31,10 +31,10 @@ function ProduitDetail() {
       { data: p },
       { data: pe },
       { data: pi },
-      { data: cfg },
+      { data: cfgArtisan },
     ] = await Promise.all([
       supabase.from('produits')
-        .select('*, categories(nom, delai_preparation, cout_preparation, est_viande), morceaux(temps_prep_min)')
+        .select('*, categories(nom, delai_preparation, est_viande), morceaux(temps_prep_min)')
         .eq('id', id).single(),
       supabase.from('produit_epices')
         .select('epice_id, epices:epice_id (id, nom, prix_supplement, visible)')
@@ -42,13 +42,13 @@ function ProduitDetail() {
       supabase.from('produit_inserts')
         .select('insert_id, inserts:insert_id (id, nom, prix_supplement, visible)')
         .eq('produit_id', id),
-      supabase.from('config_calculateur').select('valeur').eq('cle', 'taux_horaire').single(),
+      supabase.from('config_calculateur').select('valeur').eq('cle', 'supplement_artisan').single(),
     ])
 
     setProduit(p)
     setEpices((pe || []).map(x => x.epices).filter(e => e?.visible))
     setInserts((pi || []).map(x => x.inserts).filter(i => i?.visible))
-    setTauxHoraire(parseFloat(cfg?.valeur || 0))
+    setSupplementArtisan(parseFloat(cfgArtisan?.valeur || 0))
     setChargement(false)
   }
 
@@ -76,39 +76,42 @@ function ProduitDetail() {
   const epicesSelectionnees = epicesSlots.filter(s => s !== '')
   const nbEpices = epicesSelectionnees.length
   const supplementEpices = Math.max(0, nbEpices - 1) * 0.20
-
   const supplementInserts = insertsChoisis.reduce((sum, x) => sum + (parseFloat(x.prix_supplement) || 0), 0)
 
-  const tempsPrepMin = produit?.morceaux?.temps_prep_min || 0
-  const coutPreparationBase = tempsPrepMin > 0 && tauxHoraire > 0
-    ? (tempsPrepMin / 60) * tauxHoraire
-    : parseFloat(produit?.categories?.cout_preparation || 0)
-
-  const coutPreparation = modeRealisation === 'artisan' ? coutPreparationBase : 0
-
   const prixBase = produit ? parseFloat(produit.prix) : 0
-  const prixUnitaire = prixBase + supplementEpices + supplementInserts + coutPreparation
+  const prixUnitaire = prixBase + supplementEpices + supplementInserts
   const prixTotal = prixUnitaire * quantite
 
   const delai = produit?.categories?.delai_preparation
+  const estViande = produit?.categories?.est_viande
 
   function handleAjouterPanier() {
+    if (!estViande) {
+      confirmerMode(null)
+    } else {
+      setShowModalMode(true)
+    }
+  }
+
+  function confirmerMode(mode) {
     const epicesChoisies = epicesSelectionnees
-      .map(id => epices.find(e => e.id === id))
+      .map(eid => epices.find(e => e.id === eid))
       .filter(Boolean)
+    const prixFinal = mode === 'artisan' ? (prixUnitaire + supplementArtisan) : prixUnitaire
 
     ajouterAuPanier({
       id: `${produit.id}_${Date.now()}`,
       produit_id: produit.id,
       nom: produit.nom,
       photo_url: produit.photo_url,
-      prix_unitaire: prixUnitaire,
+      prix_unitaire: prixFinal,
       quantite,
-      mode_realisation: modeRealisation,
+      mode_realisation: mode,
       epices: epicesChoisies,
       inserts: insertsChoisis,
     })
     setAjoute(true)
+    setShowModalMode(false)
     setTimeout(() => navigate('/panier'), 800)
   }
 
@@ -155,7 +158,7 @@ function ProduitDetail() {
         {produit.description && (
           <p className="text-sm mb-3" style={{ color: '#FFFFFF' }}>{produit.description}</p>
         )}
-        {produit.categories?.est_viande && (
+        {estViande && (
           <div className="flex items-start gap-2 mb-6 p-3 rounded-lg" style={{ background: 'rgba(240,180,41,0.08)', border: '1px solid rgba(240,180,41,0.2)' }}>
             <span style={{ fontSize: '1rem', lineHeight: '1.4' }}>⚖️</span>
             <p className="text-xs" style={{ color: '#EDD98A', lineHeight: '1.5' }}>
@@ -166,36 +169,6 @@ function ProduitDetail() {
         )}
 
         <div className="border-t mb-6" style={{ borderColor: '#4A3820' }} />
-
-        {/* Mode de réalisation */}
-        <div className="mb-6">
-          <label className="block text-sm font-medium mb-2" style={{ color: '#EDD98A' }}>Mode de réception souhaité</label>
-          <div className="flex flex-col gap-2">
-            <button onClick={() => setModeRealisation('soi-meme')}
-              className="w-full px-3 py-2.5 rounded-lg text-sm font-medium text-left"
-              style={modeRealisation === 'soi-meme'
-                ? { background: '#F0B429', color: '#1E1912' }
-                : { background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>
-              À faire sécher soi-même
-            </button>
-            <button onClick={() => setModeRealisation('artisan')}
-              className="w-full px-3 py-2.5 rounded-lg text-sm font-medium text-left flex items-center justify-between"
-              style={modeRealisation === 'artisan'
-                ? { background: '#F0B429', color: '#1E1912' }
-                : { background: '#1E1912', color: '#FFFFFF', border: '1px solid #4A3820' }}>
-              <span>
-                Réalisé avant l'envoi
-                {delai && <span className="ml-1 text-xs opacity-75">— délai : {delai}</span>}
-              </span>
-              {coutPreparationBase > 0 && (
-                <span className="text-xs font-semibold ml-2"
-                  style={{ color: modeRealisation === 'artisan' ? '#1E1912' : '#F0B429' }}>
-                  +{coutPreparationBase.toFixed(2)} €
-                </span>
-              )}
-            </button>
-          </div>
-        </div>
 
         {/* Épices */}
         {epices.length > 0 && (
@@ -283,7 +256,7 @@ function ProduitDetail() {
         <div className="border-t mb-4" style={{ borderColor: '#4A3820' }} />
 
         {/* Détail prix */}
-        {(supplementEpices > 0 || supplementInserts > 0 || coutPreparation > 0) && (
+        {(supplementEpices > 0 || supplementInserts > 0) && (
           <div className="mb-4 flex flex-col gap-1">
             <div className="flex justify-between text-xs" style={{ color: '#FFFFFF' }}>
               <span>Prix de base</span>
@@ -301,19 +274,13 @@ function ProduitDetail() {
                 <span>+{supplementInserts.toFixed(2)} €</span>
               </div>
             )}
-            {coutPreparation > 0 && (
-              <div className="flex justify-between text-xs" style={{ color: '#FFFFFF' }}>
-                <span>Préparation avant envoi</span>
-                <span>+{coutPreparation.toFixed(2)} €</span>
-              </div>
-            )}
           </div>
         )}
 
         <div className="flex items-center justify-between p-4 rounded-xl" style={{ background: '#1E1912', border: '1px solid #4A3820' }}>
           <div>
             <p className="text-xs mb-0.5" style={{ color: '#FFFFFF' }}>
-              {quantite > 1 ? `${quantite} × ${prixUnitaire.toFixed(2)} €` : 'Total'}
+              {quantite > 1 ? `${quantite} × ${prixUnitaire.toFixed(2)} €` : estViande ? 'À partir de' : 'Total'}
             </p>
             <span className="text-lg font-semibold" style={{ color: '#F0B429' }}>{prixTotal.toFixed(2)} €</span>
           </div>
@@ -324,6 +291,79 @@ function ProduitDetail() {
           </button>
         </div>
       </div>
+
+      {/* Modal mode de réalisation */}
+      {showModalMode && (
+        <div
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4"
+          style={{ background: 'rgba(0,0,0,0.8)' }}
+          onClick={() => setShowModalMode(false)}
+        >
+          <div
+            className="w-full max-w-sm rounded-2xl p-5 flex flex-col gap-3"
+            style={{ background: '#2C2518', border: '1px solid #4A3820' }}
+            onClick={e => e.stopPropagation()}
+          >
+            <h3 className="text-base font-semibold" style={{ color: '#EDD98A' }}>
+              Comment souhaitez-vous le recevoir ?
+            </h3>
+
+            {/* Option soi-même */}
+            <button
+              onClick={() => confirmerMode('soi-meme')}
+              className="w-full text-left p-4 rounded-xl border transition-colors hover:border-yellow-500/60"
+              style={{ background: '#1E1912', borderColor: '#4A3820' }}
+            >
+              <div className="flex items-start justify-between gap-2 mb-1.5">
+                <span className="text-sm font-semibold" style={{ color: '#EDD98A' }}>À sécher soi-même</span>
+                <span className="text-base font-bold shrink-0" style={{ color: '#F0B429' }}>
+                  {prixTotal.toFixed(2)} €
+                </span>
+              </div>
+              <p className="text-xs leading-relaxed" style={{ color: '#FFFFFF' }}>
+                Pièce assaisonnée brute, à affiner dans votre réfrigérateur.
+                Aucun équipement spécifique — un simple frigo suffit.
+              </p>
+              <p className="text-xs mt-1.5" style={{ color: '#6B8E4E' }}>
+                Un guide de séchage vous sera envoyé par email.
+              </p>
+            </button>
+
+            {/* Option artisan */}
+            <button
+              onClick={() => confirmerMode('artisan')}
+              className="w-full text-left p-4 rounded-xl border transition-colors hover:border-yellow-500/60"
+              style={{ background: '#1E1912', borderColor: '#4A3820' }}
+            >
+              <div className="flex items-start justify-between gap-2 mb-1.5">
+                <span className="text-sm font-semibold" style={{ color: '#EDD98A' }}>Réalisé par l'artisan</span>
+                <div className="text-right shrink-0">
+                  <div className="text-base font-bold" style={{ color: '#F0B429' }}>
+                    {((prixUnitaire + supplementArtisan) * quantite).toFixed(2)} €
+                  </div>
+                  {supplementArtisan > 0 && (
+                    <div className="text-xs" style={{ color: '#F0B429', opacity: 0.7 }}>
+                      +{supplementArtisan.toFixed(2)} € / pièce
+                    </div>
+                  )}
+                </div>
+              </div>
+              <p className="text-xs leading-relaxed" style={{ color: '#FFFFFF' }}>
+                Pièce séchée et prête à déguster à réception.
+                {delai && ` Délai de préparation : ${delai}.`}
+              </p>
+            </button>
+
+            <button
+              onClick={() => setShowModalMode(false)}
+              className="text-sm text-center py-1"
+              style={{ color: '#7A6A50' }}
+            >
+              Annuler
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

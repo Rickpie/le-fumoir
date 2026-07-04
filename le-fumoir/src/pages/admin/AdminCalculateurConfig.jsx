@@ -10,6 +10,7 @@ function AdminCalculateurConfig() {
   const [nouveauFraisCommande, setNouveauFraisCommande] = useState({ label: '', montant: '' })
   const [editFraisCommande, setEditFraisCommande] = useState({})
   const [nbPiecesDefault, setNbPiecesDefault] = useState('5')
+  const [supplementArtisanConfig, setSupplementArtisanConfig] = useState('0')
 
   useEffect(() => { charger() }, [])
 
@@ -19,6 +20,8 @@ function AdminCalculateurConfig() {
     setConfig(items)
     const nbRow = items.find(c => c.cle === 'nb_pieces_tournee')
     if (nbRow) setNbPiecesDefault(String(nbRow.valeur || 5))
+    const artisanRow = items.find(c => c.cle === 'supplement_artisan')
+    if (artisanRow) setSupplementArtisanConfig(String(artisanRow.valeur || 0))
     setChargement(false)
   }
 
@@ -37,6 +40,9 @@ function AdminCalculateurConfig() {
     await Promise.all(saves)
     await supabase.from('config_calculateur')
       .upsert({ cle: 'nb_pieces_tournee', valeur: nb, label: 'Pièces par défaut (mise en vente)', unite: 'pièces', type: 'general', supprimable: false },
+               { onConflict: 'cle' })
+    await supabase.from('config_calculateur')
+      .upsert({ cle: 'supplement_artisan', valeur: parseFloat(supplementArtisanConfig) || 0, label: 'Supplément réalisation par l\'artisan', unite: '€/pièce', type: 'general', supprimable: false },
                { onConflict: 'cle' })
     setSauvegarde(false)
     setSucces(true)
@@ -306,6 +312,25 @@ function AdminCalculateurConfig() {
               style={inputStyle}
             />
             <span className="text-xs" style={{ color: '#7A6A50' }}>pièces / tournée</span>
+          </div>
+        </div>
+
+        {/* Supplément réalisation par l'artisan */}
+        <div className="rounded-xl border p-4" style={{ background: '#2C2518', borderColor: '#4A3820' }}>
+          <h3 className="text-sm font-semibold mb-1" style={{ color: '#F0B429' }}>Mode "réalisé par l'artisan" — supplément</h3>
+          <p className="text-xs mb-3" style={{ color: '#7A6A50' }}>
+            Prix supplémentaire affiché au client lorsqu'il choisit l'option "Réalisé par l'artisan" sur la fiche produit.
+            Mis à 0 pour ne pas afficher de supplément.
+          </p>
+          <div className="flex items-center gap-3">
+            <input
+              type="number" min="0" step="0.50"
+              value={supplementArtisanConfig}
+              onChange={e => setSupplementArtisanConfig(e.target.value)}
+              className="w-24 px-3 py-1.5 rounded-lg border text-sm outline-none text-right"
+              style={inputStyle}
+            />
+            <span className="text-xs" style={{ color: '#7A6A50' }}>€ / pièce</span>
           </div>
         </div>
 
