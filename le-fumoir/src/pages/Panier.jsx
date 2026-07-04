@@ -42,16 +42,19 @@ function Panier() {
   const [chargementPaiement, setChargementPaiement] = useState(false)
   const [erreurPaiement, setErreurPaiement] = useState('')
   const [fraisCommande, setFraisCommande] = useState([])
+  const [fraisPreparation, setFraisPreparation] = useState(0)
   const [modeRetrait, setModeRetrait] = useState('livraison')
 
   useEffect(() => {
     supabase.from('config_calculateur').select('label, valeur, unite').eq('type', 'commande').order('ordre')
       .then(({ data }) => setFraisCommande((data || []).filter(f => parseFloat(f.valeur) > 0)))
+    supabase.from('config_calculateur').select('valeur').eq('type', 'tournee')
+      .then(({ data }) => setFraisPreparation((data || []).reduce((s, c) => s + parseFloat(c.valeur || 0), 0)))
   }, [])
 
   const fraisActifs = modeRetrait === 'sur_place' ? [] : fraisCommande
   const totalFrais = fraisActifs.reduce((s, f) => s + parseFloat(f.valeur), 0)
-  const totalAvecFrais = total + totalFrais
+  const totalAvecFrais = total + totalFrais + fraisPreparation
 
   async function passerCommande() {
     if (!utilisateur) {
@@ -74,7 +77,10 @@ function Panier() {
             epices: item.epices || [],
             inserts: item.inserts || [],
           })),
-          frais: fraisActifs.map(f => ({ label: f.label, valeur: parseFloat(f.valeur) })),
+          frais: [
+            ...(fraisPreparation > 0 ? [{ label: 'Frais de préparation', valeur: fraisPreparation }] : []),
+            ...fraisActifs.map(f => ({ label: f.label, valeur: parseFloat(f.valeur) })),
+          ],
           modeRetrait,
           siteUrl: window.location.origin,
         },
@@ -193,12 +199,22 @@ function Panier() {
           <span>{total.toFixed(2)} €</span>
         </div>
 
-        {/* Frais à la commande */}
+        {/* Frais de préparation (tournée) — fixes par commande */}
+        {fraisPreparation > 0 && (
+          <div className="flex justify-between text-sm" style={{ color: 'var(--f-text)' }}>
+            <span className="flex items-center gap-1">
+              Frais de préparation
+              <InfoBulle texte="Frais fixes par commande — ils couvrent la mise en route du fumoir, la sciure et la préparation. Ce montant est le même quelle que soit la quantité commandée : plus vous commandez en une fois, moins il pèse sur chaque pièce." />
+            </span>
+            <span>{fraisPreparation.toFixed(2)} €</span>
+          </div>
+        )}
+
+        {/* Frais à la commande (livraison etc.) */}
         {fraisActifs.map((f, i) => (
           <div key={i} className="flex justify-between text-sm" style={{ color: 'var(--f-text)' }}>
             <span className="flex items-center gap-1">
               {f.label}
-              <InfoBulle texte="Frais fixes par commande — ils couvrent la mise en route (fumoir, sciure, préparation). Peu importe le nombre de pièces commandées, ce montant reste le même : plus vous commandez en une fois, moins il pèse sur le prix de chaque pièce." />
             </span>
             <span>{parseFloat(f.valeur).toFixed(2)} €</span>
           </div>
