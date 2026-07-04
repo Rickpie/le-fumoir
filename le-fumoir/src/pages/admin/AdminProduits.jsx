@@ -141,7 +141,8 @@ function AdminProduits() {
       epicesSelectionnees: (pe || []).map(e => e.epice_id),
       insertsSelectionnes: (pi || []).map(i => i.insert_id),
     })
-    setPrixSuggere(null)
+    if (produit.morceau_id) calculerPrixSuggere(produit.morceau_id)
+    else setPrixSuggere(null)
     setSearchParams({})
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
