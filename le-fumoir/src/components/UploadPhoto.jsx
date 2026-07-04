@@ -13,11 +13,19 @@ function UploadPhoto({ valeur, onChange }) {
   async function chargerPhotos() {
     const { data } = await supabase.storage.from('photos-produits').list()
     if (data) {
-      const urls = data
-        .filter(f => !f.name.startsWith('.'))
-        .map(f => supabase.storage.from('photos-produits').getPublicUrl(f.name).data.publicUrl)
-      setPhotosExistantes(urls)
+      setPhotosExistantes(
+        data.filter(f => !f.name.startsWith('.'))
+          .map(f => ({ name: f.name, url: supabase.storage.from('photos-produits').getPublicUrl(f.name).data.publicUrl }))
+      )
     }
+  }
+
+  async function supprimerPhoto(e, photo) {
+    e.stopPropagation()
+    if (!confirm(`Supprimer cette photo définitivement ?\nElle sera retirée de la bibliothèque.`)) return
+    await supabase.storage.from('photos-produits').remove([photo.name])
+    setPhotosExistantes(prev => prev.filter(p => p.name !== photo.name))
+    if (valeur === photo.url) onChange('')
   }
 
   async function handleUpload(e) {
@@ -75,10 +83,16 @@ function UploadPhoto({ valeur, onChange }) {
             <p className="text-xs" style={{ color: 'var(--f-muted)' }}>Aucune photo dans la bibliothèque pour l'instant.</p>
           ) : (
             <div className="grid grid-cols-4 gap-2">
-              {photosExistantes.map(url => (
-                <img key={url} src={url} alt="" onClick={() => { onChange(url); setBibliothequeOuverte(false) }}
-                  className="w-full h-16 object-cover rounded-md cursor-pointer border hover:opacity-80"
-                  style={{ borderColor: 'var(--f-border)' }} />
+              {photosExistantes.map(photo => (
+                <div key={photo.name} style={{ position: 'relative' }}>
+                  <img src={photo.url} alt="" onClick={() => { onChange(photo.url); setBibliothequeOuverte(false) }}
+                    className="w-full h-16 object-cover rounded-md cursor-pointer border hover:opacity-80"
+                    style={{ borderColor: valeur === photo.url ? 'var(--f-accent)' : 'var(--f-border)' }} />
+                  <button type="button" onClick={e => supprimerPhoto(e, photo)}
+                    style={{ position: 'absolute', top: 2, right: 2, width: 16, height: 16, borderRadius: '50%', background: 'rgba(176,58,46,0.85)', border: 'none', color: '#fff', fontSize: '0.6rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', lineHeight: 1 }}>
+                    ×
+                  </button>
+                </div>
               ))}
             </div>
           )}
