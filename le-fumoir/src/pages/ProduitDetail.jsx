@@ -2,6 +2,7 @@
 import { useParams, useNavigate } from 'react-router-dom'
 import { supabase } from '../supabase'
 import { usePanier } from '../context/PanierContext'
+import { useAuth } from '../context/AuthContext'
 import SEO from '../components/SEO'
 
 
@@ -9,6 +10,8 @@ function ProduitDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
   const { ajouterAuPanier } = usePanier()
+  const { profil } = useAuth()
+  const estAdmin = profil?.role === 'admin'
 
   const [produit, setProduit] = useState(null)
   const [epices, setEpices] = useState([])
@@ -131,11 +134,22 @@ function ProduitDetail() {
         url={`/produit/${produit.id}`}
         image={produit.photo_url || undefined}
       />
-      <button onClick={() => navigate('/boutique')}
-        className="text-sm mb-6 flex items-center gap-1"
-        style={{ color: 'var(--f-text)' }}>
-        ← Retour à la boutique
-      </button>
+      <div className="flex items-center justify-between mb-6">
+        <button onClick={() => navigate('/boutique')}
+          className="text-sm flex items-center gap-1"
+          style={{ color: 'var(--f-text)' }}>
+          ← Retour à la boutique
+        </button>
+        {estAdmin && (
+          <div className="flex gap-2">
+            <button onClick={() => navigate(`/admin/produits?edit=${produit.id}`)}
+              className="text-xs px-3 py-1.5 rounded-lg font-medium"
+              style={{ background: 'rgba(92,110,63,0.2)', color: 'var(--f-accent)', border: '1px solid rgba(92,110,63,0.4)' }}>
+              ✏️ Modifier
+            </button>
+          </div>
+        )}
+      </div>
 
       <div className="rounded-2xl border p-6 sm:p-8" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
         {produit.photo_url && (
