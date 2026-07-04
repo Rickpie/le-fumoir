@@ -6,59 +6,54 @@ const adminNav = [
   {
     groupe: null,
     items: [
-      { path: '/admin', label: 'Dashboard', icon: '📊', exact: true },
-      { path: '/admin/messages', label: 'Messages', icon: '📬', badge: true },
+      { path: '/admin', label: 'Tableau de bord', icon: '📊', exact: true },
+      { path: '/admin/messages', label: 'Messages reçus', icon: '📬', badge: true },
     ],
   },
   {
     groupe: 'Boutique',
     items: [
-      { path: '/admin/mise-en-vente', label: 'Nouveau produit', icon: '🆕' },
-      { path: '/admin/produits', label: 'Produits en vente', icon: '🥩' },
-      { path: '/admin/commandes', label: 'Commandes actives', icon: '📦' },
-      { path: '/admin/historique-commandes', label: 'Historique', icon: '📋' },
+      { path: '/admin/mise-en-vente', label: 'Créer un produit', icon: '🆕' },
+      { path: '/admin/produits', label: 'Mes produits', icon: '🥩' },
+      { path: '/admin/commandes', label: 'Commandes en cours', icon: '📦' },
+      { path: '/admin/historique-commandes', label: 'Commandes passées', icon: '📋' },
       { path: '/admin/factures', label: 'Factures', icon: '🧾' },
     ],
   },
   {
     groupe: 'Tutoriels',
     items: [
-      { path: '/admin/tutoriels', label: 'Gérer les tutoriels', icon: '📖' },
-      { path: '/admin/fichiers', label: 'Fichiers à vendre', icon: '📄' },
-      { path: '/admin/doc-sechage', label: 'Guide séchage', icon: '🌡️' },
+      { path: '/admin/tutoriels', label: 'Mes tutoriels', icon: '📖' },
+      { path: '/admin/fichiers', label: 'Vendre des PDF', icon: '📄' },
+      { path: '/admin/packs', label: 'Packs de tutoriels', icon: '🎁' },
+      { path: '/admin/categories-tutoriels', label: 'Catégories de tutos', icon: '🏷️' },
+      { path: '/admin/doc-sechage', label: 'Guide de séchage', icon: '🌡️' },
     ],
   },
   {
-    groupe: 'Configuration ventes',
-    items: [
-      { path: '/admin/categories-tutoriels', label: 'Catégories tutoriels', icon: '🏷️' },
-      { path: '/admin/options', label: 'Épices & Inserts', icon: '🧂' },
-      { path: '/admin/packs', label: 'Packs', icon: '🎁' },
-      { path: '/admin/parametres-facturation', label: 'Modèle de facture', icon: '📝' },
-    ],
-  },
-  {
-    groupe: 'Contenu du site',
+    groupe: 'Site web',
     items: [
       { path: '/admin/accueil', label: "Page d'accueil", icon: '🏠' },
-      { path: '/admin/faq', label: 'FAQ', icon: '❓' },
-      { path: '/admin/contact', label: 'Page contact', icon: '✉️' },
+      { path: '/admin/faq', label: 'Questions fréquentes', icon: '❓' },
+      { path: '/admin/contact', label: 'Page de contact', icon: '✉️' },
     ],
   },
   {
-    groupe: 'Communauté',
+    groupe: 'Clients',
     items: [
-      { path: '/admin/clients', label: 'Clients', icon: '👥' },
+      { path: '/admin/clients', label: 'Liste des clients', icon: '👥' },
       { path: '/admin/avis', label: 'Avis clients', icon: '⭐' },
-      { path: '/admin/promos', label: 'Codes promo', icon: '🎟️' },
+      { path: '/admin/promos', label: 'Codes de réduction', icon: '🎟️' },
     ],
   },
   {
-    groupe: 'Tarification',
+    groupe: 'Paramètres',
     items: [
-      { path: '/admin/calculateur', label: 'Calculatrice', icon: '🧮' },
-      { path: '/admin/referentiel', label: 'Référentiel', icon: '📊' },
-      { path: '/admin/calculateur-config', label: 'Config frais', icon: '⚙️' },
+      { path: '/admin/options', label: 'Épices & garnitures', icon: '🧂' },
+      { path: '/admin/calculateur-config', label: 'Frais & suppléments', icon: '⚙️' },
+      { path: '/admin/referentiel', label: 'Bibliothèque des pièces', icon: '📚' },
+      { path: '/admin/calculateur', label: 'Calculer un prix', icon: '🧮' },
+      { path: '/admin/parametres-facturation', label: 'Modèle de facture', icon: '📝' },
     ],
   },
 ]
