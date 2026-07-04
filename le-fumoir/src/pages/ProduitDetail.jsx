@@ -14,6 +14,7 @@ function ProduitDetail() {
   const [epices, setEpices] = useState([])
   const [inserts, setInserts] = useState([])
   const [chargement, setChargement] = useState(true)
+  const [fraisPreparation, setFraisPreparation] = useState(0)
 
   const [epicesSlots, setEpicesSlots] = useState([''])
   const [insertsChoisis, setInsertsChoisis] = useState([])
@@ -22,6 +23,8 @@ function ProduitDetail() {
 
   useEffect(() => {
     chargerProduit()
+    supabase.from('config_calculateur').select('valeur').eq('type', 'tournee')
+      .then(({ data }) => setFraisPreparation((data || []).reduce((s, c) => s + parseFloat(c.valeur || 0), 0)))
   }, [id])
 
   async function chargerProduit() {
@@ -300,6 +303,11 @@ function ProduitDetail() {
             style={{ background: ajoute ? 'var(--f-success)' : 'var(--f-accent)', color: '#FFFFFF' }}>
             {ajoute ? '✓ Ajouté au panier' : 'Ajouter au panier'}
           </button>
+        {fraisPreparation > 0 && (
+          <p className="text-xs mt-3" style={{ color: 'var(--f-muted)', textAlign: 'center' }}>
+            + {fraisPreparation.toFixed(2)} € de frais de préparation s'ajoutent une fois par commande — plus vous commandez en une fois, moins ils pèsent sur chaque pièce.
+          </p>
+        )}
         </div>
       </div>
 

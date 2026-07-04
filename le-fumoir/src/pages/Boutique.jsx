@@ -96,7 +96,7 @@ function Boutique() {
           </div>
         </div>
         <div className="p-4 rounded-xl text-sm" style={{ background: 'var(--f-card)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>
-          🔥 Tous nos produits sont préparés à la commande. Chaque pièce est salée, assaisonnée et fumée à la main — vous la recevez assaisonnée pour un <strong style={{ color: 'var(--f-accent)' }}>affinage maison</strong>, guide inclus.
+          Tous nos produits sont entièrement faits à la main. Choisissez vous-même les épices et inserts qui accompagneront votre pièce — puis regardez-la s'affiner chez vous. <strong style={{ color: 'var(--f-accent)' }}>Un guide de séchage est inclus</strong>, un simple frigo suffit.
         </div>
       </div>
 
