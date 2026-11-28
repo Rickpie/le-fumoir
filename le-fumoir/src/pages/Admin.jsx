@@ -69,8 +69,8 @@ function Admin() {
       supabase.from('visites').select('*', { count: 'exact', head: true }).gte('created_at', debutSemaine),
       supabase.from('visites').select('*', { count: 'exact', head: true }).gte('created_at', debutMois),
       supabase.from('visites').select('visiteur_id, created_at').gte('created_at', debutSemaine),
-      supabase.from('produits').select('nom, clics').eq('visible', true).order('clics', { ascending: false }).limit(5),
-      supabase.from('commandes').select('montant_total').eq('statut', 'confirmee'),
+      supabase.from('produits').select('nom, nbr_clics').eq('visible', true).order('nbr_clics', { ascending: false }).limit(5),
+      supabase.from('commandes').select('total').eq('statut', 'confirmee'),
     ])
 
     // Visiteurs uniques (semaine)
@@ -89,7 +89,7 @@ function Admin() {
     }))
 
     // CA total
-    const caTotal = (commandesCA || []).reduce((s, c) => s + (parseFloat(c.montant_total) || 0), 0)
+    const caTotal = (commandesCA || []).reduce((s, c) => s + (parseFloat(c.total) || 0), 0)
 
     setStats({
       produitsActifs: produitsActifs || 0,
@@ -258,16 +258,16 @@ function Admin() {
           <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: 'var(--f-muted)' }}>Produits les plus consultés</p>
           <div className="flex flex-col gap-2">
             {stats.topProduits.map((p, i) => {
-              const maxClics = Math.max(...stats.topProduits.map(x => x.clics || 0), 1)
+              const maxClics = Math.max(...stats.topProduits.map(x => x.nbr_clics || 0), 1)
               return (
                 <div key={i} className="flex items-center gap-3">
                   <span className="text-xs w-4 text-right shrink-0" style={{ color: 'var(--f-muted)' }}>{i + 1}</span>
                   <span className="text-sm flex-1 truncate" style={{ color: 'var(--f-heading)' }}>{p.nom}</span>
                   <div className="flex items-center gap-2">
                     <div className="h-1.5 rounded-full" style={{ width: 80, background: 'var(--f-bg-subtle)' }}>
-                      <div className="h-full rounded-full" style={{ width: `${Math.round(((p.clics || 0) / maxClics) * 100)}%`, background: 'var(--f-accent)' }} />
+                      <div className="h-full rounded-full" style={{ width: `${Math.round(((p.nbr_clics || 0) / maxClics) * 100)}%`, background: 'var(--f-accent)' }} />
                     </div>
-                    <span className="text-xs w-8 text-right" style={{ color: 'var(--f-muted)' }}>{p.clics || 0}</span>
+                    <span className="text-xs w-8 text-right" style={{ color: 'var(--f-muted)' }}>{p.nbr_clics || 0}</span>
                   </div>
                 </div>
               )
