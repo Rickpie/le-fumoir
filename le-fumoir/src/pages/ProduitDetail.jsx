@@ -5,6 +5,7 @@ import { ArrowLeft, Pencil, Scale, X, Plus, Minus, Check, ShoppingCart, ChevronL
 import { supabase } from '../supabase'
 import { EXPLICATION_REMISE } from '../utils/remise'
 import InfoBulle from '../components/ui/InfoBulle'
+import { usePoidsIndicatifs, formaterPoids } from '../utils/poids'
 import { usePanier } from '../context/PanierContext'
 import { useAuth } from '../context/AuthContext'
 import SEO from '../components/SEO'
@@ -83,7 +84,7 @@ function ProduitDetail() {
   async function chargerProduit() {
     const [{ data: p }, { data: pe }, { data: pi }, { data: ph }] = await Promise.all([
       supabase.from('produits')
-        .select('*, categories(nom, est_viande), morceaux(temps_prep_min, observations_marche(poids_g))')
+        .select('*, categories(nom, est_viande)')
         .eq('id', id).single(),
       supabase.from('produit_epices')
         .select('epice_id, epices:epice_id (id, nom, prix_supplement, visible)')
@@ -104,6 +105,9 @@ function ProduitDetail() {
   useEffect(() => {
     chargerProduit()
   }, [id])
+
+  // Poids indicatif (depuis les relevés d'achat de la bibliothèque)
+  const poidsIndicatifs = usePoidsIndicatifs()
 
   // Prix dégressif : affiché comme argument sous le bouton
   const [remiseParPiece, setRemiseParPiece] = useState(0)
@@ -143,21 +147,8 @@ function ProduitDetail() {
   const prixTotal = prixUnitaire * quantite
 
   const estViande = produit?.categories?.est_viande
+  const poidsTexte = formaterPoids(poidsIndicatifs[id])
 
-  const avgPoidsG = (() => {
-    const obs = (produit?.morceaux?.observations_marche || []).filter(o => o.poids_g)
-    if (!obs.length) return 0
-    return obs.reduce((s, o) => s + parseInt(o.poids_g), 0) / obs.length
-  })()
-
-  function fourchettePoids(g) {
-    if (!g || g <= 0) return null
-    const step = g < 200 ? 50 : 100
-    const bas = Math.floor(g / step) * step
-    const haut = bas + step
-    if (bas >= 1000) return `${(bas / 1000).toFixed(1)}–${(haut / 1000).toFixed(1)} kg`
-    return `${bas}–${haut} g`
-  }
 
   function handleAjouterPanier() {
     const epicesChoisies = epicesSelectionnees
@@ -234,10 +225,13 @@ function ProduitDetail() {
         )}
 
         <h1 className="text-2xl font-medium mb-2" style={{ color: 'var(--f-heading)' }}>{produit.nom}</h1>
-        {fourchettePoids(avgPoidsG) && (
+        {poidsTexte && (
           <p className="text-xs mb-3 flex items-center gap-1.5" style={{ color: 'var(--f-muted)' }}>
             <Scale size={13} strokeWidth={2} />
-            <span>Poids indicatif : <strong style={{ color: 'var(--f-text)' }}>{fourchettePoids(avgPoidsG)}</strong></span>
+            <span>
+              Pièce de <strong style={{ color: 'var(--f-text)' }}>{poidsTexte}</strong> avant séchage
+              {' '}<InfoBulle taille={12} texte="Je n'achète pas chez un grossiste : le poids varie d'une pièce à l'autre. Le prix est calculé sur le poids moyen de mes achats." />
+            </span>
           </p>
         )}
         {produit.description && (

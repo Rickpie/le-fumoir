@@ -1,6 +1,6 @@
 import { useEffect, useState, useMemo } from 'react'
 import { supabase } from '../../supabase'
-import { coutFrais } from '../../utils/prixSuggere'
+import { coutFrais, prixAvecCharges } from '../../utils/prixSuggere'
 
 function Ligne({ label, valeur, color, bold }) {
   return (
@@ -15,6 +15,7 @@ function Ligne({ label, valeur, color, bold }) {
 
 function AdminCalculateur() {
   const [config, setConfig] = useState({})
+  const [configBrute, setConfigBrute] = useState([])
   const [totalTourneeConfig, setTotalTourneeConfig] = useState(0)
   const [categories, setCategories] = useState([])
   const [profils, setProfils] = useState([])
@@ -53,6 +54,7 @@ function AdminCalculateur() {
     ])
 
     const cfgItems = cfg || []
+    setConfigBrute(cfgItems)
     const cfgMap = {}
     cfgItems.forEach(c => { cfgMap[c.cle] = parseFloat(c.valeur) || 0 })
     setConfig(cfgMap)
@@ -115,7 +117,8 @@ function AdminCalculateur() {
     const coutMain = ((morceau.temps_prep_min || 0) / 60) * tauxH
 
     const prixRevient = coutMatiere + fraisFixesPiece + totalVariables + coutMain
-    const prixConseille = Math.ceil(prixRevient * (1 + (marge || 0) / 100))
+    // Marge puis charges sur le prix de vente (même calcul que utils/prixSuggere)
+    const { prix: prixConseille, charges } = prixAvecCharges(prixRevient, marge || 0, configBrute)
 
     return {
       coutMatiere,
@@ -127,13 +130,14 @@ function AdminCalculateur() {
       marge,
       prixRevient,
       prixConseille,
+      charges,
       avgPrix,
       avgPoids,
       prixKgEffectif,
       poidsEffectif,
     }
   }, [morceau, selectedId, modeAmi, nbPieces, margeOverride, prixKgOverride, poidsOverride,
-      fraisVariables, avgPrixKgMap, avgPoidsMap, config, totalTourneeConfig])
+      fraisVariables, avgPrixKgMap, avgPoidsMap, config, configBrute, totalTourneeConfig])
 
   function selectionnerMorceau(id) {
     setSelectedId(id)
@@ -338,8 +342,12 @@ function AdminCalculateur() {
                   <span className="text-base font-semibold" style={{ color: 'var(--f-heading)' }}>{calcul.prixRevient.toFixed(2)} €</span>
                 </div>
                 <div className="flex justify-between items-center mb-3 text-xs" style={{ color: 'var(--f-muted)' }}>
-                  <span>Marge {calcul.marge}% appliquée</span>
+                  <span>Marge {calcul.marge}% + charges (cotisations, paiement)</span>
                   <span>+ {(calcul.prixConseille - calcul.prixRevient).toFixed(2)} €</span>
+                </div>
+                <div className="flex justify-between items-center mb-3 -mt-2 text-xs" style={{ color: 'var(--f-muted)' }}>
+                  <span>dont charges prélevées sur la vente</span>
+                  <span>{calcul.charges.toFixed(2)} €</span>
                 </div>
                 <div className="flex justify-between items-center pt-2 border-t" style={{ borderColor: 'var(--f-border)' }}>
                   <span className="text-base font-semibold" style={{ color: 'var(--f-text)' }}>Prix conseillé</span>

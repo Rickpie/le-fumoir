@@ -6,7 +6,9 @@
 //                 + frais de la méthode de préparation (montant × quantité, par pièce ou par kg)
 //                 + part des frais fixes de tournée (total tournée / nb de pièces par tournée)
 //                 + main d'œuvre (temps de préparation × taux horaire)
-// prix conseillé  = prix de revient × (1 + marge %), arrondi à l'euro supérieur
+// prix conseillé  = (prix de revient × (1 + marge %) + frais fixes de paiement)
+//                   ÷ (1 − cotisations % − frais de paiement %), arrondi à l'euro supérieur
+//   (cotisations et frais Stripe sont prélevés sur le PRIX DE VENTE, d'où la division)
 
 const moyenne = valeurs => (valeurs.length ? valeurs.reduce((s, v) => s + v, 0) / valeurs.length : 0)
 
@@ -44,8 +46,10 @@ export function calculerPrixSuggere(morceau, { observations = [], fraisProfil = 
   const mainOeuvre = ((morceau.temps_prep_min || 0) / 60) * tauxHoraire
 
   const prixRevient = coutMatiere + fraisPreparation + fraisTournee + mainOeuvre
+  const { prix, charges } = prixAvecCharges(prixRevient, marge, config)
   return {
-    prix: Math.ceil(prixRevient * (1 + marge / 100)),
+    prix,
+    charges,
     prixRevient,
     marge,
     prixKg,
@@ -53,6 +57,15 @@ export function calculerPrixSuggere(morceau, { observations = [], fraisProfil = 
     detail: { coutMatiere, fraisPreparation, fraisTournee, totalTournee, nbPiecesTournee, mainOeuvre, tauxHoraire },
     donneesSuffisantes: prixKg > 0 && poidsG > 0,
   }
+}
+
+// Ajoute la marge, puis les charges prélevées sur le prix de vente (cotisations, frais de paiement)
+export function prixAvecCharges(prixRevient, marge, config = []) {
+  const valeur = cle => parseFloat(config.find(c => c.cle === cle)?.valeur) || 0
+  const pct = Math.min(90, valeur('charges_cotisations_pct') + valeur('charges_paiement_pct'))
+  const fixe = valeur('charges_paiement_fixe')
+  const prix = Math.ceil((prixRevient * (1 + marge / 100) + fixe) / (1 - pct / 100))
+  return { prix, charges: Math.round((prix * pct / 100 + fixe) * 100) / 100 }
 }
 
 export function fourchettePoids(g) {

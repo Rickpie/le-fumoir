@@ -141,7 +141,10 @@ function AdminCalculateurConfig() {
   const fraisCommande = config.filter(c => c.type === 'commande').sort((a, b) => a.label.localeCompare(b.label, 'fr'))
   const totalTournee = fraisTournee.reduce((s, c) => s + (parseFloat(c.valeur) || 0), 0)
   const margePct = parseFloat(config.find(c => c.cle === 'marge_defaut')?.valeur) || 30
-  const remiseConseillee = Math.round(totalTournee * (1 + margePct / 100) * 100) / 100
+  const chargesItems = config.filter(c => c.type === 'charges')
+  const chargesPct = chargesItems.filter(c => c.unite === '%').reduce((s, c) => s + (parseFloat(c.valeur) || 0), 0)
+  // Part de tournée dans le prix = tournée × (1 + marge) ÷ (1 − charges %)
+  const remiseConseillee = Math.round(totalTournee * (1 + margePct / 100) / (1 - Math.min(90, chargesPct) / 100) * 100) / 100
 
 
   return (
@@ -214,6 +217,20 @@ function AdminCalculateurConfig() {
             {mainOeuvre.map(item => <Ligne onChange={modifierValeur} key={item.id} item={item} onDelete={supprimerFrais} />)}
           </div>
         </div>
+
+        {/* Charges prélevées sur le prix de vente */}
+        {chargesItems.length > 0 && (
+          <div className="rounded-xl border p-4" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+            <h3 className="text-sm font-semibold mb-1" style={{ color: 'var(--f-accent)' }}>Charges sur chaque vente</h3>
+            <p className="text-xs mb-3" style={{ color: 'var(--f-muted)' }}>
+              Prélevées sur le prix payé par le client : cotisations de la micro-entreprise et frais Stripe.
+              Le prix conseillé les inclut pour que votre marge reste intacte. Vérifiez le taux de cotisations selon votre statut.
+            </p>
+            <div className="flex flex-col gap-3">
+              {chargesItems.map(item => <Ligne key={item.id} item={item} onChange={modifierValeur} onDelete={supprimerFrais} />)}
+            </div>
+          </div>
+        )}
 
         {/* Marge */}
         {margeItem && (
@@ -321,7 +338,7 @@ function AdminCalculateurConfig() {
             )}
           </div>
           <p className="text-xs mt-3" style={{ color: 'var(--f-muted)' }}>
-            Valeur conseillée = frais de tournée ({totalTournee.toFixed(2)} €) + marge ({margePct} %). Exemple : 3 pièces → {(Math.max(0, parseFloat(remise) || 0) * 2).toFixed(2)} € de remise.
+            Valeur conseillée = frais de tournée ({totalTournee.toFixed(2)} €) + marge ({margePct} %) + charges ({chargesPct.toFixed(1)} %). Exemple : 3 pièces → {(Math.max(0, parseFloat(remise) || 0) * 2).toFixed(2)} € de remise.
           </p>
         </div>
 

@@ -22,7 +22,9 @@ Dernière mise à jour : 28 novembre 2026.
 - [ ] Faire les tests de **`A_TESTER.md`**
 - [ ] Une fois validé : me demander de **supprimer les anciennes pages** (`/admin/...-ancien`)
 - [ ] Vérifier la **remise multi-pièces** (Frais & suppléments) — valeur conseillée = frais de tournée + marge
-- [ ] Compléter le calcul du prix : **taux horaire, temps réel par pièce, marge** — me donner les chiffres (cotisations, frais Stripe, emballage, pertes à ajouter au calcul)
+- [ ] Lancer `supabase/migrations/20261128_poids_et_charges.sql` (poids visibles par les clients + charges dans le prix conseillé)
+- [ ] Vérifier dans Frais & suppléments : **taux de cotisations** (selon votre statut), taux horaire, temps par pièce (bibliothèque), marge ; puis remise multi-pièces → « valeur conseillée »
+- [ ] Ajouter des **relevés de prix** à chaque achat (Bibliothèque → flèche de la pièce) : la moyenne affine prix et poids
 - [ ] Puis **aligner les prix** : Produits → tout cocher → « Aligner sur le prix conseillé » (vérifier la liste avant de valider)
 
 ## 🟡 Guide (tutos)

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../supabase'
 import { useNavigate } from 'react-router-dom'
+import { usePoidsIndicatifs, formaterPoids } from '../utils/poids'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Search, X, Flame, Scale, Pencil, Trash2, ShoppingBag } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
@@ -25,6 +26,7 @@ function Boutique() {
   const [recherche, setRecherche] = useState('')
   const [chargement, setChargement] = useState(true)
   const navigate = useNavigate()
+  const poidsIndicatifs = usePoidsIndicatifs()
   const { profil } = useAuth()
   const estAdmin = profil?.role === 'admin'
 
@@ -208,6 +210,9 @@ function Boutique() {
                       {/* Infos */}
                       <div className="p-4 flex flex-col flex-1">
                         <h3 className="font-semibold text-sm mb-1 leading-snug" style={{ color: 'var(--f-heading)' }}>{produit.nom}</h3>
+                        {formaterPoids(poidsIndicatifs[produit.id]) && (
+                          <p className="text-xs mb-1" style={{ color: 'var(--f-muted)' }}>Pièce de {formaterPoids(poidsIndicatifs[produit.id])}</p>
+                        )}
                         {produit.description && (
                           <p className="text-xs line-clamp-2" style={{ color: 'var(--f-text)' }}>
                             {produit.description}
