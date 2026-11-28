@@ -32,7 +32,8 @@ function Sidebar() {
   async function chargerNotifs() {
     const [{ count: msgs }, { count: cmds }] = await Promise.all([
       supabase.from('messages_contact').select('*', { count: 'exact', head: true }).eq('lu', false),
-      supabase.from('commandes').select('*', { count: 'exact', head: true }).in('statut', ['en_attente', 'autorisee']),
+      // Seules les commandes payées (« autorisee ») attendent une action ; « en_attente » = paiement non finalisé
+      supabase.from('commandes').select('*', { count: 'exact', head: true }).eq('statut', 'autorisee'),
     ])
     setNotifAdmin((msgs || 0) + (cmds || 0))
   }

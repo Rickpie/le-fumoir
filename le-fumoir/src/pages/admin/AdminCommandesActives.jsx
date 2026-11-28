@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../supabase'
 
 const STATUTS = [
-  { valeur: 'en_attente',     label: 'En attente',     couleur: 'var(--f-amber)', bg: '#8B6F2018' },
+  { valeur: 'en_attente',     label: 'Paiement non finalisé',     couleur: 'var(--f-amber)', bg: '#8B6F2018' },
   { valeur: 'autorisee',      label: 'Autorisée',      couleur: 'var(--f-purple)', bg: 'rgba(167,139,250,0.09)' },
   { valeur: 'confirmee',      label: 'Confirmée',      couleur: 'var(--f-accent)', bg: '#5C6E3F18' },
   { valeur: 'en_preparation', label: 'En préparation', couleur: 'var(--f-success)', bg: '#6B8E4E18' },
@@ -198,7 +198,9 @@ function AdminCommandesActives() {
     }
     return true
   })
-  const caPotentiel = commandes.reduce((s, c) => s + (parseFloat(c.total) || 0), 0)
+  // Le CA potentiel ne compte que les commandes payées (les « en_attente » n'ont jamais été réglées)
+  const commandesPayees = commandes.filter(c => c.statut !== 'en_attente')
+  const caPotentiel = commandesPayees.reduce((s, c) => s + (parseFloat(c.total) || 0), 0)
 
   if (chargement) return <div className="flex items-center justify-center h-48"><p style={{ color: 'var(--f-muted)', fontSize: '0.875rem' }}>Chargement…</p></div>
 
@@ -224,7 +226,7 @@ function AdminCommandesActives() {
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3">
         {[
-          { label: 'CA potentiel', valeur: `${caPotentiel.toFixed(2)} €`, sous: `${commandes.length} commande${commandes.length > 1 ? 's' : ''} active${commandes.length > 1 ? 's' : ''}`, couleur: 'var(--f-accent)' },
+          { label: 'CA potentiel', valeur: `${caPotentiel.toFixed(2)} €`, sous: `${commandesPayees.length} commande${commandesPayees.length > 1 ? 's' : ''} payée${commandesPayees.length > 1 ? 's' : ''}`, couleur: 'var(--f-accent)' },
           { label: 'À préparer', valeur: commandes.filter(c => c.statut === 'en_preparation').length, sous: 'en cours de préparation', couleur: 'var(--f-success)' },
         ].map(({ label, valeur, sous, couleur }) => (
           <div key={label} className="rounded-xl p-4 border relative overflow-hidden" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
