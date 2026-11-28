@@ -5,6 +5,7 @@ import { ShoppingBag, BookOpen, Calculator, Flame, HelpCircle, Mail, Settings, S
 import { useAuth } from '../../context/AuthContext'
 import { usePanier } from '../../context/PanierContext'
 import { supabase } from '../../supabase'
+import Logo from './Logo'
 
 const navItems = [
   { path: '/boutique', label: 'Boutique', Icon: ShoppingBag },
@@ -59,17 +60,8 @@ function Sidebar({ ouvert = false }) {
       style={{ background: 'var(--f-sidebar)', borderColor: 'var(--f-border)' }}>
 
       {/* Logo */}
-      <Link to="/" className="px-4 py-3 border-b flex justify-center shrink-0" style={{ borderColor: 'var(--f-border)' }}>
-        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style={{ width: '90px', height: '90px' }}>
-          <circle cx="200" cy="200" r="185" fill="var(--f-sidebar)" stroke="var(--f-accent)" strokeWidth="6" />
-          <circle cx="200" cy="200" r="170" fill="none" stroke="var(--f-accent)" strokeWidth="1.5" />
-          <text x="200" y="190" textAnchor="middle" fontFamily="'Oswald', sans-serif" fontSize="92" fontWeight="700" fill="var(--f-accent)">PC</text>
-          <text x="100" y="265" fontFamily="'Oswald', sans-serif" fontSize="38" fontWeight="500" fill="var(--f-accent)">Le Fumo</text>
-          <text x="264" y="265" fontFamily="'Oswald', sans-serif" fontSize="38" fontWeight="500" fill="var(--f-accent)">r</text>
-          <rect x="260" y="247" width="4" height="18" rx="1.6" fill="var(--f-accent)" />
-          <path d="M262 244 Q256 232 262 223 Q268 232 262 244 Z" fill="var(--f-amber)" />
-          <path d="M262 239 Q259 232 262 227 Q265 232 262 239 Z" fill="var(--f-accent)" />
-        </svg>
+      <Link to="/" className="px-4 py-5 border-b flex justify-center shrink-0" style={{ borderColor: 'var(--f-border)' }}>
+        <Logo />
       </Link>
 
       {/* Navigation */}

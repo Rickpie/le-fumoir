@@ -4,6 +4,7 @@ import { Menu, ShoppingCart } from 'lucide-react'
 import Sidebar from './Sidebar'
 import { usePanier } from '../../context/PanierContext'
 import { PAGES_LEGALES_ACTIVES } from '../../config/entreprise'
+import Logo from './Logo'
 
 function Layout() {
   const [menuOuvert, setMenuOuvert] = useState(false)
@@ -30,7 +31,7 @@ function Layout() {
           <button onClick={() => setMenuOuvert(true)} aria-label="Ouvrir le menu" style={{ color: 'var(--f-heading)' }}>
             <Menu size={24} />
           </button>
-          <Link to="/" className="f-display text-lg tracking-wide" style={{ color: 'var(--f-accent)' }}>PC Le Fumoir</Link>
+          <Link to="/" aria-label="Accueil"><Logo compact /></Link>
           <Link to="/panier" aria-label="Panier" className="relative" style={{ color: 'var(--f-heading)' }}>
             <ShoppingCart size={22} />
             {nombreArticles > 0 && (
