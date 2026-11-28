@@ -1,0 +1,62 @@
+---
+famille: fromage, divers
+titre: Fumer le fromage et les autres aliments
+statut: brouillon v1 — voir QUESTIONS.md (Q-D1 à Q-D4)
+---
+
+# Fumer le fromage
+
+## L'essentiel
+Le fromage se fume **à froid, sans salage ni séchage** : on le met au fumoir quelques heures, en veillant à ce qu'il **ne chauffe pas**.
+
+## Pas à pas
+1. **Choisis un fromage à pâte dure ou mi-dure** : comté, cheddar, gouda… Il doit être **bien froid**.
+2. **Mets-le au fumoir**, avec un bois doux et fruité : pommier, cerisier ou hêtre.
+3. **Fume 1 à 3 heures** selon l'intensité voulue. Commence court, puis ajuste.
+4. **Laisse-le reposer 30 minutes** à température ambiante, puis **au réfrigérateur**.
+
+## ⚠ Attention
+- **Jamais au-dessus de 30 °C** dans le fumoir : le fromage fond et perd sa texture.
+- **Surveille régulièrement** qu'il ne se réchauffe pas.
+
+## Idées
+| Fromage | Bois | Durée | Petit plus |
+|---|---|---|---|
+| Cheddar | Pommier | 2 à 3 h | Entouré de thym ou romarin séché |
+| Gouda | Cerisier | 1 à 2 h | Une pincée de sel fumé avant fumage |
+| Comté | Hêtre ou chêne | ~2 h | Un peu de poivre noir moulu |
+
+## Conserver
+2 à 4 semaines au réfrigérateur. Emballe-le dans du **papier ciré ou du film alimentaire** plutôt que sous vide, qui rendrait la croûte trop humide.
+
+---
+
+# Fumer d'autres aliments
+
+## L'essentiel
+Le fumoir ne se limite pas à la viande et au poisson. Même principe : **à froid, quelques heures**, puis dégustation ou conservation.
+
+| Aliment | Durée de fumage |
+|---|---|
+| **Huile d'olive** et autres huiles | 1 à 2 h |
+| **Beurre** | 1 à 2 h (à basse température, pour qu'il ne fonde pas) |
+| **Sel, poivre, paprika, piment** | ~1 h |
+| **Herbes** (thym, romarin, origan) | 1 à 2 h |
+| **Oignons** | 3 à 4 h |
+| **Tomates, piments** | 2 à 3 h |
+| **Poivrons** | 2 à 4 h |
+| **Aubergines** | 4 à 6 h |
+| **Champignons** | 2 à 3 h |
+| **Noix, amandes, noisettes, noix de cajou** | 2 à 3 h |
+| **Graines** (tournesol, courge) | 1 à 2 h |
+| **Œufs durs** | 1 à 2 h avec coquille, 1 h écalés |
+| **Fruits** (pommes, poires, figues, prunes) | 2 à 3 h |
+| **Fruits secs** (dattes, abricots) | 2 à 3 h |
+| **Chocolat** | 1 à 2 h |
+| **Café en grains, thé** | 30 min à 1 h |
+| **Spiritueux** | 10 à 20 min |
+| **Riz, quinoa, couscous** | 2 à 3 h |
+| **Farine** | 1 à 2 h |
+| **Olives, cornichons** | 1 à 2 h |
+| **Saucisses** | 2 à 4 h selon l'épaisseur |
+| **Pain** | 2 à 3 h |
