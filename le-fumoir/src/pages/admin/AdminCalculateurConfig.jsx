@@ -302,7 +302,9 @@ function AdminCalculateurConfig() {
         <div className="rounded-xl border p-4" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
           <h3 className="text-sm font-semibold mb-1" style={{ color: 'var(--f-accent)' }}>Combien de pièces par fournée ?</h3>
           <p className="text-xs mb-3" style={{ color: 'var(--f-muted)' }}>
-            En général, combien de pièces prépares-tu en une seule session ? Ça sert à répartir les frais fixes dans le calcul de prix suggéré.
+            En moyenne, combien de pièces mets-tu dans une tournée ? Les frais de tournée (essence, sciure…) sont partagés entre ces pièces
+            et inclus dans le prix conseillé de chaque produit — le client ne voit jamais de supplément.
+            En cas de doute, mets un peu moins que la réalité.
           </p>
           <div className="flex items-center gap-3">
             <input
@@ -314,6 +316,12 @@ function AdminCalculateurConfig() {
             />
             <span className="text-xs" style={{ color: 'var(--f-muted)' }}>pièces / tournée</span>
           </div>
+          {parseInt(nbPiecesDefault) > 0 && (
+            <p className="text-sm mt-3" style={{ color: 'var(--f-text)' }}>
+              → Chaque pièce porte <strong style={{ color: 'var(--f-accent)' }}>{(totalTournee / parseInt(nbPiecesDefault)).toFixed(2)} €</strong> de
+              frais de tournée ({totalTournee.toFixed(2)} € ÷ {parseInt(nbPiecesDefault)}), avant la marge.
+            </p>
+          )}
         </div>
 
         <button

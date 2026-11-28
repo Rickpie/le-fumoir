@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
-import { Plus, Layers, Search, Pencil, Copy, Trash2, ImagePlus, Loader2, Eye, EyeOff, Percent, Flame } from 'lucide-react'
+import { Plus, Layers, Search, Pencil, Copy, Trash2, ImagePlus, Loader2, Eye, EyeOff, Percent, Flame, Sparkles } from 'lucide-react'
 import { supabase } from '../../../supabase'
 import { chargerCatalogue, enregistrerProduit, produitVide } from './donnees'
 import EditeurProduit from './EditeurProduit'
@@ -146,6 +146,30 @@ function Produits() {
     notifier(`Prix de ${cibles.length} produit(s) ajustés de ${pct > 0 ? '+' : ''}${pct} %`)
   }
 
+  // Met le prix des produits sélectionnés au prix conseillé de leur pièce (après confirmation détaillée)
+  async function alignerPrix() {
+    const cibles = catalogue.produits.filter(p => selection.includes(p.id))
+    const changements = cibles.map(p => ({ p, s: p.morceau_id ? catalogue.prixSuggerePour(p.morceau_id) : null }))
+      .filter(x => x.s?.donneesSuffisantes && x.s.prix !== parseFloat(x.p.prix))
+    const sansCalcul = cibles.filter(p => !p.morceau_id || !catalogue.prixSuggerePour(p.morceau_id)?.donneesSuffisantes)
+    if (!changements.length) {
+      return notifier(sansCalcul.length
+        ? `Aucun prix à changer. ${sansCalcul.length} produit(s) sans pièce de la bibliothèque ou sans relevé de prix.`
+        : 'Les prix sélectionnés sont déjà au prix conseillé.', 'info')
+    }
+    const detail = changements.slice(0, 15).map(({ p, s }) => `${p.nom} : ${parseFloat(p.prix).toFixed(2)} € → ${s.prix} €`).join('\n')
+    const ok = await confirmer(
+      `${detail}${changements.length > 15 ? `\n… et ${changements.length - 15} autre(s)` : ''}` +
+      (sansCalcul.length ? `\n\n${sansCalcul.length} produit(s) ignoré(s) : pas de pièce ou pas de relevé de prix.` : ''),
+      { titre: `Aligner ${changements.length} prix sur le prix conseillé`, texteBouton: 'Appliquer' })
+    if (!ok) return
+    await Promise.all(changements.map(({ p, s }) => {
+      majLocale(p.id, { prix: s.prix })
+      return supabase.from('produits').update({ prix: s.prix }).eq('id', p.id)
+    }))
+    notifier(`${changements.length} prix alignés sur le prix conseillé`)
+  }
+
   function ouvrir(p) { setEdition(p); setSearchParams({}, { replace: true }) }
   function ajouterOption(table, option) { setCatalogue(c => ({ ...c, [table]: [...c[table], option].sort((a, b) => a.nom.localeCompare(b.nom, 'fr')) })) }
 
@@ -211,6 +235,7 @@ function Produits() {
           <span className="text-sm font-semibold mr-2" style={{ color: 'var(--f-heading)' }}>{selection.length} sélectionné(s)</span>
           <Button size="sm" variant="secondary" icon={<Eye size={14} />} onClick={() => visibiliteLot(true)}>Mettre en vente</Button>
           <Button size="sm" variant="secondary" icon={<EyeOff size={14} />} onClick={() => visibiliteLot(false)}>Masquer</Button>
+          <Button size="sm" variant="secondary" icon={<Sparkles size={14} />} onClick={alignerPrix}>Aligner sur le prix conseillé</Button>
           <Button size="sm" variant="secondary" icon={<Percent size={14} />} onClick={prixLot}>Ajuster les prix</Button>
           <Button size="sm" variant="danger" icon={<Trash2 size={14} />} onClick={() => supprimer(selection)}>Supprimer</Button>
           <button className="text-xs ml-auto" style={{ color: 'var(--f-muted)' }} onClick={() => setSelection([])}>Annuler</button>
