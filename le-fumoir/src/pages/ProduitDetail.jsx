@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowLeft, Pencil, Scale, X, Plus, Minus, Check, ShoppingCart, Flame, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowLeft, Pencil, Scale, X, Plus, Minus, Check, ShoppingCart, ChevronLeft, ChevronRight } from 'lucide-react'
 import { supabase } from '../supabase'
 import { usePanier } from '../context/PanierContext'
 import { useAuth } from '../context/AuthContext'
@@ -71,7 +71,6 @@ function ProduitDetail() {
   const [epices, setEpices] = useState([])
   const [inserts, setInserts] = useState([])
   const [chargement, setChargement] = useState(true)
-  const [fraisPreparation, setFraisPreparation] = useState(0)
   const [photosSupp, setPhotosSupp] = useState([])
 
   const [epicesSlots, setEpicesSlots] = useState([''])
@@ -102,8 +101,6 @@ function ProduitDetail() {
 
   useEffect(() => {
     chargerProduit()
-    supabase.from('config_calculateur').select('valeur').eq('type', 'tournee')
-      .then(({ data }) => setFraisPreparation((data || []).reduce((s, c) => s + parseFloat(c.valeur || 0), 0)))
   }, [id])
 
   function changerEpiceSlot(index, epiceId) {
@@ -415,12 +412,6 @@ function ProduitDetail() {
             {ajoute ? 'Ajouté au panier' : 'Ajouter au panier'}
           </Button>
         </div>
-        {fraisPreparation > 0 && (
-          <p className="text-xs mt-3 flex items-center justify-center gap-1.5" style={{ color: 'var(--f-muted)' }}>
-            <Flame size={12} strokeWidth={2} />
-            + {fraisPreparation.toFixed(2)} € de frais de préparation s'ajoutent une fois par commande — plus vous commandez en une fois, moins ils pèsent sur chaque pièce.
-          </p>
-        )}
       </div>
 
     </motion.div>

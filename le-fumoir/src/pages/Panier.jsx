@@ -1,43 +1,12 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ShoppingBag, Minus, Plus, Trash2, Truck, Store, Info, CreditCard } from 'lucide-react'
+import { ShoppingBag, Minus, Plus, Trash2, Truck, Store, CreditCard } from 'lucide-react'
 import { usePanier } from '../context/PanierContext'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../supabase'
 import { PAGES_LEGALES_ACTIVES } from '../config/entreprise'
 import Button from '../components/ui/Button'
-
-function InfoBulle({ texte }) {
-  const [visible, setVisible] = useState(false)
-  return (
-    <span style={{ position: 'relative', display: 'inline-flex', alignItems: 'center' }}>
-      <button
-        onMouseEnter={() => setVisible(true)}
-        onMouseLeave={() => setVisible(false)}
-        onFocus={() => setVisible(true)}
-        onBlur={() => setVisible(false)}
-        style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--f-muted)', padding: '0 3px', lineHeight: 1, display: 'inline-flex' }}
-      ><Info size={12} strokeWidth={2} /></button>
-      {visible && (
-        <div style={{
-          position: 'absolute', bottom: 'calc(100% + 8px)', left: '50%', transform: 'translateX(-50%)',
-          background: 'var(--f-heading)', color: 'var(--f-card)',
-          padding: '10px 13px', borderRadius: '10px',
-          fontSize: '0.72rem', lineHeight: '1.5', width: '230px',
-          zIndex: 20, textAlign: 'left', boxShadow: '0 4px 16px rgba(0,0,0,0.25)',
-        }}>
-          {texte}
-          <div style={{
-            position: 'absolute', top: '100%', left: '50%', transform: 'translateX(-50%)',
-            borderLeft: '6px solid transparent', borderRight: '6px solid transparent',
-            borderTop: '6px solid var(--f-heading)',
-          }} />
-        </div>
-      )}
-    </span>
-  )
-}
 
 function Panier() {
   const { items, retirerDuPanier, modifierQuantite, total } = usePanier()
@@ -46,7 +15,6 @@ function Panier() {
   const [chargementPaiement, setChargementPaiement] = useState(false)
   const [erreurPaiement, setErreurPaiement] = useState('')
   const [fraisCommande, setFraisCommande] = useState([])
-  const [fraisPreparation, setFraisPreparation] = useState(0)
   const [modeRetrait, setModeRetrait] = useState('livraison')
   // Sans pages légales publiées, pas de case CGV à cocher
   const [cgvAcceptees, setCgvAcceptees] = useState(!PAGES_LEGALES_ACTIVES)
@@ -54,13 +22,11 @@ function Panier() {
   useEffect(() => {
     supabase.from('config_calculateur').select('label, valeur, unite').eq('type', 'commande').order('ordre')
       .then(({ data }) => setFraisCommande((data || []).filter(f => parseFloat(f.valeur) > 0)))
-    supabase.from('config_calculateur').select('valeur').eq('type', 'tournee')
-      .then(({ data }) => setFraisPreparation((data || []).reduce((s, c) => s + parseFloat(c.valeur || 0), 0)))
   }, [])
 
   const fraisActifs = modeRetrait === 'sur_place' ? [] : fraisCommande
   const totalFrais = fraisActifs.reduce((s, f) => s + parseFloat(f.valeur), 0)
-  const totalAvecFrais = total + totalFrais + fraisPreparation
+  const totalAvecFrais = total + totalFrais
 
   async function passerCommande() {
     if (!utilisateur) {
@@ -224,16 +190,6 @@ function Panier() {
           <span>{total.toFixed(2)} €</span>
         </div>
 
-        {/* Frais de préparation (tournée) — fixes par commande */}
-        {fraisPreparation > 0 && (
-          <div className="flex justify-between text-sm" style={{ color: 'var(--f-text)' }}>
-            <span className="flex items-center gap-1">
-              Frais de préparation
-              <InfoBulle texte="Frais fixes par commande — ils couvrent la mise en route du fumoir, la sciure et la préparation. Ce montant est le même quelle que soit la quantité commandée : plus vous commandez en une fois, moins il pèse sur chaque pièce." />
-            </span>
-            <span>{fraisPreparation.toFixed(2)} €</span>
-          </div>
-        )}
 
         {/* Frais à la commande (livraison etc.) */}
         {fraisActifs.map((f, i) => (

@@ -61,7 +61,7 @@ Deno.serve(async (req) => {
       supabase.from('produits').select('id, nom, prix, photo_url, visible').in('id', idsProduits),
       supabase.from('produit_epices').select('produit_id, epices:epice_id (id, nom, visible)').in('produit_id', idsProduits),
       supabase.from('produit_inserts').select('produit_id, inserts:insert_id (id, nom, prix_supplement, visible)').in('produit_id', idsProduits),
-      supabase.from('config_calculateur').select('type, label, valeur').in('type', ['tournee', 'commande']).order('ordre'),
+      supabase.from('config_calculateur').select('type, label, valeur').eq('type', 'commande').order('ordre'),
     ])
 
     const produitParId = new Map((produits || []).filter(p => p.visible).map(p => [p.id, p]))
@@ -112,12 +112,9 @@ Deno.serve(async (req) => {
       }
     })
 
-    // ── Frais, depuis la configuration ──
-    const fraisPreparation = arrondi((config || [])
-      .filter(c => c.type === 'tournee')
-      .reduce((s, c) => s + (parseFloat(c.valeur) || 0), 0))
+    // ── Frais de commande (livraison), depuis la configuration ──
+    // Les frais de tournée ne sont PAS facturés en plus : ils sont déjà répartis dans le prix des produits.
     const frais = [
-      ...(fraisPreparation > 0 ? [{ label: 'Frais de préparation', valeur: fraisPreparation }] : []),
       ...(modeRetrait === 'sur_place' ? [] : (config || [])
         .filter(c => c.type === 'commande' && parseFloat(c.valeur) > 0)
         .map(c => ({ label: c.label, valeur: arrondi(parseFloat(c.valeur)) }))),
