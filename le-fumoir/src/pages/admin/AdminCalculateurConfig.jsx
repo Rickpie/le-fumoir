@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
+import { useNotifications } from '../../context/NotificationContext'
 
 const INPUT_STYLE = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
 
@@ -31,6 +32,7 @@ function Ligne({ item, onChange, onDelete, deletable = false }) {
 }
 
 function AdminCalculateurConfig() {
+  const { notifier } = useNotifications()
   const [config, setConfig] = useState([])
   const [chargement, setChargement] = useState(true)
   const [sauvegarde, setSauvegarde] = useState(false)
@@ -62,14 +64,20 @@ function AdminCalculateurConfig() {
         .update({ valeur: parseFloat(item.valeur) || 0 })
         .eq('id', item.id)
     )
-    await Promise.all(saves)
+    const resultats = await Promise.all(saves)
     // Prix dégressif : la tournée entière est comptée dans chaque pièce (1 pièce par tournée),
     // et la remise par pièce supplémentaire la rend au client quand il en commande plusieurs.
-    await supabase.from('config_calculateur').upsert([
+    const resultatRemise = await supabase.from('config_calculateur').upsert([
       { cle: 'nb_pieces_tournee', valeur: 1, label: 'Pièces par tournée (calcul du prix)', unite: 'pièces', type: 'general', supprimable: false },
       { cle: 'remise_piece_supplementaire', valeur: parseFloat(remise) || 0, label: 'Remise par pièce supplémentaire', unite: '€', type: 'remise', supprimable: false },
     ], { onConflict: 'cle' })
     setSauvegarde(false)
+    const erreur = [...resultats, resultatRemise].find(r => r?.error)?.error
+    if (erreur) {
+      notifier("La configuration n'a pas été enregistrée : " + erreur.message, 'erreur')
+      return
+    }
+    notifier('Configuration enregistrée — les prix conseillés sont à jour')
     setSucces(true)
     setTimeout(() => setSucces(false), 3000)
   }
