@@ -147,8 +147,9 @@ function Produits() {
   }
 
   // Met le prix des produits sélectionnés au prix conseillé de leur pièce (après confirmation détaillée)
-  async function alignerPrix() {
-    const cibles = catalogue.produits.filter(p => selection.includes(p.id))
+  // ids : produits à aligner (par défaut la sélection ; bouton du haut = tous les produits)
+  async function alignerPrix(ids = selection) {
+    const cibles = catalogue.produits.filter(p => ids.includes(p.id))
     const changements = cibles.map(p => ({ p, s: p.morceau_id ? catalogue.prixSuggerePour(p.morceau_id) : null }))
       .filter(x => x.s?.donneesSuffisantes && x.s.prix !== parseFloat(x.p.prix))
     const sansCalcul = cibles.filter(p => !p.morceau_id || !catalogue.prixSuggerePour(p.morceau_id)?.donneesSuffisantes)
@@ -194,6 +195,7 @@ function Produits() {
           <p className="text-xs" style={{ color: 'var(--f-muted)' }}>{compte('vente')} en vente · {compte('brouillon')} brouillon(s)</p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Button variant="secondary" size="sm" icon={<Sparkles size={15} />} onClick={() => alignerPrix(catalogue.produits.map(p => p.id))}>Aligner tous les prix</Button>
           <Button variant="secondary" size="sm" icon={<Layers size={15} />} onClick={() => setLotOuvert(true)}>Ajouter depuis la bibliothèque</Button>
           <Button size="sm" icon={<Plus size={15} />} onClick={() => ouvrir(produitVide())}>
             Nouveau produit
@@ -235,7 +237,7 @@ function Produits() {
           <span className="text-sm font-semibold mr-2" style={{ color: 'var(--f-heading)' }}>{selection.length} sélectionné(s)</span>
           <Button size="sm" variant="secondary" icon={<Eye size={14} />} onClick={() => visibiliteLot(true)}>Mettre en vente</Button>
           <Button size="sm" variant="secondary" icon={<EyeOff size={14} />} onClick={() => visibiliteLot(false)}>Masquer</Button>
-          <Button size="sm" variant="secondary" icon={<Sparkles size={14} />} onClick={alignerPrix}>Aligner sur le prix conseillé</Button>
+          <Button size="sm" variant="secondary" icon={<Sparkles size={14} />} onClick={() => alignerPrix()}>Aligner sur le prix conseillé</Button>
           <Button size="sm" variant="secondary" icon={<Percent size={14} />} onClick={prixLot}>Ajuster les prix</Button>
           <Button size="sm" variant="danger" icon={<Trash2 size={14} />} onClick={() => supprimer(selection)}>Supprimer</Button>
           <button className="text-xs ml-auto" style={{ color: 'var(--f-muted)' }} onClick={() => setSelection([])}>Annuler</button>
