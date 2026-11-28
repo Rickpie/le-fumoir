@@ -17,8 +17,13 @@ function MotDePasseOublie() {
       redirectTo: `${window.location.origin}/reinitialiser-mot-de-passe`,
     })
 
-    if (error) {
-      setErreur(error.message)
+    // Supabase renvoie parfois une erreur vide ("{}") alors que le mail part bien
+    // (délai d'envoi trop long côté serveur mail) : on la traite comme un succès.
+    const message = error?.message && error.message !== '{}' ? error.message : ''
+    if (error && message && error.status !== 504) {
+      setErreur(error.status === 429
+        ? 'Trop de demandes. Patientez quelques minutes avant de réessayer.'
+        : message)
     } else {
       setEnvoye(true)
     }

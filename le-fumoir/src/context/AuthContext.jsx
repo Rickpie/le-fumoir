@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { supabase } from '../supabase'
 
 const AuthContext = createContext()
@@ -7,6 +8,7 @@ export function AuthProvider({ children }) {
   const [utilisateur, setUtilisateur] = useState(null)
   const [profil, setProfil] = useState(null)
   const [chargement, setChargement] = useState(true)
+  const navigate = useNavigate()
 
   useEffect(() => {
     supabase.auth.getSession().then(async ({ data: { session } }) => {
@@ -17,7 +19,12 @@ export function AuthProvider({ children }) {
       setChargement(false)
     })
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
+      // Lien "mot de passe oublié" : quelle que soit la page d'arrivée,
+      // on envoie l'utilisateur vers le formulaire de nouveau mot de passe.
+      if (event === 'PASSWORD_RECOVERY') {
+        navigate('/reinitialiser-mot-de-passe', { replace: true })
+      }
       setUtilisateur(session?.user ?? null)
       if (session?.user) {
         await chargerProfil(session.user.id)
