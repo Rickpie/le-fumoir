@@ -56,7 +56,7 @@ function AdminContact() {
 
   return (
     <div>
-      <h2 className="text-lg font-medium mb-4" style={{ color: 'var(--f-heading)' }}>✉️ Page Infos & Contact</h2>
+      <h2 className="text-lg font-medium mb-4" style={{ color: 'var(--f-heading)' }}>Page Infos & Contact</h2>
 
       <div className="rounded-xl border p-4 mb-8 max-w-2xl flex flex-col gap-3" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
         <div>

@@ -41,7 +41,7 @@ function AdminAccueil() {
 
   return (
     <div>
-      <h2 className="text-lg font-medium mb-1" style={{ color: 'var(--f-heading)' }}>🏠 Bloc texte — Page d'accueil</h2>
+      <h2 className="text-lg font-medium mb-1" style={{ color: 'var(--f-heading)' }}>Bloc texte — Page d'accueil</h2>
       <p className="text-sm mb-4" style={{ color: 'var(--f-text)' }}>
         Ce texte apparaît sous le bandeau principal sur la page d'accueil.
       </p>

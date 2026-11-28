@@ -307,13 +307,13 @@ function AdminReferentiel() {
 
   return (
     <div>
-      <h2 className="text-lg font-medium mb-4" style={{ color: 'var(--f-heading)' }}>📋 Référentiel produits</h2>
+      <h2 className="text-lg font-medium mb-4" style={{ color: 'var(--f-heading)' }}>Référentiel produits</h2>
 
       {/* Onglets */}
       <div className="flex gap-2 mb-6">
         {[
-          { id: 'viandes', label: '🥩 Viandes & Morceaux' },
-          { id: 'profils', label: '🔥 Profils de préparation' },
+          { id: 'viandes', label: 'Viandes & Morceaux' },
+          { id: 'profils', label: 'Profils de préparation' },
         ].map(t => (
           <button key={t.id} onClick={() => setOnglet(t.id)}
             className="px-4 py-2 rounded-lg text-sm font-medium"
@@ -358,7 +358,7 @@ function AdminReferentiel() {
                         style={editCat.est_viande
                           ? { background: 'rgba(107,142,78,0.25)', color: 'var(--f-success)', border: '1px solid rgba(107,142,78,0.5)' }
                           : { background: 'rgba(176,58,46,0.2)', color: 'var(--f-soft-danger)', border: '1px solid rgba(176,58,46,0.4)' }}>
-                        🥩 Viande
+                        Viande
                       </button>
                       <button onClick={sauvegarderCat} className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-success)', color: '#fff' }}>✓</button>
                       <button onClick={() => setEditCat(null)} className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-bg-subtle)', color: 'var(--f-muted)' }}>✕</button>
@@ -440,7 +440,7 @@ function AdminReferentiel() {
                                   )}
                                   {profilNom && (
                                     <span className="text-xs px-1.5 py-0.5 rounded-full" style={{ background: 'rgba(217,113,43,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(217,113,43,0.3)' }}>
-                                      🔥 {profilNom}
+                                      {profilNom}
                                     </span>
                                   )}
                                   {obs.length > 0 && (
@@ -480,7 +480,7 @@ function AdminReferentiel() {
                                         Prix idéal estimé : <strong>{prixIdeal} €</strong>
                                       </div>
                                     ) : obs.length > 0 && !m.profil_id ? (
-                                      <p className="text-xs" style={{ color: 'var(--f-muted)' }}>⚠️ Assigne un profil pour voir le prix idéal</p>
+                                      <p className="text-xs" style={{ color: 'var(--f-muted)' }}>Assigne un profil pour voir le prix idéal</p>
                                     ) : null}
                                   </div>
 
@@ -640,7 +640,7 @@ function AdminReferentiel() {
               style={nouvelleCat.est_viande
                 ? { background: 'rgba(107,142,78,0.25)', color: 'var(--f-success)', border: '1px solid rgba(107,142,78,0.5)' }
                 : { background: 'rgba(176,58,46,0.2)', color: 'var(--f-soft-danger)', border: '1px solid rgba(176,58,46,0.4)' }}>
-              🥩 Viande
+              Viande
             </button>
             <button onClick={ajouterCategorie}
               className="px-4 py-2 rounded-lg text-sm font-medium shrink-0" style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>
@@ -676,7 +676,7 @@ function AdminReferentiel() {
                     </div>
                   ) : (
                     <div className="flex-1 flex items-center gap-2">
-                      <span className="font-semibold text-sm" style={{ color: 'var(--f-heading)' }}>🔥 {profil.nom}</span>
+                      <span className="font-semibold text-sm" style={{ color: 'var(--f-heading)' }}>{profil.nom}</span>
                       <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'var(--f-bg)', color: 'var(--f-muted)' }}>
                         {frais.length} poste{frais.length !== 1 ? 's' : ''} · {totalFixe.toFixed(2)} €/pièce{nbFraisPoids > 0 ? ' +var.' : ''} · {nbMorceaux} morceau{nbMorceaux !== 1 ? 'x' : ''}
                       </span>

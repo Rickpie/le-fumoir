@@ -510,12 +510,12 @@ function AdminProduits() {
                     color: p.visible ? 'var(--f-success)' : 'var(--f-muted)',
                     border: `1px solid ${p.visible ? 'rgba(107,142,78,0.3)' : 'var(--f-border)'}`,
                   }}>
-                  {p.visible ? '👁 Visible' : '🚫 Caché'}
+                  {p.visible ? 'Visible' : 'Caché'}
                 </button>
                 <button onClick={() => ouvrirEdition(p)}
                   className="text-xs px-2 py-1 rounded-md"
                   style={{ background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
-                  ✏️ Modifier
+                  Modifier
                 </button>
                 <button onClick={() => supprimer(p.id)}
                   className="text-xs px-2 py-1 rounded-md"

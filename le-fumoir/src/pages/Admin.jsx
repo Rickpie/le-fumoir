@@ -270,13 +270,13 @@ function Admin() {
         </p>
         {resetFait ? (
           <div className="rounded-lg px-4 py-3 text-sm font-medium" style={{ background: 'rgba(107,142,78,0.15)', color: 'var(--f-success)', border: '1px solid rgba(107,142,78,0.3)' }}>
-            ✅ Remise à zéro effectuée — le site est prêt pour le lancement.
+            Remise à zéro effectuée — le site est prêt pour le lancement.
           </div>
         ) : (
           <button onClick={() => setShowResetModal(true)}
             className="px-4 py-2 rounded-lg text-sm font-semibold"
             style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.35)' }}>
-            🚀 Remettre à zéro pour le lancement
+            Remettre à zéro pour le lancement
           </button>
         )}
       </div>
@@ -322,7 +322,7 @@ function Admin() {
                   opacity: resetEnCours ? 0.6 : 1,
                   cursor: resetSaisie === 'LANCER' && !resetEnCours ? 'pointer' : 'not-allowed',
                 }}>
-                {resetEnCours ? 'Suppression...' : '🚀 Lancer'}
+                {resetEnCours ? 'Suppression...' : 'Lancer'}
               </button>
             </div>
           </div>

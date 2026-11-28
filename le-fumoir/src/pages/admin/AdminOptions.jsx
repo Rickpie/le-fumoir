@@ -94,7 +94,7 @@ function AdminOptions() {
 
       {/* ÉPICES */}
       <div>
-        <h2 className="text-lg font-medium mb-3" style={{ color: 'var(--f-heading)' }}>🧂 Épices</h2>
+        <h2 className="text-lg font-medium mb-3" style={{ color: 'var(--f-heading)' }}>Épices</h2>
 
         <form onSubmit={ajouterEpice} className="flex gap-2 mb-4">
           <input
@@ -171,7 +171,7 @@ function AdminOptions() {
 
       {/* INSERTS */}
       <div>
-        <h2 className="text-lg font-medium mb-3" style={{ color: 'var(--f-heading)' }}>🧀 Inserts</h2>
+        <h2 className="text-lg font-medium mb-3" style={{ color: 'var(--f-heading)' }}>Inserts</h2>
 
         <form onSubmit={ajouterInsert} className="flex gap-2 mb-4">
           <input

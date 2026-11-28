@@ -100,7 +100,7 @@ function ModalConfirmRemboursement({ commande, onConfirmer, onAnnuler, enCours }
           <button onClick={onConfirmer} disabled={!valide || enCours}
             className="flex-1 py-2 rounded-lg text-sm font-semibold transition-opacity"
             style={{ background: valide ? 'var(--f-danger)' : 'var(--f-border)', color: '#fff', opacity: enCours ? 0.6 : 1, cursor: valide && !enCours ? 'pointer' : 'not-allowed' }}>
-            {enCours ? 'Traitement...' : estRemboursement ? '💳 Rembourser' : '✗ Annuler sans frais'}
+            {enCours ? 'Traitement...' : estRemboursement ? 'Rembourser' : '✗ Annuler sans frais'}
           </button>
         </div>
       </div>
@@ -185,7 +185,7 @@ function AdminCommandesActives() {
   }
 
   async function supprimer(id) {
-    if (!(await confirmer('⛔ ATTENTION — Supprimer définitivement cette commande ?\n\nCette action est irréversible. Elle ne remboursera pas le client.', { danger: true }))) return
+    if (!(await confirmer('ATTENTION — Supprimer définitivement cette commande ?\n\nCette action est irréversible. Elle ne remboursera pas le client.', { danger: true }))) return
     await supabase.from('commandes').delete().eq('id', id)
     setCommandes(prev => prev.filter(c => c.id !== id))
   }
@@ -365,7 +365,7 @@ function AdminCommandesActives() {
                         <p className="text-xs" style={{ color: 'var(--f-text)' }}>Valide pour encaisser, ou annule si tu ne peux pas honorer la commande (aucun débit).</p>
                         <div className="flex gap-2 flex-wrap">
                           <button onClick={() => encaisser(c.id)} className="text-sm px-4 py-2 rounded-lg font-semibold"
-                            style={{ background: 'var(--f-success)', color: '#fff' }}>✅ Valider & Encaisser</button>
+                            style={{ background: 'var(--f-success)', color: '#fff' }}>Valider & Encaisser</button>
                           <button onClick={() => setModalRemboursement(c)} className="text-sm px-4 py-2 rounded-lg font-semibold"
                             style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>✗ Annuler sans frais</button>
                         </div>
@@ -389,14 +389,14 @@ function AdminCommandesActives() {
 
                     <div className="flex items-center gap-2 flex-wrap pt-1" style={{ borderTop: '1px solid var(--f-border)' }}>
                       <button onClick={() => navigate(`/admin/facture/${c.id}`)} className="text-sm px-3 py-1.5 rounded-lg font-medium"
-                        style={{ background: 'var(--f-bg)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>📄 Facture</button>
+                        style={{ background: 'var(--f-bg)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>Facture</button>
                       {['confirmee', 'en_preparation'].includes(c.statut) && (
                         <button onClick={() => setModalRemboursement(c)} className="text-sm px-3 py-1.5 rounded-lg font-medium"
-                          style={{ background: 'rgba(176,58,46,0.1)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>💳 Rembourser</button>
+                          style={{ background: 'rgba(176,58,46,0.1)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>Rembourser</button>
                       )}
                       {c.statut === 'en_attente' && (
                         <button onClick={() => supprimer(c.id)} className="text-sm px-3 py-1.5 rounded-lg font-medium"
-                          style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.5)' }}>🗑️ Supprimer</button>
+                          style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.5)' }}>Supprimer</button>
                       )}
                       <span className="text-xs ml-auto" style={{ color: 'var(--f-muted)' }}>#{c.id.slice(0, 8).toUpperCase()}</span>
                     </div>

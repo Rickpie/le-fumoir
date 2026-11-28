@@ -248,7 +248,7 @@ function AdminFacture() {
           <button onClick={() => window.print()}
             className="px-4 py-2 rounded-lg text-sm font-semibold"
             style={{ background: '#FDFAF5', color: '#3D2B1A', border: '1px solid #C4B0A0' }}>
-            🖨️ Imprimer / PDF
+            Imprimer / PDF
           </button>
           {succes && <span className="text-xs" style={{ color: '#6B8E4E' }}>✓ Enregistré</span>}
         </div>

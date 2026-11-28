@@ -47,7 +47,7 @@ function AdminCommandesHistorique() {
   useEffect(() => { charger() }, [])
 
   async function supprimer(id) {
-    if (!(await confirmer('⛔ Supprimer définitivement cette commande de l\'historique ?', { danger: true }))) return
+    if (!(await confirmer('Supprimer définitivement cette commande de l\'historique ?', { danger: true }))) return
     await supabase.from('commandes').delete().eq('id', id)
     setCommandes(prev => prev.filter(c => c.id !== id))
   }
@@ -186,13 +186,13 @@ function AdminCommandesHistorique() {
 
                     <div className="flex items-center gap-2 flex-wrap pt-1" style={{ borderTop: '1px solid var(--f-border)' }}>
                       <button onClick={() => navigate(`/admin/facture/${c.id}`)} className="text-sm px-3 py-1.5 rounded-lg font-medium"
-                        style={{ background: 'var(--f-bg)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>📄 Facture</button>
+                        style={{ background: 'var(--f-bg)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>Facture</button>
                       {c.statut === 'annulee' && (
                         <>
                           <button onClick={() => reactiver(c.id)} className="text-sm px-3 py-1.5 rounded-lg font-medium"
                             style={{ background: 'var(--f-bg)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>↺ Réactiver</button>
                           <button onClick={() => supprimer(c.id)} className="text-sm px-3 py-1.5 rounded-lg font-medium"
-                            style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.5)' }}>🗑️ Supprimer</button>
+                            style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.5)' }}>Supprimer</button>
                         </>
                       )}
                     </div>

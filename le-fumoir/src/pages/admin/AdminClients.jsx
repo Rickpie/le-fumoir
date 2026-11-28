@@ -63,7 +63,7 @@ function AdminClients() {
 
   return (
     <div>
-      <h2 className="text-lg font-medium mb-1" style={{ color: 'var(--f-heading)' }}>👥 Clients</h2>
+      <h2 className="text-lg font-medium mb-1" style={{ color: 'var(--f-heading)' }}>Clients</h2>
       <p className="text-sm mb-4" style={{ color: 'var(--f-text)' }}>
         {clients.length} client{clients.length !== 1 ? 's' : ''} inscrits
         {nbBannis > 0 && <span style={{ color: 'var(--f-danger)' }}> — {nbBannis} banni{nbBannis !== 1 ? 's' : ''}</span>}
@@ -71,7 +71,7 @@ function AdminClients() {
 
       {/* Note sécurité */}
       <div className="rounded-lg px-4 py-3 mb-5 text-xs" style={{ background: 'var(--f-bg)', border: '1px solid var(--f-border)', color: 'var(--f-text)', lineHeight: '1.6' }}>
-        🔒 Les mots de passe sont <strong style={{ color: 'var(--f-heading)' }}>chiffrés par Supabase (bcrypt)</strong> — ni toi ni moi ne pouvons les lire. Pour supprimer complètement un compte de l'authentification, va dans <strong style={{ color: 'var(--f-heading)' }}>Supabase Dashboard → Authentication → Users</strong>.
+        Les mots de passe sont <strong style={{ color: 'var(--f-heading)' }}>chiffrés par Supabase (bcrypt)</strong> — ni toi ni moi ne pouvons les lire. Pour supprimer complètement un compte de l'authentification, va dans <strong style={{ color: 'var(--f-heading)' }}>Supabase Dashboard → Authentication → Users</strong>.
       </div>
 
       {/* Recherche + filtres */}
@@ -98,7 +98,7 @@ function AdminClients() {
           style={filtreBannis
             ? { background: 'var(--f-danger)', color: '#fff' }
             : { background: 'var(--f-card)', color: 'var(--f-danger)', border: '1px solid #B03A2E44' }}>
-          🚫 Bannis ({nbBannis})
+          Bannis ({nbBannis})
         </button>
       </div>
 
@@ -178,13 +178,13 @@ function AdminClients() {
                         style={client.banni
                           ? { background: '#6B8E4E22', color: 'var(--f-success)', border: '1px solid #6B8E4E44' }
                           : { background: '#8B6F2022', color: 'var(--f-heading)', border: '1px solid #8B6F2044' }}>
-                        {client.banni ? '✓ Débannir' : '🚫 Bannir'}
+                        {client.banni ? '✓ Débannir' : 'Bannir'}
                       </button>
                       <button
                         onClick={() => setConfirmation(client)}
                         className="text-xs px-4 py-2 rounded-lg font-medium"
                         style={{ background: '#B03A2E22', color: 'var(--f-danger)', border: '1px solid #B03A2E44' }}>
-                        🗑 Supprimer le compte
+                        Supprimer le compte
                       </button>
                     </div>
                   </div>

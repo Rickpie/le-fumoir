@@ -81,7 +81,7 @@ function AdminParametresFacturation() {
 
   return (
     <div>
-      <h2 className="text-lg font-medium mb-1" style={{ color: 'var(--f-heading)' }}>⚙️ Paramètres de facturation</h2>
+      <h2 className="text-lg font-medium mb-1" style={{ color: 'var(--f-heading)' }}>Paramètres de facturation</h2>
       <p className="text-sm mb-5" style={{ color: 'var(--f-text)' }}>
         Ces informations pré-remplissent automatiquement chaque nouvelle facture.
       </p>

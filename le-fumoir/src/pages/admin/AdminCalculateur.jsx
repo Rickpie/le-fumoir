@@ -158,7 +158,7 @@ function AdminCalculateur() {
 
   return (
     <div>
-      <h2 className="text-lg font-medium mb-1" style={{ color: 'var(--f-heading)' }}>🧮 Calculatrice de prix</h2>
+      <h2 className="text-lg font-medium mb-1" style={{ color: 'var(--f-heading)' }}>Calculatrice de prix</h2>
       <p className="text-sm mb-5" style={{ color: 'var(--f-text)' }}>Calcul instantané du prix de revient et du prix de vente conseillé.</p>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-4xl">
@@ -217,7 +217,7 @@ function AdminCalculateur() {
               <div className="mt-3 flex gap-2 flex-wrap">
                 {profilNom && (
                   <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'rgba(217,113,43,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(217,113,43,0.3)' }}>
-                    🔥 {profilNom}
+                    {profilNom}
                   </span>
                 )}
                 <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'var(--f-bg)', color: 'var(--f-muted)' }}>
@@ -260,7 +260,7 @@ function AdminCalculateur() {
               </div>
               {!avgPrixKgMap[selectedId] && !avgPoidsMap[selectedId] && (
                 <p className="text-xs mt-2" style={{ color: 'var(--f-danger)' }}>
-                  ⚠ Aucune observation de marché. Entrez les valeurs manuellement ou ajoutez des relevés dans le Référentiel.
+                  Aucune observation de marché. Entrez les valeurs manuellement ou ajoutez des relevés dans le Référentiel.
                 </p>
               )}
             </div>
@@ -277,7 +277,7 @@ function AdminCalculateur() {
           ) : calcul ? (
             <div className="rounded-xl border p-4" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
               <p className="text-sm font-semibold mb-1" style={{ color: 'var(--f-accent)' }}>{morceau.nom}</p>
-              {modeAmi && <p className="text-xs mb-3 px-2 py-1 rounded" style={{ background: 'rgba(107,142,78,0.15)', color: 'var(--f-success)' }}>🤝 Mode prix ami — taux horaire {calcul.tauxH} €/h</p>}
+              {modeAmi && <p className="text-xs mb-3 px-2 py-1 rounded" style={{ background: 'rgba(107,142,78,0.15)', color: 'var(--f-success)' }}>Mode prix ami — taux horaire {calcul.tauxH} €/h</p>}
 
               {/* Matière */}
               <div className="mb-3 pb-3 border-b" style={{ borderColor: 'var(--f-border)' }}>
@@ -320,7 +320,7 @@ function AdminCalculateur() {
 
               {!profilNom && (
                 <div className="mb-3 pb-3 border-b" style={{ borderColor: 'var(--f-border)' }}>
-                  <p className="text-xs" style={{ color: 'var(--f-muted)' }}>⚠️ Aucun profil de préparation assigné à ce morceau. Les frais variables ne sont pas inclus.</p>
+                  <p className="text-xs" style={{ color: 'var(--f-muted)' }}>Aucun profil de préparation assigné à ce morceau. Les frais variables ne sont pas inclus.</p>
                 </div>
               )}
 

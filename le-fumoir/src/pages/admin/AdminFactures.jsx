@@ -62,7 +62,7 @@ function AdminFactures() {
 
   return (
     <div>
-      <h2 className="text-lg font-medium mb-4" style={{ color: 'var(--f-heading)' }}>🧾 Factures</h2>
+      <h2 className="text-lg font-medium mb-4" style={{ color: 'var(--f-heading)' }}>Factures</h2>
 
       {/* Filtres */}
       <div className="flex flex-wrap gap-2 mb-4">

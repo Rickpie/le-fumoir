@@ -59,7 +59,7 @@ function AdminDocSechage() {
 
   return (
     <div>
-      <h2 className="text-lg font-medium mb-1" style={{ color: '#3D2B1A' }}>📄 Guide de séchage</h2>
+      <h2 className="text-lg font-medium mb-1" style={{ color: '#3D2B1A' }}>Guide de séchage</h2>
       <p className="text-sm mb-4" style={{ color: '#2C1F0E' }}>
         Ce document sera automatiquement joint à l'email de confirmation envoyé au client à chaque commande.
       </p>

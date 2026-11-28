@@ -142,7 +142,7 @@ function AdminCalculateurConfig() {
 
   return (
     <div>
-      <h2 className="text-lg font-medium mb-1" style={{ color: 'var(--f-heading)' }}>⚙️ Configuration des frais</h2>
+      <h2 className="text-lg font-medium mb-1" style={{ color: 'var(--f-heading)' }}>Configuration des frais</h2>
       <p className="text-sm mb-6" style={{ color: 'var(--f-text)' }}>
         Ces valeurs servent de base à tous vos calculs de prix. Modifiez-les selon vos coûts réels.
       </p>

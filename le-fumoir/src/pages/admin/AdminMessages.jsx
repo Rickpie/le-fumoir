@@ -35,7 +35,7 @@ function AdminMessages() {
   return (
     <div>
       <h2 className="text-lg font-medium mb-4" style={{ color: 'var(--f-heading)' }}>
-        📬 Messages reçus {nonLus > 0 && (
+        Messages reçus {nonLus > 0 && (
           <span className="text-sm px-2 py-0.5 rounded-full ml-2" style={{ background: 'var(--f-danger)', color: '#fff' }}>{nonLus} non lus</span>
         )}
       </h2>

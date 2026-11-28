@@ -1,155 +1,134 @@
 import { useEffect, useState } from 'react'
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import {
+  LayoutDashboard, Inbox, Package, Beef, Calculator, History, Receipt, House, HelpCircle, Mail,
+  Users, TicketPercent, Sprout, SlidersHorizontal, Thermometer, Library, FileText, Menu, X,
+} from 'lucide-react'
 import { supabase } from '../../supabase'
 
-const adminNav = [
+// `compteur` : nom du compteur affiché en pastille à côté du lien
+const ADMIN_NAV = [
   {
     groupe: null,
     items: [
-      { path: '/admin', label: 'Tableau de bord', icon: '📊', exact: true },
-      { path: '/admin/messages', label: 'Messages reçus', icon: '📬', badge: true },
-      { path: '/admin/commandes', label: 'Commandes en cours', icon: '📦' },
+      { path: '/admin', label: 'Tableau de bord', Icon: LayoutDashboard, exact: true },
+      { path: '/admin/messages', label: 'Messages reçus', Icon: Inbox, compteur: 'messages' },
+      { path: '/admin/commandes', label: 'Commandes en cours', Icon: Package, compteur: 'commandes' },
     ],
   },
   {
     groupe: 'Boutique',
     items: [
-      { path: '/admin/produits', label: 'Mes produits', icon: '🥩' },
-      { path: '/admin/calculateur', label: 'Calculer un prix', icon: '🧮' },
-      { path: '/admin/historique-commandes', label: 'Commandes passées', icon: '📋' },
-      { path: '/admin/factures', label: 'Factures', icon: '🧾' },
+      { path: '/admin/produits', label: 'Mes produits', Icon: Beef },
+      { path: '/admin/calculateur', label: 'Calculer un prix', Icon: Calculator },
+      { path: '/admin/historique-commandes', label: 'Commandes passées', Icon: History },
+      { path: '/admin/factures', label: 'Factures', Icon: Receipt },
     ],
   },
   {
     groupe: 'Site web',
     items: [
-      { path: '/admin/accueil', label: "Page d'accueil", icon: '🏠' },
-      { path: '/admin/faq', label: 'Questions fréquentes', icon: '❓' },
-      { path: '/admin/contact', label: 'Page de contact', icon: '✉️' },
+      { path: '/admin/accueil', label: "Page d'accueil", Icon: House },
+      { path: '/admin/faq', label: 'Questions fréquentes', Icon: HelpCircle },
+      { path: '/admin/contact', label: 'Page de contact', Icon: Mail },
     ],
   },
   {
     groupe: 'Clients',
     items: [
-      { path: '/admin/clients', label: 'Liste des clients', icon: '👥' },
-      { path: '/admin/promos', label: 'Codes de réduction', icon: '🎟️' },
+      { path: '/admin/clients', label: 'Liste des clients', Icon: Users },
+      { path: '/admin/promos', label: 'Codes de réduction', Icon: TicketPercent },
     ],
   },
   {
     groupe: 'Paramètres',
     items: [
-      { path: '/admin/options', label: 'Épices & garnitures', icon: '🧂' },
-      { path: '/admin/calculateur-config', label: 'Frais & suppléments', icon: '⚙️' },
-      { path: '/admin/doc-sechage', label: 'Guide de séchage', icon: '🌡️' },
-      { path: '/admin/referentiel', label: 'Bibliothèque des pièces', icon: '📚' },
-      { path: '/admin/parametres-facturation', label: 'Modèle de facture', icon: '📝' },
+      { path: '/admin/options', label: 'Épices & garnitures', Icon: Sprout },
+      { path: '/admin/calculateur-config', label: 'Frais & suppléments', Icon: SlidersHorizontal },
+      { path: '/admin/doc-sechage', label: 'Guide de séchage', Icon: Thermometer },
+      { path: '/admin/referentiel', label: 'Bibliothèque des pièces', Icon: Library },
+      { path: '/admin/parametres-facturation', label: 'Modèle de facture', Icon: FileText },
     ],
   },
 ]
 
-function AdminLayout() {
-  const [messagesNonLus, setMessagesNonLus] = useState(0)
-  const [sidebarOuverte, setSidebarOuverte] = useState(false)
+function lienStyle(isActive) {
+  return {
+    color: isActive ? 'var(--f-accent)' : 'var(--f-text)',
+    background: isActive ? 'rgba(217,113,43,0.12)' : 'transparent',
+    borderColor: isActive ? 'var(--f-accent)' : 'transparent',
+  }
+}
 
-  async function chargerCompteur() {
-    const { count } = await supabase
-      .from('messages_contact')
-      .select('*', { count: 'exact', head: true })
-      .eq('lu', false)
-    setMessagesNonLus(count || 0)
+function AdminLayout() {
+  const [compteurs, setCompteurs] = useState({ messages: 0, commandes: 0 })
+  const [menuOuvert, setMenuOuvert] = useState(false)
+  const { pathname } = useLocation()
+
+  async function chargerCompteurs() {
+    const [{ count: messages }, { count: commandes }] = await Promise.all([
+      supabase.from('messages_contact').select('*', { count: 'exact', head: true }).eq('lu', false),
+      // Commandes payées qui attendent la validation de l'artisan
+      supabase.from('commandes').select('*', { count: 'exact', head: true }).eq('statut', 'autorisee'),
+    ])
+    setCompteurs({ messages: messages || 0, commandes: commandes || 0 })
   }
 
-  useEffect(() => { chargerCompteur() }, [])
-
-  const lienStyle = (isActive) => ({
-    display: 'flex',
-    alignItems: 'center',
-    gap: '10px',
-    padding: '8px 14px',
-    borderRadius: '8px',
-    fontSize: '0.875rem',
-    fontWeight: '500',
-    textDecoration: 'none',
-    transition: 'background 0.15s',
-    background: isActive ? 'var(--f-accent)' : 'transparent',
-    color: isActive ? '#FFFFFF' : 'var(--f-heading)',
-  })
+  // Rafraîchit les pastilles à chaque changement de page de l'admin
+  useEffect(() => { chargerCompteurs() }, [pathname])
 
   return (
-    <div>
-      {/* Titre + bouton menu mobile */}
-      <div className="flex items-center justify-between mb-4">
-        <h1 className="text-2xl font-medium" style={{ color: 'var(--f-heading)' }}>Panel Admin</h1>
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="text-2xl" style={{ color: 'var(--f-heading)' }}>Panel admin</h1>
         <button
-          className="sm:hidden px-3 py-1.5 rounded-lg text-sm font-medium"
-          style={{ background: 'var(--f-card)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}
-          onClick={() => setSidebarOuverte(v => !v)}
+          className="lg:hidden flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium border"
+          style={{ background: 'var(--f-card)', color: 'var(--f-heading)', borderColor: 'var(--f-border)' }}
+          onClick={() => setMenuOuvert(v => !v)}
+          aria-expanded={menuOuvert}
         >
-          {sidebarOuverte ? '✕ Fermer' : '☰ Menu'}
+          {menuOuvert ? <X size={16} /> : <Menu size={16} />} Menu admin
         </button>
       </div>
 
-      <div className="flex gap-0" style={{ minHeight: '70vh' }}>
-        {/* Sidebar */}
-        <aside
-          style={{
-            width: '210px',
-            minWidth: '210px',
-            background: 'var(--f-sidebar)',
-            borderRight: '1px solid var(--f-border)',
-            borderRadius: '1rem 0 0 1rem',
-            padding: '1rem 0.75rem',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '4px',
-          }}
-          className={sidebarOuverte ? '' : 'hidden sm:flex'}
+      <div className="flex flex-col lg:flex-row gap-4 items-start">
+        <nav
+          className={`${menuOuvert ? 'flex' : 'hidden'} lg:flex flex-col gap-0.5 w-full lg:w-56 shrink-0 rounded-2xl border p-2 lg:sticky lg:top-4`}
+          style={{ background: 'var(--f-sidebar)', borderColor: 'var(--f-border)' }}
         >
-          {adminNav.map((section, si) => (
-            <div key={si} style={{ marginBottom: section.groupe ? '4px' : '0' }}>
+          {ADMIN_NAV.map((section, si) => (
+            <div key={si} className="flex flex-col gap-0.5">
               {section.groupe && (
-                <p style={{
-                  fontSize: '0.65rem', fontWeight: '700', letterSpacing: '0.1em',
-                  textTransform: 'uppercase', color: 'var(--f-muted)', padding: '12px 14px 4px', margin: 0,
-                }}>
+                <p className="text-[0.65rem] font-bold uppercase tracking-widest px-3 pt-3 pb-1" style={{ color: 'var(--f-muted)' }}>
                   {section.groupe}
                 </p>
               )}
-              {!section.groupe && si > 0 && (
-                <div style={{ height: '1px', background: 'var(--f-border)', margin: '8px 4px' }} />
-              )}
-              {section.items.map(item => (
+              {section.items.map(({ path, label, Icon, exact, compteur }) => (
                 <NavLink
-                  key={item.path}
-                  to={item.path}
-                  end={item.exact}
+                  key={path}
+                  to={path}
+                  end={exact}
+                  onClick={() => setMenuOuvert(false)}
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium border-l-2 transition-colors hover:bg-white/5"
                   style={({ isActive }) => lienStyle(isActive)}
-                  onClick={() => setSidebarOuverte(false)}
                 >
-                  <span style={{ fontSize: '1rem' }}>{item.icon}</span>
-                  <span style={{ flex: 1 }}>{item.label}</span>
-                  {item.badge && messagesNonLus > 0 && (
-                    <span style={{
-                      fontSize: '0.7rem', padding: '1px 7px', borderRadius: '999px',
-                      background: 'var(--f-danger)', color: '#fff', fontWeight: '600',
-                    }}>
-                      {messagesNonLus}
+                  <Icon size={16} strokeWidth={2} className="shrink-0" />
+                  <span className="flex-1">{label}</span>
+                  {compteur && compteurs[compteur] > 0 && (
+                    <span className="text-[0.7rem] font-bold px-1.5 rounded-full" style={{ background: 'var(--f-danger)', color: '#fff' }}>
+                      {compteurs[compteur]}
                     </span>
                   )}
                 </NavLink>
               ))}
             </div>
           ))}
-        </aside>
+        </nav>
 
-        {/* Contenu */}
-        <main style={{
-          flex: 1, minWidth: 0, padding: '1.5rem 1.75rem',
-          background: 'var(--f-bg)', borderRadius: '0 1rem 1rem 0',
-          border: '1px solid var(--f-border)', borderLeft: 'none',
-        }}>
+        <section className="flex-1 min-w-0 w-full rounded-2xl border p-4 md:p-6"
+          style={{ background: 'var(--f-bg)', borderColor: 'var(--f-border)' }}>
           <Outlet />
-        </main>
+        </section>
       </div>
     </div>
   )
