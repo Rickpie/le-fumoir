@@ -281,3 +281,12 @@ h1, h2, h3, .f-display {
   -webkit-appearance: none;
 }
 .calc-num { -moz-appearance: textfield; }
+
+/* Impression d'une fiche de préparation (admin > Commandes) : seule la commande choisie, noir sur blanc */
+@media print {
+  body.impression * { visibility: hidden; }
+  body.impression .a-imprimer,
+  body.impression .a-imprimer * { visibility: visible; color: #000 !important; background: transparent !important; border-color: #999 !important; }
+  body.impression .a-imprimer { position: absolute; left: 0; top: 0; width: 100%; }
+  body.impression .no-print { display: none !important; }
+}

@@ -11,43 +11,38 @@ const ADMIN_NAV = [
   {
     groupe: null,
     items: [
-      { path: '/admin', label: 'Tableau de bord', Icon: LayoutDashboard, exact: true },
-      { path: '/admin/messages', label: 'Messages reçus', Icon: Inbox, compteur: 'messages' },
-      { path: '/admin/commandes', label: 'Commandes en cours', Icon: Package, compteur: 'commandes' },
+      { path: '/admin', label: "Aujourd'hui", Icon: LayoutDashboard, exact: true },
+      { path: '/admin/commandes', label: 'Commandes', Icon: Package, compteur: 'commandes' },
+      { path: '/admin/produits', label: 'Produits', Icon: Beef },
+      { path: '/admin/messages', label: 'Messages', Icon: Inbox, compteur: 'messages' },
+      { path: '/admin/clients', label: 'Clients', Icon: Users },
     ],
   },
   {
-    groupe: 'Boutique',
+    groupe: 'Catalogue',
     items: [
-      { path: '/admin/produits', label: 'Mes produits', Icon: Beef },
+      { path: '/admin/options', label: 'Épices & inserts', Icon: Sprout },
+      { path: '/admin/referentiel', label: 'Bibliothèque des pièces', Icon: Library },
       { path: '/admin/calculateur', label: 'Calculer un prix', Icon: Calculator },
-      { path: '/admin/historique-commandes', label: 'Commandes passées', Icon: History },
-      { path: '/admin/factures', label: 'Factures', Icon: Receipt },
-    ],
-  },
-  {
-    groupe: 'Site web',
-    items: [
-      { path: '/admin/accueil', label: "Page d'accueil", Icon: House },
-      { path: '/admin/faq', label: 'Questions fréquentes', Icon: HelpCircle },
-      { path: '/admin/contact', label: 'Page de contact', Icon: Mail },
-    ],
-  },
-  {
-    groupe: 'Clients',
-    items: [
-      { path: '/admin/clients', label: 'Liste des clients', Icon: Users },
       { path: '/admin/promos', label: 'Codes de réduction', Icon: TicketPercent },
     ],
   },
   {
-    groupe: 'Paramètres',
+    groupe: 'Contenu du site',
     items: [
-      { path: '/admin/options', label: 'Épices & inserts', Icon: Sprout },
-      { path: '/admin/calculateur-config', label: 'Frais & suppléments', Icon: SlidersHorizontal },
+      { path: '/admin/accueil', label: "Page d'accueil", Icon: House },
+      { path: '/admin/faq', label: 'Questions fréquentes', Icon: HelpCircle },
+      { path: '/admin/contact', label: 'Page de contact', Icon: Mail },
       { path: '/admin/doc-sechage', label: 'Guide de séchage', Icon: Thermometer },
-      { path: '/admin/referentiel', label: 'Bibliothèque des pièces', Icon: Library },
+    ],
+  },
+  {
+    groupe: 'Réglages',
+    items: [
+      { path: '/admin/calculateur-config', label: 'Frais & suppléments', Icon: SlidersHorizontal },
+      { path: '/admin/factures', label: 'Factures', Icon: Receipt },
       { path: '/admin/parametres-facturation', label: 'Modèle de facture', Icon: FileText },
+      { path: '/admin/statistiques', label: 'Statistiques', Icon: History },
     ],
   },
 ]

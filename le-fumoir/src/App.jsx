@@ -9,6 +9,8 @@ import FAQ from './pages/FAQ'
 import Connexion from './pages/Connexion'
 import Inscription from './pages/Inscription'
 import Admin from './pages/Admin'
+import Aujourdhui from './pages/admin/Aujourdhui'
+import Commandes from './pages/admin/commandes/Commandes'
 import AdminLayout from './pages/admin/AdminLayout'
 import AdminOptions from './pages/admin/AdminOptions'
 import AdminProduits from './pages/admin/AdminProduits'
@@ -79,14 +81,18 @@ function App() {
             </RouteProtegee>
           }
         >
-          <Route index element={<Admin />} />
+          <Route index element={<Aujourdhui />} />
+          <Route path="statistiques" element={<Admin />} />
           <Route path="options" element={<AdminOptions />} />
           <Route path="mise-en-vente" element={<Navigate to="/admin/produits" replace />} />
           <Route path="produits" element={<Produits />} />
           {/* Ancienne page produits, gardée le temps de valider la nouvelle */}
           <Route path="produits-ancien" element={<AdminProduits />} />
-          <Route path="commandes" element={<AdminCommandesActives />} />
-          <Route path="historique-commandes" element={<AdminCommandesHistorique />} />
+          <Route path="commandes" element={<Commandes />} />
+          <Route path="historique-commandes" element={<Navigate to="/admin/commandes?onglet=expediee" replace />} />
+          {/* Anciennes pages commandes, gardées le temps de valider la nouvelle */}
+          <Route path="commandes-ancien" element={<AdminCommandesActives />} />
+          <Route path="historique-ancien" element={<AdminCommandesHistorique />} />
           <Route path="accueil" element={<AdminAccueil />} />
           <Route path="doc-sechage" element={<AdminDocSechage />} />
           <Route path="factures" element={<AdminFactures />} />

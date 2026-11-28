@@ -1,3 +1,6 @@
 
 # Réglages locaux Claude Code (peuvent contenir des clés)
 .claude/
+
+# Fichiers temporaires de la CLI Supabase
+supabase/.temp/
