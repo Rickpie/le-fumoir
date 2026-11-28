@@ -6,7 +6,7 @@ import SelectMultiple from '../../components/SelectMultiple'
 import { useNotifications } from '../../context/NotificationContext'
 
 const FORM_VIDE = {
-  nom: '', description: '', prix: '', photo_url: '', photo_legende: '',
+  nom: '', description: '', allergenes: '', conservation: '', prix: '', photo_url: '', photo_legende: '',
   categorie_id: '', morceau_id: '',
   epicesSelectionnees: [], insertsSelectionnes: [],
 }
@@ -141,6 +141,8 @@ function AdminProduits() {
     setForm({
       nom: produit.nom,
       description: produit.description || '',
+      allergenes: produit.allergenes || '',
+      conservation: produit.conservation || '',
       prix: produit.prix,
       photo_url: produit.photo_url || '',
       photo_legende: produit.photo_legende || '',
@@ -170,6 +172,8 @@ function AdminProduits() {
     const payload = {
       nom: form.nom,
       description: form.description,
+      allergenes: form.allergenes || null,
+      conservation: form.conservation || null,
       prix: parseFloat(form.prix) || 0,
       photo_url: form.photo_url || null,
       photo_legende: form.photo_legende || null,
@@ -285,6 +289,21 @@ function AdminProduits() {
             <textarea value={form.description} onChange={e => setForm({ ...form, description: e.target.value })}
               rows={2} placeholder="Décrivez le produit…"
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none resize-none" style={inputStyle} />
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Allergènes</label>
+              <textarea value={form.allergenes} onChange={e => setForm({ ...form, allergenes: e.target.value })}
+                rows={2} placeholder="ex : moutarde, céleri, sulfites — ou « Aucun allergène majeur »"
+                className="w-full px-3 py-2 rounded-lg border text-sm outline-none resize-none" style={inputStyle} />
+            </div>
+            <div>
+              <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Conservation / DLC</label>
+              <textarea value={form.conservation} onChange={e => setForm({ ...form, conservation: e.target.value })}
+                rows={2} placeholder="ex : 3 semaines sous vide entre 0 et 4 °C, 3 jours après ouverture"
+                className="w-full px-3 py-2 rounded-lg border text-sm outline-none resize-none" style={inputStyle} />
+            </div>
           </div>
 
           <div className={morceauxPourCat.length > 0 ? 'flex gap-3' : ''}>

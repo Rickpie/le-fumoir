@@ -29,7 +29,7 @@ function AdminMiseEnVente() {
   const [photosSupp, setPhotosSupp] = useState([])
 
   const [form, setForm] = useState({
-    nom: '', description: '', prix: '', photo_url: '', photo_legende: '', categorie_id: '',
+    nom: '', description: '', allergenes: '', conservation: '', prix: '', photo_url: '', photo_legende: '', categorie_id: '',
     epicesSelectionnees: [], insertsSelectionnes: [], morceau_id: '',
   })
 
@@ -145,6 +145,8 @@ function AdminMiseEnVente() {
     const payload = {
       nom: form.nom,
       description: form.description,
+      allergenes: form.allergenes || null,
+      conservation: form.conservation || null,
       prix: parseFloat(form.prix) || 0,
       photo_url: form.photo_url,
       photo_legende: form.photo_legende || null,
@@ -173,7 +175,7 @@ function AdminMiseEnVente() {
 
     setSucces(true)
     setForm({
-      nom: '', description: '', prix: '', photo_url: '', categorie_id: '',
+      nom: '', description: '', allergenes: '', conservation: '', prix: '', photo_url: '', categorie_id: '',
       epicesSelectionnees: epices.map(e => e.id),
       insertsSelectionnes: [],
       morceau_id: '',
@@ -218,6 +220,21 @@ function AdminMiseEnVente() {
           <textarea value={form.description} onChange={e => setForm({ ...form, description: e.target.value })}
             rows={3} placeholder="Décrivez le produit…"
             className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label className="block text-xs mb-1 font-medium" style={labelStyle}>Allergènes</label>
+            <textarea value={form.allergenes} onChange={e => setForm({ ...form, allergenes: e.target.value })}
+              rows={2} placeholder="ex : moutarde, céleri, sulfites — ou « Aucun allergène majeur »"
+              className="w-full px-3 py-2 rounded-lg border text-sm outline-none resize-none" style={inputStyle} />
+          </div>
+          <div>
+            <label className="block text-xs mb-1 font-medium" style={labelStyle}>Conservation / DLC</label>
+            <textarea value={form.conservation} onChange={e => setForm({ ...form, conservation: e.target.value })}
+              rows={2} placeholder="ex : 3 semaines sous vide entre 0 et 4 °C, 3 jours après ouverture"
+              className="w-full px-3 py-2 rounded-lg border text-sm outline-none resize-none" style={inputStyle} />
+          </div>
         </div>
 
         {/* Catégorie → Morceau */}

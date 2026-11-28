@@ -32,6 +32,9 @@ import PaiementSucces from './pages/PaiementSucces'
 import PaiementAnnule from './pages/PaiementAnnule'
 import Calculatrice from './pages/Calculatrice'
 import NotFound from './pages/NotFound'
+import MentionsLegales from './pages/MentionsLegales'
+import CGV from './pages/CGV'
+import Confidentialite from './pages/Confidentialite'
 import APropos from './pages/APropos'
 import AdminPromos from './pages/admin/AdminPromos'
 import AdminFAQ from './pages/admin/AdminFAQ'
@@ -48,6 +51,9 @@ function App() {
         <Route index element={<Accueil />} />
         <Route path="boutique" element={<Boutique />} />
         <Route path="a-propos" element={<APropos />} />
+        <Route path="mentions-legales" element={<MentionsLegales />} />
+        <Route path="cgv" element={<CGV />} />
+        <Route path="confidentialite" element={<Confidentialite />} />
         <Route path="faq" element={<FAQ />} />
         <Route path="contact" element={<Contact />} />
         <Route path="connexion" element={<Connexion />} />

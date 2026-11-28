@@ -237,6 +237,18 @@ function ProduitDetail() {
         {produit.description && (
           <p className="text-sm mb-3" style={{ color: 'var(--f-text)' }}>{produit.description}</p>
         )}
+        {/* Informations obligatoires pour la vente de denrées alimentaires (règlement INCO) */}
+        <dl className="text-xs mb-4 grid gap-1.5 p-3 rounded-lg" style={{ background: 'var(--f-bg-subtle)', border: '1px solid var(--f-border)' }}>
+          <div className="flex gap-2">
+            <dt className="font-semibold shrink-0" style={{ color: 'var(--f-heading)' }}>Allergènes :</dt>
+            <dd style={{ color: 'var(--f-text)' }}>{produit.allergenes || 'Liste détaillée sur demande via la page contact.'}</dd>
+          </div>
+          <div className="flex gap-2">
+            <dt className="font-semibold shrink-0" style={{ color: 'var(--f-heading)' }}>Conservation :</dt>
+            <dd style={{ color: 'var(--f-text)' }}>{produit.conservation || 'À conserver au réfrigérateur entre 0 et 4 °C.'}</dd>
+          </div>
+          <p style={{ color: 'var(--f-muted)' }}>Les épices choisies peuvent contenir des allergènes (moutarde, céleri, sésame…).</p>
+        </dl>
         {estViande && (
           <div className="flex items-start gap-2 mb-6 p-3 rounded-lg" style={{ background: 'rgba(217,113,43,0.08)', border: '1px solid rgba(217,113,43,0.2)' }}>
             <Scale size={16} strokeWidth={2} className="shrink-0 mt-0.5" style={{ color: 'var(--f-accent)' }} />

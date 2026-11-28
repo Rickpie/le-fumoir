@@ -22,7 +22,8 @@ function navLinkStyle(isActive) {
   }
 }
 
-function Sidebar() {
+// Sur téléphone : menu coulissant (ouvert/fermé par Layout) ; sur ordinateur : colonne fixe
+function Sidebar({ ouvert = false }) {
   const { utilisateur, profil, seDeconnecter } = useAuth()
   const { nombreArticles } = usePanier()
   const navigate = useNavigate()
@@ -52,7 +53,9 @@ function Sidebar() {
   }
 
   return (
-    <aside className="w-48 h-screen sticky top-0 flex flex-col border-r overflow-y-auto" style={{ background: 'var(--f-sidebar)', borderColor: 'var(--f-border)' }}>
+    <aside
+      className={`fixed md:sticky top-0 left-0 z-40 w-60 md:w-48 h-screen shrink-0 flex flex-col border-r overflow-y-auto transition-transform duration-300 md:translate-x-0 ${ouvert ? 'translate-x-0' : '-translate-x-full'}`}
+      style={{ background: 'var(--f-sidebar)', borderColor: 'var(--f-border)' }}>
 
       {/* Logo */}
       <Link to="/" className="px-4 py-3 border-b flex justify-center shrink-0" style={{ borderColor: 'var(--f-border)' }}>
