@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ShoppingBag } from 'lucide-react'
+import { ShoppingBag, Hand, ShieldCheck, Snowflake, Clock, Flame, ArrowRight } from 'lucide-react'
+import Card from '../components/ui/Card'
 import { supabase } from '../supabase'
 import SEO from '../components/SEO'
 
@@ -9,6 +10,14 @@ const heroVariants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.15, delayChildren: 0.1 } },
 }
+// Arguments de réassurance affichés sous la bannière
+const REASSURANCE = [
+  { Icon: Hand, titre: 'Fait main', texte: 'Salé, fumé et affiné artisanalement' },
+  { Icon: Clock, titre: 'Sur commande', texte: 'Chaque pièce est préparée pour vous' },
+  { Icon: ShieldCheck, titre: 'Paiement sécurisé', texte: 'Débité seulement à la validation' },
+  { Icon: Snowflake, titre: 'Expédié sous vide', texte: 'Ou retrait sur place' },
+]
+
 const itemVariants = {
   hidden: { opacity: 0, y: 18 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: 'easeOut' } },
@@ -17,6 +26,8 @@ const itemVariants = {
 function Accueil() {
   const [contenu, setContenu] = useState('')
   const [chargement, setChargement] = useState(true)
+  const [vedettes, setVedettes] = useState([])
+  const navigate = useNavigate()
   const { scrollY } = useScroll()
   const parallaxY = useTransform(scrollY, [0, 500], [0, 90])
 
@@ -27,6 +38,10 @@ function Accueil() {
         setContenu(ligne?.contenu || '')
         setChargement(false)
       })
+    // Les 4 produits les plus consultés
+    supabase.from('produits').select('id, nom, prix, photo_url, description')
+      .eq('visible', true).order('nbr_clics', { ascending: false }).limit(4)
+      .then(({ data }) => setVedettes(data || []))
   }, [])
 
   return (
@@ -70,6 +85,60 @@ function Accueil() {
           </motion.div>
         </motion.div>
       </div>
+
+      {/* Réassurance */}
+      <motion.ul
+        className="grid grid-cols-2 lg:grid-cols-4 gap-3"
+        initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.6 }}
+      >
+        {REASSURANCE.map(({ Icon, titre, texte }) => (
+          <li key={titre} className="flex items-start gap-3 rounded-xl border p-4"
+            style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+            <Icon size={22} strokeWidth={1.8} className="shrink-0" style={{ color: 'var(--f-accent)' }} />
+            <div>
+              <p className="text-sm font-semibold" style={{ color: 'var(--f-heading)' }}>{titre}</p>
+              <p className="text-xs" style={{ color: 'var(--f-muted)' }}>{texte}</p>
+            </div>
+          </li>
+        ))}
+      </motion.ul>
+
+      {/* Produits phares */}
+      {vedettes.length > 0 && (
+        <section className="flex flex-col gap-4">
+          <div className="flex items-end justify-between gap-3">
+            <h2 className="text-2xl" style={{ color: 'var(--f-heading)' }}>Nos spécialités</h2>
+            <Link to="/boutique" className="text-sm flex items-center gap-1" style={{ color: 'var(--f-accent)' }}>
+              Toute la boutique <ArrowRight size={15} />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {vedettes.map((p, i) => (
+              <motion.div key={p.id}
+                initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5, delay: i * 0.08 }}>
+                <Card hover className="cursor-pointer h-full flex flex-col"
+                  onClick={() => navigate(`/produit/${p.id}`)}>
+                  <div className="h-44 overflow-hidden" style={{ background: 'var(--f-bg-subtle)' }}>
+                    {p.photo_url
+                      ? <img src={p.photo_url} alt={p.nom} className="w-full h-full object-cover" loading="lazy" />
+                      : <div className="w-full h-full flex items-center justify-center"><Flame size={40} strokeWidth={1.5} style={{ color: 'var(--f-muted)' }} /></div>}
+                  </div>
+                  <div className="p-4 flex flex-col gap-1 flex-1">
+                    <h3 className="text-sm font-semibold" style={{ color: 'var(--f-heading)' }}>{p.nom}</h3>
+                    {p.description && <p className="text-xs line-clamp-2" style={{ color: 'var(--f-text)' }}>{p.description}</p>}
+                    <p className="mt-auto pt-2 text-lg font-semibold" style={{ color: 'var(--f-accent)' }}>
+                      <span className="text-xs font-normal mr-1" style={{ color: 'var(--f-muted)' }}>à partir de</span>
+                      {parseFloat(p.prix).toFixed(2)} €
+                    </p>
+                  </div>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Bloc texte éditorial */}
       {!chargement && contenu.replace(/<[^>]*>/g, '').trim().length > 0 && (
