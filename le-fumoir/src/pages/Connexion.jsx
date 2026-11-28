@@ -1,11 +1,14 @@
 import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
-import { useNavigate, Link } from 'react-router-dom'
+import { useNavigate, useLocation, Link } from 'react-router-dom'
 import SEO from '../components/SEO'
 
 function Connexion() {
   const { seConnecter } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
+  // Page d'où l'on vient (ex. le guide) : on y retourne après connexion
+  const retour = location.state?.retour
   const [email, setEmail] = useState('')
   const [motDePasse, setMotDePasse] = useState('')
   const [visible, setVisible] = useState(false)
@@ -20,7 +23,7 @@ function Connexion() {
     if (error) {
       setErreur('Email ou mot de passe incorrect')
     } else {
-      navigate('/')
+      navigate(retour || '/')
     }
     setChargement(false)
   }
@@ -71,7 +74,7 @@ function Connexion() {
 
       <p className="mt-4 text-sm" style={{ color: 'var(--f-text)' }}>
         Pas encore de compte ?{' '}
-        <Link to="/inscription" style={{ color: 'var(--f-accent)', fontWeight: 500 }}>S'inscrire</Link>
+        <Link to="/inscription" state={retour ? { retour } : undefined} style={{ color: 'var(--f-accent)', fontWeight: 500 }}>S'inscrire</Link>
       </p>
     </div>
   )

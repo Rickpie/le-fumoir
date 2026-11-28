@@ -1,12 +1,15 @@
 import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
-import { useNavigate, Link } from 'react-router-dom'
+import { useNavigate, useLocation, Link } from 'react-router-dom'
 import SEO from '../components/SEO'
 import { traduireErreurAuth } from '../utils/erreursAuth'
 
 function Inscription() {
   const { sInscrire } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
+  // Page d'où l'on vient (ex. le guide) : on y retourne après connexion
+  const retour = location.state?.retour
   const [chargement, setChargement] = useState(false)
   const [erreur, setErreur] = useState('')
   const [visible, setVisible] = useState(false)
@@ -38,7 +41,7 @@ function Inscription() {
     if (error) {
       setErreur(traduireErreurAuth(error))
     } else {
-      navigate('/')
+      navigate(retour || '/')
     }
     setChargement(false)
   }
@@ -121,7 +124,7 @@ function Inscription() {
 
       <p className="mt-4 text-sm" style={{ color: 'var(--f-text)' }}>
         Déjà un compte ?{' '}
-        <Link to="/connexion" style={{ color: 'var(--f-accent)', fontWeight: 500 }}>Se connecter</Link>
+        <Link to="/connexion" state={retour ? { retour } : undefined} style={{ color: 'var(--f-accent)', fontWeight: 500 }}>Se connecter</Link>
       </p>
     </div>
   )

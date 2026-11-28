@@ -43,6 +43,7 @@ import { PAGES_LEGALES_ACTIVES } from './config/entreprise'
 
 // Guide : chargé seulement quand on l'ouvre (textes + rendu Markdown)
 const Guide = lazy(() => import('./guide/Guide'))
+import GuideReserve from './guide/GuideReserve'
 import APropos from './pages/APropos'
 import AdminPromos from './pages/admin/AdminPromos'
 import AdminFAQ from './pages/admin/AdminFAQ'
@@ -60,7 +61,7 @@ function App() {
         <Route index element={<Accueil />} />
         <Route path="boutique" element={<Boutique />} />
         <Route path="a-propos" element={<APropos />} />
-        <Route path="guide/*" element={<Suspense fallback={<p style={{ color: 'var(--f-muted)' }}>Chargement du guide…</p>}><Guide /></Suspense>} />
+        <Route path="guide/*" element={<GuideReserve><Suspense fallback={<p style={{ color: 'var(--f-muted)' }}>Chargement du guide…</p>}><Guide /></Suspense></GuideReserve>} />
         {PAGES_LEGALES_ACTIVES && (
           <>
             <Route path="mentions-legales" element={<MentionsLegales />} />

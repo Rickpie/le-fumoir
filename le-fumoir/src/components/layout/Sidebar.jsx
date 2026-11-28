@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import { NavLink, useNavigate, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ShoppingBag, Calculator, Flame, HelpCircle, Mail, Settings, ShoppingCart, User, LogOut, LogIn } from 'lucide-react'
+import { ShoppingBag, BookOpen, Calculator, Flame, HelpCircle, Mail, Settings, ShoppingCart, User, LogOut, LogIn } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { usePanier } from '../../context/PanierContext'
 import { supabase } from '../../supabase'
 
 const navItems = [
   { path: '/boutique', label: 'Boutique', Icon: ShoppingBag },
+  { path: '/guide', label: 'Guide', Icon: BookOpen },
   { path: '/calculatrice', label: 'Calculatrice', Icon: Calculator },
   { path: '/a-propos', label: 'À propos', Icon: Flame },
   { path: '/faq', label: 'FAQ', Icon: HelpCircle },
