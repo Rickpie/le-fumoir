@@ -17,5 +17,13 @@ export default defineConfig([
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
+    rules: {
+      // Les pages chargent leurs données à l'ouverture via useEffect(() => { charger() }, []),
+      // où charger() met à jour l'état (chargement, données). C'est le schéma standard sans
+      // librairie de cache ; cette règle stricte le signale à tort à chaque page.
+      'react-hooks/set-state-in-effect': 'off',
+      // Les fichiers de contexte exportent leur Provider et le hook qui va avec : c'est voulu.
+      'react-refresh/only-export-components': ['error', { allowExportNames: ['useAuth', 'usePanier'] }],
+    },
   },
 ])

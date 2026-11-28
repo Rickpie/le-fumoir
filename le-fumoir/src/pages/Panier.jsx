@@ -94,7 +94,7 @@ function Panier() {
       }
 
       window.location.href = data.url
-    } catch (err) {
+    } catch {
       setErreurPaiement("Une erreur est survenue. Veuillez réessayer.")
       setChargementPaiement(false)
     }

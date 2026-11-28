@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { supabase } from '../supabase'
 import SEO from '../components/SEO'
 
@@ -22,8 +22,6 @@ function FAQ() {
   const [contenu, setContenu] = useState('')
   const [chargement, setChargement] = useState(true)
 
-  useEffect(() => { charger() }, [])
-
   async function charger() {
     const [{ data: faq }, { data: page }] = await Promise.all([
       supabase.from('faq_items').select('*').eq('actif', true).order('ordre').order('cree_le'),
@@ -33,6 +31,8 @@ function FAQ() {
     setContenu(page?.contenu || '')
     setChargement(false)
   }
+
+  useEffect(() => { charger() }, [])
 
   if (chargement) return (
     <div className="flex items-center justify-center h-40">
@@ -49,7 +49,7 @@ function FAQ() {
         {/* Bloc informatif (géré depuis l'admin) */}
         {contenu && (
           <div className="rounded-2xl border p-6 sm:p-8 mb-8" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
-            <div className="prose prose-base max-w-none article-tutoriel" style={{ color: 'var(--f-heading)' }}
+            <div className="prose prose-base max-w-none article-texte" style={{ color: 'var(--f-heading)' }}
               dangerouslySetInnerHTML={{ __html: contenu }} />
           </div>
         )}

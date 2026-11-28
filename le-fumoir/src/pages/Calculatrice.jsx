@@ -1,4 +1,4 @@
-import { useState, useEffect, Fragment, useRef } from 'react'
+import { useState, Fragment } from 'react'
 import SEO from '../components/SEO'
 
 const CALCULATRICES = [
@@ -13,7 +13,12 @@ const POURCENTAGES_SEL = [3, 3.5, 4, 4.5, 5, 5.5, 6]
 
 function SliderInput({ label, value, onChange, min, max, step, unit }) {
   const [draft, setDraft] = useState(String(value))
-  useEffect(() => { setDraft(String(value)) }, [value])
+  // Resynchronise le champ texte quand la valeur change de l'extérieur (curseur)
+  const [valeurPrecedente, setValeurPrecedente] = useState(value)
+  if (value !== valeurPrecedente) {
+    setValeurPrecedente(value)
+    setDraft(String(value))
+  }
 
   const fillPct = Math.max(0, Math.min(100, Math.round(((value - min) / (max - min)) * 100)))
 

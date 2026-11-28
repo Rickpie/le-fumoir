@@ -8,7 +8,6 @@ import { useAuth } from '../context/AuthContext'
 import SEO from '../components/SEO'
 import Button from '../components/ui/Button'
 
-
 function Carousel({ photos }) {
   const [idx, setIdx] = useState(0)
   if (!photos.length) return null
@@ -80,12 +79,6 @@ function ProduitDetail() {
   const [quantite, setQuantite] = useState(1)
   const [ajoute, setAjoute] = useState(false)
 
-  useEffect(() => {
-    chargerProduit()
-    supabase.from('config_calculateur').select('valeur').eq('type', 'tournee')
-      .then(({ data }) => setFraisPreparation((data || []).reduce((s, c) => s + parseFloat(c.valeur || 0), 0)))
-  }, [id])
-
   async function chargerProduit() {
     const [{ data: p }, { data: pe }, { data: pi }, { data: ph }] = await Promise.all([
       supabase.from('produits')
@@ -106,6 +99,12 @@ function ProduitDetail() {
     setInserts((pi || []).map(x => x.inserts).filter(i => i?.visible))
     setChargement(false)
   }
+
+  useEffect(() => {
+    chargerProduit()
+    supabase.from('config_calculateur').select('valeur').eq('type', 'tournee')
+      .then(({ data }) => setFraisPreparation((data || []).reduce((s, c) => s + parseFloat(c.valeur || 0), 0)))
+  }, [id])
 
   function changerEpiceSlot(index, epiceId) {
     setEpicesSlots(prev => prev.map((s, i) => i === index ? epiceId : s))

@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../supabase'
 
@@ -24,8 +24,6 @@ function AdminCommandesHistorique() {
   const [recherche, setRecherche] = useState('')
   const [ouvertes, setOuvertes] = useState({})
 
-  useEffect(() => { charger() }, [])
-
   async function charger() {
     const { data: rows } = await supabase
       .from('commandes')
@@ -43,6 +41,8 @@ function AdminCommandesHistorique() {
     setCommandes(rows.map(r => ({ ...r, profils: profilsMap[r.profil_id] || null })))
     setChargement(false)
   }
+
+  useEffect(() => { charger() }, [])
 
   async function supprimer(id) {
     if (!confirm('⛔ Supprimer définitivement cette commande de l\'historique ?')) return

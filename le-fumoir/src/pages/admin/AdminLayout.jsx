@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { supabase } from '../../supabase'
 
@@ -51,8 +51,6 @@ function AdminLayout() {
   const [messagesNonLus, setMessagesNonLus] = useState(0)
   const [sidebarOuverte, setSidebarOuverte] = useState(false)
 
-  useEffect(() => { chargerCompteur() }, [])
-
   async function chargerCompteur() {
     const { count } = await supabase
       .from('messages_contact')
@@ -60,6 +58,8 @@ function AdminLayout() {
       .eq('lu', false)
     setMessagesNonLus(count || 0)
   }
+
+  useEffect(() => { chargerCompteur() }, [])
 
   const lienStyle = (isActive) => ({
     display: 'flex',

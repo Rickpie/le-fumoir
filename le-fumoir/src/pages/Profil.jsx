@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../supabase'
@@ -52,10 +52,6 @@ function Profil() {
   const [commandeOuverte, setCommandeOuverte] = useState(null)
   const [chargementCommandes, setChargementCommandes] = useState(true)
 
-  useEffect(() => {
-    if (utilisateur?.id) chargerCommandes()
-  }, [utilisateur])
-
   async function chargerCommandes() {
     const { data } = await supabase
       .from('commandes').select('*')
@@ -64,6 +60,10 @@ function Profil() {
     setCommandes(data || [])
     setChargementCommandes(false)
   }
+
+  useEffect(() => {
+    if (utilisateur?.id) chargerCommandes()
+  }, [utilisateur])
 
   async function enregistrer(e) {
     e.preventDefault()

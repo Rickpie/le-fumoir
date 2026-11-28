@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
 
 function AdminClients() {
@@ -10,10 +10,6 @@ function AdminClients() {
   const [filtreBannis, setFiltreBannis] = useState(false)
   const [confirmation, setConfirmation] = useState(null)
 
-  useEffect(() => {
-    charger()
-  }, [])
-
   async function charger() {
     const { data } = await supabase
       .from('profils')
@@ -21,6 +17,10 @@ function AdminClients() {
     setClients((data || []).filter(c => c.role !== 'admin'))
     setChargement(false)
   }
+
+  useEffect(() => {
+    charger()
+  }, [])
 
   async function toggleBan(client) {
     const nouveauStatut = !client.banni

@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { supabase } from '../supabase'
 import SEO from '../components/SEO'
 
@@ -12,13 +12,13 @@ function Contact() {
   const [envoi, setEnvoi] = useState(false)
   const [envoye, setEnvoye] = useState(false)
 
-  useEffect(() => { chargerPage() }, [])
-
   async function chargerPage() {
     const { data } = await supabase.from('contact_page').select('email_contact').limit(1).single()
     if (data) setEmailContact(data.email_contact || '')
     setChargement(false)
   }
+
+  useEffect(() => { chargerPage() }, [])
 
   async function envoyerMessage(e) {
     e.preventDefault()

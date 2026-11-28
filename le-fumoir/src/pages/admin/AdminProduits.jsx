@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { supabase } from '../../supabase'
 import UploadPhoto from '../../components/UploadPhoto'
@@ -89,7 +89,7 @@ function AdminProduits() {
     const editId = searchParams.get('edit')
     if (editId && prods) {
       const p = prods.find(x => x.id === editId)
-      if (p) await ouvrirEdition(p, eps || [], ins || [])
+      if (p) await ouvrirEdition(p)
     }
   }
 
@@ -128,7 +128,7 @@ function AdminProduits() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  async function ouvrirEdition(produit, eps = epices, ins = inserts) {
+  async function ouvrirEdition(produit) {
     const [{ data: pe }, { data: pi }, { data: ph }] = await Promise.all([
       supabase.from('produit_epices').select('epice_id').eq('produit_id', produit.id),
       supabase.from('produit_inserts').select('insert_id').eq('produit_id', produit.id),

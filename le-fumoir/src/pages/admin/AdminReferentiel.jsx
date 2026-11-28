@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
 
 const TODAY = new Date().toISOString().split('T')[0]
@@ -43,8 +43,6 @@ function AdminReferentiel() {
   const [fraisForm, setFraisForm] = useState({})
   const [editFrais, setEditFrais] = useState({})
 
-  useEffect(() => { chargerTout() }, [])
-
   async function chargerTout() {
     const [
       { data: cats },
@@ -85,6 +83,8 @@ function AdminReferentiel() {
 
     setChargement(false)
   }
+
+  useEffect(() => { chargerTout() }, [])
 
   // ── CATÉGORIES ──────────────────────────────────────────────
   async function ajouterCategorie() {

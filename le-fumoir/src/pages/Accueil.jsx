@@ -40,9 +40,9 @@ function Accueil() {
           '@type': 'LocalBusiness',
           name: 'PC Le Fumoir',
           description: 'Charcuterie fumée artisanale sur commande',
-          url: 'https://pc-fumoir.fr',
-          image: 'https://pc-fumoir.fr/og-image.jpg',
-          '@id': 'https://pc-fumoir.fr',
+          url: 'https://www.pc-fumoir.fr',
+          image: 'https://www.pc-fumoir.fr/hero-bg.jpg',
+          '@id': 'https://www.pc-fumoir.fr',
         }}
       />
 
@@ -82,7 +82,7 @@ function Accueil() {
         >
           <div className="accueil-section-barre" />
           <div
-            className="prose prose-base max-w-none article-tutoriel accueil-section-contenu"
+            className="prose prose-base max-w-none article-texte accueil-section-contenu"
             dangerouslySetInnerHTML={{ __html: contenu }}
           />
         </motion.div>

@@ -1,16 +1,50 @@
-# React + Vite
+# PC Le Fumoir
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Boutique en ligne de charcuterie artisanale (viandes salées, fumées, séchées), avec un espace d'administration (commandes, factures, produits, calcul des prix de revient).
 
-Currently, two official plugins are available:
+Site : https://www.pc-fumoir.fr
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- **Front** : React 19 + Vite, React Router, Tailwind CSS v4, framer-motion, lucide-react
+- **Back** : Supabase (base Postgres, authentification, stockage des photos, fonctions serveur)
+- **Paiement** : Stripe Checkout en *capture manuelle* (le client est débité seulement quand l'admin valide la commande)
+- **Mails** : Resend (mails de commande depuis les fonctions serveur ; mails de connexion via le SMTP Supabase)
+- **Hébergement** : Vercel, déployé automatiquement à chaque push sur `main`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Lancer le projet en local
 
-## Expanding the ESLint configuration
+```bash
+cd le-fumoir
+npm install
+npm run dev        # http://localhost:5173
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Un fichier `.env` (non versionné) est nécessaire :
+
+```
+VITE_SUPABASE_URL=...
+VITE_SUPABASE_ANON_KEY=...
+```
+
+Autres commandes : `npm run build` (version de production dans `dist/`), `npm run lint` (vérification du code).
+
+## Organisation du code (`src/`)
+
+| Dossier | Contenu |
+|---|---|
+| `pages/` | Pages publiques (boutique, fiche produit, panier, profil, connexion…) |
+| `pages/admin/` | Espace admin (`/admin`), protégé par `RouteProtegee` (rôle `admin` dans la table `profils`) |
+| `components/` | Composants partagés (SEO, éditeur de texte, upload photo) et `ui/` (boutons, cartes, badges) |
+| `context/` | État global : `AuthContext` (utilisateur + profil), `PanierContext` (panier, sauvegardé dans le navigateur) |
+| `utils/` | Fonctions utilitaires (traduction des erreurs d'authentification) |
+| `index.css` | Thème (variables `--f-*`) et styles globaux |
+
+Les fonctions serveur Supabase sont dans `../supabase/functions/` (paiement, encaissement, remboursement, webhook Stripe, promos, suppression de compte).
+
+## Points d'attention
+
+- **Mot de passe oublié** : le modèle de mail Supabase « Reset password » doit utiliser
+  `{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=recovery` ; la page `/reinitialiser-mot-de-passe` valide le jeton au moment de l'envoi du formulaire (sinon les antivirus de messagerie grillent le lien).
+- **Projet Supabase gratuit** : mis en pause après ~7 jours sans activité. Le workflow GitHub `.github/workflows/supabase-keep-alive.yml` l'interroge tous les 3 jours.
+- **Noms de colonnes** : `produits.nbr_clics`, `commandes.total`.

@@ -1,4 +1,4 @@
-﻿import { useEffect, useState, useMemo } from 'react'
+import { useEffect, useState, useMemo } from 'react'
 import { supabase } from '../../supabase'
 
 function Ligne({ label, valeur, color, bold }) {
@@ -33,8 +33,6 @@ function AdminCalculateur() {
   // Overrides prix/kg et poids
   const [prixKgOverride, setPrixKgOverride] = useState('')
   const [poidsOverride, setPoidsOverride] = useState('')
-
-  useEffect(() => { chargerTout() }, [])
 
   async function chargerTout() {
     const [
@@ -90,9 +88,11 @@ function AdminCalculateur() {
     setChargement(false)
   }
 
+  useEffect(() => { chargerTout() }, [])
+
   // ── Calcul ─────────────────────────────────────────────────
   const morceau = morceaux.find(m => m.id === selectedId)
-  const fraisVariables = fraisParProfil[morceau?.profil_id] || []
+  const fraisVariables = useMemo(() => fraisParProfil[morceau?.profil_id] || [], [fraisParProfil, morceau?.profil_id])
 
   const calcul = useMemo(() => {
     if (!morceau) return null

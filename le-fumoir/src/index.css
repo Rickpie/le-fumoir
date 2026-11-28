@@ -43,7 +43,7 @@ h1, h2, h3, .f-display {
   letter-spacing: 0.01em;
 }
 
-.article-tutoriel img {
+.article-texte img {
   max-width: 100%;
   width: 100%;
   height: auto;
@@ -54,22 +54,22 @@ h1, h2, h3, .f-display {
   display: block;
 }
 
-.article-tutoriel ul {
+.article-texte ul {
   list-style: disc;
   padding-left: 1.5rem;
   margin-bottom: 1rem;
 }
 
-.article-tutoriel li {
+.article-texte li {
   margin: 0.4rem 0;
 }
 
-.article-tutoriel p {
+.article-texte p {
   margin-bottom: 0.85rem;
   line-height: 1.6;
 }
 
-.article-tutoriel h1 {
+.article-texte h1 {
   font-size: 1.6rem;
   font-weight: 600;
   margin-top: 0;
@@ -77,7 +77,7 @@ h1, h2, h3, .f-display {
   color: var(--f-accent);
 }
 
-.article-tutoriel h2 {
+.article-texte h2 {
   font-size: 1.25rem;
   font-weight: 600;
   margin-top: 1.5rem;
@@ -85,7 +85,7 @@ h1, h2, h3, .f-display {
   color: var(--f-accent);
 }
 
-.article-tutoriel h3 {
+.article-texte h3 {
   font-size: 1.05rem;
   font-weight: 600;
   margin-top: 1.2rem;
@@ -93,12 +93,12 @@ h1, h2, h3, .f-display {
   color: var(--f-heading);
 }
 
-.article-tutoriel strong {
+.article-texte strong {
   color: var(--f-accent);
 }
 
-.article-tutoriel p,
-.article-tutoriel li {
+.article-texte p,
+.article-texte li {
   color: var(--f-text);
 }
 

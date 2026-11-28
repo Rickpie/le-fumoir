@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { supabase } from '../../supabase'
 
@@ -44,14 +44,6 @@ function AdminFacture() {
   const [chargement, setChargement] = useState(true)
   const [enregistrement, setEnregistrement] = useState(false)
   const [succes, setSucces] = useState(false)
-
-  useEffect(() => {
-    if (commandeId) initialiserFacture()
-  }, [commandeId])
-
-  async function initialiserFacture() {
-    try { await _initialiserFacture() } catch { setChargement(false) }
-  }
 
   async function _initialiserFacture() {
     const { data: existante } = await supabase
@@ -101,6 +93,14 @@ function AdminFacture() {
     setFacture(created || nouvelleFacture)
     setChargement(false)
   }
+
+  async function initialiserFacture() {
+    try { await _initialiserFacture() } catch { setChargement(false) }
+  }
+
+  useEffect(() => {
+    if (commandeId) initialiserFacture()
+  }, [commandeId])
 
   function maj(champ, valeur) {
     setFacture(prev => ({ ...prev, [champ]: valeur }))

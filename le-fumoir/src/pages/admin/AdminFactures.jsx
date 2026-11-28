@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../supabase'
 
@@ -17,10 +17,6 @@ function AdminFactures() {
   const [filtreStatut, setFiltreStatut] = useState('tous')
   const [recherche, setRecherche] = useState('')
   const navigate = useNavigate()
-
-  useEffect(() => {
-    charger()
-  }, [])
 
   async function charger() {
     const { data: cmds } = await supabase
@@ -43,6 +39,10 @@ function AdminFactures() {
 
     setChargement(false)
   }
+
+  useEffect(() => {
+    charger()
+  }, [])
 
   const commandesFiltrees = commandes.filter(c => {
     if (filtreStatut !== 'tous' && c.statut !== filtreStatut) return false

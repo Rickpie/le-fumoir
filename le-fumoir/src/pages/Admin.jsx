@@ -10,8 +10,6 @@ function Admin() {
   const [resetEnCours, setResetEnCours] = useState(false)
   const [resetFait, setResetFait] = useState(false)
 
-  useEffect(() => { chargerStats() }, [])
-
   async function remettreAZero() {
     if (resetSaisie !== 'LANCER') return
     setResetEnCours(true)
@@ -105,6 +103,8 @@ function Admin() {
       caTotal,
     })
   }
+
+  useEffect(() => { chargerStats() }, [])
 
   if (!stats) return (
     <div className="flex items-center justify-center h-40">

@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../supabase'
 import { traduireErreurAuth } from '../utils/erreursAuth'
@@ -46,7 +46,7 @@ function ReinitialiserMotDePasse() {
     if (!succes) return
     const t = setTimeout(() => navigate('/'), 2000)
     return () => clearTimeout(t)
-  }, [succes])
+  }, [succes, navigate])
 
   async function handleSubmit(e) {
     e.preventDefault()

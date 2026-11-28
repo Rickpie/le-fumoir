@@ -6,10 +6,6 @@ function UploadPhoto({ valeur, onChange }) {
   const [bibliothequeOuverte, setBibliothequeOuverte] = useState(false)
   const [enUpload, setEnUpload] = useState(false)
 
-  useEffect(() => {
-    if (bibliothequeOuverte) chargerPhotos()
-  }, [bibliothequeOuverte])
-
   async function chargerPhotos() {
     const { data } = await supabase.storage.from('photos-produits').list()
     if (data) {
@@ -19,6 +15,10 @@ function UploadPhoto({ valeur, onChange }) {
       )
     }
   }
+
+  useEffect(() => {
+    if (bibliothequeOuverte) chargerPhotos()
+  }, [bibliothequeOuverte])
 
   async function supprimerPhoto(e, photo) {
     e.stopPropagation()
@@ -44,8 +44,6 @@ function UploadPhoto({ valeur, onChange }) {
     }
     setEnUpload(false)
   }
-
-  const inputStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
 
   return (
     <div>

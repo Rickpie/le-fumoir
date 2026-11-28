@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
 import UploadPhoto from '../../components/UploadPhoto'
 import SelectMultiple from '../../components/SelectMultiple'
@@ -30,8 +30,6 @@ function AdminMiseEnVente() {
     nom: '', description: '', prix: '', photo_url: '', photo_legende: '', categorie_id: '',
     epicesSelectionnees: [], insertsSelectionnes: [], morceau_id: '',
   })
-
-  useEffect(() => { chargerDonnees() }, [])
 
   async function chargerDonnees() {
     const [
@@ -74,6 +72,8 @@ function AdminMiseEnVente() {
 
     setChargement(false)
   }
+
+  useEffect(() => { chargerDonnees() }, [])
 
   function calculerPrixSuggere(morceauId, morceauxList) {
     const m = morceauxList.find(x => x.id === morceauId)

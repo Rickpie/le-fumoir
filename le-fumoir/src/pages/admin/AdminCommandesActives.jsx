@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../supabase'
 
@@ -118,6 +118,24 @@ function AdminCommandesActives() {
   const [remboursementEnCours, setRemboursementEnCours] = useState(false)
   const [nouvelleCommande, setNouvelleCommande] = useState(false)
 
+  async function charger() {
+    const { data: rows } = await supabase
+      .from('commandes')
+      .select('*')
+      .in('statut', STATUTS_ACTIFS)
+      .order('created_at', { ascending: false })
+    if (!rows) { setChargement(false); return }
+
+    const profilIds = [...new Set(rows.map(r => r.profil_id).filter(Boolean))]
+    let profilsMap = {}
+    if (profilIds.length > 0) {
+      const { data: profils } = await supabase.from('profils').select('id, prenom, nom').in('id', profilIds)
+      ;(profils || []).forEach(p => { profilsMap[p.id] = p })
+    }
+    setCommandes(rows.map(r => ({ ...r, profils: profilsMap[r.profil_id] || null })))
+    setChargement(false)
+  }
+
   useEffect(() => {
     charger()
 
@@ -137,24 +155,6 @@ function AdminCommandesActives() {
 
     return () => { supabase.removeChannel(canal) }
   }, [])
-
-  async function charger() {
-    const { data: rows } = await supabase
-      .from('commandes')
-      .select('*')
-      .in('statut', STATUTS_ACTIFS)
-      .order('created_at', { ascending: false })
-    if (!rows) { setChargement(false); return }
-
-    const profilIds = [...new Set(rows.map(r => r.profil_id).filter(Boolean))]
-    let profilsMap = {}
-    if (profilIds.length > 0) {
-      const { data: profils } = await supabase.from('profils').select('id, prenom, nom').in('id', profilIds)
-      ;(profils || []).forEach(p => { profilsMap[p.id] = p })
-    }
-    setCommandes(rows.map(r => ({ ...r, profils: profilsMap[r.profil_id] || null })))
-    setChargement(false)
-  }
 
   async function changerStatut(id, statut) {
     await supabase.from('commandes').update({ statut }).eq('id', id)

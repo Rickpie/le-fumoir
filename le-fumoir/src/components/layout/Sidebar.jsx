@@ -29,11 +29,6 @@ function Sidebar() {
   const [notifAdmin, setNotifAdmin] = useState(0)
   const estAdmin = profil?.role === 'admin'
 
-  useEffect(() => {
-    if (!estAdmin) return
-    chargerNotifs()
-  }, [estAdmin])
-
   async function chargerNotifs() {
     const [{ count: msgs }, { count: cmds }] = await Promise.all([
       supabase.from('messages_contact').select('*', { count: 'exact', head: true }).eq('lu', false),
@@ -41,6 +36,11 @@ function Sidebar() {
     ])
     setNotifAdmin((msgs || 0) + (cmds || 0))
   }
+
+  useEffect(() => {
+    if (!estAdmin) return
+    chargerNotifs()
+  }, [estAdmin])
 
   async function handleDeconnexion() {
     try {

@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
 import EditeurTexte from '../../components/EditeurTexte'
 
@@ -10,10 +10,6 @@ function AdminContact() {
   const [enregistrement, setEnregistrement] = useState(false)
   const [succes, setSucces] = useState(false)
 
-  useEffect(() => {
-    chargerDonnees()
-  }, [])
-
   async function chargerDonnees() {
     const { data: page } = await supabase.from('contact_page').select('*').limit(1).single()
     if (page) {
@@ -23,6 +19,10 @@ function AdminContact() {
     }
     setChargement(false)
   }
+
+  useEffect(() => {
+    chargerDonnees()
+  }, [])
 
   async function enregistrer() {
     setEnregistrement(true)

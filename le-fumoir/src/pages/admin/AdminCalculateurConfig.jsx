@@ -1,5 +1,34 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
+
+const INPUT_STYLE = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
+
+// Ligne de saisie d'un frais. Déclarée hors du composant principal : sinon elle serait
+// recréée à chaque frappe et le champ perdrait le focus.
+function Ligne({ item, onChange, onDelete, deletable = false }) {
+  return (
+    <div className="flex items-center gap-3">
+      <label className="text-sm flex-1" style={{ color: 'var(--f-text)' }}>{item.label}</label>
+      <div className="flex items-center gap-2">
+        <input
+          type="number" step="0.01" min="0"
+          value={item.valeur}
+          onChange={e => onChange(item.id, e.target.value)}
+          className="w-24 px-3 py-1.5 rounded-lg border text-sm outline-none text-right"
+          style={INPUT_STYLE}
+        />
+        <span className="text-xs w-16 shrink-0" style={{ color: 'var(--f-muted)' }}>{item.unite}</span>
+        {deletable && (
+          <button onClick={() => onDelete(item.id)}
+            className="text-xs px-1.5 py-1 rounded"
+            style={{ color: 'var(--f-danger)', background: 'var(--f-bg-subtle)' }}>
+            ✕
+          </button>
+        )}
+      </div>
+    </div>
+  )
+}
 
 function AdminCalculateurConfig() {
   const [config, setConfig] = useState([])
@@ -11,8 +40,6 @@ function AdminCalculateurConfig() {
   const [editFraisCommande, setEditFraisCommande] = useState({})
   const [nbPiecesDefault, setNbPiecesDefault] = useState('5')
 
-  useEffect(() => { charger() }, [])
-
   async function charger() {
     const { data } = await supabase.from('config_calculateur').select('*').order('ordre')
     const items = data || []
@@ -21,6 +48,8 @@ function AdminCalculateurConfig() {
     if (nbRow) setNbPiecesDefault(String(nbRow.valeur || 5))
     setChargement(false)
   }
+
+  useEffect(() => { charger() }, [])
 
   function modifierValeur(id, valeur) {
     setConfig(prev => prev.map(c => c.id === id ? { ...c, valeur } : c))
@@ -102,7 +131,7 @@ function AdminCalculateurConfig() {
 
   if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement...</p>
 
-  const inputStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
+  const inputStyle = INPUT_STYLE
 
   const fraisTournee = config.filter(c => c.type === 'tournee').sort((a, b) => a.label.localeCompare(b.label, 'fr'))
   const mainOeuvre = config.filter(c => c.type === 'main_oeuvre')
@@ -110,28 +139,6 @@ function AdminCalculateurConfig() {
   const fraisCommande = config.filter(c => c.type === 'commande').sort((a, b) => a.label.localeCompare(b.label, 'fr'))
   const totalTournee = fraisTournee.reduce((s, c) => s + (parseFloat(c.valeur) || 0), 0)
 
-  const Ligne = ({ item, onDelete, deletable = false }) => (
-    <div className="flex items-center gap-3">
-      <label className="text-sm flex-1" style={{ color: 'var(--f-text)' }}>{item.label}</label>
-      <div className="flex items-center gap-2">
-        <input
-          type="number" step="0.01" min="0"
-          value={item.valeur}
-          onChange={e => modifierValeur(item.id, e.target.value)}
-          className="w-24 px-3 py-1.5 rounded-lg border text-sm outline-none text-right"
-          style={inputStyle}
-        />
-        <span className="text-xs w-16 shrink-0" style={{ color: 'var(--f-muted)' }}>{item.unite}</span>
-        {deletable && (
-          <button onClick={() => onDelete(item.id)}
-            className="text-xs px-1.5 py-1 rounded"
-            style={{ color: 'var(--f-danger)', background: 'var(--f-bg-subtle)' }}>
-            ✕
-          </button>
-        )}
-      </div>
-    </div>
-  )
 
   return (
     <div>
@@ -156,7 +163,7 @@ function AdminCalculateurConfig() {
           </p>
           <div className="flex flex-col gap-3">
             {fraisTournee.map(item => (
-              <Ligne key={item.id} item={item} onDelete={supprimerFrais} deletable={true} />
+              <Ligne onChange={modifierValeur} key={item.id} item={item} onDelete={supprimerFrais} deletable={true} />
             ))}
 
             {/* Total */}
@@ -200,7 +207,7 @@ function AdminCalculateurConfig() {
         <div className="rounded-xl border p-4" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
           <h3 className="text-sm font-semibold mb-3" style={{ color: 'var(--f-accent)' }}>Main d'œuvre</h3>
           <div className="flex flex-col gap-3">
-            {mainOeuvre.map(item => <Ligne key={item.id} item={item} onDelete={supprimerFrais} />)}
+            {mainOeuvre.map(item => <Ligne onChange={modifierValeur} key={item.id} item={item} onDelete={supprimerFrais} />)}
           </div>
         </div>
 
@@ -208,7 +215,7 @@ function AdminCalculateurConfig() {
         {margeItem && (
           <div className="rounded-xl border p-4" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
             <h3 className="text-sm font-semibold mb-3" style={{ color: 'var(--f-accent)' }}>Marge</h3>
-            <Ligne item={margeItem} onDelete={supprimerFrais} />
+            <Ligne onChange={modifierValeur} item={margeItem} onDelete={supprimerFrais} />
             <p className="text-xs mt-3" style={{ color: 'var(--f-muted)' }}>
               Modifiable à la volée dans la calculatrice. Exemple : prix de revient 10€ + 30% = prix conseillé 13€.
             </p>

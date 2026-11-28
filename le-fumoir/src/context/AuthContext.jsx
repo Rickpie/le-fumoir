@@ -10,6 +10,24 @@ export function AuthProvider({ children }) {
   const [chargement, setChargement] = useState(true)
   const navigate = useNavigate()
 
+  async function chargerProfil(userId) {
+    try {
+      const { data } = await supabase
+        .from('profils')
+        .select('*')
+        .eq('id', userId)
+        .single()
+      if (data?.banni) {
+        await supabase.auth.signOut()
+        setProfil(null)
+        return
+      }
+      setProfil(data)
+    } catch {
+      setProfil(null)
+    }
+  }
+
   useEffect(() => {
     supabase.auth.getSession().then(async ({ data: { session } }) => {
       setUtilisateur(session?.user ?? null)
@@ -34,25 +52,10 @@ export function AuthProvider({ children }) {
     })
 
     return () => subscription.unsubscribe()
+    // Abonnement unique au démarrage : `navigate` change à chaque changement de page,
+    // l'ajouter relancerait l'abonnement (et le rechargement du profil) à chaque navigation.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-
-  async function chargerProfil(userId) {
-    try {
-      const { data } = await supabase
-        .from('profils')
-        .select('*')
-        .eq('id', userId)
-        .single()
-      if (data?.banni) {
-        await supabase.auth.signOut()
-        setProfil(null)
-        return
-      }
-      setProfil(data)
-    } catch {
-      setProfil(null)
-    }
-  }
 
   async function seConnecter(email, motDePasse) {
     const { error } = await supabase.auth.signInWithPassword({ email, password: motDePasse })

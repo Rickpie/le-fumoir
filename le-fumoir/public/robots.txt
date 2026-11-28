@@ -9,4 +9,4 @@ Disallow: /inscription
 Disallow: /paiement-succes
 Disallow: /paiement-annule
 
-Sitemap: https://pc-fumoir.fr/sitemap.xml
+Sitemap: https://www.pc-fumoir.fr/sitemap.xml
