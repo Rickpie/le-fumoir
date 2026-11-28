@@ -1,5 +1,6 @@
 import { useEffect, useState, useMemo } from 'react'
 import { supabase } from '../../supabase'
+import { coutFrais } from '../../utils/prixSuggere'
 
 function Ligne({ label, valeur, color, bold }) {
   return (
@@ -106,10 +107,8 @@ function AdminCalculateur() {
     const poidsEffectif = poidsOverride !== '' ? parseFloat(poidsOverride) : avgPoids
     const coutMatiere = (prixKgEffectif * poidsEffectif) / 1000
 
-    const totalVariables = fraisVariables.reduce((s, f) => {
-      const montant = parseFloat(f.montant || 0)
-      return s + (f.type_calcul === 'poids' ? (poidsEffectif / 1000) * montant : montant)
-    }, 0)
+    // Même calcul que partout ailleurs (utils/prixSuggere) : montant × quantité, par pièce ou au kg
+    const totalVariables = fraisVariables.reduce((s, f) => s + coutFrais(f, poidsEffectif), 0)
 
     const tauxH = modeAmi ? cfg('taux_horaire_ami') : cfg('taux_horaire')
     const marge = margeOverride !== '' ? parseFloat(margeOverride) : cfg('marge_defaut')
@@ -300,10 +299,12 @@ function AdminCalculateur() {
                   </p>
                   {fraisVariables.map(f => {
                     const montant = parseFloat(f.montant || 0)
-                    const cout = f.type_calcul === 'poids' ? (calcul.poidsEffectif / 1000) * montant : montant
+                    const quantite = parseInt(f.quantite) || 1
+                    const cout = coutFrais(f, calcul.poidsEffectif)
+                    const fois = quantite > 1 ? ` × ${quantite}` : ''
                     const detail = f.type_calcul === 'poids'
-                      ? `${Math.round(calcul.poidsEffectif)}g × ${montant.toFixed(2)} €/kg`
-                      : 'fixe'
+                      ? `${Math.round(calcul.poidsEffectif)}g × ${montant.toFixed(2)} €/kg${fois}`
+                      : `fixe${fois}`
                     return (
                       <div key={f.id} className="flex justify-between items-center py-0.5">
                         <span className="text-sm" style={{ color: 'var(--f-text)' }}>{f.label}</span>

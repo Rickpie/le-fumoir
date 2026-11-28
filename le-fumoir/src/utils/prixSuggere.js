@@ -1,45 +1,57 @@
-// Calcul du prix de revient et du prix conseillé d'une pièce (morceau) du référentiel.
-// Source unique utilisée par l'admin (fiche produit, création en lot).
+// Calcul du prix de revient et du prix conseillé d'une pièce (morceau) de la bibliothèque.
+// SOURCE UNIQUE : utilisée par la fiche produit, la création en lot, la bibliothèque des pièces
+// et le calculateur. Toute évolution de la formule se fait ici.
 //
 // prix de revient = coût matière (prix/kg moyen × poids moyen)
-//                 + frais variables du profil de préparation (au kg ou fixes)
-//                 + part des frais de tournée (total tournée / nb de pièces par tournée)
+//                 + frais de la méthode de préparation (montant × quantité, par pièce ou par kg)
+//                 + part des frais fixes de tournée (total tournée / nb de pièces par tournée)
 //                 + main d'œuvre (temps de préparation × taux horaire)
 // prix conseillé  = prix de revient × (1 + marge %), arrondi à l'euro supérieur
 
-export function poidsMoyenG(observations = []) {
-  const avecPoids = observations.filter(o => o.poids_g)
-  if (!avecPoids.length) return 0
-  return avecPoids.reduce((s, o) => s + parseInt(o.poids_g), 0) / avecPoids.length
+const moyenne = valeurs => (valeurs.length ? valeurs.reduce((s, v) => s + v, 0) / valeurs.length : 0)
+
+export function prixKgMoyen(observations = []) {
+  return moyenne(observations.filter(o => o.prix_kg).map(o => parseFloat(o.prix_kg)))
 }
 
-export function calculerPrixSuggere(morceau, { observations = [], fraisProfil = [], config = [] }) {
+export function poidsMoyenG(observations = []) {
+  return moyenne(observations.filter(o => o.poids_g).map(o => parseInt(o.poids_g)))
+}
+
+// Coût d'un frais de méthode de préparation pour une pièce de `poidsG` grammes
+export function coutFrais(frais, poidsG) {
+  const montant = (parseFloat(frais.montant) || 0) * (parseInt(frais.quantite) || 1)
+  return frais.type_calcul === 'poids' ? (poidsG / 1000) * montant : montant
+}
+
+// `ajustements` (calculateur) : { prixKg, poidsG, marge, tauxHoraire } remplacent les valeurs par défaut
+export function calculerPrixSuggere(morceau, { observations = [], fraisProfil = [], config = [] }, ajustements = {}) {
   if (!morceau) return null
 
-  const avecPrix = observations.filter(o => o.prix_kg)
-  const prixKg = avecPrix.length ? avecPrix.reduce((s, o) => s + parseFloat(o.prix_kg), 0) / avecPrix.length : 0
-  const poidsG = poidsMoyenG(observations)
-  const coutMatiere = (prixKg * poidsG) / 1000
-
-  const fraisVariables = fraisProfil.reduce((s, f) => {
-    const montant = parseFloat(f.montant || 0)
-    return s + (f.type_calcul === 'poids' ? (poidsG / 1000) * montant : montant)
-  }, 0)
-
   const valeur = cle => parseFloat(config.find(c => c.cle === cle)?.valeur) || 0
-  const totalTournee = config.filter(c => c.type === 'tournee').reduce((s, c) => s + (parseFloat(c.valeur) || 0), 0)
-  const nbPieces = valeur('nb_pieces_tournee') || 5
-  const fraisTournee = totalTournee / nbPieces
-  const mainOeuvre = ((morceau.temps_prep_min || 0) / 60) * valeur('taux_horaire')
-  const marge = valeur('marge_defaut') || 30
+  const nombre = v => (v === undefined || v === null || v === '' ? null : parseFloat(v))
 
-  const prixRevient = coutMatiere + fraisVariables + fraisTournee + mainOeuvre
+  const prixKg = nombre(ajustements.prixKg) ?? prixKgMoyen(observations)
+  const poidsG = nombre(ajustements.poidsG) ?? poidsMoyenG(observations)
+  const marge = nombre(ajustements.marge) ?? (valeur('marge_defaut') || 30)
+  const tauxHoraire = nombre(ajustements.tauxHoraire) ?? valeur('taux_horaire')
+
+  const coutMatiere = (prixKg * poidsG) / 1000
+  const fraisPreparation = fraisProfil.reduce((s, f) => s + coutFrais(f, poidsG), 0)
+  const totalTournee = config.filter(c => c.type === 'tournee').reduce((s, c) => s + (parseFloat(c.valeur) || 0), 0)
+  const nbPiecesTournee = valeur('nb_pieces_tournee') || 5
+  const fraisTournee = totalTournee / nbPiecesTournee
+  const mainOeuvre = ((morceau.temps_prep_min || 0) / 60) * tauxHoraire
+
+  const prixRevient = coutMatiere + fraisPreparation + fraisTournee + mainOeuvre
   return {
     prix: Math.ceil(prixRevient * (1 + marge / 100)),
     prixRevient,
     marge,
+    prixKg,
     poidsG: Math.round(poidsG),
-    donneesSuffisantes: avecPrix.length > 0 && poidsG > 0,
+    detail: { coutMatiere, fraisPreparation, fraisTournee, totalTournee, nbPiecesTournee, mainOeuvre, tauxHoraire },
+    donneesSuffisantes: prixKg > 0 && poidsG > 0,
   }
 }
 

@@ -45,6 +45,7 @@ import AdminFAQ from './pages/admin/AdminFAQ'
 import AdminCalculateur from './pages/admin/AdminCalculateur'
 import AdminCalculateurConfig from './pages/admin/AdminCalculateurConfig'
 import AdminReferentiel from './pages/admin/AdminReferentiel'
+import Bibliotheque from './pages/admin/bibliotheque/Bibliotheque'
 
 
 function App() {
@@ -107,7 +108,8 @@ function App() {
           <Route path="faq" element={<AdminFAQ />} />
           <Route path="calculateur" element={<AdminCalculateur />} />
           <Route path="calculateur-config" element={<AdminCalculateurConfig />} />
-          <Route path="referentiel" element={<AdminReferentiel />} />
+          <Route path="referentiel" element={<Bibliotheque />} />
+          <Route path="referentiel-ancien" element={<AdminReferentiel />} />
         </Route>
       </Route>
       <Route path="*" element={<NotFound />} />
