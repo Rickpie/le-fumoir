@@ -56,6 +56,8 @@ function Profil() {
     const { data } = await supabase
       .from('commandes').select('*')
       .eq('profil_id', utilisateur.id)
+      // 'en_attente' = paiement Stripe jamais finalisé : ce n'est pas une vraie commande pour le client
+      .neq('statut', 'en_attente')
       .order('created_at', { ascending: false })
     setCommandes(data || [])
     setChargementCommandes(false)
