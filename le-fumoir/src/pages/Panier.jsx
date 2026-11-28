@@ -6,7 +6,8 @@ import { usePanier } from '../context/PanierContext'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../supabase'
 import { PAGES_LEGALES_ACTIVES } from '../config/entreprise'
-import { calculerRemise } from '../utils/remise'
+import { calculerRemise, EXPLICATION_REMISE } from '../utils/remise'
+import InfoBulle from '../components/ui/InfoBulle'
 import Button from '../components/ui/Button'
 
 function Panier() {
@@ -199,12 +200,12 @@ function Panier() {
         {/* Prix dégressif */}
         {remise > 0 ? (
           <div className="flex justify-between text-sm font-medium" style={{ color: 'var(--f-success)' }}>
-            <span>Remise multi-pièces ({nombreArticles - 1} × {remiseParPiece.toFixed(2)} €)</span>
+            <span className="flex items-center gap-1">Remise multi-pièces ({nombreArticles - 1} × {remiseParPiece.toFixed(2)} €) <InfoBulle texte={EXPLICATION_REMISE} /></span>
             <span>− {remise.toFixed(2)} €</span>
           </div>
         ) : remiseParPiece > 0 && (
           <p className="text-xs" style={{ color: 'var(--f-success)' }}>
-            Ajoutez une 2<sup>e</sup> pièce : − {remiseParPiece.toFixed(2)} € sur votre commande, et autant pour chaque pièce en plus.
+            Ajoutez une 2<sup>e</sup> pièce : − {remiseParPiece.toFixed(2)} € sur votre commande, et autant pour chaque pièce en plus. <InfoBulle texte={EXPLICATION_REMISE} taille={12} />
           </p>
         )}
 

@@ -3,6 +3,8 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowLeft, Pencil, Scale, X, Plus, Minus, Check, ShoppingCart, ChevronLeft, ChevronRight } from 'lucide-react'
 import { supabase } from '../supabase'
+import { EXPLICATION_REMISE } from '../utils/remise'
+import InfoBulle from '../components/ui/InfoBulle'
 import { usePanier } from '../context/PanierContext'
 import { useAuth } from '../context/AuthContext'
 import SEO from '../components/SEO'
@@ -421,7 +423,7 @@ function ProduitDetail() {
         </div>
         {remiseParPiece > 0 && (
           <p className="text-xs mt-3 text-center" style={{ color: 'var(--f-success)' }}>
-            Prix dégressif : − {remiseParPiece.toFixed(2)} € par pièce dès la 2<sup>e</sup> pièce de votre commande.
+            Prix dégressif : − {remiseParPiece.toFixed(2)} € par pièce dès la 2<sup>e</sup> pièce de votre commande. <InfoBulle texte={EXPLICATION_REMISE} taille={12} />
           </p>
         )}
       </div>
