@@ -63,13 +63,16 @@ export function AuthProvider({ children }) {
   }
 
   async function sInscrire(email, motDePasse, infos) {
-    const { data, error } = await supabase.auth.signUp({ email, password: motDePasse })
-    if (!error && data.user) {
-      await supabase.from('profils').upsert({
-        id: data.user.id,
-        ...infos,
-        role: 'client'
-      }, { onConflict: 'id' })
+    // Les infos (nom, adresse…) voyagent avec le compte : le trigger handle_new_user
+    // les recopie dans `profils`, même si l'utilisateur n'est pas encore connecté.
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password: motDePasse,
+      options: { data: infos },
+    })
+    // Si une session est déjà ouverte, on complète aussi directement le profil
+    if (!error && data.session) {
+      await supabase.from('profils').update(infos).eq('id', data.user.id)
     }
     return { error }
   }

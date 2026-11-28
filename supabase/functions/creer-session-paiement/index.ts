@@ -6,6 +6,26 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 }
 
+// Règles de prix — doivent rester identiques à celles de la fiche produit (ProduitDetail.jsx)
+const SUPPLEMENT_EPICE = 0.2 // par épice au-delà de la première
+const QUANTITE_MAX = 50
+const ARTICLES_MAX = 50
+
+// Seules ces adresses peuvent servir de retour après paiement
+const SITES_AUTORISES = ['https://www.pc-fumoir.fr', 'https://pc-fumoir.fr', 'http://localhost:5173']
+const SITE_PAR_DEFAUT = 'https://www.pc-fumoir.fr'
+
+const arrondi = (n: number) => Math.round(n * 100) / 100
+
+function reponse(corps: unknown, status = 200) {
+  return new Response(JSON.stringify(corps), {
+    status,
+    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+  })
+}
+
+class ErreurPanier extends Error {}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders })
@@ -22,81 +42,115 @@ Deno.serve(async (req) => {
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
     )
 
-    // Récupérer l'utilisateur connecté
-    const authHeader = req.headers.get('Authorization')
-    const token = authHeader?.replace('Bearer ', '')
-    let userId: string | null = null
-    let userEmail: string | null = null
+    // Client connecté obligatoire
+    const token = req.headers.get('Authorization')?.replace('Bearer ', '')
+    const { data: { user } } = token ? await supabase.auth.getUser(token) : { data: { user: null } }
+    if (!user) return reponse({ error: 'Connexion requise' }, 401)
 
-    if (token) {
-      const { data: { user } } = await supabase.auth.getUser(token)
-      userId = user?.id ?? null
-      userEmail = user?.email ?? null
+    const { items, modeRetrait: modeDemande, siteUrl: siteDemande } = await req.json()
+    const modeRetrait = modeDemande === 'sur_place' ? 'sur_place' : 'livraison'
+    const siteUrl = SITES_AUTORISES.includes(siteDemande) ? siteDemande : SITE_PAR_DEFAUT
+
+    if (!Array.isArray(items) || items.length === 0 || items.length > ARTICLES_MAX) {
+      throw new ErreurPanier('Panier vide ou invalide')
     }
 
-    const { items, frais = [], modeRetrait = 'livraison', siteUrl } = await req.json()
+    // ── Données de référence : tout vient de la base, rien du navigateur ──
+    const idsProduits = [...new Set(items.map((i: any) => String(i.produit_id)))]
+    const [{ data: produits }, { data: liensEpices }, { data: liensInserts }, { data: config }] = await Promise.all([
+      supabase.from('produits').select('id, nom, prix, photo_url, visible').in('id', idsProduits),
+      supabase.from('produit_epices').select('produit_id, epices:epice_id (id, nom, visible)').in('produit_id', idsProduits),
+      supabase.from('produit_inserts').select('produit_id, inserts:insert_id (id, nom, prix_supplement, visible)').in('produit_id', idsProduits),
+      supabase.from('config_calculateur').select('type, label, valeur').in('type', ['tournee', 'commande']).order('ordre'),
+    ])
 
-    // Récupérer l'adresse de livraison du profil (sauf si récupération sur place)
+    const produitParId = new Map((produits || []).filter(p => p.visible).map(p => [p.id, p]))
+    const epicesAutorisees = (produitId: string) =>
+      new Map((liensEpices || []).filter(l => l.produit_id === produitId && l.epices?.visible).map(l => [l.epices.id, l.epices]))
+    const insertsAutorises = (produitId: string) =>
+      new Map((liensInserts || []).filter(l => l.produit_id === produitId && l.inserts?.visible).map(l => [l.inserts.id, l.inserts]))
+
+    // ── Lignes produits, prix recalculés ──
+    const lignes = items.map((item: any) => {
+      const produit = produitParId.get(String(item.produit_id))
+      if (!produit) throw new ErreurPanier("Un produit du panier n'est plus disponible")
+
+      const quantite = Number(item.quantite)
+      if (!Number.isInteger(quantite) || quantite < 1 || quantite > QUANTITE_MAX) {
+        throw new ErreurPanier('Quantité invalide')
+      }
+
+      const epicesOk = epicesAutorisees(produit.id)
+      const epices = (Array.isArray(item.epices) ? item.epices : []).map((e: any) => {
+        const ref = epicesOk.get(e?.id)
+        if (!ref) throw new ErreurPanier(`Une épice choisie pour « ${produit.nom} » n'est plus disponible`)
+        return { id: ref.id, nom: ref.nom }
+      })
+
+      const insertsOk = insertsAutorises(produit.id)
+      const idsInserts = [...new Set((Array.isArray(item.inserts) ? item.inserts : []).map((i: any) => i?.id))]
+      const inserts = idsInserts.map(id => {
+        const ref = insertsOk.get(id)
+        if (!ref) throw new ErreurPanier(`Un insert choisi pour « ${produit.nom} » n'est plus disponible`)
+        return { id: ref.id, nom: ref.nom, prix_supplement: parseFloat(ref.prix_supplement) || 0 }
+      })
+
+      const prixUnitaire = arrondi(
+        (parseFloat(produit.prix) || 0)
+        + Math.max(0, epices.length - 1) * SUPPLEMENT_EPICE
+        + inserts.reduce((s, i) => s + i.prix_supplement, 0)
+      )
+
+      return {
+        produit_id: produit.id,
+        nom: produit.nom,
+        photo_url: produit.photo_url || null,
+        prix_unitaire: prixUnitaire,
+        quantite,
+        epices,
+        inserts,
+      }
+    })
+
+    // ── Frais, depuis la configuration ──
+    const fraisPreparation = arrondi((config || [])
+      .filter(c => c.type === 'tournee')
+      .reduce((s, c) => s + (parseFloat(c.valeur) || 0), 0))
+    const frais = [
+      ...(fraisPreparation > 0 ? [{ label: 'Frais de préparation', valeur: fraisPreparation }] : []),
+      ...(modeRetrait === 'sur_place' ? [] : (config || [])
+        .filter(c => c.type === 'commande' && parseFloat(c.valeur) > 0)
+        .map(c => ({ label: c.label, valeur: arrondi(parseFloat(c.valeur)) }))),
+    ]
+
+    const total = arrondi(
+      lignes.reduce((s, l) => s + l.prix_unitaire * l.quantite, 0)
+      + frais.reduce((s, f) => s + f.valeur, 0)
+    )
+
+    // ── Adresse de livraison depuis le profil ──
     let adresseLivraison: string | null = null
     if (modeRetrait === 'sur_place') {
       adresseLivraison = 'Récupération sur place'
-    } else if (userId) {
+    } else {
       const { data: profil } = await supabase
-        .from('profils')
-        .select('prenom, nom, adresse, code_postal')
-        .eq('id', userId)
-        .single()
+        .from('profils').select('prenom, nom, adresse, code_postal').eq('id', user.id).single()
       if (profil?.adresse) {
         const nomComplet = [profil.prenom, profil.nom].filter(Boolean).join(' ')
         adresseLivraison = [nomComplet, profil.adresse, profil.code_postal].filter(Boolean).join(' — ')
       }
     }
 
-    // Construire les lignes Stripe (produits)
-    const lineItems = items.map((item: any) => ({
-      price_data: {
-        currency: 'eur',
-        product_data: {
-          name: item.nom,
-          ...(item.photo_url ? { images: [item.photo_url] } : {}),
-        },
-        unit_amount: Math.round((item.prix_unitaire ?? 0) * 100),
-      },
-      quantity: item.quantite ?? 1,
-    }))
-
-    // Ajouter les frais commande comme lignes Stripe séparées
-    for (const f of frais) {
-      if ((f.valeur ?? 0) > 0) {
-        lineItems.push({
-          price_data: {
-            currency: 'eur',
-            product_data: { name: f.label },
-            unit_amount: Math.round(f.valeur * 100),
-          },
-          quantity: 1,
-        })
-      }
-    }
-
-    const totalProduits = items.reduce(
-      (sum: number, item: any) => sum + (item.prix_unitaire ?? 0) * (item.quantite ?? 1),
-      0
-    )
-    const totalFrais = frais.reduce((sum: number, f: any) => sum + (f.valeur ?? 0), 0)
-    const total = totalProduits + totalFrais
-
-    // Créer la commande en base (statut en_attente)
-    const lignesAvecFrais = [
-      ...items,
-      ...frais.map((f: any) => ({ type: 'frais', nom: f.label, prix_unitaire: f.valeur, quantite: 1 })),
-    ]
+    // ── Commande en base (en attente de paiement) ──
     const { data: commande, error: commandeError } = await supabase
       .from('commandes')
       .insert({
-        profil_id: userId,
-        lignes: lignesAvecFrais,
-        total: parseFloat(total.toFixed(2)),
+        profil_id: user.id,
+        lignes: [
+          ...lignes,
+          ...frais.map(f => ({ type: 'frais', nom: f.label, prix_unitaire: f.valeur, quantite: 1 })),
+        ],
+        total,
         statut: 'en_attente',
         adresse_livraison: adresseLivraison,
       })
@@ -107,40 +161,45 @@ Deno.serve(async (req) => {
       throw new Error('Impossible de créer la commande en base : ' + (commandeError?.message ?? 'données nulles'))
     }
 
-    // Créer la session Stripe Checkout (capture manuelle : l'admin encaisse après validation)
+    // ── Session Stripe (capture manuelle : l'admin encaisse après validation) ──
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
-      line_items: lineItems,
+      line_items: [
+        ...lignes.map(l => ({
+          price_data: {
+            currency: 'eur',
+            product_data: { name: l.nom, ...(l.photo_url ? { images: [l.photo_url] } : {}) },
+            unit_amount: Math.round(l.prix_unitaire * 100),
+          },
+          quantity: l.quantite,
+        })),
+        ...frais.map(f => ({
+          price_data: {
+            currency: 'eur',
+            product_data: { name: f.label },
+            unit_amount: Math.round(f.valeur * 100),
+          },
+          quantity: 1,
+        })),
+      ],
       mode: 'payment',
       payment_intent_data: { capture_method: 'manual' },
       success_url: `${siteUrl}/paiement-succes?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${siteUrl}/paiement-annule`,
-      customer_email: userEmail ?? undefined,
+      customer_email: user.email ?? undefined,
       locale: 'fr',
-      metadata: {
-        commande_id: commande?.id ?? '',
-        user_id: userId ?? '',
-      },
+      metadata: { commande_id: commande.id, user_id: user.id },
     })
 
-    // Enregistrer le session_id sur la commande
-    if (commande?.id) {
-      await supabase
-        .from('commandes')
-        .update({ stripe_session_id: session.id })
-        .eq('id', commande.id)
-    }
+    await supabase.from('commandes').update({ stripe_session_id: session.id }).eq('id', commande.id)
 
-    return new Response(
-      JSON.stringify({ url: session.url }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    )
+    return reponse({ url: session.url })
 
   } catch (error: any) {
+    if (error instanceof ErreurPanier) {
+      return reponse({ error: error.message }, 400)
+    }
     console.error('Erreur creer-session-paiement:', error)
-    return new Response(
-      JSON.stringify({ error: error.message }),
-      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    )
+    return reponse({ error: 'Erreur lors de la création du paiement' }, 500)
   }
 })

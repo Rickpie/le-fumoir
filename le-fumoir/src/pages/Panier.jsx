@@ -70,32 +70,29 @@ function Panier() {
 
     try {
       const { data, error } = await supabase.functions.invoke('creer-session-paiement', {
+        // Les prix ne sont pas envoyés : le serveur les recalcule depuis la base.
         body: {
           items: items.map(item => ({
             produit_id: item.produit_id,
-            nom: item.nom,
-            prix_unitaire: item.prix_unitaire,
             quantite: item.quantite,
-            photo_url: item.photo_url || null,
-            epices: item.epices || [],
-            inserts: item.inserts || [],
+            epices: (item.epices || []).map(e => ({ id: e.id })),
+            inserts: (item.inserts || []).map(i => ({ id: i.id })),
           })),
-          frais: [
-            ...(fraisPreparation > 0 ? [{ label: 'Frais de préparation', valeur: fraisPreparation }] : []),
-            ...fraisActifs.map(f => ({ label: f.label, valeur: parseFloat(f.valeur) })),
-          ],
           modeRetrait,
           siteUrl: window.location.origin,
         },
       })
 
-      if (error || !data?.url) {
-        throw new Error(error?.message || 'Impossible de créer la session de paiement')
+      if (error) {
+        // Erreur 400 = panier refusé par le serveur (produit retiré, épice indisponible…) : on affiche sa raison
+        const detail = await error.context?.json?.().catch(() => null)
+        throw new Error(detail?.error || 'Une erreur est survenue. Veuillez réessayer.')
       }
+      if (!data?.url) throw new Error('Une erreur est survenue. Veuillez réessayer.')
 
       window.location.href = data.url
-    } catch {
-      setErreurPaiement("Une erreur est survenue. Veuillez réessayer.")
+    } catch (err) {
+      setErreurPaiement(err.message)
       setChargementPaiement(false)
     }
   }
