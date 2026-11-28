@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import { Plus, Layers, Search, Pencil, Copy, Trash2, ImagePlus, Loader2, Eye, EyeOff, Percent, Flame, Sparkles } from 'lucide-react'
 import { supabase } from '../../../supabase'
-import { chargerCatalogue, enregistrerProduit, produitVide } from './donnees'
+import { chargerCatalogue, enregistrerProduit, produitVide, calculerAlignements, texteAlignements, appliquerAlignements } from './donnees'
 import EditeurProduit from './EditeurProduit'
 import CreationParLot from './CreationParLot'
 import Button from '../../../components/ui/Button'
@@ -149,26 +149,20 @@ function Produits() {
   // Met le prix des produits sélectionnés au prix conseillé de leur pièce (après confirmation détaillée)
   // ids : produits à aligner (par défaut la sélection ; bouton du haut = tous les produits)
   async function alignerPrix(ids = selection) {
-    const cibles = catalogue.produits.filter(p => ids.includes(p.id))
-    const changements = cibles.map(p => ({ p, s: p.morceau_id ? catalogue.prixSuggerePour(p.morceau_id) : null }))
-      .filter(x => x.s?.donneesSuffisantes && x.s.prix !== parseFloat(x.p.prix))
-    const sansCalcul = cibles.filter(p => !p.morceau_id || !catalogue.prixSuggerePour(p.morceau_id)?.donneesSuffisantes)
-    if (!changements.length) {
-      return notifier(sansCalcul.length
-        ? `Aucun prix à changer. ${sansCalcul.length} produit(s) sans pièce de la bibliothèque ou sans relevé de prix.`
-        : 'Les prix sélectionnés sont déjà au prix conseillé.', 'info')
+    const resultat = calculerAlignements(catalogue, ids)
+    if (!resultat.changements.length) {
+      return notifier(resultat.sansCalcul.length
+        ? `Aucun prix à changer. ${resultat.sansCalcul.length} produit(s) sans pièce de la bibliothèque ou sans relevé de prix.`
+        : 'Les prix sont déjà au prix conseillé.', 'info')
     }
-    const detail = changements.slice(0, 15).map(({ p, s }) => `${p.nom} : ${parseFloat(p.prix).toFixed(2)} € → ${s.prix} €`).join('\n')
-    const ok = await confirmer(
-      `${detail}${changements.length > 15 ? `\n… et ${changements.length - 15} autre(s)` : ''}` +
-      (sansCalcul.length ? `\n\n${sansCalcul.length} produit(s) ignoré(s) : pas de pièce ou pas de relevé de prix.` : ''),
-      { titre: `Aligner ${changements.length} prix sur le prix conseillé`, texteBouton: 'Appliquer' })
+    const ok = await confirmer(texteAlignements(resultat),
+      { titre: `Aligner ${resultat.changements.length} prix sur le prix conseillé`, texteBouton: 'Appliquer' })
     if (!ok) return
-    await Promise.all(changements.map(({ p, s }) => {
-      majLocale(p.id, { prix: s.prix })
-      return supabase.from('produits').update({ prix: s.prix }).eq('id', p.id)
-    }))
-    notifier(`${changements.length} prix alignés sur le prix conseillé`)
+    try {
+      await appliquerAlignements(resultat.changements)
+      resultat.changements.forEach(c => majLocale(c.id, { prix: c.nouveau }))
+      notifier(`${resultat.changements.length} prix alignés sur le prix conseillé`)
+    } catch (e) { notifier('Prix non mis à jour : ' + e.message, 'erreur') }
   }
 
   function ouvrir(p) { setEdition(p); setSearchParams({}, { replace: true }) }

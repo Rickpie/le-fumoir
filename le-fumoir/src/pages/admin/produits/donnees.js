@@ -160,3 +160,29 @@ export async function appliquerCategoriesOption(table, optionId, categories) {
   }
   return { ajoutes: aAjouter.length, retires: aRetirer.length }
 }
+
+// ── Alignement des prix sur le prix conseillé ───────────────────────────────
+// Renvoie les produits dont le prix diffère du prix conseillé de leur pièce,
+// et ceux qu'on ne peut pas calculer (pas de pièce ou pas de relevé de prix).
+export function calculerAlignements(catalogue, ids = catalogue.produits.map(p => p.id)) {
+  const cibles = catalogue.produits.filter(p => ids.includes(p.id))
+  const avecCalcul = cibles.map(p => ({ p, s: p.morceau_id ? catalogue.prixSuggerePour(p.morceau_id) : null }))
+  return {
+    changements: avecCalcul.filter(x => x.s?.donneesSuffisantes && x.s.prix !== parseFloat(x.p.prix))
+      .map(({ p, s }) => ({ id: p.id, nom: p.nom, ancien: parseFloat(p.prix), nouveau: s.prix })),
+    sansCalcul: avecCalcul.filter(x => !x.s?.donneesSuffisantes).map(x => x.p.nom),
+  }
+}
+
+export function texteAlignements({ changements, sansCalcul }) {
+  const lignes = changements.slice(0, 15).map(c => `${c.nom} : ${c.ancien.toFixed(2)} € → ${c.nouveau} €`)
+  if (changements.length > 15) lignes.push(`… et ${changements.length - 15} autre(s)`)
+  if (sansCalcul.length) lignes.push('', `${sansCalcul.length} produit(s) ignoré(s) : pas de pièce ou pas de relevé de prix.`)
+  return lignes.join('\n')
+}
+
+export async function appliquerAlignements(changements) {
+  const resultats = await Promise.all(changements.map(c => supabase.from('produits').update({ prix: c.nouveau }).eq('id', c.id)))
+  const erreur = resultats.find(r => r.error)?.error
+  if (erreur) throw erreur
+}

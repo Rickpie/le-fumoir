@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
 import { useNotifications } from '../../context/NotificationContext'
+import { chargerCatalogue, calculerAlignements, texteAlignements, appliquerAlignements } from './produits/donnees'
 
 const INPUT_STYLE = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
 
@@ -32,7 +33,7 @@ function Ligne({ item, onChange, onDelete, deletable = false }) {
 }
 
 function AdminCalculateurConfig() {
-  const { notifier } = useNotifications()
+  const { notifier, confirmer } = useNotifications()
   const [config, setConfig] = useState([])
   const [chargement, setChargement] = useState(true)
   const [sauvegarde, setSauvegarde] = useState(false)
@@ -41,6 +42,7 @@ function AdminCalculateurConfig() {
   const [nouveauFraisCommande, setNouveauFraisCommande] = useState({ label: '', montant: '' })
   const [editFraisCommande, setEditFraisCommande] = useState({})
   const [remise, setRemise] = useState('')
+  const [remiseAuto, setRemiseAuto] = useState(true) // la remise suit la valeur conseillée
 
   async function charger() {
     const { data } = await supabase.from('config_calculateur').select('*').order('ordre')
@@ -48,6 +50,8 @@ function AdminCalculateurConfig() {
     setConfig(items)
     const remiseRow = items.find(c => c.cle === 'remise_piece_supplementaire')
     setRemise(remiseRow ? String(remiseRow.valeur ?? '') : '')
+    const autoRow = items.find(c => c.cle === 'remise_auto')
+    setRemiseAuto(autoRow ? parseFloat(autoRow.valeur) !== 0 : true)
     setChargement(false)
   }
 
@@ -59,7 +63,8 @@ function AdminCalculateurConfig() {
 
   async function sauvegarder() {
     setSauvegarde(true)
-    const saves = config.filter(item => item.cle !== 'remise_piece_supplementaire').map(item =>
+    const remiseFinale = remiseAuto ? remiseConseillee : (parseFloat(remise) || 0)
+    const saves = config.filter(item => !['remise_piece_supplementaire', 'remise_auto'].includes(item.cle)).map(item =>
       supabase.from('config_calculateur')
         .update({ valeur: parseFloat(item.valeur) || 0 })
         .eq('id', item.id)
@@ -69,7 +74,8 @@ function AdminCalculateurConfig() {
     // et la remise par pièce supplémentaire la rend au client quand il en commande plusieurs.
     const resultatRemise = await supabase.from('config_calculateur').upsert([
       { cle: 'nb_pieces_tournee', valeur: 1, label: 'Pièces par tournée (calcul du prix)', unite: 'pièces', type: 'general', supprimable: false },
-      { cle: 'remise_piece_supplementaire', valeur: parseFloat(remise) || 0, label: 'Remise par pièce supplémentaire', unite: '€', type: 'remise', supprimable: false },
+      { cle: 'remise_piece_supplementaire', valeur: remiseFinale, label: 'Remise par pièce supplémentaire', unite: '€', type: 'remise', supprimable: false },
+      { cle: 'remise_auto', valeur: remiseAuto ? 1 : 0, label: 'Remise calculée automatiquement', unite: '', type: 'general', supprimable: false },
     ], { onConflict: 'cle' })
     setSauvegarde(false)
     const erreur = [...resultats, resultatRemise].find(r => r?.error)?.error
@@ -77,9 +83,26 @@ function AdminCalculateurConfig() {
       notifier("La configuration n'a pas été enregistrée : " + erreur.message, 'erreur')
       return
     }
-    notifier('Configuration enregistrée — les prix conseillés sont à jour')
+    setRemise(String(remiseFinale))
+    notifier('Configuration enregistrée')
     setSucces(true)
     setTimeout(() => setSucces(false), 3000)
+    await proposerNouveauxPrix()
+  }
+
+  // Après un changement de réglages : proposer d'appliquer les nouveaux prix conseillés, sans changer de page
+  async function proposerNouveauxPrix() {
+    const resultat = calculerAlignements(await chargerCatalogue())
+    if (!resultat.changements.length) return
+    const ok = await confirmer(texteAlignements(resultat), {
+      titre: `Mettre à jour le prix de ${resultat.changements.length} produit(s) ?`,
+      texteBouton: 'Appliquer les nouveaux prix',
+    })
+    if (!ok) return notifier('Prix inchangés. Vous pourrez les aligner plus tard depuis Produits.', 'info')
+    try {
+      await appliquerAlignements(resultat.changements)
+      notifier(`${resultat.changements.length} prix mis à jour`)
+    } catch (e) { notifier('Prix non mis à jour : ' + e.message, 'erreur') }
   }
 
   async function ajouterFraisTournee() {
@@ -336,14 +359,15 @@ function AdminCalculateurConfig() {
             réduction, et vous ne payez la tournée qu'une fois.
           </p>
           <div className="flex items-center gap-3 flex-wrap">
-            <input type="number" min="0" step="0.01" value={remise} onChange={e => setRemise(e.target.value)}
-              className="w-24 px-3 py-1.5 rounded-lg border text-sm outline-none text-right" style={inputStyle} />
+            <input type="number" min="0" step="0.01" disabled={remiseAuto}
+              value={remiseAuto ? remiseConseillee.toFixed(2) : remise} onChange={e => setRemise(e.target.value)}
+              className="w-24 px-3 py-1.5 rounded-lg border text-sm outline-none text-right disabled:opacity-70" style={inputStyle} />
             <span className="text-xs" style={{ color: 'var(--f-muted)' }}>€ par pièce supplémentaire</span>
-            {remiseConseillee > 0 && String(remiseConseillee) !== String(parseFloat(remise)) && (
-              <button type="button" onClick={() => setRemise(String(remiseConseillee))} className="text-xs font-semibold" style={{ color: 'var(--f-accent)' }}>
-                Utiliser la valeur conseillée : {remiseConseillee.toFixed(2)} €
-              </button>
-            )}
+            <label className="flex items-center gap-1.5 text-xs" style={{ color: 'var(--f-text)' }}>
+              <input type="checkbox" checked={remiseAuto} style={{ accentColor: 'var(--f-accent)' }}
+                onChange={e => { setRemiseAuto(e.target.checked); if (!e.target.checked) setRemise(String(remiseConseillee)) }} />
+              Automatique (suit la valeur conseillée)
+            </label>
           </div>
           <p className="text-xs mt-3" style={{ color: 'var(--f-muted)' }}>
             Valeur conseillée = frais de tournée ({totalTournee.toFixed(2)} €) + marge ({margePct} %) + charges ({chargesPct.toFixed(1)} %). Exemple : 3 pièces → {(Math.max(0, parseFloat(remise) || 0) * 2).toFixed(2)} € de remise.

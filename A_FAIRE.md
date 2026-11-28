@@ -23,7 +23,7 @@ Dernière mise à jour : 28 novembre 2026.
 - [ ] Une fois validé : me demander de **supprimer les anciennes pages** (`/admin/...-ancien`)
 - [ ] Vérifier la **remise multi-pièces** (Frais & suppléments) — valeur conseillée = frais de tournée + marge
 - [ ] Lancer `supabase/migrations/20261128_poids_et_charges.sql` (poids visibles par les clients + charges dans le prix conseillé)
-- [ ] Vérifier dans Frais & suppléments : **taux de cotisations** (selon votre statut), taux horaire, temps par pièce (bibliothèque), marge ; puis remise multi-pièces → « valeur conseillée »
+- [ ] Frais & suppléments : cotisations à **0** tant qu'il n'y a pas d'entreprise (à remettre ensuite), choisir la **marge** (15 % conseillé : le temps est déjà payé au taux horaire) → Enregistrer → accepter la mise à jour des prix
 - [ ] Ajouter des **relevés de prix** à chaque achat (Bibliothèque → flèche de la pièce) : la moyenne affine prix et poids
 - [ ] Puis **aligner les prix** : Produits → tout cocher → « Aligner sur le prix conseillé » (vérifier la liste avant de valider)
 
