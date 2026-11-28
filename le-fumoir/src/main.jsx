@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import { AuthProvider } from './context/AuthContext'
 import { PanierProvider } from './context/PanierContext'
+import { NotificationProvider } from './context/NotificationContext'
 import './index.css'
 import App from './App.jsx'
 
@@ -13,7 +14,9 @@ createRoot(document.getElementById('root')).render(
       <BrowserRouter>
         <AuthProvider>
           <PanierProvider>
-            <App />
+            <NotificationProvider>
+              <App />
+            </NotificationProvider>
           </PanierProvider>
         </AuthProvider>
       </BrowserRouter>

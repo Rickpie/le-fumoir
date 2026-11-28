@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
+import { useNotifications } from '../../context/NotificationContext'
 
 const inputStyle = { background: 'var(--f-bg)', borderColor: 'var(--f-border)', color: 'var(--f-heading)' }
 const FORM_VIDE = { question: '', reponse: '' }
 
 function AdminFAQ() {
+  const { confirmer } = useNotifications()
   const [items, setItems] = useState([])
   const [chargement, setChargement] = useState(true)
   const [form, setForm] = useState(FORM_VIDE)
@@ -54,7 +56,7 @@ function AdminFAQ() {
   }
 
   async function supprimer(id) {
-    if (!confirm('Supprimer cette question ?')) return
+    if (!(await confirmer('Supprimer cette question ?', { danger: true }))) return
     await supabase.from('faq_items').delete().eq('id', id)
     setItems(prev => prev.filter(i => i.id !== id))
     if (editId === id) { setEditId(null); setForm(FORM_VIDE) }

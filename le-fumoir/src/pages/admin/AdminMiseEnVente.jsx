@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
 import UploadPhoto from '../../components/UploadPhoto'
 import SelectMultiple from '../../components/SelectMultiple'
+import { useNotifications } from '../../context/NotificationContext'
 
 function fourchettePoids(g) {
   if (!g || g <= 0) return null
@@ -13,6 +14,7 @@ function fourchettePoids(g) {
 }
 
 function AdminMiseEnVente() {
+  const { notifier } = useNotifications()
   const [categories, setCategories] = useState([])
   const [epices, setEpices] = useState([])
   const [inserts, setInserts] = useState([])
@@ -137,7 +139,7 @@ function AdminMiseEnVente() {
   async function enregistrer(e) {
     e.preventDefault()
     if (!form.categorie_id) {
-      alert('Veuillez sélectionner une catégorie avant de publier.')
+      notifier('Veuillez sélectionner une catégorie avant de publier.', 'erreur')
       return
     }
     const payload = {

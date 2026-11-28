@@ -23,7 +23,7 @@ export default defineConfig([
       // librairie de cache ; cette règle stricte le signale à tort à chaque page.
       'react-hooks/set-state-in-effect': 'off',
       // Les fichiers de contexte exportent leur Provider et le hook qui va avec : c'est voulu.
-      'react-refresh/only-export-components': ['error', { allowExportNames: ['useAuth', 'usePanier'] }],
+      'react-refresh/only-export-components': ['error', { allowExportNames: ['useAuth', 'usePanier', 'useNotifications'] }],
     },
   },
 ])

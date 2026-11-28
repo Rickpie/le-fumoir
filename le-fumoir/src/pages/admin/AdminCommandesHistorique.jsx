@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../supabase'
+import { useNotifications } from '../../context/NotificationContext'
 
 const STATUTS = [
   { valeur: 'expediee', label: 'Expédiée',  couleur: 'var(--f-blue)', bg: 'rgba(74,144,217,0.09)' },
@@ -17,6 +18,7 @@ function initiales(profil) {
 }
 
 function AdminCommandesHistorique() {
+  const { confirmer } = useNotifications()
   const navigate = useNavigate()
   const [commandes, setCommandes] = useState([])
   const [chargement, setChargement] = useState(true)
@@ -45,7 +47,7 @@ function AdminCommandesHistorique() {
   useEffect(() => { charger() }, [])
 
   async function supprimer(id) {
-    if (!confirm('⛔ Supprimer définitivement cette commande de l\'historique ?')) return
+    if (!(await confirmer('⛔ Supprimer définitivement cette commande de l\'historique ?', { danger: true }))) return
     await supabase.from('commandes').delete().eq('id', id)
     setCommandes(prev => prev.filter(c => c.id !== id))
   }

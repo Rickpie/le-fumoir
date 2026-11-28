@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
+import { useNotifications } from '../../context/NotificationContext'
 
 const TODAY = new Date().toISOString().split('T')[0]
 
 function avg(arr) { return arr.length > 0 ? arr.reduce((s, v) => s + v, 0) / arr.length : 0 }
 
 function AdminReferentiel() {
+  const { confirmer, notifier } = useNotifications()
   const [onglet, setOnglet] = useState('viandes')
 
   // Data
@@ -110,8 +112,8 @@ function AdminReferentiel() {
 
   async function supprimerCat(id) {
     const nb = morceaux.filter(m => m.categorie_id === id).length
-    if (nb > 0) { alert(`Cette catégorie contient ${nb} morceau(x). Supprimez-les d'abord.`); return }
-    if (!confirm('Supprimer cette catégorie ?')) return
+    if (nb > 0) { notifier(`Cette catégorie contient ${nb} morceau(x). Supprimez-les d'abord.`, 'erreur'); return }
+    if (!(await confirmer('Supprimer cette catégorie ?', { danger: true }))) return
     await supabase.from('categories').delete().eq('id', id)
     setCategories(prev => prev.filter(c => c.id !== id))
   }
@@ -150,7 +152,7 @@ function AdminReferentiel() {
   }
 
   async function supprimerMorceau(id) {
-    if (!confirm('Supprimer ce morceau et toutes ses observations ?')) return
+    if (!(await confirmer('Supprimer ce morceau et toutes ses observations ?', { danger: true }))) return
     await supabase.from('morceaux').delete().eq('id', id)
     setMorceaux(prev => prev.filter(m => m.id !== id))
     setObsParMorceau(prev => { const n = { ...prev }; delete n[id]; return n })
@@ -215,8 +217,8 @@ function AdminReferentiel() {
 
   async function supprimerProfil(id) {
     const nb = morceaux.filter(m => m.profil_id === id).length
-    if (nb > 0) { alert(`Ce profil est utilisé par ${nb} morceau(x). Retirez-le d'abord.`); return }
-    if (!confirm('Supprimer ce profil et tous ses frais ?')) return
+    if (nb > 0) { notifier(`Ce profil est utilisé par ${nb} morceau(x). Retirez-le d'abord.`, 'erreur'); return }
+    if (!(await confirmer('Supprimer ce profil et tous ses frais ?', { danger: true }))) return
     await supabase.from('profils_preparation').delete().eq('id', id)
     setProfils(prev => prev.filter(p => p.id !== id))
     setFraisParProfil(prev => { const n = { ...prev }; delete n[id]; return n })

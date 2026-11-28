@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../supabase'
+import { useNotifications } from '../../context/NotificationContext'
 
 const STATUTS = [
   { valeur: 'en_attente',     label: 'Paiement non finalisé',     couleur: 'var(--f-amber)', bg: '#8B6F2018' },
@@ -108,6 +109,7 @@ function ModalConfirmRemboursement({ commande, onConfirmer, onAnnuler, enCours }
 }
 
 function AdminCommandesActives() {
+  const { confirmer, notifier } = useNotifications()
   const navigate = useNavigate()
   const [commandes, setCommandes] = useState([])
   const [chargement, setChargement] = useState(true)
@@ -166,9 +168,9 @@ function AdminCommandesActives() {
   }
 
   async function encaisser(id) {
-    if (!confirm('Valider et encaisser le paiement de cette commande ?')) return
+    if (!(await confirmer('Valider et encaisser le paiement de cette commande ?', { titre: 'Encaisser le paiement', texteBouton: 'Encaisser' }))) return
     const { error } = await supabase.functions.invoke('capturer-paiement', { body: { commandeId: id } })
-    if (error) { alert('Erreur : ' + error.message); return }
+    if (error) { notifier('Erreur : ' + error.message, 'erreur'); return }
     setCommandes(prev => prev.map(c => c.id === id ? { ...c, statut: 'confirmee' } : c))
   }
 
@@ -178,12 +180,12 @@ function AdminCommandesActives() {
     const { error } = await supabase.functions.invoke('rembourser-commande', { body: { commandeId: modalRemboursement.id } })
     setRemboursementEnCours(false)
     setModalRemboursement(null)
-    if (error) { alert('Erreur : ' + error.message); return }
+    if (error) { notifier('Erreur : ' + error.message, 'erreur'); return }
     setCommandes(prev => prev.filter(c => c.id !== modalRemboursement.id))
   }
 
   async function supprimer(id) {
-    if (!confirm('⛔ ATTENTION — Supprimer définitivement cette commande ?\n\nCette action est irréversible. Elle ne remboursera pas le client.')) return
+    if (!(await confirmer('⛔ ATTENTION — Supprimer définitivement cette commande ?\n\nCette action est irréversible. Elle ne remboursera pas le client.', { danger: true }))) return
     await supabase.from('commandes').delete().eq('id', id)
     setCommandes(prev => prev.filter(c => c.id !== id))
   }

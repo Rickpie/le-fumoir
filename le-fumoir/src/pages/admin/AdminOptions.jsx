@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
+import { useNotifications } from '../../context/NotificationContext'
 
 function AdminOptions() {
+  const { confirmer } = useNotifications()
   const [epices, setEpices] = useState([])
   const [inserts, setInserts] = useState([])
   const [chargement, setChargement] = useState(true)
@@ -76,7 +78,7 @@ function AdminOptions() {
   }
 
   async function supprimer(table, id) {
-    if (!confirm('Supprimer définitivement cet élément ? Il sera retiré de tous les produits associés.')) return
+    if (!(await confirmer('Supprimer définitivement cet élément ? Il sera retiré de tous les produits associés.', { danger: true }))) return
     if (table === 'epices') await supabase.from('produit_epices').delete().eq('epice_id', id)
     if (table === 'inserts') await supabase.from('produit_inserts').delete().eq('insert_id', id)
     await supabase.from(table).delete().eq('id', id)

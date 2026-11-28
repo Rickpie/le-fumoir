@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
 import EditeurTexte from '../../components/EditeurTexte'
+import { useNotifications } from '../../context/NotificationContext'
 
 function AdminContact() {
+  const { notifier } = useNotifications()
   const [contenu, setContenu] = useState('')
   const [emailContact, setEmailContact] = useState('')
   const [pageId, setPageId] = useState(null)
@@ -40,7 +42,7 @@ function AdminContact() {
       if (data) setPageId(data.id)
     }
     if (error) {
-      alert('Erreur lors de l\'enregistrement : ' + error.message)
+      notifier('Erreur lors de l\'enregistrement : ' + error.message, 'erreur')
     } else {
       setSucces(true)
       setTimeout(() => setSucces(false), 3000)

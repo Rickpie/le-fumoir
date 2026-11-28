@@ -7,6 +7,7 @@ import { useAuth } from '../context/AuthContext'
 import SEO from '../components/SEO'
 import Card from '../components/ui/Card'
 import Button from '../components/ui/Button'
+import { useNotifications } from '../context/NotificationContext'
 
 const gridVariants = {
   hidden: {},
@@ -18,6 +19,7 @@ const cardVariants = {
 }
 
 function Boutique() {
+  const { confirmer } = useNotifications()
   const [produits, setProduits] = useState([])
   const [categories, setCategories] = useState([])
   const [recherche, setRecherche] = useState('')
@@ -56,7 +58,7 @@ function Boutique() {
 
   async function supprimerProduit(e, produitId) {
     e.stopPropagation()
-    if (!confirm('Supprimer définitivement ce produit de la boutique ?')) return
+    if (!(await confirmer('Supprimer définitivement ce produit de la boutique ?', { danger: true }))) return
     await supabase.from('produits').delete().eq('id', produitId)
     chargerDonnees()
   }

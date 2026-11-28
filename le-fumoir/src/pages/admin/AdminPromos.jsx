@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
+import { useNotifications } from '../../context/NotificationContext'
 
 const inputStyle = { background: 'var(--f-bg)', borderColor: 'var(--f-border)', color: 'var(--f-heading)' }
 
 function AdminPromos() {
+  const { confirmer } = useNotifications()
   const [promos, setPromos] = useState([])
   const [chargement, setChargement] = useState(true)
   const [creation, setCreation] = useState(false)
@@ -46,7 +48,7 @@ function AdminPromos() {
   }
 
   async function desactiver(promoId) {
-    if (!confirm('Désactiver ce code promo ?')) return
+    if (!(await confirmer('Désactiver ce code promo ?', { danger: true, texteBouton: 'Désactiver' }))) return
     await supabase.functions.invoke('gerer-promos', { body: { action: 'desactiver', promoId } })
     await charger()
   }

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../supabase'
 import { traduireErreurAuth } from '../utils/erreursAuth'
+import { useNotifications } from '../context/NotificationContext'
 
 const STATUTS = {
   en_attente:    { label: 'En attente de traitement', couleur: 'var(--f-amber)', info: 'Votre commande a bien été reçue et sera traitée prochainement.' },
@@ -23,6 +24,7 @@ function badgeStatut(statut) {
 }
 
 function Profil() {
+  const { confirmer, notifier } = useNotifications()
   const { profil, utilisateur, seDeconnecter } = useAuth()
   const navigate = useNavigate()
 
@@ -94,12 +96,12 @@ function Profil() {
   }
 
   async function supprimerCompte() {
-    if (!confirm('Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible.')) return
-    if (!confirm('Dernière confirmation : toutes vos données seront effacées.')) return
+    if (!(await confirmer('Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible.', { danger: true, titre: 'Supprimer mon compte', texteBouton: 'Supprimer mon compte' }))) return
+    if (!(await confirmer('Dernière confirmation : toutes vos données seront effacées.', { danger: true, texteBouton: 'Tout effacer' }))) return
     setSuppressionEnCours(true)
     const { error } = await supabase.functions.invoke('supprimer-compte')
     if (error) {
-      alert('Erreur lors de la suppression. Veuillez contacter le support.')
+      notifier('Erreur lors de la suppression. Veuillez contacter le support.', 'erreur')
       setSuppressionEnCours(false)
       return
     }

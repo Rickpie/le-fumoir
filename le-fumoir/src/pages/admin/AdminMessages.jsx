@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
+import { useNotifications } from '../../context/NotificationContext'
 
 function AdminMessages() {
+  const { confirmer } = useNotifications()
   const [messages, setMessages] = useState([])
   const [chargement, setChargement] = useState(true)
 
@@ -21,7 +23,7 @@ function AdminMessages() {
   }
 
   async function supprimerMessage(id) {
-    if (!confirm('Supprimer ce message ?')) return
+    if (!(await confirmer('Supprimer ce message ?', { danger: true }))) return
     await supabase.from('messages_contact').delete().eq('id', id)
     chargerMessages()
   }

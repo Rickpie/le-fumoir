@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
+import { useNotifications } from '../../context/NotificationContext'
 
 function AdminClients() {
+  const { notifier } = useNotifications()
   const [clients, setClients] = useState([])
   const [chargement, setChargement] = useState(true)
   const [clientOuvert, setClientOuvert] = useState(null)
@@ -43,7 +45,7 @@ function AdminClients() {
       body: { userId: client.id },
       headers: { Authorization: `Bearer ${session?.access_token}` },
     })
-    if (error) { alert('Erreur lors de la suppression : ' + error.message); return }
+    if (error) { notifier('Erreur lors de la suppression : ' + error.message, 'erreur'); return }
     setClients(prev => prev.filter(c => c.id !== client.id))
     if (clientOuvert?.id === client.id) setClientOuvert(null)
     setConfirmation(null)

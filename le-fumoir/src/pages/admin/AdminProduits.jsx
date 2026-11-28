@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { supabase } from '../../supabase'
 import UploadPhoto from '../../components/UploadPhoto'
 import SelectMultiple from '../../components/SelectMultiple'
+import { useNotifications } from '../../context/NotificationContext'
 
 const FORM_VIDE = {
   nom: '', description: '', prix: '', photo_url: '', photo_legende: '',
@@ -20,6 +21,7 @@ function fourchettePoids(g) {
 }
 
 function AdminProduits() {
+  const { confirmer, notifier } = useNotifications()
   const [searchParams, setSearchParams] = useSearchParams()
 
   const [produits, setProduits] = useState([])
@@ -162,7 +164,7 @@ function AdminProduits() {
 
   async function sauvegarder(e) {
     e.preventDefault()
-    if (!form.categorie_id) { alert('Choisissez une catégorie.'); return }
+    if (!form.categorie_id) { notifier('Choisissez une catégorie.', 'erreur'); return }
     setSauvegarde(true)
 
     const payload = {
@@ -215,7 +217,7 @@ function AdminProduits() {
   }
 
   async function supprimer(id) {
-    if (!confirm('Supprimer ce produit définitivement ?')) return
+    if (!(await confirmer('Supprimer ce produit définitivement ?', { danger: true }))) return
     await supabase.from('produits').delete().eq('id', id)
     setProduits(prev => prev.filter(p => p.id !== id))
     if (formulaire?.id === id) annuler()

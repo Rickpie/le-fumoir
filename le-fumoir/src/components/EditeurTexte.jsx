@@ -5,6 +5,7 @@ import { TextStyle } from '@tiptap/extension-text-style'
 import Color from '@tiptap/extension-color'
 import Link from '@tiptap/extension-link'
 import { supabase } from '../supabase'
+import { useNotifications } from '../context/NotificationContext'
 
 
 const COULEURS = [
@@ -16,6 +17,7 @@ const COULEURS = [
 ]
 
 function EditeurTexte({ contenu, onChange }) {
+  const { demanderTexte, notifier } = useNotifications()
   const editor = useEditor({
     extensions: [StarterKit, Image, TextStyle, Color, Link.configure({ openOnClick: false })],
     content: contenu || '',
@@ -35,7 +37,7 @@ function EditeurTexte({ contenu, onChange }) {
       const { data } = supabase.storage.from('photos-produits').getPublicUrl(nomFichier)
       editor.chain().focus().setImage({ src: data.publicUrl }).run()
     } else {
-      alert('Erreur upload : ' + error.message)
+      notifier('Erreur upload : ' + error.message, 'erreur')
     }
     e.target.value = ''
   }
@@ -67,11 +69,11 @@ function EditeurTexte({ contenu, onChange }) {
           Liste
         </button>
         <button type="button"
-          onClick={() => {
+          onClick={async () => {
             if (editor.isActive('link')) {
               editor.chain().focus().unsetLink().run()
             } else {
-              const url = prompt('URL du lien :')
+              const url = await demanderTexte('Adresse du lien :', { titre: 'Insérer un lien', valeur: 'https://' })
               if (url) editor.chain().focus().setLink({ href: url, target: '_blank' }).run()
             }
           }}

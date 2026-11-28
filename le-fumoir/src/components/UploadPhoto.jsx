@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../supabase'
+import { useNotifications } from '../context/NotificationContext'
 
 function UploadPhoto({ valeur, onChange }) {
+  const { confirmer, notifier } = useNotifications()
   const [photosExistantes, setPhotosExistantes] = useState([])
   const [bibliothequeOuverte, setBibliothequeOuverte] = useState(false)
   const [enUpload, setEnUpload] = useState(false)
@@ -22,7 +24,7 @@ function UploadPhoto({ valeur, onChange }) {
 
   async function supprimerPhoto(e, photo) {
     e.stopPropagation()
-    if (!confirm(`Supprimer cette photo définitivement ?\nElle sera retirée de la bibliothèque.`)) return
+    if (!(await confirmer(`Supprimer cette photo définitivement ?\nElle sera retirée de la bibliothèque.`, { danger: true }))) return
     await supabase.storage.from('photos-produits').remove([photo.name])
     setPhotosExistantes(prev => prev.filter(p => p.name !== photo.name))
     if (valeur === photo.url) onChange('')
@@ -40,7 +42,7 @@ function UploadPhoto({ valeur, onChange }) {
       const { data } = supabase.storage.from('photos-produits').getPublicUrl(nomFichier)
       onChange(data.publicUrl)
     } else {
-      alert('Erreur upload : ' + error.message)
+      notifier('Erreur upload : ' + error.message, 'erreur')
     }
     setEnUpload(false)
   }
