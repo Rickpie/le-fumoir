@@ -88,7 +88,27 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [ ] « Répondre » ouvre votre messagerie avec l'adresse et le sujet pré-remplis
 - [ ] Marquer non lu ; filtre « Non lus seulement » ; supprimer
 
-## 7. Le reste du site
+## 7. Bibliothèque des pièces (Admin → Bibliothèque des pièces)
+
+- [ ] Onglet **Pièces** : vos pièces rangées par catégorie, avec « achat moyen » et « prix conseillé »
+- [ ] Badge vert « en vente » sur les pièces qui ont un produit en vente
+- [ ] Modifier un nom, une méthode de préparation, un temps de prépa → enregistré (recharger pour vérifier)
+- [ ] Ouvrir une pièce (flèche) → ses **relevés de prix** ; en ajouter un : taper €/kg + poids → le prix pièce se calcule seul ; Ajouter
+- [ ] Le prix conseillé de la pièce change après l'ajout du relevé
+- [ ] Ajouter une pièce (champ en bas de chaque catégorie + Entrée)
+- [ ] Désactiver une pièce (œil) → elle n'apparaît plus dans « Ajouter depuis la bibliothèque »
+- [ ] Supprimer une pièce utilisée par un produit → message clair « désactivez-la plutôt »
+- [ ] Catégories : renommer, cocher/décocher « Viande », monter/descendre (flèches), en ajouter une
+- [ ] Onglet **Méthodes de préparation** : modifier un frais (montant, quantité, par pièce / au kg), en ajouter, en supprimer
+- [ ] ⚠ **Vérifier vos prix conseillés** : la quantité des frais (ex : sachet × 2) est maintenant comptée,
+      elle ne l'était pas avant → certains prix conseillés peuvent monter un peu (vos prix de vente actuels ne changent pas)
+
+## 8. Calculer un prix (Admin → Calculer un prix)
+
+- [ ] Choisir une pièce → même prix conseillé que dans la Bibliothèque
+- [ ] Le détail des frais affiche « × 2 » quand un frais a une quantité
+
+## 9. Le reste du site
 
 - [ ] Sur **téléphone** : menu ☰ en haut à gauche, panier en haut à droite, pages lisibles
 - [ ] Sur téléphone, l'admin : bouton « Menu admin »
@@ -99,4 +119,4 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 ## Une fois tout validé
 
 - [ ] Me le dire : je supprime les anciennes pages gardées en secours
-      (`/admin/produits-ancien`, `/admin/commandes-ancien`, `/admin/historique-ancien`, `/admin/clients-ancien`)
+      (`/admin/produits-ancien`, `/admin/commandes-ancien`, `/admin/historique-ancien`, `/admin/clients-ancien`, `/admin/referentiel-ancien`)
