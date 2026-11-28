@@ -21,7 +21,9 @@ Dernière mise à jour : 28 novembre 2026.
 - [ ] Lancer `supabase/migrations/20261128_profils_email.sql` dans Supabase (emails des clients dans l'admin)
 - [ ] Faire les tests de **`A_TESTER.md`**
 - [ ] Une fois validé : me demander de **supprimer les anciennes pages** (`/admin/...-ancien`)
-- [ ] Vérifier vos **prix conseillés** (la quantité des frais est maintenant comptée)
+- [ ] Régler le **nombre de pièces par tournée** (Frais & suppléments) — un peu moins que la réalité en cas de doute
+- [ ] Compléter le calcul du prix : **taux horaire, temps réel par pièce, marge** — me donner les chiffres (cotisations, frais Stripe, emballage, pertes à ajouter au calcul)
+- [ ] Puis **aligner les prix** : Produits → tout cocher → « Aligner sur le prix conseillé » (vérifier la liste avant de valider)
 
 ## 🟡 Guide (tutos)
 
@@ -32,6 +34,12 @@ Dernière mise à jour : 28 novembre 2026.
 - [ ] Récupérer les **photos et le plan du fumoir** de l'ancien site pour la page « Fabriquer son fumoir »
 - [ ] Après la mise en ligne : **désactiver les anciens sites GitHub Pages** (`rickpie.github.io/Fumoir-de-Pierrick` et `…/fumoirdePierrick`) pour ne pas avoir deux versions sur Google
 - [ ] ⚠ **Sécher la sciure** : arrêter le micro-ondes « fort et longtemps » (risque d'incendie avec un matériau sec) — la stocker au sec suffit en général
+
+## 🚚 Livraison
+
+- [ ] Décider : **retrait / livraison locale** pour démarrer, puis **Chronofresh** (colis réfrigérés 0-4 °C, sur devis) pour les clients éloignés — Colissimo refuse les denrées périssables
+- [ ] Demander un **devis Chronofresh** une fois l'entreprise créée, puis me donner le prix pour la ligne « Livraison »
+- [ ] Prévoir l'**emballage isotherme** (boîte + pains de glace) et le couvrir dans le plan d'hygiène (DDPP)
 
 ## 🟢 Plus tard
 
