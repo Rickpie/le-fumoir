@@ -1,7 +1,7 @@
 ---
 famille: transversal
 titre: Les autres méthodes de salage
-statut: brouillon v1 — voir QUESTIONS.md (Q-A1, Q-A2)
+statut: brouillon v2
 ---
 
 # Les autres méthodes de salage

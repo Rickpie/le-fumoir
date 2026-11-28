@@ -1,7 +1,7 @@
 ---
 famille: transversal
 titre: Mon matériel
-statut: brouillon v1 — marques/modèles et liens affiliés à compléter (Q-M1)
+statut: brouillon v2 — marques/modèles : voir QUESTIONS.md (Q9)
 ---
 
 # Mon matériel

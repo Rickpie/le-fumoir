@@ -1,7 +1,7 @@
 ---
 famille: viande
 titre: Ma première viande séchée (le tuto express)
-statut: brouillon v1 — voir QUESTIONS.md (Q-X1, Q-X2)
+statut: brouillon v2
 ---
 
 # Ma première viande séchée
@@ -30,7 +30,7 @@ Suis les ordres, coche au fur et à mesure. Chaque étape a son « en savoir plu
 ☐ **8. Laisse-la 24 h sur une grille, à l'air libre.** Pressé ? Tu peux passer à la suite.
 
 ## Le lendemain
-☐ **9. Tu as un fumoir ?** Fume-la 12 h (ou 12 h, repos 12 h, puis 12 h pour un goût plus marqué). Pas de fumoir ? Passe. → *Fumer*
+☐ **9. Tu as un fumoir ?** Fume-la 12 h (ou 12 h, repos 12 h, puis encore 12 h pour un goût plus marqué). Pas de fumoir ? Passe. → *Fumer*
 ☐ **10. Roule-la dans tes épices préférées**, bien partout. → *Enrober d'épices*
 ☐ **11. Pèse-la et note le poids** sur un post-it accroché à la ficelle.
 ☐ **12. Pose-la sur une grille au frigo.** → *Faire sécher*

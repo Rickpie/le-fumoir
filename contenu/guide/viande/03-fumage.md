@@ -3,7 +3,7 @@ famille: viande
 etape: 3
 titre: Fumer la viande (facultatif)
 duree: 8 à 12 heures de fumage, sans rien faire
-statut: brouillon v1 — voir QUESTIONS.md (Q-F1 à Q-F5)
+statut: brouillon v2 — voir QUESTIONS.md (Q2)
 ---
 
 # Fumer la viande
@@ -19,10 +19,10 @@ Sinon, accroche la viande dans le fumoir, allume le serpentin… et attends. Le 
 - Un petit chalumeau pour allumer
 
 ## Pas à pas
-1. **Laisse reposer** la viande après le salage : sa surface doit être **sèche** pour que la fumée accroche bien.
+1. **Laisse reposer** la viande après le salage : idéalement **24 h sur une grille, à l'air libre** (au minimum quelques heures). Sa surface doit être **sèche** pour que la fumée accroche bien.
 2. **Accroche la viande** dans le fumoir, sans que les morceaux se touchent.
 3. **Remplis et allume le serpentin** (voir « Utiliser son fumoir »).
-4. **Fume 8 à 12 heures** pour un magret ou une pièce de bœuf.
+4. **Fume 8 à 12 heures** pour un magret ou une pièce de bœuf. Personnellement, je fume mes magrets **12 h**.
 5. Pour un goût plus marqué : **fumage en plusieurs fois** (voir plus bas).
 
 ## Les températures
@@ -31,7 +31,7 @@ Le fumage à froid se fait **entre 15 et 25 °C** dans le fumoir. S'il fait trop
 ## Une fois ou en plusieurs fois ?
 **Fumage en continu** : simple, on lance et on attend.
 **Fumage en plusieurs fois (avec repos)** : on fume, on laisse reposer quelques heures, puis on refume. La fumée pénètre progressivement et la surface sèche un peu entre deux sessions : le goût est plus profond.
-> Exemple pour un magret : 6 h de fumage, 1 à 2 h de repos, puis encore 4 à 6 h.
+> Ma façon de faire pour un goût bien marqué : **12 h de fumage, 12 h de repos, puis encore 12 h.**
 
 ## Fumer avant ou après les épices ?
 Les deux se font. C'est une question de goût :
@@ -48,7 +48,7 @@ Ce guide suit le premier ordre : on fume, puis on enrobe d'épices avant le séc
 |---|---|
 | Magret de canard | 8 à 12 h |
 | Bœuf | 8 à 12 h |
-| Porc | 6 à 8 h |
+| Porc | 6 à 8 h *(à confirmer, voir Q2)* |
 | Jambon | 12 à 24 h |
 
 ## ⚠ Attention

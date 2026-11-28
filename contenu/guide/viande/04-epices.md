@@ -3,7 +3,7 @@ famille: viande
 etape: 4
 titre: Enrober d'épices
 duree: 5 minutes
-statut: brouillon v1 — voir QUESTIONS.md (Q-E1 à Q-E3)
+statut: brouillon v2
 ---
 
 # Enrober d'épices

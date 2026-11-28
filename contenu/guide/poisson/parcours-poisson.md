@@ -1,14 +1,14 @@
 ---
 famille: poisson
 titre: Le parcours poisson (préparation, salage, fumage, conservation)
-statut: brouillon v1 — préparation à compléter, voir QUESTIONS.md (Q-P1 à Q-P7)
+statut: brouillon v2 — préparation à compléter, voir QUESTIONS.md (Q4)
 ---
 
 <!-- Le parcours poisson est plus court : pas d'enrobage d'épices ni de séchage longue durée.
      Les pages sont regroupées ici le temps de la rédaction ; elles seront séparées sur le site. -->
 
 # 1. Préparer le poisson
-*À compléter avec Pierrick — voir Q-P1.*
+*À compléter avec Pierrick — voir Q4.*
 
 ---
 
@@ -19,7 +19,7 @@ Même principe que pour la viande : **sel + sucre + épices, massés côté chai
 Mais c'est **bien plus court** : quelques heures à 3 jours, pas plus.
 
 ## Ce qu'il te faut
-- Sel, sucre, baies de genièvre (et poivre si tu veux)
+- Sel, sucre, baies de genièvre
 - Une machine sous vide et des sachets
 - La **calculatrice « Saumon fumé »** du site pour les quantités
 
@@ -47,7 +47,7 @@ La calculatrice saumon dose : **3,4 % de sel, 1,7 % de sucre, 0,1 % de genièvre
 # 3. Fumer le poisson
 
 ## L'essentiel
-Après le salage, laisse le poisson reposer pour que sa surface sèche, puis fume-le à froid.
+Après le salage, laisse le poisson reposer **2 à 4 heures au frigo** pour que sa surface sèche, puis fume-le à froid.
 
 ## Durées indicatives
 | Poisson | Durée de fumage |

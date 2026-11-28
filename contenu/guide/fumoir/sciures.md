@@ -1,7 +1,7 @@
 ---
 famille: transversal
 titre: Choisir sa sciure
-statut: brouillon v1 — voir QUESTIONS.md (Q-U4)
+statut: brouillon v2
 ---
 
 # Choisir sa sciure

@@ -1,7 +1,7 @@
 ---
 famille: fromage, divers
 titre: Fumer le fromage et les autres aliments
-statut: brouillon v1 — voir QUESTIONS.md (Q-D1 à Q-D4)
+statut: brouillon v2 — voir QUESTIONS.md (Q5, Q6)
 ---
 
 # Fumer le fromage
@@ -16,7 +16,7 @@ Le fromage se fume **à froid, sans salage ni séchage** : on le met au fumoir q
 4. **Laisse-le reposer 30 minutes** à température ambiante, puis **au réfrigérateur**.
 
 ## ⚠ Attention
-- **Jamais au-dessus de 30 °C** dans le fumoir : le fromage fond et perd sa texture.
+- **Idéalement entre 15 et 25 °C, et jamais au-dessus de 30 °C** dans le fumoir : le fromage fond et perd sa texture.
 - **Surveille régulièrement** qu'il ne se réchauffe pas.
 
 ## Idées

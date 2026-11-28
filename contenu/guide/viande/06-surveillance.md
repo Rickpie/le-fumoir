@@ -3,7 +3,7 @@ famille: viande
 etape: 6
 titre: Surveiller le séchage et savoir quand c'est prêt
 duree: un coup d'œil régulier pendant tout le séchage
-statut: brouillon v1 — voir QUESTIONS.md (Q-V1 à Q-V4)
+statut: brouillon v2
 ---
 
 # Surveiller le séchage
@@ -28,6 +28,7 @@ La viande est prête quand elle a perdu **environ 40 % de son poids**. À 30 %, 
 |---|---|
 | **30 %** | Prête, texture **moelleuse** |
 | **40 %** | Bien sèche — l'objectif classique |
+| **Au-delà** | De plus en plus sèche et ferme : à toi de voir selon tes goûts |
 
 > **Calcul rapide :** pour 40 % de perte, la viande doit peser **60 % de son poids de départ**.
 > Exemple : 1 000 g au départ → prête vers **600 g**.

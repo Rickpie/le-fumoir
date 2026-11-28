@@ -3,7 +3,7 @@ famille: viande
 etape: 7
 titre: Conserver et déguster
 duree: 5 minutes
-statut: brouillon v1 — voir QUESTIONS.md (Q-C1 à Q-C3)
+statut: brouillon v2 — durées de conservation : voir QUESTIONS.md (Q3)
 ---
 
 # Conserver et déguster

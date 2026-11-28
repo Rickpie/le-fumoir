@@ -2,8 +2,8 @@
 famille: viande
 etape: 5
 titre: Faire sécher la viande
-duree: plusieurs semaines
-statut: brouillon v1 — voir QUESTIONS.md (Q-S1 à Q-S5)
+duree: 5 à 8 semaines
+statut: brouillon v2
 ---
 
 # Faire sécher la viande
@@ -67,4 +67,4 @@ Suspends la viande pour que l'air circule tout autour. Sans ventilation, la mois
 La grille, si ton frigo le permet : plus simple et plus facile à surveiller. Le torchon si tu dois protéger la viande dans un frigo très utilisé.
 
 **Combien de temps ça sèche ?**
-Plusieurs semaines : ça dépend de l'épaisseur, de ton frigo et de la méthode. C'est la **perte de poids** qui dit quand c'est prêt (voir l'étape suivante).
+Compte **5 à 8 semaines** au frigo : ça dépend de l'épaisseur, de ton frigo et de la méthode. C'est la **perte de poids** qui dit quand c'est prêt (voir l'étape suivante).

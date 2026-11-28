@@ -1,7 +1,7 @@
 ---
 famille: transversal
 titre: Idées de mélanges d'épices
-statut: brouillon v1 — généré depuis les pages recettes de l'ancien site (Q-R1)
+statut: brouillon v2 — généré depuis les pages recettes de l'ancien site
 ---
 
 # Idées de mélanges d'épices

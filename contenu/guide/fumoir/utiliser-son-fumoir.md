@@ -1,7 +1,7 @@
 ---
 famille: transversal
 titre: Utiliser son fumoir
-statut: brouillon v1 — voir QUESTIONS.md (Q-U1 à Q-U3)
+statut: brouillon v2 — voir QUESTIONS.md (Q7, Q8)
 ---
 
 # Utiliser son fumoir
