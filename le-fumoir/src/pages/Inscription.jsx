@@ -2,6 +2,7 @@
 import { useAuth } from '../context/AuthContext'
 import { useNavigate, Link } from 'react-router-dom'
 import SEO from '../components/SEO'
+import { traduireErreurAuth } from '../utils/erreursAuth'
 
 function Inscription() {
   const { sInscrire } = useAuth()
@@ -35,7 +36,7 @@ function Inscription() {
       telephone: form.telephone,
     })
     if (error) {
-      setErreur(error.message)
+      setErreur(traduireErreurAuth(error))
     } else {
       navigate('/')
     }

@@ -1,6 +1,7 @@
 ﻿import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../supabase'
+import { traduireErreurAuth } from '../utils/erreursAuth'
 
 function ReinitialiserMotDePasse() {
   const [motDePasse, setMotDePasse] = useState('')
@@ -12,7 +13,6 @@ function ReinitialiserMotDePasse() {
 
   // État du lien reçu par mail : 'verification' → 'pret' ou 'invalide'
   const [lien, setLien] = useState('verification')
-  const [detailLien, setDetailLien] = useState('') // raison technique affichée si le lien est refusé
   // Jeton du lien (?token_hash=...), lu une seule fois à l'arrivée sur la page
   const [tokenHash, setTokenHash] = useState(() => new URLSearchParams(window.location.search).get('token_hash'))
 
@@ -31,18 +31,12 @@ function ReinitialiserMotDePasse() {
         return
       }
       if (hash.get('error') || params.get('error')) {
-        if (!annule) {
-          setDetailLien(`À l'arrivée : ${hash.get('error_description') || params.get('error_description') || hash.get('error') || params.get('error')}`)
-          setLien('invalide')
-        }
+        if (!annule) setLien('invalide')
         return
       }
       // Ancien format de lien : la session est créée automatiquement par Supabase
       const { data: { session } } = await supabase.auth.getSession()
-      if (!annule) {
-        if (!session) setDetailLien("À l'arrivée : aucun jeton dans l'adresse")
-        setLien(session ? 'pret' : 'invalide')
-      }
+      if (!annule) setLien(session ? 'pret' : 'invalide')
     }
     verifierLien()
     return () => { annule = true }
@@ -72,7 +66,6 @@ function ReinitialiserMotDePasse() {
       const { error: erreurLien } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: 'recovery' })
       if (erreurLien) {
         setEnvoi(false)
-        setDetailLien(`Au moment de l'envoi : ${erreurLien.message}`)
         setLien('invalide')
         return
       }
@@ -82,9 +75,7 @@ function ReinitialiserMotDePasse() {
     setEnvoi(false)
 
     if (error) {
-      setErreur(error.message === 'Auth session missing!'
-        ? "Le lien n'est plus valable. Demandez-en un nouveau."
-        : error.message)
+      setErreur(traduireErreurAuth(error))
     } else {
       setSucces(true)
     }
@@ -103,7 +94,6 @@ function ReinitialiserMotDePasse() {
           <p className="text-sm" style={{ color: 'var(--f-danger)' }}>
             Ce lien n'est plus valable (déjà utilisé ou expiré).
           </p>
-          {detailLien && <p className="text-xs" style={{ color: 'var(--f-muted)' }}>Détail : {detailLien}</p>}
           <Link to="/mot-de-passe-oublie" className="text-sm font-semibold" style={{ color: 'var(--f-accent)' }}>
             Demander un nouveau lien →
           </Link>

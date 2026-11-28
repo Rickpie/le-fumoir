@@ -2,6 +2,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../supabase'
+import { traduireErreurAuth } from '../utils/erreursAuth'
 
 const STATUTS = {
   en_attente:    { label: 'En attente de traitement', couleur: 'var(--f-amber)', info: 'Votre commande a bien été reçue et sera traitée prochainement.' },
@@ -85,7 +86,7 @@ function Profil() {
     const { error: errVerif } = await supabase.auth.signInWithPassword({ email: utilisateur.email, password: mdpActuel })
     if (errVerif) { setMdpErreur('Mot de passe actuel incorrect.'); setMdpChargement(false); return }
     const { error } = await supabase.auth.updateUser({ password: mdpNouveau })
-    if (error) { setMdpErreur('Erreur lors du changement : ' + error.message) }
+    if (error) { setMdpErreur(traduireErreurAuth(error)) }
     else { setMdpSucces('Mot de passe modifié avec succès.'); setMdpActuel(''); setMdpNouveau(''); setMdpConfirm('') }
     setMdpChargement(false)
   }

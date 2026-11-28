@@ -1,6 +1,7 @@
 ﻿import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../supabase'
+import { traduireErreurAuth } from '../utils/erreursAuth'
 
 function MotDePasseOublie() {
   const [email, setEmail] = useState('')
@@ -21,9 +22,7 @@ function MotDePasseOublie() {
     // (délai d'envoi trop long côté serveur mail) : on la traite comme un succès.
     const message = error?.message && error.message !== '{}' ? error.message : ''
     if (error && message && error.status !== 504) {
-      setErreur(error.status === 429
-        ? 'Trop de demandes. Patientez quelques minutes avant de réessayer.'
-        : message)
+      setErreur(traduireErreurAuth(error))
     } else {
       setEnvoye(true)
     }
