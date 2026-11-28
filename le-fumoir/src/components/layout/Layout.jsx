@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom'
 import { Menu, ShoppingCart } from 'lucide-react'
 import Sidebar from './Sidebar'
 import { usePanier } from '../../context/PanierContext'
+import { PAGES_LEGALES_ACTIVES } from '../../config/entreprise'
 
 function Layout() {
   const [menuOuvert, setMenuOuvert] = useState(false)
@@ -46,9 +47,13 @@ function Layout() {
         <footer className="px-4 md:px-6 py-5 border-t text-xs flex flex-wrap gap-x-5 gap-y-2 justify-center"
           style={{ borderColor: 'var(--f-border)', color: 'var(--f-muted)' }}>
           <span>© {new Date().getFullYear()} PC Le Fumoir</span>
-          <Link to="/mentions-legales" className="hover:underline">Mentions légales</Link>
-          <Link to="/cgv" className="hover:underline">Conditions générales de vente</Link>
-          <Link to="/confidentialite" className="hover:underline">Confidentialité</Link>
+          {PAGES_LEGALES_ACTIVES && (
+            <>
+              <Link to="/mentions-legales" className="hover:underline">Mentions légales</Link>
+              <Link to="/cgv" className="hover:underline">Conditions générales de vente</Link>
+              <Link to="/confidentialite" className="hover:underline">Confidentialité</Link>
+            </>
+          )}
           <Link to="/contact" className="hover:underline">Contact</Link>
         </footer>
       </div>

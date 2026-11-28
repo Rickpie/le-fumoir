@@ -4,6 +4,11 @@
 // Tant qu'un champ est vide (''), il apparaît surligné « à compléter » sur le site.
 // ─────────────────────────────────────────────────────────────────────────────
 
+// Interrupteur : false = pages légales (mentions, CGV, confidentialité), leurs liens
+// et la case « J'accepte les CGV » du panier sont masqués.
+// Passer à true une fois l'entreprise créée et les champs ci-dessous remplis.
+export const PAGES_LEGALES_ACTIVES = false
+
 export const ENTREPRISE = {
   nomCommercial: 'PC Le Fumoir',
   responsable: '',          // Prénom et nom de l'exploitant

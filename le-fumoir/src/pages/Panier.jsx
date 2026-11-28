@@ -5,6 +5,7 @@ import { ShoppingBag, Minus, Plus, Trash2, Truck, Store, Info, CreditCard } from
 import { usePanier } from '../context/PanierContext'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../supabase'
+import { PAGES_LEGALES_ACTIVES } from '../config/entreprise'
 import Button from '../components/ui/Button'
 
 function InfoBulle({ texte }) {
@@ -47,7 +48,8 @@ function Panier() {
   const [fraisCommande, setFraisCommande] = useState([])
   const [fraisPreparation, setFraisPreparation] = useState(0)
   const [modeRetrait, setModeRetrait] = useState('livraison')
-  const [cgvAcceptees, setCgvAcceptees] = useState(false)
+  // Sans pages légales publiées, pas de case CGV à cocher
+  const [cgvAcceptees, setCgvAcceptees] = useState(!PAGES_LEGALES_ACTIVES)
 
   useEffect(() => {
     supabase.from('config_calculateur').select('label, valeur, unite').eq('type', 'commande').order('ordre')
@@ -255,6 +257,7 @@ function Panier() {
           </Button>
         </div>
 
+        {PAGES_LEGALES_ACTIVES && (
         <label className="flex items-start gap-2 text-xs cursor-pointer" style={{ color: 'var(--f-text)' }}>
           <input type="checkbox" checked={cgvAcceptees} onChange={e => setCgvAcceptees(e.target.checked)}
             className="mt-0.5" style={{ accentColor: 'var(--f-accent)' }} />
@@ -263,6 +266,7 @@ function Panier() {
             {' '}notamment l'absence de droit de rétractation pour les denrées périssables et préparées à la demande.
           </span>
         </label>
+        )}
 
         {erreurPaiement && (
           <p className="text-xs" style={{ color: 'var(--f-danger)' }}>{erreurPaiement}</p>

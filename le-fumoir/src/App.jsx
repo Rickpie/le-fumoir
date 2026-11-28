@@ -35,6 +35,7 @@ import NotFound from './pages/NotFound'
 import MentionsLegales from './pages/MentionsLegales'
 import CGV from './pages/CGV'
 import Confidentialite from './pages/Confidentialite'
+import { PAGES_LEGALES_ACTIVES } from './config/entreprise'
 import APropos from './pages/APropos'
 import AdminPromos from './pages/admin/AdminPromos'
 import AdminFAQ from './pages/admin/AdminFAQ'
@@ -51,9 +52,13 @@ function App() {
         <Route index element={<Accueil />} />
         <Route path="boutique" element={<Boutique />} />
         <Route path="a-propos" element={<APropos />} />
-        <Route path="mentions-legales" element={<MentionsLegales />} />
-        <Route path="cgv" element={<CGV />} />
-        <Route path="confidentialite" element={<Confidentialite />} />
+        {PAGES_LEGALES_ACTIVES && (
+          <>
+            <Route path="mentions-legales" element={<MentionsLegales />} />
+            <Route path="cgv" element={<CGV />} />
+            <Route path="confidentialite" element={<Confidentialite />} />
+          </>
+        )}
         <Route path="faq" element={<FAQ />} />
         <Route path="contact" element={<Contact />} />
         <Route path="connexion" element={<Connexion />} />
