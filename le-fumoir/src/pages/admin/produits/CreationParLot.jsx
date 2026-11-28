@@ -1,17 +1,16 @@
 import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { X, Layers } from 'lucide-react'
-import ChoixOptions from './ChoixOptions'
-import { enregistrerProduit } from './donnees'
+import { enregistrerProduit, optionsParDefaut } from './donnees'
 import Button from '../../../components/ui/Button'
 import { useNotifications } from '../../../context/NotificationContext'
 
 const champStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
 
-// Crée plusieurs produits d'un coup à partir des pièces de la bibliothèque :
-// nom et prix conseillé pré-remplis, options et infos communes. Les produits sont créés
-// masqués (brouillons) : il ne reste qu'à ajouter les photos puis les mettre en vente.
-function CreationParLot({ catalogue, onFerme, onTermine, onOptionCreee }) {
+// Met en vente plusieurs pièces de la bibliothèque d'un coup : une fiche par pièce
+// (vente à la demande, sans stock). Nom et prix conseillé pré-remplis ; les épices et
+// inserts proposés au client suivent la catégorie de chaque pièce.
+function CreationParLot({ catalogue, onFerme, onTermine }) {
   const { notifier } = useNotifications()
   const dejaEnVente = useMemo(() => new Set(catalogue.produits.map(p => p.morceau_id).filter(Boolean)), [catalogue.produits])
 
@@ -19,17 +18,15 @@ function CreationParLot({ catalogue, onFerme, onTermine, onOptionCreee }) {
     const s = catalogue.prixSuggerePour(m.id)
     return [m.id, { coche: false, nom: m.nom, prix: s?.donneesSuffisantes ? s.prix : '' }]
   })))
-  const [communs, setCommuns] = useState({
-    epices: catalogue.epices.filter(e => e.visible !== false).map(e => e.id),
-    inserts: [], allergenes: '', conservation: '', visible: false,
-  })
+  const [communs, setCommuns] = useState({ allergenes: '', conservation: '', visible: false })
+  const [voirDejaEnVente, setVoirDejaEnVente] = useState(false)
   const [enCours, setEnCours] = useState(null) // { fait, total }
 
   const majLigne = (id, champ, valeur) => setLignes(l => ({ ...l, [id]: { ...l[id], [champ]: valeur } }))
   const cochees = Object.entries(lignes).filter(([, l]) => l.coche)
 
   const parCategorie = catalogue.categories
-    .map(c => ({ ...c, pieces: catalogue.morceaux.filter(m => m.categorie_id === c.id) }))
+    .map(c => ({ ...c, pieces: catalogue.morceaux.filter(m => m.categorie_id === c.id && (voirDejaEnVente || !dejaEnVente.has(m.id))) }))
     .filter(c => c.pieces.length)
 
   function cocherCategorie(cat, valeur) {
@@ -49,7 +46,10 @@ function CreationParLot({ catalogue, onFerme, onTermine, onOptionCreee }) {
     for (const [morceauId, l] of cochees) {
       const piece = catalogue.morceaux.find(m => m.id === morceauId)
       try {
-        await enregistrerProduit({ ...communs, nom: l.nom, prix: l.prix, morceau_id: morceauId, categorie_id: piece.categorie_id, photos: [] })
+        await enregistrerProduit({
+          ...communs, ...optionsParDefaut(catalogue, piece.categorie_id),
+          nom: l.nom, prix: l.prix, morceau_id: morceauId, categorie_id: piece.categorie_id, photos: [],
+        })
         reussis++
       } catch (e) {
         notifier(`« ${l.nom} » non créé : ${e.message}`, 'erreur')
@@ -71,16 +71,25 @@ function CreationParLot({ catalogue, onFerme, onTermine, onOptionCreee }) {
       >
         <header className="flex items-center justify-between px-5 py-4 border-b" style={{ borderColor: 'var(--f-border)' }}>
           <div>
-            <h2 className="text-xl" style={{ color: 'var(--f-heading)' }}>Créer plusieurs produits</h2>
-            <p className="text-xs" style={{ color: 'var(--f-muted)' }}>Cochez des pièces de votre bibliothèque : nom et prix conseillé sont pré-remplis.</p>
+            <h2 className="text-xl" style={{ color: 'var(--f-heading)' }}>Ajouter depuis la bibliothèque</h2>
+            <p className="text-xs" style={{ color: 'var(--f-muted)' }}>
+              Cochez les pièces à mettre en vente — une fiche par pièce. Nom et prix conseillé sont pré-remplis,
+              les épices et inserts proposés au client suivent la catégorie.
+            </p>
           </div>
           <button onClick={onFerme} aria-label="Fermer" style={{ color: 'var(--f-muted)' }}><X size={22} /></button>
         </header>
 
         <div className="flex-1 overflow-y-auto grid lg:grid-cols-[1fr_320px]">
           <div className="p-5 flex flex-col gap-5">
+            <label className="flex items-center gap-2 text-xs self-end" style={{ color: 'var(--f-muted)' }}>
+              <input type="checkbox" checked={voirDejaEnVente} onChange={e => setVoirDejaEnVente(e.target.checked)} style={{ accentColor: 'var(--f-accent)' }} />
+              Afficher aussi les pièces déjà en vente
+            </label>
             {parCategorie.length === 0 && (
-              <p className="text-sm" style={{ color: 'var(--f-muted)' }}>Aucune pièce dans la bibliothèque. Ajoutez-en dans Réglages → Bibliothèque des pièces.</p>
+              <p className="text-sm" style={{ color: 'var(--f-muted)' }}>
+                {catalogue.morceaux.length ? 'Toutes vos pièces sont déjà en vente.' : 'Aucune pièce dans la bibliothèque. Ajoutez-en dans Bibliothèque des pièces.'}
+              </p>
             )}
             {parCategorie.map(cat => (
               <section key={cat.id} className="flex flex-col gap-1">
@@ -117,11 +126,7 @@ function CreationParLot({ catalogue, onFerme, onTermine, onOptionCreee }) {
           </div>
 
           <aside className="p-5 border-t lg:border-t-0 lg:border-l flex flex-col gap-4" style={{ borderColor: 'var(--f-border)', background: 'var(--f-sidebar)' }}>
-            <p className="text-sm font-semibold" style={{ color: 'var(--f-heading)' }}>Réglages communs</p>
-            <ChoixOptions titre="Épices" table="epices" options={catalogue.epices} selection={communs.epices}
-              onChange={v => setCommuns(c => ({ ...c, epices: v }))} onCree={o => onOptionCreee('epices', o)} />
-            <ChoixOptions titre="Inserts" table="inserts" options={catalogue.inserts} selection={communs.inserts}
-              onChange={v => setCommuns(c => ({ ...c, inserts: v }))} onCree={o => onOptionCreee('inserts', o)} />
+            <p className="text-sm font-semibold" style={{ color: 'var(--f-heading)' }}>Infos communes (facultatif)</p>
             <label className="flex flex-col gap-1 text-xs" style={{ color: 'var(--f-text)' }}>Allergènes
               <textarea rows={2} value={communs.allergenes} onChange={e => setCommuns(c => ({ ...c, allergenes: e.target.value }))}
                 className="px-2 py-1.5 rounded border text-sm outline-none" style={champStyle} />

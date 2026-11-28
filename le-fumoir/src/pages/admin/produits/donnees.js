@@ -94,11 +94,14 @@ export async function enregistrerProduit(p) {
 }
 
 // Ajoute rapidement une épice ou un insert et renvoie la ligne créée.
-export async function creerOption(table, nom, prixSupplement = 0) {
+// Créée depuis une fiche produit : proposée pour la catégorie de ce produit (et ses autres produits)
+export async function creerOption(table, nom, prixSupplement = 0, categorieId = null) {
+  const categories = categorieId ? [categorieId] : null
   const { data, error } = await supabase.from(table)
-    .insert({ nom: nom.trim(), prix_supplement: parseFloat(prixSupplement) || 0, visible: true })
+    .insert({ nom: nom.trim(), prix_supplement: parseFloat(prixSupplement) || 0, visible: true, categories })
     .select().single()
   if (error) throw error
+  await appliquerCategoriesOption(table, data.id, categories)
   return data
 }
 
@@ -109,4 +112,51 @@ export function produitVide(modele = {}) {
     allergenes: '', conservation: '', photos: [], epices: [], inserts: [],
     ...modele,
   }
+}
+
+// ── Options proposées selon la catégorie ───────────────────────────────────
+// option.categories : null = toutes les catégories, [] = aucune, [ids] = celles-ci.
+export const TABLES_OPTIONS = {
+  epices: { lien: 'produit_epices', cle: 'epice_id' },
+  inserts: { lien: 'produit_inserts', cle: 'insert_id' },
+}
+
+export function estProposee(option, categorieId) {
+  if (option.visible === false) return false
+  return option.categories == null || (!!categorieId && option.categories.includes(categorieId))
+}
+
+// Ids des options qu'un produit de cette catégorie propose automatiquement
+export function optionsParDefaut(catalogue, categorieId) {
+  return {
+    epices: catalogue.epices.filter(o => estProposee(o, categorieId)).map(o => o.id),
+    inserts: catalogue.inserts.filter(o => estProposee(o, categorieId)).map(o => o.id),
+  }
+}
+
+// Change les catégories d'une option et met à jour tous les produits en conséquence :
+// ajoutée aux produits des catégories cochées, retirée des autres.
+export async function appliquerCategoriesOption(table, optionId, categories) {
+  const { lien, cle } = TABLES_OPTIONS[table]
+  const { error } = await supabase.from(table).update({ categories }).eq('id', optionId)
+  if (error) throw error
+
+  const [{ data: produits }, { data: liens }] = await Promise.all([
+    supabase.from('produits').select('id, categorie_id'),
+    supabase.from(lien).select('produit_id').eq(cle, optionId),
+  ])
+  const dejaLies = new Set((liens || []).map(l => l.produit_id))
+  const concernes = p => categories == null || categories.includes(p.categorie_id)
+  const aAjouter = (produits || []).filter(p => concernes(p) && !dejaLies.has(p.id))
+  const aRetirer = (produits || []).filter(p => !concernes(p) && dejaLies.has(p.id))
+
+  if (aAjouter.length) {
+    const r = await supabase.from(lien).insert(aAjouter.map(p => ({ produit_id: p.id, [cle]: optionId })))
+    if (r.error) throw r.error
+  }
+  if (aRetirer.length) {
+    const r = await supabase.from(lien).delete().eq(cle, optionId).in('produit_id', aRetirer.map(p => p.id))
+    if (r.error) throw r.error
+  }
+  return { ajoutes: aAjouter.length, retires: aRetirer.length }
 }

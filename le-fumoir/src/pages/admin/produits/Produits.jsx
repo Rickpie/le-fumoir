@@ -170,8 +170,8 @@ function Produits() {
           <p className="text-xs" style={{ color: 'var(--f-muted)' }}>{compte('vente')} en vente · {compte('brouillon')} brouillon(s)</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" size="sm" icon={<Layers size={15} />} onClick={() => setLotOuvert(true)}>Créer plusieurs</Button>
-          <Button size="sm" icon={<Plus size={15} />} onClick={() => ouvrir(produitVide({ epices: catalogue.epices.filter(e => e.visible !== false).map(e => e.id) }))}>
+          <Button variant="secondary" size="sm" icon={<Layers size={15} />} onClick={() => setLotOuvert(true)}>Ajouter depuis la bibliothèque</Button>
+          <Button size="sm" icon={<Plus size={15} />} onClick={() => ouvrir(produitVide())}>
             Nouveau produit
           </Button>
         </div>
@@ -221,7 +221,7 @@ function Produits() {
       {liste.length === 0 ? (
         <div className="text-center py-16 rounded-xl border" style={{ borderColor: 'var(--f-border)', color: 'var(--f-muted)' }}>
           <Flame size={36} className="mx-auto mb-2" strokeWidth={1.5} />
-          {catalogue.produits.length === 0 ? 'Aucun produit pour le moment. Commencez par « Créer plusieurs » !' : 'Aucun produit ne correspond.'}
+          {catalogue.produits.length === 0 ? 'Aucun produit pour le moment. Commencez par « Ajouter depuis la bibliothèque » !' : 'Aucun produit ne correspond.'}
         </div>
       ) : (
         <div className="rounded-xl border overflow-hidden" style={{ borderColor: 'var(--f-border)' }}>
@@ -285,7 +285,7 @@ function Produits() {
           />
         )}
         {lotOuvert && (
-          <CreationParLot catalogue={catalogue} onFerme={() => setLotOuvert(false)} onOptionCreee={ajouterOption}
+          <CreationParLot catalogue={catalogue} onFerme={() => setLotOuvert(false)}
             onTermine={() => { setLotOuvert(false); recharger() }} />
         )}
       </AnimatePresence>

@@ -5,7 +5,7 @@ import { useNotifications } from '../../../context/NotificationContext'
 
 // Pastilles cliquables pour choisir les épices (ou inserts) d'un produit,
 // avec création immédiate d'une nouvelle option : on tape son nom, Entrée → créée et cochée.
-function ChoixOptions({ titre, table, options, selection, onChange, onCree, aide }) {
+function ChoixOptions({ titre, table, options, selection, onChange, onCree, aide, categorieId = null }) {
   const { notifier } = useNotifications()
   const [nom, setNom] = useState('')
   const [prix, setPrix] = useState('')
@@ -29,7 +29,7 @@ function ChoixOptions({ titre, table, options, selection, onChange, onCree, aide
     }
     setEnCours(true)
     try {
-      const creee = await creerOption(table, propre, prix)
+      const creee = await creerOption(table, propre, prix, categorieId)
       onCree(creee)
       onChange([...selection, creee.id])
       setNom(''); setPrix('')
