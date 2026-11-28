@@ -1,0 +1,23 @@
+# Garde le projet Supabase (offre gratuite) éveillé :
+# Supabase met en pause un projet sans activité pendant ~7 jours.
+# Ce workflow fait une petite lecture tous les 3 jours pour compter comme activité.
+# La clé "anon" est publique par conception (elle est déjà dans le site).
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: "0 8 */3 * *" # tous les 3 jours à 8h UTC
+  workflow_dispatch: # bouton "Run workflow" pour lancer à la main
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lecture légère dans la base
+        env:
+          SUPABASE_URL: https://onwvhgphmekumocklyey.supabase.co
+          SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9ud3ZoZ3BobWVrdW1vY2tseWV5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE1MzgxMTAsImV4cCI6MjA5NzExNDExMH0.LrWyHZwanhwHAajgmbn5qKrhvTAnwKerigF5AlcpgqI
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}"             "$SUPABASE_URL/rest/v1/categories?select=id&limit=1"             -H "apikey: $SUPABASE_ANON_KEY"             -H "Authorization: Bearer $SUPABASE_ANON_KEY")
+          echo "Réponse Supabase : $code"
+          test "$code" = "200"
