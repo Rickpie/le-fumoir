@@ -1,5 +1,5 @@
 ﻿import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../supabase'
 
 function ReinitialiserMotDePasse() {
@@ -9,6 +9,36 @@ function ReinitialiserMotDePasse() {
   const [erreur, setErreur] = useState('')
   const [succes, setSucces] = useState(false)
   const navigate = useNavigate()
+
+  // État du lien reçu par mail : 'verification' → 'pret' ou 'invalide'
+  const [lien, setLien] = useState('verification')
+
+  useEffect(() => {
+    let annule = false
+    async function verifierLien() {
+      const params = new URLSearchParams(window.location.search)
+      const hash = new URLSearchParams(window.location.hash.slice(1))
+      const tokenHash = params.get('token_hash')
+
+      // Nouveau format de lien (?token_hash=...) : on valide le jeton ici, au clic réel.
+      // Les antivirus de messagerie (Outlook/Hotmail) qui "visitent" le lien
+      // n'exécutent pas ce code, donc ils ne grillent plus le lien à usage unique.
+      if (tokenHash) {
+        const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: 'recovery' })
+        if (!annule) setLien(error ? 'invalide' : 'pret')
+        return
+      }
+      if (hash.get('error') || params.get('error')) {
+        if (!annule) setLien('invalide')
+        return
+      }
+      // Ancien format de lien : la session est créée automatiquement par Supabase
+      const { data: { session } } = await supabase.auth.getSession()
+      if (!annule) setLien(session ? 'pret' : 'invalide')
+    }
+    verifierLien()
+    return () => { annule = true }
+  }, [])
 
   useEffect(() => {
     if (!succes) return
@@ -46,7 +76,18 @@ function ReinitialiserMotDePasse() {
     <div className="max-w-md mx-auto">
       <h1 className="text-2xl font-medium mb-6" style={{ color: 'var(--f-heading)' }}>Nouveau mot de passe</h1>
 
-      {succes ? (
+      {lien === 'verification' && !succes ? (
+        <p className="text-sm" style={{ color: 'var(--f-text)' }}>Vérification du lien...</p>
+      ) : lien === 'invalide' && !succes ? (
+        <div className="rounded-xl border p-4 flex flex-col gap-3" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+          <p className="text-sm" style={{ color: 'var(--f-danger)' }}>
+            Ce lien n'est plus valable (déjà utilisé ou expiré).
+          </p>
+          <Link to="/mot-de-passe-oublie" className="text-sm font-semibold" style={{ color: 'var(--f-accent)' }}>
+            Demander un nouveau lien →
+          </Link>
+        </div>
+      ) : succes ? (
         <div className="text-center py-10 rounded-xl" style={{ background: 'rgba(107,142,78,0.15)', border: '1px solid rgba(107,142,78,0.3)' }}>
           <p className="text-3xl mb-3">✓</p>
           <p className="text-sm" style={{ color: 'var(--f-success)' }}>Mot de passe mis à jour ! Redirection...</p>
