@@ -1,0 +1,50 @@
+# À faire — PC Le Fumoir
+
+Liste de travail personnelle (n'apparaît pas sur le site). Cochez `[x]` au fur et à mesure.
+Dernière mise à jour : 28 novembre 2026.
+
+---
+
+## 🔴 Avant de vendre au public
+
+- [ ] **Créer l'entreprise** (micro-entreprise ou autre statut)
+- [ ] **Déclaration auprès de la DDPP** (vente de denrées animales) et **plan d'hygiène** qui couvre votre méthode (sel de mer simple, sans nitrite)
+- [ ] **Faire valider les durées de conservation (DLC/DDM) en laboratoire** pour les produits que vous vendez — sans ça, ne pas afficher de durée chiffrée
+- [ ] **Adhérer à un médiateur de la consommation** (obligatoire pour vendre aux particuliers ; ~50 à 100 €/an)
+- [ ] **Remplir `le-fumoir/src/config/entreprise.js`** (SIRET, adresse, email, médiateur, délai de préparation…)
+- [ ] **Activer les pages légales** : dans ce même fichier, passer `PAGES_LEGALES_ACTIVES` à `true` (et me demander de les remettre dans le plan du site Google)
+- [ ] Faire relire CGV / mentions légales (chambre des métiers, juriste)
+- [ ] **Allergènes et conservation** de chaque produit dans l'admin (Produits → fiche)
+
+## 🟠 Admin (nouvelle version)
+
+- [ ] Lancer `supabase/migrations/20261128_profils_email.sql` dans Supabase (emails des clients dans l'admin)
+- [ ] Faire les tests de **`A_TESTER.md`**
+- [ ] Une fois validé : me demander de **supprimer les anciennes pages** (`/admin/...-ancien`)
+- [ ] Vérifier vos **prix conseillés** (la quantité des frais est maintenant comptée)
+
+## 🟡 Guide (tutos)
+
+- [ ] **Décider : guide gratuit, réservé aux clients ou payant** (voir ma recommandation dans la conversation)
+- [ ] Relire les brouillons dans `contenu/guide/`
+- [ ] Valider la **maquette** de mise en page (je la prépare)
+- [ ] Mise en ligne du guide sur le site
+- [ ] Récupérer les **photos et le plan du fumoir** de l'ancien site pour la page « Fabriquer son fumoir »
+- [ ] Après la mise en ligne : **désactiver les anciens sites GitHub Pages** (`rickpie.github.io/Fumoir-de-Pierrick` et `…/fumoirdePierrick`) pour ne pas avoir deux versions sur Google
+- [ ] ⚠ **Sécher la sciure** : arrêter le micro-ondes « fort et longtemps » (risque d'incendie avec un matériau sec) — la stocker au sec suffit en général
+
+## 🟢 Plus tard
+
+- [ ] **Affiliation** (Amazon Partenaires ou autres) une fois le guide en ligne et visité — puis me donner marques/modèles du matériel pour la page « Mon matériel »
+- [ ] **Recherche « Posez votre question »** dans le guide (gratuit)
+- [ ] **Assistant IA** sur le site, quand le budget le permettra (branché sur le guide)
+- [ ] Emails de commande plus soignés (confirmation, expédition)
+- [ ] Photos professionnelles des produits
+- [ ] Avis clients
+- [ ] Statistiques de visite respectueuses de la vie privée (ex. Plausible)
+- [ ] Refonte des pages admin restantes : Frais & suppléments, contenu du site
+
+## ℹ️ À savoir
+
+- Le dépôt GitHub `Rickpie/le-fumoir` est **public** : tout le code et ces fichiers (`A_FAIRE.md`, `A_TESTER.md`, `contenu/`) y sont visibles. Rien de secret dedans, mais vous pouvez le passer en **privé** (GitHub → Settings → Danger Zone → Change visibility) : le site continuera de fonctionner.
+- Supabase (offre gratuite) se met en pause après ~7 jours sans activité : un robot GitHub le réveille tous les 3 jours (`.github/workflows/supabase-keep-alive.yml`). Vérifier une fois dans l'onglet **Actions** de GitHub qu'il tourne bien (coche verte).

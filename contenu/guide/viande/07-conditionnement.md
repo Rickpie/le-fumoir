@@ -3,7 +3,7 @@ famille: viande
 etape: 7
 titre: Conserver et déguster
 duree: 5 minutes
-statut: brouillon v2 — durées de conservation : voir QUESTIONS.md (Q3)
+statut: brouillon v3
 ---
 
 # Conserver et déguster
@@ -22,10 +22,9 @@ Avant de la manger, sors-la du sachet **quelques heures à l'avance** pour qu'el
 4. **Tranche finement.**
 
 ## Combien de temps ça se garde ?
-| Où ? | Durée (sous vide) |
-|---|---|
-| Réfrigérateur | 2 à 3 semaines |
-| Congélateur | jusqu'à 6 mois |
+Sous vide, au réfrigérateur ou au congélateur, la viande se garde bien plus longtemps qu'à l'air libre.
+Une durée de conservation précise ne peut être garantie que par une analyse en laboratoire : je ne t'en donne donc pas.
+**Garde-la au froid, sous vide, et fie-toi à l'aspect et à l'odeur** (voir « Surveiller »).
 
 ## ⚠ Attention
 - **Avant la mise sous vide, la viande doit être à température ambiante** : sinon de la condensation se forme dans le sachet, ce qui abîme la texture et favorise la moisissure.

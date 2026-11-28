@@ -3,7 +3,7 @@ famille: viande
 etape: 3
 titre: Fumer la viande (facultatif)
 duree: 8 à 12 heures de fumage, sans rien faire
-statut: brouillon v2 — voir QUESTIONS.md (Q2)
+statut: brouillon v3
 ---
 
 # Fumer la viande
@@ -44,11 +44,13 @@ Les deux se font. C'est une question de goût :
 Ce guide suit le premier ordre : on fume, puis on enrobe d'épices avant le séchage.
 
 ## Durées indicatives
+Ce sont des repères : la durée dépend surtout de la taille de la pièce et du goût de fumée que tu veux.
+
 | Viande | Durée de fumage |
 |---|---|
 | Magret de canard | 8 à 12 h |
 | Bœuf | 8 à 12 h |
-| Porc | 6 à 8 h *(à confirmer, voir Q2)* |
+| Porc (filet mignon, longe…) | 6 à 12 h |
 | Jambon | 12 à 24 h |
 
 ## ⚠ Attention

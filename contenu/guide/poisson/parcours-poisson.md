@@ -1,14 +1,16 @@
 ---
 famille: poisson
 titre: Le parcours poisson (préparation, salage, fumage, conservation)
-statut: brouillon v2 — préparation à compléter, voir QUESTIONS.md (Q4)
+statut: brouillon v3
 ---
 
 <!-- Le parcours poisson est plus court : pas d'enrobage d'épices ni de séchage longue durée.
      Les pages sont regroupées ici le temps de la rédaction ; elles seront séparées sur le site. -->
 
 # 1. Préparer le poisson
-*À compléter avec Pierrick — voir Q4.*
+
+## L'essentiel
+Le poisson se travaille **en filets**. Achète-le déjà en filets, ou lève-les toi-même.
 
 ---
 
@@ -71,9 +73,5 @@ Après le salage, laisse le poisson reposer **2 à 4 heures au frigo** pour que 
 ## L'essentiel
 Le poisson fumé est fragile : **mets-le sous vide rapidement.**
 
-| Où ? | Durée (sous vide) |
-|---|---|
-| Réfrigérateur | 1 à 2 semaines |
-| Congélateur | jusqu'à 6 mois |
-
+Garde-le au réfrigérateur et consomme-le rapidement : une durée précise ne peut être garantie que par une analyse en laboratoire.
 Pas de machine sous vide ? Un film alimentaire bien serré fait l'affaire, mais la conservation sera plus courte.
