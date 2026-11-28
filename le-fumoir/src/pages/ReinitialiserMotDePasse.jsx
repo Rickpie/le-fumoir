@@ -12,20 +12,21 @@ function ReinitialiserMotDePasse() {
 
   // État du lien reçu par mail : 'verification' → 'pret' ou 'invalide'
   const [lien, setLien] = useState('verification')
+  // Jeton du lien (?token_hash=...), lu une seule fois à l'arrivée sur la page
+  const [tokenHash, setTokenHash] = useState(() => new URLSearchParams(window.location.search).get('token_hash'))
 
   useEffect(() => {
     let annule = false
     async function verifierLien() {
       const params = new URLSearchParams(window.location.search)
       const hash = new URLSearchParams(window.location.hash.slice(1))
-      const tokenHash = params.get('token_hash')
 
-      // Nouveau format de lien (?token_hash=...) : on valide le jeton ici, au clic réel.
-      // Les antivirus de messagerie (Outlook/Hotmail) qui "visitent" le lien
-      // n'exécutent pas ce code, donc ils ne grillent plus le lien à usage unique.
+      // Nouveau format de lien (?token_hash=...) : on NE valide PAS le jeton ici.
+      // Les antivirus de messagerie (Outlook/Hotmail) ouvrent le lien et exécutent
+      // la page avant l'utilisateur : le jeton (à usage unique) serait grillé.
+      // Il est validé seulement à l'envoi du formulaire, ce qu'un robot ne fait pas.
       if (tokenHash) {
-        const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: 'recovery' })
-        if (!annule) setLien(error ? 'invalide' : 'pret')
+        if (!annule) setLien('pret')
         return
       }
       if (hash.get('error') || params.get('error')) {
@@ -60,11 +61,22 @@ function ReinitialiserMotDePasse() {
     }
 
     setEnvoi(true)
+    if (tokenHash) {
+      const { error: erreurLien } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: 'recovery' })
+      if (erreurLien) {
+        setEnvoi(false)
+        setLien('invalide')
+        return
+      }
+      setTokenHash(null) // jeton consommé : un nouvel essai réutilise la session créée
+    }
     const { error } = await supabase.auth.updateUser({ password: motDePasse })
     setEnvoi(false)
 
     if (error) {
-      setErreur(error.message)
+      setErreur(error.message === 'Auth session missing!'
+        ? "Le lien n'est plus valable. Demandez-en un nouveau."
+        : error.message)
     } else {
       setSucces(true)
     }
