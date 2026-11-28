@@ -26,7 +26,7 @@ Dernière mise à jour : 28 novembre 2026.
 ## 🟡 Guide (tutos)
 
 - [ ] **Décider : guide gratuit, réservé aux clients ou payant** (voir ma recommandation dans la conversation)
-- [ ] Relire les brouillons dans `contenu/guide/`
+- [ ] Relire les brouillons dans `le-fumoir/src/guide/textes/`
 - [ ] Valider la **maquette** de mise en page (je la prépare)
 - [ ] Mise en ligne du guide sur le site
 - [ ] Récupérer les **photos et le plan du fumoir** de l'ancien site pour la page « Fabriquer son fumoir »

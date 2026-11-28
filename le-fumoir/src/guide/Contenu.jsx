@@ -1,0 +1,130 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
+import { AlertTriangle, ChevronDown, Lightbulb, PackageCheck, Sparkles } from 'lucide-react'
+import { slugifier } from './catalogue'
+
+// Rendu Markdown aux couleurs du site
+const composants = {
+  h3: ({ children }) => <h3 className="text-base font-semibold mt-4 mb-1" style={{ color: 'var(--f-heading)' }}>{children}</h3>,
+  p: ({ children }) => <p className="leading-relaxed">{children}</p>,
+  strong: ({ children }) => <strong style={{ color: 'var(--f-heading)' }}>{children}</strong>,
+  ul: ({ children }) => <ul className="flex flex-col gap-1.5 pl-5 list-disc marker:text-[var(--f-accent)]">{children}</ul>,
+  ol: ({ children }) => <ol className="flex flex-col gap-1.5 pl-5 list-decimal marker:text-[var(--f-accent)] marker:font-bold">{children}</ol>,
+  li: ({ children }) => <li className="leading-relaxed">{children}</li>,
+  a: ({ href, children }) => href?.startsWith('/')
+    ? <Link to={href} style={{ color: 'var(--f-accent)' }} className="underline underline-offset-2">{children}</Link>
+    : <a href={href} target="_blank" rel="noreferrer" style={{ color: 'var(--f-accent)' }} className="underline underline-offset-2">{children}</a>,
+  blockquote: ({ children }) => (
+    <div className="flex gap-3 rounded-xl px-4 py-3 my-1" style={{ background: 'rgba(232,148,74,0.1)', border: '1px solid rgba(232,148,74,0.3)' }}>
+      <Lightbulb size={18} className="shrink-0 mt-0.5" style={{ color: 'var(--f-amber)' }} />
+      <div className="flex flex-col gap-1 [&_p]:m-0">{children}</div>
+    </div>
+  ),
+  table: ({ children }) => (
+    <div className="overflow-x-auto rounded-xl border my-1" style={{ borderColor: 'var(--f-border)' }}>
+      <table className="w-full text-sm border-collapse">{children}</table>
+    </div>
+  ),
+  th: ({ children }) => <th className="text-left px-3 py-2 text-xs uppercase tracking-wider whitespace-nowrap" style={{ background: 'var(--f-sidebar)', color: 'var(--f-muted)' }}>{children}</th>,
+  td: ({ children }) => <td className="px-3 py-2 border-t align-top" style={{ borderColor: 'var(--f-border)' }}>{children}</td>,
+}
+
+// Étapes numérotées « 1. **…** » : pastilles numérotées bien visibles
+const composantsPasAPas = {
+  ...composants,
+  ol: ({ children }) => <ol className="flex flex-col gap-3 pl-0 list-none">{children}</ol>,
+  li: ({ children, ...props }) => {
+    const n = props.index !== undefined ? props.index + 1 : null
+    return (
+      <li className="flex gap-3 items-start">
+        <span className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold" style={{ background: 'var(--f-accent)', color: '#fff' }}>{n}</span>
+        <div className="pt-0.5 leading-relaxed flex-1 [&_p]:m-0">{children}</div>
+      </li>
+    )
+  },
+}
+
+function Md({ texte, pasAPas = false }) {
+  if (!pasAPas) return <div className="flex flex-col gap-3"><ReactMarkdown remarkPlugins={[remarkGfm]} components={composants}>{texte}</ReactMarkdown></div>
+  // Numérotation : on passe l'index de chaque élément de liste ordonnée
+  let i = 0
+  const avecIndex = { ...composantsPasAPas, li: p => composantsPasAPas.li({ ...p, index: i++ }) }
+  return <div className="flex flex-col gap-3"><ReactMarkdown remarkPlugins={[remarkGfm]} components={avecIndex}>{texte}</ReactMarkdown></div>
+}
+
+function QuestionsFrequentes({ texte }) {
+  const questions = [...texte.matchAll(/\*\*(.+?)\*\*\s*\n([\s\S]*?)(?=\n\s*\*\*|$)/g)].map(m => ({ q: m[1], r: m[2].trim() }))
+  const [ouverte, setOuverte] = useState(null)
+  return (
+    <div className="flex flex-col gap-2">
+      {questions.map((x, i) => (
+        <div key={i} className="rounded-xl border" style={{ borderColor: 'var(--f-border)', background: 'var(--f-card)' }}>
+          <button onClick={() => setOuverte(ouverte === i ? null : i)} aria-expanded={ouverte === i}
+            className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left font-medium" style={{ color: 'var(--f-heading)' }}>
+            {x.q}
+            <ChevronDown size={18} className="shrink-0 transition-transform" style={{ color: 'var(--f-muted)', transform: ouverte === i ? 'rotate(180deg)' : 'none' }} />
+          </button>
+          {ouverte === i && <div className="px-4 pb-4 text-sm" style={{ color: 'var(--f-text)' }}><Md texte={x.r} /></div>}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+// Découpe le texte en sections « ## Titre » et donne à chacune son style
+function decouper(corps) {
+  const morceaux = corps.split(/\r?\n(?=##\s)/)
+  return morceaux.map((m, i) => {
+    const titre = m.match(/^##\s+(.+)$/m)?.[1]?.trim()
+    return { id: titre ? slugifier(titre) : `intro-${i}`, titre, texte: titre ? m.replace(/^##\s+.+\r?\n?/, '').trim() : m.trim() }
+  }).filter(s => s.texte || s.titre)
+}
+
+function Section({ s }) {
+  const t = (s.titre || '').toLowerCase()
+  const titre = s.titre && <h2 className="text-xl mb-3" style={{ color: 'var(--f-heading)' }}>{s.titre.replace(/^⚠\s*/, '')}</h2>
+
+  if (t === "l'essentiel") {
+    return (
+      <section id={s.id} className="rounded-2xl p-5 scroll-mt-20" style={{ background: 'linear-gradient(135deg, rgba(217,113,43,0.16), rgba(217,113,43,0.04))', border: '1px solid rgba(217,113,43,0.35)' }}>
+        <p className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold mb-2" style={{ color: 'var(--f-accent)' }}><Sparkles size={14} /> L'essentiel</p>
+        <div className="text-base" style={{ color: 'var(--f-heading)' }}><Md texte={s.texte} /></div>
+      </section>
+    )
+  }
+  if (t.startsWith('⚠') || t === 'attention') {
+    return (
+      <section id={s.id} className="rounded-2xl p-5 scroll-mt-20" style={{ background: 'rgba(212,74,58,0.08)', border: '1px solid rgba(212,74,58,0.35)' }}>
+        <h2 className="flex items-center gap-2 text-xl mb-3" style={{ color: 'var(--f-soft-danger)' }}><AlertTriangle size={20} /> {s.titre.replace(/^⚠\s*/, '')}</h2>
+        <Md texte={s.texte} />
+      </section>
+    )
+  }
+  if (t.startsWith("ce qu'il te faut") || t.startsWith('ta liste de courses')) {
+    return (
+      <section id={s.id} className="rounded-2xl p-5 border scroll-mt-20" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+        <h2 className="flex items-center gap-2 text-xl mb-3" style={{ color: 'var(--f-heading)' }}><PackageCheck size={20} style={{ color: 'var(--f-accent)' }} /> {s.titre}</h2>
+        <Md texte={s.texte} />
+      </section>
+    )
+  }
+  if (t === 'questions fréquentes') {
+    return <section id={s.id} className="scroll-mt-20">{titre}<QuestionsFrequentes texte={s.texte} /></section>
+  }
+  return (
+    <section id={s.id} className="scroll-mt-20">
+      {titre}
+      <Md texte={s.texte} pasAPas={t === 'pas à pas'} />
+    </section>
+  )
+}
+
+export default function Contenu({ corps }) {
+  return (
+    <div className="flex flex-col gap-8 text-[15px]" style={{ color: 'var(--f-text)' }}>
+      {decouper(corps).map(s => <Section key={s.id} s={s} />)}
+    </div>
+  )
+}
