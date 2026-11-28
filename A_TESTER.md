@@ -1,0 +1,102 @@
+# À tester — nouvel admin et nouveautés du site
+
+Toujours commencer par **Ctrl + F5** sur www.pc-fumoir.fr. Cochez `[x]` au fur et à mesure.
+Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, et je corrige.
+
+## 0. Avant de tester (une seule fois)
+
+- [ ] Lancer dans Supabase (SQL Editor → New query → Run) le fichier
+      `supabase/migrations/20261128_profils_email.sql` → doit afficher « Success »
+      (sans lui, les emails des clients n'apparaissent pas dans la fiche client)
+
+## 1. Aujourd'hui (Admin → Aujourd'hui)
+
+- [ ] La page s'ouvre en premier quand on clique sur « Admin »
+- [ ] Les tâches affichées correspondent à la réalité (commandes à valider, messages non lus…)
+- [ ] Cliquer sur une tâche mène au bon endroit
+- [ ] Les 4 chiffres du bas s'affichent (encaissé ce mois, commandes, visiteurs, produits)
+- [ ] « Statistiques détaillées » ouvre l'ancien tableau de bord
+
+## 2. Produits (Admin → Produits)
+
+- [ ] La liste affiche tous vos produits, avec photo, catégorie, prix
+- [ ] Modifier un **nom** directement dans la liste, puis cliquer ailleurs → enregistré (recharger la page pour vérifier)
+- [ ] Modifier un **prix** directement dans la liste → enregistré
+- [ ] **Interrupteur** vert/gris → le produit apparaît / disparaît de la Boutique
+- [ ] **Glisser une photo** depuis l'Explorateur Windows sur la vignette d'un produit → elle devient la photo principale
+- [ ] Filtres « En vente / Brouillons / Sans photo » et filtre par catégorie
+- [ ] Recherche par nom
+- [ ] Cocher plusieurs produits → barre d'actions : Mettre en vente, Masquer, Ajuster les prix (essayer 10 puis -10), Supprimer
+- [ ] **Dupliquer** (icône copie) → une copie en brouillon apparaît
+- [ ] Depuis la Boutique (en admin), le crayon sur une carte produit ouvre bien sa fiche dans l'admin
+
+### Fiche produit (crayon, ou « Nouveau produit »)
+
+- [ ] Glisser **plusieurs photos d'un coup** ; changer la photo principale (étoile) ; ajouter une légende ; retirer une photo
+- [ ] Choisir une **pièce de la bibliothèque** → nom et prix conseillé pré-remplis ; bouton « Appliquer X € »
+- [ ] Changer de **catégorie** → la partie « Ce que le client pourra choisir » se met à jour (ex : Canard → Figues, Porc → pas de figues)
+- [ ] « Ajuster pour ce produit uniquement » → cocher/décocher, puis « Revenir au réglage de la catégorie »
+- [ ] Ajouter une **nouvelle épice depuis la fiche** (taper le nom + Entrée) → créée et cochée
+- [ ] Allergènes et conservation → visibles ensuite sur la fiche produit de la boutique
+- [ ] **Ctrl + Entrée** enregistre, **Échap** ferme
+- [ ] « Enregistrer et créer le suivant » → nouvelle fiche vide qui garde la catégorie
+- [ ] Les photos s'envoient vite (compressées automatiquement)
+
+### Ajouter depuis la bibliothèque
+
+- [ ] Seules les pièces **pas encore en vente** apparaissent (case pour afficher les autres)
+- [ ] Cocher 2 pièces, ajuster nom/prix → « Créer » → elles arrivent en **brouillon** dans la liste
+- [ ] Leurs épices/inserts correspondent à leur catégorie
+
+## 3. Épices & inserts (Admin → Épices & inserts)
+
+- [ ] Chaque option affiche ses **catégories** (pastilles orange = proposée)
+- [ ] Cliquer une pastille → message « ajoutée à X produit(s) / retirée de Y » → vérifier sur une fiche produit de la boutique
+- [ ] Ajouter **plusieurs options d'un coup** (« Thym, Romarin, Laurier »), choisir leurs catégories → Ajouter
+- [ ] Modifier un nom ou un supplément directement dans la liste
+- [ ] Œil (masquer) → l'option disparaît de la boutique sans être supprimée
+- [ ] Supprimer une option de test
+
+## 4. Commandes (Admin → Commandes)
+
+- [ ] Onglets : À valider · À préparer · En préparation · Expédiées · Annulées · Paiement non finalisé (avec compteurs)
+- [ ] Ouvrir une commande : produits, **épices ET inserts** choisis, frais, total, adresse ou « retrait sur place »
+- [ ] « Fiche de préparation » → l'impression ne montre que cette commande, en noir sur blanc
+- [ ] Recherche par nom de client ou n° de commande
+- [ ] Supprimer une commande « Paiement non finalisé » (vos tests)
+- [ ] **Test complet avec une vraie petite commande** (votre carte, compte client) :
+  - [ ] la commande arrive dans « À valider » (+ bandeau « Nouvelle commande payée » si la page est ouverte)
+  - [ ] « Valider et encaisser » → passe dans « À préparer » ; le client reçoit l'email
+  - [ ] « Commencer la préparation » → « En préparation »
+  - [ ] « Marquer comme expédiée / retirée » → « Expédiées »
+  - [ ] « Facture » ouvre la facture
+  - [ ] « Rembourser » → le client est remboursé, la commande passe en « Annulées »
+  - [ ] Variante : une 2e commande → « Refuser » depuis « À valider » → rien n'est prélevé
+
+## 5. Clients (Admin → Clients)
+
+- [ ] Liste avec nombre de commandes et total dépensé ; filtres « Ont acheté » / « Bannis » ; recherche
+- [ ] Ouvrir une fiche : email et téléphone cliquables, adresse
+- [ ] Écrire une **note privée**, cliquer ailleurs → « Note enregistrée »
+- [ ] Ses commandes sont listées ; cliquer sur l'une ouvre Commandes avec la recherche pré-remplie
+- [ ] Ses messages (s'il a écrit via la page contact) apparaissent
+- [ ] Bannir / Réactiver (sur un compte de test)
+
+## 6. Messages (Admin → Messages)
+
+- [ ] Point orange = non lu ; ouvrir un message le marque lu (la pastille du menu baisse)
+- [ ] « Répondre » ouvre votre messagerie avec l'adresse et le sujet pré-remplis
+- [ ] Marquer non lu ; filtre « Non lus seulement » ; supprimer
+
+## 7. Le reste du site
+
+- [ ] Sur **téléphone** : menu ☰ en haut à gauche, panier en haut à droite, pages lisibles
+- [ ] Sur téléphone, l'admin : bouton « Menu admin »
+- [ ] Accueil : bande « Fait main · Sur commande · Paiement sécurisé · Expédié sous vide » + 4 produits phares
+- [ ] Les confirmations (supprimer, etc.) s'affichent dans une fenêtre au style du site, plus de fenêtre grise
+- [ ] Mot de passe oublié → email → nouveau mot de passe (déjà validé, à revérifier une fois)
+
+## Une fois tout validé
+
+- [ ] Me le dire : je supprime les anciennes pages gardées en secours
+      (`/admin/produits-ancien`, `/admin/commandes-ancien`, `/admin/historique-ancien`, `/admin/clients-ancien`)
