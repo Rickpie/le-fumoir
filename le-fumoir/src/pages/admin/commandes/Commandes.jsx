@@ -61,7 +61,8 @@ function Commandes() {
   const [params, setParams] = useSearchParams()
   const onglet = params.get('onglet') || 'autorisee'
   const [commandes, setCommandes] = useState(null)
-  const [recherche, setRecherche] = useState('')
+  // ?q=<n° de commande> : arrivée depuis la fiche d'un client
+  const [recherche, setRecherche] = useState(() => params.get('q') || '')
   const [ouvertes, setOuvertes] = useState({})
   const [action, setAction] = useState(null) // id de la commande en cours de traitement
   const [nouvelle, setNouvelle] = useState(false)
