@@ -133,11 +133,14 @@ function AnimatedPanel({ children, id }) {
 function CalculatriceViande() {
   const [poids, setPoids] = useState(1000)
   const [pct, setPct] = useState(4)
+  // Règle 4 / 2 / 1 : sucre = moitié du sel, épices = quart du sel (à 4 % : 4 % / 2 % / 1 %)
+  // Épices réparties : 40 % poivre, 40 % genièvre, 20 % quatre-épices
   const sel      = poids * pct / 100
-  const sucre    = poids * pct / 200
-  const poivre   = poids * 0.1 / 100
-  const genievre = poids * 0.1 / 100
-  const qepi     = poids * 0.05 / 100
+  const sucre    = sel / 2
+  const epices   = sel / 4
+  const poivre   = epices * 0.4
+  const genievre = epices * 0.4
+  const qepi     = epices * 0.2
   const laurier  = Math.max(1, Math.floor(poids / 500))
   return (
     <>
