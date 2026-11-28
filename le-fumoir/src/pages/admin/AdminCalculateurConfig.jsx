@@ -38,14 +38,14 @@ function AdminCalculateurConfig() {
   const [nouveauFrais, setNouveauFrais] = useState({ label: '', montant: '' })
   const [nouveauFraisCommande, setNouveauFraisCommande] = useState({ label: '', montant: '' })
   const [editFraisCommande, setEditFraisCommande] = useState({})
-  const [nbPiecesDefault, setNbPiecesDefault] = useState('5')
+  const [remise, setRemise] = useState('')
 
   async function charger() {
     const { data } = await supabase.from('config_calculateur').select('*').order('ordre')
     const items = data || []
     setConfig(items)
-    const nbRow = items.find(c => c.cle === 'nb_pieces_tournee')
-    if (nbRow) setNbPiecesDefault(String(nbRow.valeur || 5))
+    const remiseRow = items.find(c => c.cle === 'remise_piece_supplementaire')
+    setRemise(remiseRow ? String(remiseRow.valeur ?? '') : '')
     setChargement(false)
   }
 
@@ -57,16 +57,18 @@ function AdminCalculateurConfig() {
 
   async function sauvegarder() {
     setSauvegarde(true)
-    const nb = parseFloat(nbPiecesDefault) || 5
-    const saves = config.map(item =>
+    const saves = config.filter(item => item.cle !== 'remise_piece_supplementaire').map(item =>
       supabase.from('config_calculateur')
         .update({ valeur: parseFloat(item.valeur) || 0 })
         .eq('id', item.id)
     )
     await Promise.all(saves)
-    await supabase.from('config_calculateur')
-      .upsert({ cle: 'nb_pieces_tournee', valeur: nb, label: 'Pièces par défaut (mise en vente)', unite: 'pièces', type: 'general', supprimable: false },
-               { onConflict: 'cle' })
+    // Prix dégressif : la tournée entière est comptée dans chaque pièce (1 pièce par tournée),
+    // et la remise par pièce supplémentaire la rend au client quand il en commande plusieurs.
+    await supabase.from('config_calculateur').upsert([
+      { cle: 'nb_pieces_tournee', valeur: 1, label: 'Pièces par tournée (calcul du prix)', unite: 'pièces', type: 'general', supprimable: false },
+      { cle: 'remise_piece_supplementaire', valeur: parseFloat(remise) || 0, label: 'Remise par pièce supplémentaire', unite: '€', type: 'remise', supprimable: false },
+    ], { onConflict: 'cle' })
     setSauvegarde(false)
     setSucces(true)
     setTimeout(() => setSucces(false), 3000)
@@ -138,6 +140,8 @@ function AdminCalculateurConfig() {
   const margeItem = config.find(c => c.type === 'marge')
   const fraisCommande = config.filter(c => c.type === 'commande').sort((a, b) => a.label.localeCompare(b.label, 'fr'))
   const totalTournee = fraisTournee.reduce((s, c) => s + (parseFloat(c.valeur) || 0), 0)
+  const margePct = parseFloat(config.find(c => c.cle === 'marge_defaut')?.valeur) || 30
+  const remiseConseillee = Math.round(totalTournee * (1 + margePct / 100) * 100) / 100
 
 
   return (
@@ -298,30 +302,27 @@ function AdminCalculateurConfig() {
           </div>
         </div>
 
-        {/* Nombre de pièces par défaut */}
+        {/* Prix dégressif : remise par pièce supplémentaire */}
         <div className="rounded-xl border p-4" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
-          <h3 className="text-sm font-semibold mb-1" style={{ color: 'var(--f-accent)' }}>Combien de pièces par fournée ?</h3>
+          <h3 className="text-sm font-semibold mb-1" style={{ color: 'var(--f-accent)' }}>Remise multi-pièces</h3>
           <p className="text-xs mb-3" style={{ color: 'var(--f-muted)' }}>
-            En moyenne, combien de pièces mets-tu dans une tournée ? Les frais de tournée (essence, sciure…) sont partagés entre ces pièces
-            et inclus dans le prix conseillé de chaque produit — le client ne voit jamais de supplément.
-            En cas de doute, mets un peu moins que la réalité.
+            Chaque produit inclut <strong>la totalité</strong> des frais de tournée : une pièce commandée seule reste rentable.
+            Dès la 2<sup>e</sup> pièce d'une commande, le client reçoit cette remise pour chaque pièce en plus — il voit une
+            réduction, et vous ne payez la tournée qu'une fois.
           </p>
-          <div className="flex items-center gap-3">
-            <input
-              type="number" min="1" step="1"
-              value={nbPiecesDefault}
-              onChange={e => setNbPiecesDefault(e.target.value)}
-              className="w-24 px-3 py-1.5 rounded-lg border text-sm outline-none text-right"
-              style={inputStyle}
-            />
-            <span className="text-xs" style={{ color: 'var(--f-muted)' }}>pièces / tournée</span>
+          <div className="flex items-center gap-3 flex-wrap">
+            <input type="number" min="0" step="0.01" value={remise} onChange={e => setRemise(e.target.value)}
+              className="w-24 px-3 py-1.5 rounded-lg border text-sm outline-none text-right" style={inputStyle} />
+            <span className="text-xs" style={{ color: 'var(--f-muted)' }}>€ par pièce supplémentaire</span>
+            {remiseConseillee > 0 && String(remiseConseillee) !== String(parseFloat(remise)) && (
+              <button type="button" onClick={() => setRemise(String(remiseConseillee))} className="text-xs font-semibold" style={{ color: 'var(--f-accent)' }}>
+                Utiliser la valeur conseillée : {remiseConseillee.toFixed(2)} €
+              </button>
+            )}
           </div>
-          {parseInt(nbPiecesDefault) > 0 && (
-            <p className="text-sm mt-3" style={{ color: 'var(--f-text)' }}>
-              → Chaque pièce porte <strong style={{ color: 'var(--f-accent)' }}>{(totalTournee / parseInt(nbPiecesDefault)).toFixed(2)} €</strong> de
-              frais de tournée ({totalTournee.toFixed(2)} € ÷ {parseInt(nbPiecesDefault)}), avant la marge.
-            </p>
-          )}
+          <p className="text-xs mt-3" style={{ color: 'var(--f-muted)' }}>
+            Valeur conseillée = frais de tournée ({totalTournee.toFixed(2)} €) + marge ({margePct} %). Exemple : 3 pièces → {(Math.max(0, parseFloat(remise) || 0) * 2).toFixed(2)} € de remise.
+          </p>
         </div>
 
         <button

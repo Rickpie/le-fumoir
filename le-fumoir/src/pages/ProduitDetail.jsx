@@ -103,6 +103,13 @@ function ProduitDetail() {
     chargerProduit()
   }, [id])
 
+  // Prix dégressif : affiché comme argument sous le bouton
+  const [remiseParPiece, setRemiseParPiece] = useState(0)
+  useEffect(() => {
+    supabase.from('config_calculateur').select('valeur').eq('cle', 'remise_piece_supplementaire').maybeSingle()
+      .then(({ data }) => setRemiseParPiece(parseFloat(data?.valeur) || 0))
+  }, [])
+
   function changerEpiceSlot(index, epiceId) {
     setEpicesSlots(prev => prev.map((s, i) => i === index ? epiceId : s))
   }
@@ -412,6 +419,11 @@ function ProduitDetail() {
             {ajoute ? 'Ajouté au panier' : 'Ajouter au panier'}
           </Button>
         </div>
+        {remiseParPiece > 0 && (
+          <p className="text-xs mt-3 text-center" style={{ color: 'var(--f-success)' }}>
+            Prix dégressif : − {remiseParPiece.toFixed(2)} € par pièce dès la 2<sup>e</sup> pièce de votre commande.
+          </p>
+        )}
       </div>
 
     </motion.div>

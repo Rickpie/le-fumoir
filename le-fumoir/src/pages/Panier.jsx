@@ -6,15 +6,17 @@ import { usePanier } from '../context/PanierContext'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../supabase'
 import { PAGES_LEGALES_ACTIVES } from '../config/entreprise'
+import { calculerRemise } from '../utils/remise'
 import Button from '../components/ui/Button'
 
 function Panier() {
-  const { items, retirerDuPanier, modifierQuantite, total } = usePanier()
+  const { items, retirerDuPanier, modifierQuantite, total, nombreArticles } = usePanier()
   const { utilisateur } = useAuth()
   const navigate = useNavigate()
   const [chargementPaiement, setChargementPaiement] = useState(false)
   const [erreurPaiement, setErreurPaiement] = useState('')
   const [fraisCommande, setFraisCommande] = useState([])
+  const [remiseParPiece, setRemiseParPiece] = useState(0)
   const [modeRetrait, setModeRetrait] = useState('livraison')
   // Sans pages légales publiées, pas de case CGV à cocher
   const [cgvAcceptees, setCgvAcceptees] = useState(!PAGES_LEGALES_ACTIVES)
@@ -22,11 +24,14 @@ function Panier() {
   useEffect(() => {
     supabase.from('config_calculateur').select('label, valeur, unite').eq('type', 'commande').order('ordre')
       .then(({ data }) => setFraisCommande((data || []).filter(f => parseFloat(f.valeur) > 0)))
+    supabase.from('config_calculateur').select('valeur').eq('cle', 'remise_piece_supplementaire').maybeSingle()
+      .then(({ data }) => setRemiseParPiece(parseFloat(data?.valeur) || 0))
   }, [])
 
   const fraisActifs = modeRetrait === 'sur_place' ? [] : fraisCommande
   const totalFrais = fraisActifs.reduce((s, f) => s + parseFloat(f.valeur), 0)
-  const totalAvecFrais = total + totalFrais
+  const remise = calculerRemise(nombreArticles, remiseParPiece, total)
+  const totalAvecFrais = total - remise + totalFrais
 
   async function passerCommande() {
     if (!utilisateur) {
@@ -190,6 +195,18 @@ function Panier() {
           <span>{total.toFixed(2)} €</span>
         </div>
 
+
+        {/* Prix dégressif */}
+        {remise > 0 ? (
+          <div className="flex justify-between text-sm font-medium" style={{ color: 'var(--f-success)' }}>
+            <span>Remise multi-pièces ({nombreArticles - 1} × {remiseParPiece.toFixed(2)} €)</span>
+            <span>− {remise.toFixed(2)} €</span>
+          </div>
+        ) : remiseParPiece > 0 && (
+          <p className="text-xs" style={{ color: 'var(--f-success)' }}>
+            Ajoutez une 2<sup>e</sup> pièce : − {remiseParPiece.toFixed(2)} € sur votre commande, et autant pour chaque pièce en plus.
+          </p>
+        )}
 
         {/* Frais à la commande (livraison etc.) */}
         {fraisActifs.map((f, i) => (

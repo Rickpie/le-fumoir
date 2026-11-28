@@ -21,7 +21,7 @@ Dernière mise à jour : 28 novembre 2026.
 - [ ] Lancer `supabase/migrations/20261128_profils_email.sql` dans Supabase (emails des clients dans l'admin)
 - [ ] Faire les tests de **`A_TESTER.md`**
 - [ ] Une fois validé : me demander de **supprimer les anciennes pages** (`/admin/...-ancien`)
-- [ ] Régler le **nombre de pièces par tournée** (Frais & suppléments) — un peu moins que la réalité en cas de doute
+- [ ] Vérifier la **remise multi-pièces** (Frais & suppléments) — valeur conseillée = frais de tournée + marge
 - [ ] Compléter le calcul du prix : **taux horaire, temps réel par pièce, marge** — me donner les chiffres (cotisations, frais Stripe, emballage, pertes à ajouter au calcul)
 - [ ] Puis **aligner les prix** : Produits → tout cocher → « Aligner sur le prix conseillé » (vérifier la liste avant de valider)
 

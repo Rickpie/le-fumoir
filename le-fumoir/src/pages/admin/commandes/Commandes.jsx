@@ -12,8 +12,9 @@ const surPlace = c => c.adresse_livraison === 'Récupération sur place'
 
 // Détail d'une commande : ce qu'il faut préparer, et pour qui
 function DetailCommande({ c }) {
-  const produits = (c.lignes || []).filter(l => l.type !== 'frais')
-  const frais = (c.lignes || []).filter(l => l.type === 'frais')
+  // Lignes sans type = produits à préparer ; « remise » et « frais » = montants seulement
+  const produits = (c.lignes || []).filter(l => !l.type)
+  const frais = (c.lignes || []).filter(l => l.type === 'remise' || l.type === 'frais')
   return (
     <div className="flex flex-col gap-3 pt-3 border-t" style={{ borderColor: 'var(--f-border)' }}>
       <ul className="flex flex-col gap-2">
@@ -211,7 +212,7 @@ function Commandes() {
         {liste.map(c => {
           const ouverte = ouvertes[c.id] ?? ['autorisee', 'confirmee', 'en_preparation'].includes(c.statut)
           const occupe = action === c.id
-          const nbArticles = (c.lignes || []).filter(l => l.type !== 'frais').reduce((s, l) => s + (l.quantite || 1), 0)
+          const nbArticles = (c.lignes || []).filter(l => !l.type).reduce((s, l) => s + (l.quantite || 1), 0)
           return (
             <article key={c.id} className={`rounded-xl border p-4 flex flex-col gap-3 ${aImprimer === c.id ? 'a-imprimer' : ''}`}
               style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)', borderLeft: `3px solid ${etape(c.statut).couleur}` }}>

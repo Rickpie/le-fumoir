@@ -61,7 +61,7 @@ Deno.serve(async (req) => {
       supabase.from('produits').select('id, nom, prix, photo_url, visible').in('id', idsProduits),
       supabase.from('produit_epices').select('produit_id, epices:epice_id (id, nom, visible)').in('produit_id', idsProduits),
       supabase.from('produit_inserts').select('produit_id, inserts:insert_id (id, nom, prix_supplement, visible)').in('produit_id', idsProduits),
-      supabase.from('config_calculateur').select('type, label, valeur').eq('type', 'commande').order('ordre'),
+      supabase.from('config_calculateur').select('type, cle, label, valeur').in('type', ['commande', 'remise']).order('ordre'),
     ])
 
     const produitParId = new Map((produits || []).filter(p => p.visible).map(p => [p.id, p]))
@@ -120,10 +120,15 @@ Deno.serve(async (req) => {
         .map(c => ({ label: c.label, valeur: arrondi(parseFloat(c.valeur)) }))),
     ]
 
-    const total = arrondi(
-      lignes.reduce((s, l) => s + l.prix_unitaire * l.quantite, 0)
-      + frais.reduce((s, f) => s + f.valeur, 0)
-    )
+    // ── Prix dégressif : remise par pièce supplémentaire (même règle que src/utils/remise.js) ──
+    const totalProduits = arrondi(lignes.reduce((s, l) => s + l.prix_unitaire * l.quantite, 0))
+    const nbPieces = lignes.reduce((s, l) => s + l.quantite, 0)
+    const remiseParPiece = parseFloat((config || []).find(c => c.cle === 'remise_piece_supplementaire')?.valeur) || 0
+    const remise = nbPieces > 1 && remiseParPiece > 0
+      ? arrondi(Math.min((nbPieces - 1) * remiseParPiece, totalProduits))
+      : 0
+
+    const total = arrondi(totalProduits - remise + frais.reduce((s, f) => s + f.valeur, 0))
 
     // ── Adresse de livraison depuis le profil ──
     let adresseLivraison: string | null = null
@@ -145,6 +150,7 @@ Deno.serve(async (req) => {
         profil_id: user.id,
         lignes: [
           ...lignes,
+          ...(remise > 0 ? [{ type: 'remise', nom: `Remise multi-pièces (${nbPieces - 1} × ${remiseParPiece.toFixed(2)} €)`, prix_unitaire: -remise, quantite: 1 }] : []),
           ...frais.map(f => ({ type: 'frais', nom: f.label, prix_unitaire: f.valeur, quantite: 1 })),
         ],
         total,
@@ -158,8 +164,14 @@ Deno.serve(async (req) => {
       throw new Error('Impossible de créer la commande en base : ' + (commandeError?.message ?? 'données nulles'))
     }
 
+    // Stripe n'accepte pas de ligne négative : la remise passe par un coupon à usage unique
+    const coupon = remise > 0
+      ? await stripe.coupons.create({ amount_off: Math.round(remise * 100), currency: 'eur', duration: 'once', name: 'Remise multi-pièces', max_redemptions: 1 })
+      : null
+
     // ── Session Stripe (capture manuelle : l'admin encaisse après validation) ──
     const session = await stripe.checkout.sessions.create({
+      ...(coupon ? { discounts: [{ coupon: coupon.id }] } : {}),
       payment_method_types: ['card'],
       line_items: [
         ...lignes.map(l => ({
