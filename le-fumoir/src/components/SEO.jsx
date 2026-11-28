@@ -1,8 +1,8 @@
 import { Helmet } from 'react-helmet-async'
 
 const BASE_URL = 'https://pc-fumoir.fr'
-const DESC_DEFAUT = 'Charcuterie fumée artisanale sur commande, tutoriels de salaison et calculatrice de salaison. PC Le Fumoir.'
-const TITRE_DEFAUT = 'PC Le Fumoir — Charcuterie artisanale & Tutoriels'
+const DESC_DEFAUT = 'Charcuterie fumée artisanale sur commande et calculatrice de salaison. PC Le Fumoir.'
+const TITRE_DEFAUT = 'PC Le Fumoir — Charcuterie artisanale'
 
 function SEO({ titre, description, image, url, noindex, jsonLd }) {
   const t = titre || TITRE_DEFAUT

@@ -319,7 +319,7 @@ function AdminProduits() {
           </div>
 
           {prixSuggere && (
-            <div className="p-3 rounded-lg" style={{ background: 'rgba(92,110,63,0.1)', border: '1px solid rgba(92,110,63,0.3)' }}>
+            <div className="p-3 rounded-lg" style={{ background: 'rgba(217,113,43,0.1)', border: '1px solid rgba(217,113,43,0.3)' }}>
               <div className="flex items-center justify-between mb-2">
                 <div>
                   <p className="text-xs" style={{ color: 'var(--f-muted)' }}>
@@ -334,7 +334,7 @@ function AdminProduits() {
                   Utiliser →
                 </button>
               </div>
-              <div className="flex gap-4 text-xs pt-2 border-t" style={{ borderColor: 'rgba(92,110,63,0.2)', color: 'var(--f-muted)' }}>
+              <div className="flex gap-4 text-xs pt-2 border-t" style={{ borderColor: 'rgba(217,113,43,0.2)', color: 'var(--f-muted)' }}>
                 {prixSuggere.avgPrixKg > 0 && <span>Marché : <strong style={{ color: 'var(--f-heading)' }}>{prixSuggere.avgPrixKg.toFixed(2)} €/kg</strong></span>}
                 {prixSuggere.avgPoidsG > 0 && <span>Poids estimé : <strong style={{ color: 'var(--f-heading)' }}>{fourchettePoids(prixSuggere.avgPoidsG)}</strong></span>}
               </div>
@@ -379,7 +379,7 @@ function AdminProduits() {
               ))}
               <button type="button" onClick={() => setPhotosSupp(prev => [...prev, { url: '', legende: '' }])}
                 className="text-xs px-3 py-1.5 rounded-lg self-start"
-                style={{ background: 'rgba(92,110,63,0.12)', color: 'var(--f-accent)', border: '1px dashed rgba(92,110,63,0.4)' }}>
+                style={{ background: 'rgba(217,113,43,0.12)', color: 'var(--f-accent)', border: '1px dashed rgba(217,113,43,0.4)' }}>
                 + Ajouter une photo
               </button>
             </div>
@@ -473,7 +473,7 @@ function AdminProduits() {
                   </span>
                   {p.categories?.nom && (
                     <span className="text-xs px-1.5 py-0.5 rounded-full"
-                      style={{ background: 'rgba(92,110,63,0.12)', color: 'var(--f-accent)', border: '1px solid rgba(92,110,63,0.2)' }}>
+                      style={{ background: 'rgba(217,113,43,0.12)', color: 'var(--f-accent)', border: '1px solid rgba(217,113,43,0.2)' }}>
                       {p.categories.nom}
                     </span>
                   )}

@@ -191,12 +191,6 @@ function Profil() {
         </form>
       </div>
 
-      {/* Mes achats tutoriels */}
-      <div>
-        <h2 className="text-lg font-medium mb-2" style={{ color: 'var(--f-heading)' }}>Mes tutoriels achetés</h2>
-        <TutorielsAchetes utilisateurId={utilisateur?.id} />
-      </div>
-
       {/* Historique des commandes */}
       <div>
         <h2 className="text-lg font-medium mb-4" style={{ color: 'var(--f-heading)' }}>Mes commandes</h2>
@@ -282,7 +276,7 @@ function Profil() {
         <h2 className="text-lg font-medium mb-4" style={{ color: 'var(--f-danger)' }}>Zone danger</h2>
         <div className="rounded-xl border p-4" style={{ background: 'rgba(176,58,46,0.08)', borderColor: 'rgba(176,58,46,0.3)' }}>
           <p className="text-sm mb-3" style={{ color: 'var(--f-text)' }}>
-            La suppression de votre compte est <strong>irréversible</strong>. Toutes vos données (profil, historique de commandes, accès aux tutoriels) seront définitivement effacées.
+            La suppression de votre compte est <strong>irréversible</strong>. Toutes vos données (profil, historique de commandes) seront définitivement effacées.
           </p>
           <button onClick={supprimerCompte} disabled={suppressionEnCours}
             className="px-4 py-2 rounded-lg text-sm font-semibold transition-opacity"
@@ -291,48 +285,6 @@ function Profil() {
           </button>
         </div>
       </div>
-    </div>
-  )
-}
-
-function TutorielsAchetes({ utilisateurId }) {
-  const [achats, setAchats] = useState([])
-  const [chargement, setChargement] = useState(true)
-
-  useEffect(() => {
-    if (!utilisateurId) { setChargement(false); return }
-    supabase
-      .from('tutoriel_achats')
-      .select('id, statut, created_at, tutoriel_id, pack_id, tutoriels:tutoriel_id (titre), packs:pack_id (titre)')
-      .eq('profil_id', utilisateurId)
-      .eq('statut', 'active')
-      .order('created_at', { ascending: false })
-      .then(({ data }) => { setAchats(data || []); setChargement(false) })
-  }, [utilisateurId])
-
-  if (chargement) return <p className="text-sm" style={{ color: 'var(--f-text)' }}>Chargement...</p>
-  if (achats.length === 0) return (
-    <div className="rounded-xl border p-4 text-center" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
-      <p className="text-sm" style={{ color: 'var(--f-text)' }}>Aucun tutoriel acheté pour l'instant.</p>
-    </div>
-  )
-
-  return (
-    <div className="flex flex-col gap-2">
-      {achats.map(a => (
-        <div key={a.id} className="rounded-lg border px-4 py-3 flex items-center gap-3"
-          style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
-          <span style={{ color: 'var(--f-success)', fontSize: '1.1rem' }}>✓</span>
-          <div className="flex-1">
-            <p className="text-sm font-medium" style={{ color: 'var(--f-heading)' }}>
-              {a.tutoriels?.titre || a.packs?.titre || 'Produit supprimé'}
-            </p>
-            <p className="text-xs" style={{ color: 'var(--f-muted)' }}>
-              {a.pack_id ? 'Pack' : 'Tutoriel'} — acheté le {new Date(a.created_at).toLocaleDateString('fr-FR')}
-            </p>
-          </div>
-        </div>
-      ))}
     </div>
   )
 }

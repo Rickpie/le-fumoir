@@ -43,7 +43,7 @@ function APropos() {
             <p>
               Au fil des essais, des ratés et des réussites, j'ai affiné ma méthode.
               Aujourd'hui, je propose des produits artisanaux préparés avec soin,
-              et des tutoriels pour que vous puissiez faire de même chez vous.
+              directement livrés chez vous.
             </p>
           </div>
         </div>
@@ -76,7 +76,6 @@ function APropos() {
           <div className="flex flex-col gap-3">
             {[
               { titre: 'Charcuteries fumées artisanales', desc: 'Commandes personnalisées avec vos épices et vos goûts.', lien: '/boutique', label: 'Voir la boutique' },
-              { titre: 'Tutoriels de salaison & fumage', desc: 'Guides complets pour apprendre les techniques à la maison.', lien: '/tutoriels', label: 'Voir les tutoriels' },
               { titre: 'Calculatrice de salaison', desc: 'Outil gratuit pour calculer vos quantités de sel et d\'épices.', lien: '/calculatrice', label: 'Utiliser la calculatrice' },
             ].map(item => (
               <div key={item.titre} className="flex items-center justify-between gap-4 rounded-xl p-4"
@@ -86,7 +85,7 @@ function APropos() {
                   <p className="text-xs mt-0.5" style={{ color: 'var(--f-text)' }}>{item.desc}</p>
                 </div>
                 <Link to={item.lien} className="shrink-0 text-xs px-3 py-1.5 rounded-lg font-semibold"
-                  style={{ background: 'rgba(92,110,63,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(92,110,63,0.3)', textDecoration: 'none' }}>
+                  style={{ background: 'rgba(217,113,43,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(217,113,43,0.3)', textDecoration: 'none' }}>
                   {item.label} →
                 </Link>
               </div>

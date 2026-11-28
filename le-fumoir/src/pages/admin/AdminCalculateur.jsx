@@ -216,7 +216,7 @@ function AdminCalculateur() {
             {morceau && (
               <div className="mt-3 flex gap-2 flex-wrap">
                 {profilNom && (
-                  <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'rgba(92,110,63,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(92,110,63,0.3)' }}>
+                  <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'rgba(217,113,43,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(217,113,43,0.3)' }}>
                     🔥 {profilNom}
                   </span>
                 )}

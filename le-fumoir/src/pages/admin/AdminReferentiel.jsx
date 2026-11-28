@@ -437,7 +437,7 @@ function AdminReferentiel() {
                                     <span className="text-xs px-1.5 py-0.5 rounded-full" style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-soft-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>désactivé</span>
                                   )}
                                   {profilNom && (
-                                    <span className="text-xs px-1.5 py-0.5 rounded-full" style={{ background: 'rgba(92,110,63,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(92,110,63,0.3)' }}>
+                                    <span className="text-xs px-1.5 py-0.5 rounded-full" style={{ background: 'rgba(217,113,43,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(217,113,43,0.3)' }}>
                                       🔥 {profilNom}
                                     </span>
                                   )}
@@ -474,7 +474,7 @@ function AdminReferentiel() {
                                   <div className="flex items-center justify-between mb-2 flex-wrap gap-2">
                                     <p className="text-xs font-semibold" style={{ color: 'var(--f-accent)' }}>Relevés de marché</p>
                                     {prixIdeal ? (
-                                      <div className="text-xs px-2 py-1 rounded-lg font-medium" style={{ background: 'rgba(92,110,63,0.12)', color: 'var(--f-accent)', border: '1px solid rgba(92,110,63,0.25)' }}>
+                                      <div className="text-xs px-2 py-1 rounded-lg font-medium" style={{ background: 'rgba(217,113,43,0.12)', color: 'var(--f-accent)', border: '1px solid rgba(217,113,43,0.25)' }}>
                                         Prix idéal estimé : <strong>{prixIdeal} €</strong>
                                       </div>
                                     ) : obs.length > 0 && !m.profil_id ? (
@@ -605,7 +605,7 @@ function AdminReferentiel() {
                       <button
                         onClick={() => setShowFormMorceau(prev => { const n = new Set(prev); n.add(cat.id); return n })}
                         className="mt-3 text-xs px-3 py-1.5 rounded-lg font-medium"
-                        style={{ background: 'var(--f-bg)', color: 'var(--f-accent)', border: '1px solid rgba(92,110,63,0.3)' }}>
+                        style={{ background: 'var(--f-bg)', color: 'var(--f-accent)', border: '1px solid rgba(217,113,43,0.3)' }}>
                         + Ajouter un morceau
                       </button>
                     )}

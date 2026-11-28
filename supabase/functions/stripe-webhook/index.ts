@@ -47,19 +47,6 @@ function htmlConfirmationCommande(lignes: any[], total: number, adresse: string 
   </div>`
 }
 
-function htmlConfirmationTutoriel(nomProduit: string, type: string): string {
-  return `
-  <div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:32px 24px;background:#fff">
-    <h2 style="color:#4A3820;margin-bottom:4px">Accès débloqué 🎉</h2>
-    <p style="color:#666;margin-top:0">Merci pour votre achat ! Vous avez maintenant accès à :</p>
-    <div style="background:#f5f0e8;padding:16px 20px;border-radius:8px;margin:20px 0">
-      <strong style="color:#4A3820">${nomProduit}</strong>
-    </div>
-    <p style="color:#666">Connectez-vous sur le site et rendez-vous dans la section <strong>Tutoriels</strong> pour accéder à votre contenu.</p>
-    <p style="color:#666;font-size:0.85em;margin-top:24px">Pour toute question : <a href="mailto:contact@lefumoir.fr" style="color:#4A3820">contact@lefumoir.fr</a></p>
-  </div>`
-}
-
 Deno.serve(async (req) => {
   const signature = req.headers.get('stripe-signature')
   const body = await req.text()
@@ -86,97 +73,53 @@ Deno.serve(async (req) => {
 
   if (event.type === 'checkout.session.completed') {
     const session = event.data.object as Stripe.Checkout.Session
-    const type = session.metadata?.type
     const email = session.customer_email ?? session.metadata?.email ?? ''
 
-    // — Achat tutoriel ou pack —
-    if (type === 'tutoriel' || type === 'pack') {
-      const achatId = session.metadata?.achat_id
-      if (achatId) {
-        await supabase.from('tutoriel_achats')
-          .update({ statut: 'active', stripe_session_id: session.id })
-          .eq('id', achatId)
+    const commandeId = session.metadata?.commande_id
+    if (commandeId) {
+      const paymentIntentId = typeof session.payment_intent === 'string'
+        ? session.payment_intent
+        : session.payment_intent?.id ?? null
 
-        // Pour un pack : débloquer aussi chaque tutoriel individuellement
-        if (type === 'pack') {
-          const packId = session.metadata?.pack_id
-          const profilId = session.metadata?.profil_id
-          if (packId && profilId) {
-            const { data: packTutos } = await supabase
-              .from('pack_tutoriels').select('tutoriel_id').eq('pack_id', packId)
-            if (packTutos && packTutos.length > 0) {
-              await supabase.from('tutoriel_achats').insert(
-                packTutos.map((pt: any) => ({
-                  profil_id: profilId,
-                  tutoriel_id: pt.tutoriel_id,
-                  pack_id: packId,
-                  statut: 'active',
-                  stripe_session_id: session.id,
-                }))
-              )
-            }
-          }
-        }
+      await supabase.from('commandes')
+        .update({
+          statut: 'autorisee',
+          stripe_session_id: session.id,
+          stripe_payment_intent_id: paymentIntentId,
+        })
+        .eq('id', commandeId)
 
-        console.log(`Achat ${type} ${achatId} activé`)
+      console.log(`Commande ${commandeId} autorisée (paiement non encore encaissé)`)
 
-        if (email) {
-          await envoyerEmail(
-            email,
-            `Votre accès à "${session.metadata?.nom_produit}" est activé`,
-            htmlConfirmationTutoriel(session.metadata?.nom_produit ?? '', type)
-          )
-        }
-      }
-
-    // — Commande produit —
-    } else {
-      const commandeId = session.metadata?.commande_id
-      if (commandeId) {
-        const paymentIntentId = typeof session.payment_intent === 'string'
-          ? session.payment_intent
-          : session.payment_intent?.id ?? null
-
-        await supabase.from('commandes')
-          .update({
-            statut: 'autorisee',
-            stripe_session_id: session.id,
-            stripe_payment_intent_id: paymentIntentId,
-          })
-          .eq('id', commandeId)
-
-        console.log(`Commande ${commandeId} autorisée (paiement non encore encaissé)`)
-
-        if (email) {
-          // Joindre le guide de séchage à toutes les commandes
-          let guideHtml = ''
-          const { data: guide } = await supabase
-            .from('doc_sechage').select('contenu').limit(1).single()
-          if (guide?.contenu?.trim()) {
-            guideHtml = `
-              <div style="margin-top:32px;padding-top:24px;border-top:1px solid #e8e0d0">
-                <h2 style="color:#4A3820;font-size:16px;margin-bottom:8px">📄 Votre guide de séchage</h2>
-                <p style="color:#666;font-size:0.9em;margin-bottom:16px">
-                  Vous recevrez votre pièce assaisonnée, prête à affiner chez vous. Voici le guide complet pour réussir votre séchage :
-                </p>
-                <div style="font-family:Georgia,serif;color:#2a2a2a;font-size:13px;line-height:1.7">
-                  ${guide.contenu}
-                </div>
-              </div>`
-          }
-
-          await envoyerEmail(
-            email,
-            'Votre commande Le Fumoir est bien reçue',
-            `<div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:32px 24px;background:#fff">
-              <h2 style="color:#4A3820;margin-bottom:4px">Commande reçue ✅</h2>
-              <p style="color:#666;margin-top:0">Merci ! Votre commande a bien été reçue et votre paiement est pré-autorisé.</p>
-              <p style="color:#666">Votre carte <strong>ne sera débitée qu'à la validation</strong> de votre commande par notre équipe (sous 48h).</p>
-              <p style="color:#666;font-size:0.85em;margin-top:24px">Pour toute question : <a href="mailto:contact@lefumoir.fr" style="color:#4A3820">contact@lefumoir.fr</a></p>
-              ${guideHtml}
+      if (email) {
+        // Joindre le guide de séchage à toutes les commandes
+        let guideHtml = ''
+        const { data: guide } = await supabase
+          .from('doc_sechage').select('contenu').limit(1).single()
+        if (guide?.contenu?.trim()) {
+          guideHtml = `
+            <div style="margin-top:32px;padding-top:24px;border-top:1px solid #e8e0d0">
+              <h2 style="color:#4A3820;font-size:16px;margin-bottom:8px">📄 Votre guide de séchage</h2>
+              <p style="color:#666;font-size:0.9em;margin-bottom:16px">
+                Vous recevrez votre pièce assaisonnée, prête à affiner chez vous. Voici le guide complet pour réussir votre séchage :
+              </p>
+              <div style="font-family:Georgia,serif;color:#2a2a2a;font-size:13px;line-height:1.7">
+                ${guide.contenu}
+              </div>
             </div>`
-          )
         }
+
+        await envoyerEmail(
+          email,
+          'Votre commande Le Fumoir est bien reçue',
+          `<div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:32px 24px;background:#fff">
+            <h2 style="color:#4A3820;margin-bottom:4px">Commande reçue ✅</h2>
+            <p style="color:#666;margin-top:0">Merci ! Votre commande a bien été reçue et votre paiement est pré-autorisé.</p>
+            <p style="color:#666">Votre carte <strong>ne sera débitée qu'à la validation</strong> de votre commande par notre équipe (sous 48h).</p>
+            <p style="color:#666;font-size:0.85em;margin-top:24px">Pour toute question : <a href="mailto:contact@lefumoir.fr" style="color:#4A3820">contact@lefumoir.fr</a></p>
+            ${guideHtml}
+          </div>`
+        )
       }
     }
   }
@@ -184,17 +127,9 @@ Deno.serve(async (req) => {
   // Session expirée → annuler
   if (event.type === 'checkout.session.expired') {
     const session = event.data.object as Stripe.Checkout.Session
-    const type = session.metadata?.type
-    if (type === 'tutoriel' || type === 'pack') {
-      const achatId = session.metadata?.achat_id
-      if (achatId) {
-        await supabase.from('tutoriel_achats').update({ statut: 'annule' }).eq('id', achatId)
-      }
-    } else {
-      const commandeId = session.metadata?.commande_id
-      if (commandeId) {
-        await supabase.from('commandes').update({ statut: 'annulee' }).eq('id', commandeId)
-      }
+    const commandeId = session.metadata?.commande_id
+    if (commandeId) {
+      await supabase.from('commandes').update({ statut: 'annulee' }).eq('id', commandeId)
     }
   }
 

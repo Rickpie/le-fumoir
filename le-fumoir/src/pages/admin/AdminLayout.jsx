@@ -21,14 +21,6 @@ const adminNav = [
     ],
   },
   {
-    groupe: 'Tutoriels',
-    items: [
-      { path: '/admin/tutoriels', label: 'Mes tutoriels', icon: '📖' },
-      { path: '/admin/fichiers', label: 'Vendre des PDF', icon: '📄' },
-      { path: '/admin/packs', label: 'Packs de tutoriels', icon: '🎁' },
-    ],
-  },
-  {
     groupe: 'Site web',
     items: [
       { path: '/admin/accueil', label: "Page d'accueil", icon: '🏠' },
@@ -40,7 +32,6 @@ const adminNav = [
     groupe: 'Clients',
     items: [
       { path: '/admin/clients', label: 'Liste des clients', icon: '👥' },
-      { path: '/admin/avis', label: 'Avis clients', icon: '⭐' },
       { path: '/admin/promos', label: 'Codes de réduction', icon: '🎟️' },
     ],
   },
@@ -51,7 +42,6 @@ const adminNav = [
       { path: '/admin/calculateur-config', label: 'Frais & suppléments', icon: '⚙️' },
       { path: '/admin/doc-sechage', label: 'Guide de séchage', icon: '🌡️' },
       { path: '/admin/referentiel', label: 'Bibliothèque des pièces', icon: '📚' },
-      { path: '/admin/categories-tutoriels', label: 'Catégories de tutos', icon: '🏷️' },
       { path: '/admin/parametres-facturation', label: 'Modèle de facture', icon: '📝' },
     ],
   },

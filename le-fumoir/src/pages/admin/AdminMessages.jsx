@@ -52,7 +52,7 @@ function AdminMessages() {
             <div className="flex gap-2">
               <a href={`mailto:${m.email}?subject=Re: votre message`}
                 className="text-xs px-2 py-1 rounded-md"
-                style={{ background: 'rgba(92,110,63,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(92,110,63,0.3)' }}>
+                style={{ background: 'rgba(217,113,43,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(217,113,43,0.3)' }}>
                 Répondre
               </a>
               <button onClick={() => marquerLu(m.id, m.lu)} className="text-xs px-2 py-1 rounded-md"

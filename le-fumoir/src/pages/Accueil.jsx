@@ -1,33 +1,24 @@
-import { useEffect, useState, useRef, useCallback } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { ShoppingBag } from 'lucide-react'
 import { supabase } from '../supabase'
 import SEO from '../components/SEO'
 
-function useApparition() {
-  const [visible, setVisible] = useState(false)
-  const observerRef = useRef(null)
-
-  const ref = useCallback((node) => {
-    if (observerRef.current) {
-      observerRef.current.disconnect()
-      observerRef.current = null
-    }
-    if (!node) return
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true) },
-      { threshold: 0.12 }
-    )
-    observer.observe(node)
-    observerRef.current = observer
-  }, [])
-
-  return [ref, visible]
+const heroVariants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.15, delayChildren: 0.1 } },
+}
+const itemVariants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: 'easeOut' } },
 }
 
 function Accueil() {
   const [contenu, setContenu] = useState('')
   const [chargement, setChargement] = useState(true)
-  const [sectionRef, sectionVisible] = useApparition()
+  const { scrollY } = useScroll()
+  const parallaxY = useTransform(scrollY, [0, 500], [0, 90])
 
   useEffect(() => {
     supabase.from('accueil_contenu').select('*')
@@ -41,14 +32,14 @@ function Accueil() {
   return (
     <div className="flex flex-col gap-6">
       <SEO
-        titre="PC Le Fumoir — Charcuterie artisanale fumée & Tutoriels de salaison"
-        description="Viandes fumées et salées artisanales sur commande. Jambons, magrets, saumons fumés… et des tutoriels pour apprendre à faire vos propres charcuteries maison."
+        titre="PC Le Fumoir — Charcuterie artisanale fumée"
+        description="Viandes fumées et salées artisanales sur commande. Jambons, magrets, saumons fumés…"
         url="/"
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'LocalBusiness',
           name: 'PC Le Fumoir',
-          description: 'Charcuterie fumée artisanale sur commande et tutoriels de salaison',
+          description: 'Charcuterie fumée artisanale sur commande',
           url: 'https://pc-fumoir.fr',
           image: 'https://pc-fumoir.fr/og-image.jpg',
           '@id': 'https://pc-fumoir.fr',
@@ -57,38 +48,44 @@ function Accueil() {
 
       {/* Hero */}
       <div className="accueil-hero">
-        <div className="accueil-fond" />
-        <div className="accueil-contenu">
-          <p className="accueil-eyebrow anim anim-1">Passion du fumage et du séchage</p>
-          <h1 className="accueil-titre anim anim-2">
+        <motion.div className="accueil-fond" style={{ y: parallaxY }} />
+        <motion.div
+          className="accueil-contenu"
+          initial="hidden"
+          animate="visible"
+          variants={heroVariants}
+        >
+          <motion.p className="accueil-eyebrow" variants={itemVariants}>Passion du fumage et du séchage</motion.p>
+          <motion.h1 className="accueil-titre" variants={itemVariants}>
             Le sel, la fumée,<br />le temps qui fait son œuvre
-          </h1>
-          <p className="accueil-soustitre anim anim-3">
+          </motion.h1>
+          <motion.p className="accueil-soustitre" variants={itemVariants}>
             Des viandes salées, fumées et affinées à la main — livrées prêtes à déguster ou assaisonnées pour un affinage chez vous.
-          </p>
-          <div className="accueil-cta anim anim-4">
-            <Link to="/boutique" className="accueil-bouton">Découvrir la boutique</Link>
-          </div>
-        </div>
+          </motion.p>
+          <motion.div variants={itemVariants}>
+            <Link to="/boutique" className="accueil-bouton">
+              <ShoppingBag size={18} strokeWidth={2} />
+              Découvrir la boutique
+            </Link>
+          </motion.div>
+        </motion.div>
       </div>
 
       {/* Bloc texte éditorial */}
       {!chargement && contenu.replace(/<[^>]*>/g, '').trim().length > 0 && (
-        <div
-          ref={sectionRef}
+        <motion.div
           className="accueil-section"
-          style={{
-            opacity: sectionVisible ? 1 : 0,
-            transform: sectionVisible ? 'translateY(0)' : 'translateY(32px)',
-            transition: 'opacity 0.8s ease, transform 0.8s ease',
-          }}
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.7, ease: 'easeOut' }}
         >
           <div className="accueil-section-barre" />
           <div
             className="prose prose-base max-w-none article-tutoriel accueil-section-contenu"
             dangerouslySetInnerHTML={{ __html: contenu }}
           />
-        </div>
+        </motion.div>
       )}
     </div>
   )

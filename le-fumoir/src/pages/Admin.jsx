@@ -18,7 +18,6 @@ function Admin() {
     await supabase.from('factures').delete().neq('id', '00000000-0000-0000-0000-000000000000')
     await supabase.from('commandes').delete().neq('id', '00000000-0000-0000-0000-000000000000')
     await supabase.from('messages_contact').delete().neq('id', '00000000-0000-0000-0000-000000000000')
-    await supabase.from('avis').delete().neq('id', '00000000-0000-0000-0000-000000000000')
     await supabase.from('visites').delete().neq('visiteur_id', '__impossible__')
     const { data: { user } } = await supabase.auth.getUser()
     if (user) await supabase.from('profils').delete().neq('id', user.id)
@@ -38,14 +37,12 @@ function Admin() {
     const [
       { count: produitsActifs },
       { count: produits },
-      { count: tutoriels },
       { count: commandesEnAttente },
       { count: commandesAutorisees },
       { count: commandesEnPrepa },
       { count: commandesConfirmees },
       { count: inscrits },
       { count: messagesNonLus },
-      { count: avisEnAttente },
       { count: visitesTotales },
       { count: visitesJour },
       { count: visitesSemaine },
@@ -56,14 +53,12 @@ function Admin() {
     ] = await Promise.all([
       supabase.from('produits').select('*', { count: 'exact', head: true }).eq('visible', true),
       supabase.from('produits').select('*', { count: 'exact', head: true }),
-      supabase.from('tutoriels').select('*', { count: 'exact', head: true }).eq('visible', true),
       supabase.from('commandes').select('*', { count: 'exact', head: true }).eq('statut', 'en_attente'),
       supabase.from('commandes').select('*', { count: 'exact', head: true }).eq('statut', 'autorisee'),
       supabase.from('commandes').select('*', { count: 'exact', head: true }).eq('statut', 'en_preparation'),
       supabase.from('commandes').select('*', { count: 'exact', head: true }).eq('statut', 'confirmee'),
       supabase.from('profils').select('*', { count: 'exact', head: true }),
       supabase.from('messages_contact').select('*', { count: 'exact', head: true }).eq('lu', false),
-      supabase.from('avis').select('*', { count: 'exact', head: true }).eq('approuve', false),
       supabase.from('visites').select('*', { count: 'exact', head: true }),
       supabase.from('visites').select('*', { count: 'exact', head: true }).gte('created_at', debutJour),
       supabase.from('visites').select('*', { count: 'exact', head: true }).gte('created_at', debutSemaine),
@@ -94,14 +89,12 @@ function Admin() {
     setStats({
       produitsActifs: produitsActifs || 0,
       produits: produits || 0,
-      tutoriels: tutoriels || 0,
       commandesEnAttente: commandesEnAttente || 0,
       commandesAutorisees: commandesAutorisees || 0,
       commandesEnPrepa: commandesEnPrepa || 0,
       commandesConfirmees: commandesConfirmees || 0,
       inscrits: inscrits || 0,
       messagesNonLus: messagesNonLus || 0,
-      avisEnAttente: avisEnAttente || 0,
       visitesTotales: visitesTotales || 0,
       visitesJour: visitesJour || 0,
       visitesSemaine: visitesSemaine || 0,
@@ -141,12 +134,6 @@ function Admin() {
       sousTitre: 'Des clients ont écrit via le formulaire de contact',
       lien: '/admin/messages', cta: 'Lire →',
     },
-    stats.avisEnAttente > 0 && {
-      couleur: 'var(--f-accent)', bg: 'rgba(92,110,63,0.08)', border: 'rgba(92,110,63,0.3)',
-      texte: `${stats.avisEnAttente} avis à modérer`,
-      sousTitre: 'Des clients ont laissé un avis sur tes tutoriels',
-      lien: '/admin/avis', cta: 'Modérer →',
-    },
   ].filter(Boolean)
 
   return (
@@ -176,7 +163,6 @@ function Admin() {
           {[
             { label: 'Nouveau produit', icon: '🆕', lien: '/admin/produits' },
             { label: 'Commandes', icon: '📦', lien: '/admin/commandes', badge: totalActif || null },
-            { label: 'Tutoriels', icon: '📖', lien: '/admin/tutoriels' },
             { label: 'Calculer un prix', icon: '🧮', lien: '/admin/calculateur' },
           ].map(item => (
             <button key={item.lien} onClick={() => navigate(item.lien)}
@@ -223,7 +209,7 @@ function Admin() {
               <div className="w-full rounded-t-sm transition-all"
                 style={{
                   height: j.count === 0 ? 3 : Math.max(6, Math.round((j.count / maxVisites) * 44)),
-                  background: i === 6 ? 'var(--f-accent)' : 'rgba(92,110,63,0.35)',
+                  background: i === 6 ? 'var(--f-accent)' : 'rgba(217,113,43,0.35)',
                 }} />
               <span className="text-center" style={{ fontSize: '0.6rem', color: 'var(--f-muted)' }}>{j.label}</span>
             </div>
@@ -237,7 +223,6 @@ function Admin() {
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {[
             { label: 'Produits en vente', val: stats.produitsActifs, sous: `${stats.produits} au total`, couleur: 'var(--f-accent)' },
-            { label: 'Tutoriels publiés', val: stats.tutoriels, couleur: 'var(--f-amber)' },
             { label: 'Clients inscrits', val: stats.inscrits, couleur: 'var(--f-amber)' },
             { label: 'Commandes confirmées', val: stats.commandesConfirmees, sous: 'payées et validées', couleur: 'var(--f-success)' },
             { label: 'En préparation', val: stats.commandesEnPrepa, couleur: 'var(--f-success)' },
@@ -280,8 +265,8 @@ function Admin() {
       <div className="rounded-xl border p-5" style={{ borderColor: 'var(--f-border)', background: 'var(--f-sidebar)' }}>
         <p className="text-xs font-semibold uppercase tracking-widest mb-1" style={{ color: 'var(--f-muted)' }}>Préparation au lancement</p>
         <p className="text-sm mb-4" style={{ color: 'var(--f-text)' }}>
-          Supprime toutes les données de test avant de rendre le site public : commandes, visites, messages, avis et comptes clients.
-          Les produits, tutoriels et paramètres sont conservés.
+          Supprime toutes les données de test avant de rendre le site public : commandes, visites, messages et comptes clients.
+          Les produits et paramètres sont conservés.
         </p>
         {resetFait ? (
           <div className="rounded-lg px-4 py-3 text-sm font-medium" style={{ background: 'rgba(107,142,78,0.15)', color: 'var(--f-success)', border: '1px solid rgba(107,142,78,0.3)' }}>
@@ -307,7 +292,7 @@ function Admin() {
               <div>
                 <p className="text-base font-bold" style={{ color: 'var(--f-danger)' }}>Action irréversible</p>
                 <p className="text-xs mt-1" style={{ color: 'var(--f-muted)' }}>
-                  Toutes les commandes, visites, messages, avis et comptes clients seront supprimés définitivement.
+                  Toutes les commandes, visites, messages et comptes clients seront supprimés définitivement.
                 </p>
               </div>
             </div>

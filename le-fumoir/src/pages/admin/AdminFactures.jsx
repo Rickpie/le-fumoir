@@ -130,7 +130,7 @@ function AdminFactures() {
                       <button
                         onClick={() => navigate(`/admin/facture/${c.id}`)}
                         className="text-xs px-2 py-1 rounded-md font-medium"
-                        style={{ background: 'rgba(92,110,63,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(92,110,63,0.3)' }}>
+                        style={{ background: 'rgba(217,113,43,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(217,113,43,0.3)' }}>
                         Voir →
                       </button>
                     </td>

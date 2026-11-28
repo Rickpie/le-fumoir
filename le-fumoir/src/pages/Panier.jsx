@@ -1,8 +1,11 @@
-﻿import { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { motion, AnimatePresence } from 'framer-motion'
+import { ShoppingBag, Minus, Plus, Trash2, Truck, Store, Info, CreditCard } from 'lucide-react'
 import { usePanier } from '../context/PanierContext'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../supabase'
+import Button from '../components/ui/Button'
 
 function InfoBulle({ texte }) {
   const [visible, setVisible] = useState(false)
@@ -13,8 +16,8 @@ function InfoBulle({ texte }) {
         onMouseLeave={() => setVisible(false)}
         onFocus={() => setVisible(true)}
         onBlur={() => setVisible(false)}
-        style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--f-muted)', fontSize: '0.7rem', padding: '0 3px', lineHeight: 1 }}
-      >ⓘ</button>
+        style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--f-muted)', padding: '0 3px', lineHeight: 1, display: 'inline-flex' }}
+      ><Info size={12} strokeWidth={2} /></button>
       {visible && (
         <div style={{
           position: 'absolute', bottom: 'calc(100% + 8px)', left: '50%', transform: 'translateX(-50%)',
@@ -99,15 +102,19 @@ function Panier() {
 
   if (items.length === 0) {
     return (
-      <div className="text-center py-16" style={{ color: 'var(--f-text)' }}>
-        <p className="text-4xl mb-3">🛍️</p>
+      <motion.div
+        className="text-center py-16"
+        style={{ color: 'var(--f-text)' }}
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+      >
+        <ShoppingBag size={40} strokeWidth={1.5} className="mx-auto mb-3" style={{ color: 'var(--f-muted)' }} />
         <p className="text-sm mb-4">Votre panier est vide.</p>
-        <button onClick={() => navigate('/boutique')}
-          className="px-4 py-2 rounded-lg text-sm font-semibold"
-          style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>
+        <Button onClick={() => navigate('/boutique')}>
           Voir la boutique
-        </button>
-      </div>
+        </Button>
+      </motion.div>
     )
   }
 
@@ -116,46 +123,62 @@ function Panier() {
       <h1 className="text-2xl font-medium mb-6" style={{ color: 'var(--f-heading)' }}>Votre panier</h1>
 
       <div className="flex flex-col gap-3 mb-6">
-        {items.map(item => (
-          <div key={item.id} className="rounded-xl border p-4 flex gap-4" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
-            {item.photo_url && (
-              <img src={item.photo_url} alt={item.nom} className="w-20 h-20 object-cover rounded-lg" />
-            )}
-            <div className="flex-1">
-              <h3 className="font-medium text-sm" style={{ color: 'var(--f-heading)' }}>{item.nom}</h3>
-
-              {(item.epices || []).length > 0 && (
-                <p className="text-xs mt-1" style={{ color: 'var(--f-text)' }}>
-                  Épices : {item.epices.map(e => e.nom).join(', ')}
-                </p>
+        <AnimatePresence>
+          {items.map(item => (
+            <motion.div
+              key={item.id}
+              layout
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, x: -24, transition: { duration: 0.2 } }}
+              transition={{ duration: 0.3, ease: 'easeOut' }}
+              className="rounded-xl border p-4 flex gap-4"
+              style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}
+            >
+              {item.photo_url && (
+                <img src={item.photo_url} alt={item.nom} className="w-20 h-20 object-cover rounded-lg" />
               )}
+              <div className="flex-1">
+                <h3 className="font-medium text-sm" style={{ color: 'var(--f-heading)' }}>{item.nom}</h3>
 
-              {(item.inserts || []).length > 0 && (
-                <p className="text-xs mt-1" style={{ color: 'var(--f-text)' }}>
-                  Inserts : {item.inserts.map(i => i.nom).join(', ')}
-                </p>
-              )}
+                {(item.epices || []).length > 0 && (
+                  <p className="text-xs mt-1" style={{ color: 'var(--f-text)' }}>
+                    Épices : {item.epices.map(e => e.nom).join(', ')}
+                  </p>
+                )}
 
-              <div className="flex items-center gap-3 mt-3">
-                <button onClick={() => modifierQuantite(item.id, item.quantite - 1)}
-                  className="w-7 h-7 rounded-lg font-medium text-sm" style={{ background: 'var(--f-bg)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>−</button>
-                <span className="text-sm font-medium" style={{ color: 'var(--f-heading)' }}>{item.quantite}</span>
-                <button onClick={() => modifierQuantite(item.id, item.quantite + 1)}
-                  className="w-7 h-7 rounded-lg font-medium text-sm" style={{ background: 'var(--f-bg)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>+</button>
+                {(item.inserts || []).length > 0 && (
+                  <p className="text-xs mt-1" style={{ color: 'var(--f-text)' }}>
+                    Inserts : {item.inserts.map(i => i.nom).join(', ')}
+                  </p>
+                )}
+
+                <div className="flex items-center gap-3 mt-3">
+                  <button onClick={() => modifierQuantite(item.id, item.quantite - 1)}
+                    className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'var(--f-bg)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>
+                    <Minus size={12} strokeWidth={2.5} />
+                  </button>
+                  <span className="text-sm font-medium" style={{ color: 'var(--f-heading)' }}>{item.quantite}</span>
+                  <button onClick={() => modifierQuantite(item.id, item.quantite + 1)}
+                    className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'var(--f-bg)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>
+                    <Plus size={12} strokeWidth={2.5} />
+                  </button>
+                </div>
               </div>
-            </div>
 
-            <div className="flex flex-col items-end justify-between">
-              <span className="text-sm font-semibold" style={{ color: 'var(--f-accent)' }}>
-                {(item.prix_unitaire * item.quantite).toFixed(2)} €
-              </span>
-              <button onClick={() => retirerDuPanier(item.id)}
-                className="text-xs px-2 py-1 rounded-md" style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>
-                Retirer
-              </button>
-            </div>
-          </div>
-        ))}
+              <div className="flex flex-col items-end justify-between">
+                <span className="text-sm font-semibold" style={{ color: 'var(--f-accent)' }}>
+                  {(item.prix_unitaire * item.quantite).toFixed(2)} €
+                </span>
+                <button onClick={() => retirerDuPanier(item.id)}
+                  className="text-xs px-2 py-1 rounded-md flex items-center gap-1" style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>
+                  <Trash2 size={12} strokeWidth={2} />
+                  Retirer
+                </button>
+              </div>
+            </motion.div>
+          ))}
+        </AnimatePresence>
       </div>
 
       <div className="rounded-xl p-4 mb-4 flex flex-col gap-3" style={{ background: 'var(--f-card)', border: '1px solid var(--f-border)' }}>
@@ -165,23 +188,25 @@ function Panier() {
           <div className="flex gap-2">
             <button
               onClick={() => setModeRetrait('livraison')}
-              className="flex-1 py-2 px-3 rounded-lg text-sm font-medium transition-all"
+              className="flex-1 py-2 px-3 rounded-lg text-sm font-medium transition-all flex items-center justify-center gap-1.5"
               style={{
                 background: modeRetrait === 'livraison' ? 'var(--f-accent)' : 'var(--f-bg)',
                 color: modeRetrait === 'livraison' ? '#FFFFFF' : 'var(--f-text)',
                 border: '1px solid var(--f-border)',
               }}>
-              📦 Livraison
+              <Truck size={14} strokeWidth={2} />
+              Livraison
             </button>
             <button
               onClick={() => setModeRetrait('sur_place')}
-              className="flex-1 py-2 px-3 rounded-lg text-sm font-medium transition-all"
+              className="flex-1 py-2 px-3 rounded-lg text-sm font-medium transition-all flex items-center justify-center gap-1.5"
               style={{
                 background: modeRetrait === 'sur_place' ? 'var(--f-accent)' : 'var(--f-bg)',
                 color: modeRetrait === 'sur_place' ? '#FFFFFF' : 'var(--f-text)',
                 border: '1px solid var(--f-border)',
               }}>
-              🏪 Récupérer sur place
+              <Store size={14} strokeWidth={2} />
+              Récupérer sur place
             </button>
           </div>
           {modeRetrait === 'sur_place' && (
@@ -221,15 +246,15 @@ function Panier() {
         ))}
 
         {/* Séparateur + Total */}
-        <div className="pt-3 border-t flex items-center justify-between" style={{ borderColor: 'var(--f-border)' }}>
+        <div className="pt-3 border-t flex items-center justify-between flex-wrap gap-3" style={{ borderColor: 'var(--f-border)' }}>
           <span className="text-lg font-semibold" style={{ color: 'var(--f-heading)' }}>Total : {totalAvecFrais.toFixed(2)} €</span>
-          <button
+          <Button
             onClick={passerCommande}
             disabled={chargementPaiement}
-            className="px-5 py-2.5 rounded-lg text-sm font-semibold transition-opacity"
-            style={{ background: 'var(--f-accent)', color: '#FFFFFF', opacity: chargementPaiement ? 0.6 : 1 }}>
-            {chargementPaiement ? 'Redirection...' : '💳 Passer la commande'}
-          </button>
+            icon={<CreditCard size={16} strokeWidth={2} />}
+          >
+            {chargementPaiement ? 'Redirection...' : 'Passer la commande'}
+          </Button>
         </div>
 
         {erreurPaiement && (

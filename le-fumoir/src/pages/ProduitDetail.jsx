@@ -1,9 +1,12 @@
-﻿import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
+import { motion, AnimatePresence } from 'framer-motion'
+import { ArrowLeft, Pencil, Scale, X, Plus, Minus, Check, ShoppingCart, Flame, ChevronLeft, ChevronRight } from 'lucide-react'
 import { supabase } from '../supabase'
 import { usePanier } from '../context/PanierContext'
 import { useAuth } from '../context/AuthContext'
 import SEO from '../components/SEO'
+import Button from '../components/ui/Button'
 
 
 function Carousel({ photos }) {
@@ -21,10 +24,30 @@ function Carousel({ photos }) {
 
   return (
     <div style={{ marginBottom: 24 }}>
-      <div style={{ position: 'relative' }}>
-        <img src={photo.url} alt={photo.legende || ''} className="w-full h-56 object-cover rounded-xl" style={{ display: 'block' }} />
-        <button onClick={() => setIdx(i => (i - 1 + photos.length) % photos.length)} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.55)', border: 'none', borderRadius: 6, color: '#fff', width: 34, height: 34, cursor: 'pointer', fontSize: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>‹</button>
-        <button onClick={() => setIdx(i => (i + 1) % photos.length)} style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.55)', border: 'none', borderRadius: 6, color: '#fff', width: 34, height: 34, cursor: 'pointer', fontSize: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>›</button>
+      <div style={{ position: 'relative', overflow: 'hidden', borderRadius: '0.75rem' }}>
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={idx}
+            src={photo.url}
+            alt={photo.legende || ''}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="w-full h-56 object-cover"
+            style={{ display: 'block' }}
+          />
+        </AnimatePresence>
+        <button onClick={() => setIdx(i => (i - 1 + photos.length) % photos.length)}
+          className="flex items-center justify-center"
+          style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.55)', border: 'none', borderRadius: 8, color: '#fff', width: 34, height: 34, cursor: 'pointer' }}>
+          <ChevronLeft size={18} strokeWidth={2.5} />
+        </button>
+        <button onClick={() => setIdx(i => (i + 1) % photos.length)}
+          className="flex items-center justify-center"
+          style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.55)', border: 'none', borderRadius: 8, color: '#fff', width: 34, height: 34, cursor: 'pointer' }}>
+          <ChevronRight size={18} strokeWidth={2.5} />
+        </button>
         <div style={{ position: 'absolute', bottom: 10, left: '50%', transform: 'translateX(-50%)', display: 'flex', gap: 5 }}>
           {photos.map((_, i) => (
             <button key={i} onClick={() => setIdx(i)} style={{ width: i === idx ? 18 : 6, height: 6, borderRadius: 3, background: i === idx ? '#fff' : 'rgba(255,255,255,0.4)', border: 'none', cursor: 'pointer', transition: 'width 0.2s', padding: 0 }} />
@@ -162,7 +185,12 @@ function ProduitDetail() {
   )
 
   return (
-    <div className="max-w-2xl mx-auto">
+    <motion.div
+      className="max-w-2xl mx-auto"
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, ease: 'easeOut' }}
+    >
       <SEO
         titre={`${produit.nom} — PC Le Fumoir`}
         description={produit.description ? produit.description.replace(/<[^>]*>/g, '').slice(0, 155) : `Découvrez ${produit.nom}, charcuterie artisanale fumée disponible sur commande chez PC Le Fumoir.`}
@@ -171,18 +199,17 @@ function ProduitDetail() {
       />
       <div className="flex items-center justify-between mb-6">
         <button onClick={() => navigate('/boutique')}
-          className="text-sm flex items-center gap-1"
+          className="text-sm flex items-center gap-1.5"
           style={{ color: 'var(--f-text)' }}>
-          ← Retour à la boutique
+          <ArrowLeft size={15} strokeWidth={2} />
+          Retour à la boutique
         </button>
         {estAdmin && (
-          <div className="flex gap-2">
-            <button onClick={() => navigate(`/admin/produits?edit=${produit.id}`)}
-              className="text-xs px-3 py-1.5 rounded-lg font-medium"
-              style={{ background: 'rgba(92,110,63,0.2)', color: 'var(--f-accent)', border: '1px solid rgba(92,110,63,0.4)' }}>
-              ✏️ Modifier
-            </button>
-          </div>
+          <Button variant="secondary" size="sm" icon={<Pencil size={13} strokeWidth={2} />}
+            onClick={() => navigate(`/admin/produits?edit=${produit.id}`)}
+            style={{ background: 'rgba(217,113,43,0.2)', color: 'var(--f-accent)', border: '1px solid rgba(217,113,43,0.4)' }}>
+            Modifier
+          </Button>
         )}
       </div>
 
@@ -196,15 +223,15 @@ function ProduitDetail() {
 
         {produit.categories?.nom && (
           <span className="inline-block text-xs mb-3 px-2 py-0.5 rounded-full font-medium"
-            style={{ background: 'rgba(92,110,63,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(92,110,63,0.3)' }}>
+            style={{ background: 'rgba(217,113,43,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(217,113,43,0.3)' }}>
             {produit.categories.nom}
           </span>
         )}
 
         <h1 className="text-2xl font-medium mb-2" style={{ color: 'var(--f-heading)' }}>{produit.nom}</h1>
         {fourchettePoids(avgPoidsG) && (
-          <p className="text-xs mb-3 flex items-center gap-1" style={{ color: 'var(--f-muted)' }}>
-            <span>⚖️</span>
+          <p className="text-xs mb-3 flex items-center gap-1.5" style={{ color: 'var(--f-muted)' }}>
+            <Scale size={13} strokeWidth={2} />
             <span>Poids indicatif : <strong style={{ color: 'var(--f-text)' }}>{fourchettePoids(avgPoidsG)}</strong></span>
           </p>
         )}
@@ -212,8 +239,8 @@ function ProduitDetail() {
           <p className="text-sm mb-3" style={{ color: 'var(--f-text)' }}>{produit.description}</p>
         )}
         {estViande && (
-          <div className="flex items-start gap-2 mb-6 p-3 rounded-lg" style={{ background: 'rgba(92,110,63,0.08)', border: '1px solid rgba(92,110,63,0.2)' }}>
-            <span style={{ fontSize: '1rem', lineHeight: '1.4' }}>⚖️</span>
+          <div className="flex items-start gap-2 mb-6 p-3 rounded-lg" style={{ background: 'rgba(217,113,43,0.08)', border: '1px solid rgba(217,113,43,0.2)' }}>
+            <Scale size={16} strokeWidth={2} className="shrink-0 mt-0.5" style={{ color: 'var(--f-accent)' }} />
             <div>
               <p className="text-xs" style={{ color: 'var(--f-heading)', lineHeight: '1.5' }}>
                 Vous recevrez la pièce assaisonnée, prête à affiner dans votre réfrigérateur.
@@ -239,36 +266,45 @@ function ProduitDetail() {
             </div>
 
             <div className="flex flex-col gap-2">
-              {epicesSlots.map((slotId, index) => {
-                const nbRempliesAvant = epicesSlots.slice(0, index).filter(s => s !== '').length
-                const estGratuit = nbRempliesAvant === 0
-                return (
-                  <div key={index} className="flex items-center gap-2">
-                    <select
-                      value={slotId}
-                      onChange={e => changerEpiceSlot(index, e.target.value)}
-                      className="flex-1 px-3 py-2 rounded-lg border text-sm outline-none"
-                      style={{ background: 'var(--f-bg)', borderColor: 'var(--f-border)', color: 'var(--f-text)' }}
+              <AnimatePresence initial={false}>
+                {epicesSlots.map((slotId, index) => {
+                  const nbRempliesAvant = epicesSlots.slice(0, index).filter(s => s !== '').length
+                  const estGratuit = nbRempliesAvant === 0
+                  return (
+                    <motion.div
+                      key={index}
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="flex items-center gap-2"
                     >
-                      <option value="">— Choisir une épice —</option>
-                      {epices.map(ep => (
-                        <option key={ep.id} value={ep.id}>{ep.nom}</option>
-                      ))}
-                    </select>
+                      <select
+                        value={slotId}
+                        onChange={e => changerEpiceSlot(index, e.target.value)}
+                        className="flex-1 px-3 py-2 rounded-lg border text-sm outline-none"
+                        style={{ background: 'var(--f-bg)', borderColor: 'var(--f-border)', color: 'var(--f-text)' }}
+                      >
+                        <option value="">— Choisir une épice —</option>
+                        {epices.map(ep => (
+                          <option key={ep.id} value={ep.id}>{ep.nom}</option>
+                        ))}
+                      </select>
 
-                    <span className="text-xs w-16 text-right shrink-0"
-                      style={{ color: estGratuit ? 'var(--f-success)' : 'var(--f-accent)' }}>
-                      {estGratuit ? 'Gratuit' : '+0,20 €'}
-                    </span>
+                      <span className="text-xs w-16 text-right shrink-0"
+                        style={{ color: estGratuit ? 'var(--f-success)' : 'var(--f-accent)' }}>
+                        {estGratuit ? 'Gratuit' : '+0,20 €'}
+                      </span>
 
-                    <button onClick={() => retirerSlotEpice(index)}
-                      className="w-7 h-7 rounded-md flex items-center justify-center text-sm shrink-0"
-                      style={{ background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
-                      ✕
-                    </button>
-                  </div>
-                )
-              })}
+                      <button onClick={() => retirerSlotEpice(index)}
+                        className="w-7 h-7 rounded-md flex items-center justify-center shrink-0"
+                        style={{ background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
+                        <X size={13} strokeWidth={2} />
+                      </button>
+                    </motion.div>
+                  )
+                })}
+              </AnimatePresence>
             </div>
 
             <button onClick={ajouterSlotEpice}
@@ -277,11 +313,12 @@ function ProduitDetail() {
               style={{
                 background: 'var(--f-bg)',
                 color: epicesSlots.some(s => s === '') ? 'var(--f-muted)' : 'var(--f-accent)',
-                border: '1px solid rgba(92,110,63,0.3)',
+                border: '1px solid rgba(217,113,43,0.3)',
                 cursor: epicesSlots.some(s => s === '') ? 'not-allowed' : 'pointer',
                 opacity: epicesSlots.some(s => s === '') ? 0.5 : 1,
               }}>
-              + Ajouter une épice (+0,20€)
+              <Plus size={13} strokeWidth={2} />
+              Ajouter une épice (+0,20€)
             </button>
           </div>
         )}
@@ -291,15 +328,20 @@ function ProduitDetail() {
           <div className="mb-6">
             <label className="block text-sm font-medium mb-2" style={{ color: 'var(--f-heading)' }}>Inserts (optionnel)</label>
             <div className="flex flex-wrap gap-2">
-              {inserts.map(ins => (
-                <button key={ins.id} onClick={() => toggleInsert(ins)}
-                  className="text-xs px-3 py-1.5 rounded-full font-medium"
-                  style={insertsChoisis.find(i => i.id === ins.id)
-                    ? { background: 'var(--f-accent)', color: '#FFFFFF' }
-                    : { background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
-                  {ins.nom} (+{ins.prix_supplement}€)
-                </button>
-              ))}
+              {inserts.map(ins => {
+                const actif = !!insertsChoisis.find(i => i.id === ins.id)
+                return (
+                  <motion.button key={ins.id} onClick={() => toggleInsert(ins)}
+                    whileTap={{ scale: 0.95 }}
+                    className="text-xs px-3 py-1.5 rounded-full font-medium flex items-center gap-1.5"
+                    style={actif
+                      ? { background: 'var(--f-accent)', color: '#FFFFFF' }
+                      : { background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
+                    {actif && <Check size={12} strokeWidth={2.5} />}
+                    {ins.nom} (+{ins.prix_supplement}€)
+                  </motion.button>
+                )
+              })}
             </div>
           </div>
         )}
@@ -309,12 +351,16 @@ function ProduitDetail() {
           <label className="block text-sm font-medium mb-2" style={{ color: 'var(--f-heading)' }}>Quantité</label>
           <div className="flex items-center gap-3">
             <button onClick={() => setQuantite(q => Math.max(1, q - 1))}
-              className="w-8 h-8 rounded-lg font-medium"
-              style={{ background: 'var(--f-bg)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>−</button>
+              className="w-8 h-8 rounded-lg font-medium flex items-center justify-center"
+              style={{ background: 'var(--f-bg)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>
+              <Minus size={14} strokeWidth={2.5} />
+            </button>
             <span className="text-sm font-medium" style={{ color: 'var(--f-heading)' }}>{quantite}</span>
             <button onClick={() => setQuantite(q => q + 1)}
-              className="w-8 h-8 rounded-lg font-medium"
-              style={{ background: 'var(--f-bg)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>+</button>
+              className="w-8 h-8 rounded-lg font-medium flex items-center justify-center"
+              style={{ background: 'var(--f-bg)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>
+              <Plus size={14} strokeWidth={2.5} />
+            </button>
           </div>
         </div>
 
@@ -349,20 +395,24 @@ function ProduitDetail() {
             </p>
             <span className="text-lg font-semibold" style={{ color: 'var(--f-accent)' }}>{prixTotal.toFixed(2)} €</span>
           </div>
-          <button onClick={handleAjouterPanier}
-            className="px-4 py-2 rounded-lg text-sm font-semibold"
-            style={{ background: ajoute ? 'var(--f-success)' : 'var(--f-accent)', color: '#FFFFFF' }}>
-            {ajoute ? '✓ Ajouté au panier' : 'Ajouter au panier'}
-          </button>
+          <Button
+            onClick={handleAjouterPanier}
+            variant={ajoute ? 'secondary' : 'primary'}
+            icon={ajoute ? <Check size={16} strokeWidth={2.5} /> : <ShoppingCart size={16} strokeWidth={2} />}
+            style={ajoute ? { background: 'var(--f-success)', color: '#FFFFFF', border: 'none' } : {}}
+          >
+            {ajoute ? 'Ajouté au panier' : 'Ajouter au panier'}
+          </Button>
         </div>
         {fraisPreparation > 0 && (
-          <p className="text-xs mt-3" style={{ color: 'var(--f-muted)', textAlign: 'center' }}>
+          <p className="text-xs mt-3 flex items-center justify-center gap-1.5" style={{ color: 'var(--f-muted)' }}>
+            <Flame size={12} strokeWidth={2} />
             + {fraisPreparation.toFixed(2)} € de frais de préparation s'ajoutent une fois par commande — plus vous commandez en une fois, moins ils pèsent sur chaque pièce.
           </p>
         )}
       </div>
 
-    </div>
+    </motion.div>
   )
 }
 

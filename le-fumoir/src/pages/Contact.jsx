@@ -41,7 +41,7 @@ function Contact() {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <SEO titre="Nous contacter — PC Le Fumoir" description="Contactez PC Le Fumoir pour vos questions sur nos produits artisanaux, vos commandes ou nos tutoriels de salaison et fumage." />
+      <SEO titre="Nous contacter — PC Le Fumoir" description="Contactez PC Le Fumoir pour vos questions sur nos produits artisanaux ou vos commandes." />
       <h1 className="text-2xl font-medium mb-6" style={{ color: 'var(--f-heading)' }}>Nous contacter</h1>
 
       {emailContact && (

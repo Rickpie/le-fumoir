@@ -75,7 +75,7 @@ function AdminFAQ() {
         style={{ background: 'var(--f-card)', borderColor: editId ? 'var(--f-accent)' : 'var(--f-border)' }}>
         {editId && (
           <div className="mb-3 text-xs px-2 py-1 rounded inline-block"
-            style={{ background: 'rgba(92,110,63,0.15)', color: 'var(--f-accent)' }}>
+            style={{ background: 'rgba(217,113,43,0.15)', color: 'var(--f-accent)' }}>
             Mode édition —{' '}
             <button onClick={() => { setEditId(null); setForm(FORM_VIDE) }} className="underline">
               Annuler
@@ -146,7 +146,7 @@ function AdminFAQ() {
                     </button>
                     <button onClick={() => commencerEdition(item)}
                       className="text-xs px-2 py-1 rounded-md"
-                      style={{ background: 'rgba(92,110,63,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(92,110,63,0.3)' }}>
+                      style={{ background: 'rgba(217,113,43,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(217,113,43,0.3)' }}>
                       Modifier
                     </button>
                     <button onClick={() => supprimer(item.id)}

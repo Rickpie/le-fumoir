@@ -42,7 +42,7 @@ function FAQ() {
 
   return (
     <>
-      <SEO titre="FAQ — PC Le Fumoir" description="Questions fréquentes sur nos produits, nos tutoriels de salaison et fumage, les commandes et la livraison." />
+      <SEO titre="FAQ — PC Le Fumoir" description="Questions fréquentes sur nos produits, les commandes et la livraison." />
       <div className="max-w-2xl mx-auto">
         <h1 className="text-2xl font-medium mb-6" style={{ color: 'var(--f-heading)' }}>FAQ</h1>
 

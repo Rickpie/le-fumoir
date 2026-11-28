@@ -4,7 +4,6 @@ import Layout from './components/layout/Layout'
 import RouteProtegee from './components/RouteProtegee'
 import Accueil from './pages/Accueil'
 import Boutique from './pages/Boutique'
-import Tutoriels from './pages/Tutoriels'
 import Contact from './pages/Contact'
 import FAQ from './pages/FAQ'
 import Connexion from './pages/Connexion'
@@ -16,9 +15,6 @@ import AdminProduits from './pages/admin/AdminProduits'
 import AdminMiseEnVente from './pages/admin/AdminMiseEnVente'
 import AdminCommandesActives from './pages/admin/AdminCommandesActives'
 import AdminCommandesHistorique from './pages/admin/AdminCommandesHistorique'
-import AdminTutoriels from './pages/admin/AdminTutoriels'
-import AdminPacks from './pages/admin/AdminPacks'
-import AdminFichiers from './pages/admin/AdminFichiers'
 import ProduitDetail from './pages/ProduitDetail'
 import Panier from './pages/Panier'
 import AdminContact from './pages/admin/AdminContact'
@@ -38,9 +34,7 @@ import Calculatrice from './pages/Calculatrice'
 import NotFound from './pages/NotFound'
 import APropos from './pages/APropos'
 import AdminPromos from './pages/admin/AdminPromos'
-import AdminAvis from './pages/admin/AdminAvis'
 import AdminFAQ from './pages/admin/AdminFAQ'
-import AdminCategoriesTutoriels from './pages/admin/AdminCategoriesTutoriels'
 import AdminCalculateur from './pages/admin/AdminCalculateur'
 import AdminCalculateurConfig from './pages/admin/AdminCalculateurConfig'
 import AdminReferentiel from './pages/admin/AdminReferentiel'
@@ -53,7 +47,6 @@ function App() {
       <Route path="/" element={<Layout />}>
         <Route index element={<Accueil />} />
         <Route path="boutique" element={<Boutique />} />
-        <Route path="tutoriels" element={<Tutoriels />} />
         <Route path="a-propos" element={<APropos />} />
         <Route path="faq" element={<FAQ />} />
         <Route path="contact" element={<Contact />} />
@@ -81,9 +74,6 @@ function App() {
           <Route path="produits" element={<AdminProduits />} />
           <Route path="commandes" element={<AdminCommandesActives />} />
           <Route path="historique-commandes" element={<AdminCommandesHistorique />} />
-          <Route path="tutoriels" element={<AdminTutoriels />} />
-          <Route path="packs" element={<AdminPacks />} />
-          <Route path="fichiers" element={<AdminFichiers />} />
           <Route path="accueil" element={<AdminAccueil />} />
           <Route path="doc-sechage" element={<AdminDocSechage />} />
           <Route path="factures" element={<AdminFactures />} />
@@ -93,9 +83,7 @@ function App() {
           <Route path="contact" element={<AdminContact />} />
           <Route path="messages" element={<AdminMessages />} />
           <Route path="promos" element={<AdminPromos />} />
-          <Route path="avis" element={<AdminAvis />} />
           <Route path="faq" element={<AdminFAQ />} />
-          <Route path="categories-tutoriels" element={<AdminCategoriesTutoriels />} />
           <Route path="calculateur" element={<AdminCalculateur />} />
           <Route path="calculateur-config" element={<AdminCalculateurConfig />} />
           <Route path="referentiel" element={<AdminReferentiel />} />

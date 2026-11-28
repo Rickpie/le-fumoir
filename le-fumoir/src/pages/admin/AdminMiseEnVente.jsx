@@ -247,7 +247,7 @@ function AdminMiseEnVente() {
             </select>
 
             {prixSuggere && (
-              <div className="mt-2 p-3 rounded-lg" style={{ background: 'rgba(92,110,63,0.1)', border: '1px solid rgba(92,110,63,0.3)' }}>
+              <div className="mt-2 p-3 rounded-lg" style={{ background: 'rgba(217,113,43,0.1)', border: '1px solid rgba(217,113,43,0.3)' }}>
                 <div className="flex items-center justify-between mb-2">
                   <div>
                     <p className="text-xs mb-0.5" style={{ color: 'var(--f-muted)' }}>
@@ -262,7 +262,7 @@ function AdminMiseEnVente() {
                     Utiliser ce prix →
                   </button>
                 </div>
-                <div className="flex gap-4 text-xs pt-2 border-t" style={{ borderColor: 'rgba(92,110,63,0.2)', color: 'var(--f-muted)' }}>
+                <div className="flex gap-4 text-xs pt-2 border-t" style={{ borderColor: 'rgba(217,113,43,0.2)', color: 'var(--f-muted)' }}>
                   {prixSuggere.avgPrixKg > 0 && (
                     <span>Prix marché : <strong style={{ color: 'var(--f-heading)' }}>{prixSuggere.avgPrixKg.toFixed(2)} €/kg</strong></span>
                   )}
@@ -312,7 +312,7 @@ function AdminMiseEnVente() {
             ))}
             <button type="button" onClick={() => setPhotosSupp(prev => [...prev, { url: '', legende: '' }])}
               className="text-xs px-3 py-1.5 rounded-lg self-start"
-              style={{ background: 'rgba(92,110,63,0.12)', color: 'var(--f-accent)', border: '1px dashed rgba(92,110,63,0.4)' }}>
+              style={{ background: 'rgba(217,113,43,0.12)', color: 'var(--f-accent)', border: '1px dashed rgba(217,113,43,0.4)' }}>
               + Ajouter une photo
             </button>
           </div>
