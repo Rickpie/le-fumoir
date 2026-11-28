@@ -43,7 +43,7 @@ const ADMIN_NAV = [
   {
     groupe: 'Paramètres',
     items: [
-      { path: '/admin/options', label: 'Épices & garnitures', Icon: Sprout },
+      { path: '/admin/options', label: 'Épices & inserts', Icon: Sprout },
       { path: '/admin/calculateur-config', label: 'Frais & suppléments', Icon: SlidersHorizontal },
       { path: '/admin/doc-sechage', label: 'Guide de séchage', Icon: Thermometer },
       { path: '/admin/referentiel', label: 'Bibliothèque des pièces', Icon: Library },

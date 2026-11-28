@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import { useVisiteur } from './hooks/useVisiteur'
 import Layout from './components/layout/Layout'
 import RouteProtegee from './components/RouteProtegee'
@@ -12,7 +12,7 @@ import Admin from './pages/Admin'
 import AdminLayout from './pages/admin/AdminLayout'
 import AdminOptions from './pages/admin/AdminOptions'
 import AdminProduits from './pages/admin/AdminProduits'
-import AdminMiseEnVente from './pages/admin/AdminMiseEnVente'
+import Produits from './pages/admin/produits/Produits'
 import AdminCommandesActives from './pages/admin/AdminCommandesActives'
 import AdminCommandesHistorique from './pages/admin/AdminCommandesHistorique'
 import ProduitDetail from './pages/ProduitDetail'
@@ -81,8 +81,10 @@ function App() {
         >
           <Route index element={<Admin />} />
           <Route path="options" element={<AdminOptions />} />
-          <Route path="mise-en-vente" element={<AdminMiseEnVente />} />
-          <Route path="produits" element={<AdminProduits />} />
+          <Route path="mise-en-vente" element={<Navigate to="/admin/produits" replace />} />
+          <Route path="produits" element={<Produits />} />
+          {/* Ancienne page produits, gardée le temps de valider la nouvelle */}
+          <Route path="produits-ancien" element={<AdminProduits />} />
           <Route path="commandes" element={<AdminCommandesActives />} />
           <Route path="historique-commandes" element={<AdminCommandesHistorique />} />
           <Route path="accueil" element={<AdminAccueil />} />

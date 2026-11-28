@@ -1,0 +1,112 @@
+import { supabase } from '../../../supabase'
+import { calculerPrixSuggere } from '../../../utils/prixSuggere'
+
+// Charge en une fois tout ce dont l'écran Produits a besoin.
+export async function chargerCatalogue() {
+  const [produits, liensEpices, liensInserts, photos, categories, epices, inserts, morceaux, observations, config, frais] =
+    await Promise.all([
+      supabase.from('produits').select('*').order('nom'),
+      supabase.from('produit_epices').select('produit_id, epice_id'),
+      supabase.from('produit_inserts').select('produit_id, insert_id'),
+      supabase.from('produit_photos').select('produit_id, photo_url, legende, ordre').order('ordre'),
+      supabase.from('categories').select('*').order('ordre', { nullsFirst: false }).order('nom'),
+      supabase.from('epices').select('*').order('nom'),
+      supabase.from('inserts').select('*').order('nom'),
+      supabase.from('morceaux').select('*').eq('actif', true).order('nom'),
+      supabase.from('observations_marche').select('morceau_id, prix_kg, poids_g'),
+      supabase.from('config_calculateur').select('*'),
+      supabase.from('frais_variables_profil').select('*'),
+    ])
+
+  const grouper = (lignes, cle) => (lignes || []).reduce((acc, l) => {
+    (acc[l[cle]] ||= []).push(l)
+    return acc
+  }, {})
+  const epicesParProduit = grouper(liensEpices.data, 'produit_id')
+  const insertsParProduit = grouper(liensInserts.data, 'produit_id')
+  const photosParProduit = grouper(photos.data, 'produit_id')
+  const obsParMorceau = grouper(observations.data, 'morceau_id')
+  const fraisParProfil = grouper(frais.data, 'profil_id')
+
+  const prixSuggerePour = morceauId => {
+    const m = (morceaux.data || []).find(x => x.id === morceauId)
+    return calculerPrixSuggere(m, {
+      observations: obsParMorceau[morceauId] || [],
+      fraisProfil: fraisParProfil[m?.profil_id] || [],
+      config: config.data || [],
+    })
+  }
+
+  return {
+    produits: (produits.data || []).map(p => ({
+      ...p,
+      epices: (epicesParProduit[p.id] || []).map(l => l.epice_id),
+      inserts: (insertsParProduit[p.id] || []).map(l => l.insert_id),
+      photos: (photosParProduit[p.id] || []).map(l => ({ url: l.photo_url, legende: l.legende || '' })),
+    })),
+    categories: categories.data || [],
+    epices: epices.data || [],
+    inserts: inserts.data || [],
+    morceaux: morceaux.data || [],
+    prixSuggerePour,
+  }
+}
+
+// Enregistre un produit complet (création si pas d'id) avec ses épices, inserts et photos.
+export async function enregistrerProduit(p) {
+  const donnees = {
+    nom: p.nom.trim(),
+    description: p.description || null,
+    allergenes: p.allergenes || null,
+    conservation: p.conservation || null,
+    prix: parseFloat(p.prix) || 0,
+    photo_url: p.photo_url || null,
+    photo_legende: p.photo_legende || null,
+    categorie_id: p.categorie_id || null,
+    morceau_id: p.morceau_id || null,
+    visible: !!p.visible,
+  }
+
+  let id = p.id
+  if (id) {
+    const { error } = await supabase.from('produits').update(donnees).eq('id', id)
+    if (error) throw error
+    await Promise.all([
+      supabase.from('produit_epices').delete().eq('produit_id', id),
+      supabase.from('produit_inserts').delete().eq('produit_id', id),
+      supabase.from('produit_photos').delete().eq('produit_id', id),
+    ])
+  } else {
+    const { data, error } = await supabase.from('produits').insert(donnees).select('id').single()
+    if (error) throw error
+    id = data.id
+  }
+
+  const photos = (p.photos || []).filter(ph => ph.url)
+  const resultats = await Promise.all([
+    p.epices?.length && supabase.from('produit_epices').insert(p.epices.map(epice_id => ({ produit_id: id, epice_id }))),
+    p.inserts?.length && supabase.from('produit_inserts').insert(p.inserts.map(insert_id => ({ produit_id: id, insert_id }))),
+    photos.length && supabase.from('produit_photos').insert(photos.map((ph, ordre) => ({ produit_id: id, photo_url: ph.url, legende: ph.legende || null, ordre }))),
+  ])
+  const erreur = resultats.find(r => r?.error)?.error
+  if (erreur) throw erreur
+  return id
+}
+
+// Ajoute rapidement une épice ou un insert et renvoie la ligne créée.
+export async function creerOption(table, nom, prixSupplement = 0) {
+  const { data, error } = await supabase.from(table)
+    .insert({ nom: nom.trim(), prix_supplement: parseFloat(prixSupplement) || 0, visible: true })
+    .select().single()
+  if (error) throw error
+  return data
+}
+
+// Formulaire vide pour un nouveau produit (`modele` = valeurs à reprendre, ex. « créer le suivant »)
+export function produitVide(modele = {}) {
+  return {
+    nom: '', description: '', prix: '', categorie_id: '', morceau_id: '', visible: true,
+    allergenes: '', conservation: '', photos: [], epices: [], inserts: [],
+    ...modele,
+  }
+}
