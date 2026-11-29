@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { NavLink, useNavigate, Link } from 'react-router-dom'
+import { NavLink, useNavigate, useLocation, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ShoppingBag, BookOpen, Calculator, Flame, HelpCircle, Mail, Settings, ShoppingCart, User, LogOut, LogIn } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
@@ -29,6 +29,7 @@ function Sidebar({ ouvert = false }) {
   const { utilisateur, profil, seDeconnecter } = useAuth()
   const { nombreArticles } = usePanier()
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   const [notifAdmin, setNotifAdmin] = useState(0)
   const estAdmin = profil?.role === 'admin'
 
@@ -47,7 +48,7 @@ function Sidebar({ ouvert = false }) {
     // Rafraîchie quand l'admin lit un message ou traite une commande
     window.addEventListener('fumoir:compteurs', chargerNotifs)
     return () => window.removeEventListener('fumoir:compteurs', chargerNotifs)
-  }, [estAdmin])
+  }, [estAdmin, pathname]) // recalculée aussi à chaque changement de page
 
   async function handleDeconnexion() {
     try {
