@@ -93,10 +93,10 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [x] Onglet **Pièces** : vos pièces rangées par catégorie, avec « achat moyen » et « prix conseillé »
 - [x] Badge vert « en vente » sur les pièces qui ont un produit en vente
 - [x] Modifier un nom, une méthode de préparation, un temps de prépa → enregistré (recharger pour vérifier)
-- [ ] Ouvrir une pièce (flèche) → ses **relevés de prix** ; en ajouter un : taper €/kg + poids → le prix pièce se calcule seul ; Ajouter
-- [ ] Le prix conseillé de la pièce change après l'ajout du relevé
-- [ ] Ajouter une pièce (champ en bas de chaque catégorie + Entrée)
-- [ ] Désactiver une pièce (œil) → elle n'apparaît plus dans « Ajouter depuis la bibliothèque »
+- [x] Ouvrir une pièce (flèche) → ses **relevés de prix** ; en ajouter un : taper €/kg + poids → le prix pièce se calcule seul ; Ajouter
+- [x] Le prix conseillé de la pièce change après l'ajout du relevé
+- [x] Ajouter une pièce (champ en bas de chaque catégorie + Entrée)
+- [x] Désactiver une pièce (œil) → elle n'apparaît plus dans « Ajouter depuis la bibliothèque »
 - [ ] Supprimer une pièce utilisée par un produit → message clair « désactivez-la plutôt »
 - [ ] Catégories : renommer, cocher/décocher « Viande », monter/descendre (flèches), en ajouter une
 - [ ] Onglet **Méthodes de préparation** : modifier un frais (montant, quantité, par pièce / au kg), en ajouter, en supprimer

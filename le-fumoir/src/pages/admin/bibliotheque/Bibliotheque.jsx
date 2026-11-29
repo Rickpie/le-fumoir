@@ -174,9 +174,11 @@ function OngletPieces({ d, action }) {
                         {m.actif === false ? <EyeOff size={15} /> : <Eye size={15} />}
                       </button>
                       <button title="Supprimer" style={{ color: 'var(--f-danger)' }}
-                        onClick={() => action(() => supabase.from('morceaux').delete().eq('id', m.id), 'Pièce supprimée',
+                        onClick={() => (d.produits.some(p => p.morceau_id === m.id)
+                          ? action(null, null, `Impossible : un produit utilise « ${m.nom} ». Désactivez-la plutôt (œil).`)
+                          : action(() => supabase.from('morceaux').delete().eq('id', m.id), 'Pièce supprimée',
                           'Impossible : un produit utilise cette pièce. Désactivez-la plutôt (œil).',
-                          `Supprimer « ${m.nom} » et ses relevés de prix ?`)}>
+                          `Supprimer « ${m.nom} » et ses relevés de prix ?`))}>
                         <Trash2 size={15} />
                       </button>
                     </div>
