@@ -184,11 +184,10 @@ const FILTRES = [
   { id: 'a_completer', label: 'À compléter' },
 ]
 
-// Ce qui manque à une fiche produit (allergènes pas comptés pour l'instant ; « pendant le séchage » a un texte par défaut)
+// Ce qui manque à une fiche produit (allergènes pas comptés pour l'instant ; conservation = texte commun)
 const manquesFiche = p => [
   !p.photo_url && 'photo',
   !p.description?.trim() && 'description',
-  !p.conservation_sec?.trim() && 'conservation une fois sec',
 ].filter(Boolean)
 
 function OngletPieces({ d, action, actions, filtreInitial }) {

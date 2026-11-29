@@ -19,7 +19,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [x] **Recherche** (pièce ou produit) et **filtres** : Tout · En vente · Brouillons (y compris les pièces jamais mises en vente) · À compléter (les chiffres sont justes)
 
 ### Gérer un produit sans quitter la page
-- [ ] Sous le nom de chaque produit : « à compléter : photo, description, conservation une fois sec » (orange, clic → fiche) ou « ✓ fiche complète » (vert) ; filtre **À compléter**
+- [ ] Sous le nom de chaque produit : « à compléter : photo, description » (orange, clic → fiche) ou « ✓ fiche complète » (vert) ; filtre **À compléter**
 - [x] **Prix en boutique** : cliquer dessus, changer, Entrée → enregistré ; dessous « = conseillé », « −3 € / conseillé » (rouge) ou « +2 € / conseillé »
 - [x] Interrupteur **En vente** → le produit apparaît / disparaît de la Boutique (refusé si le prix est à 0)
 - [x] **Glisser une photo** sur la vignette (ou cliquer dessus) → devient la photo principale du produit
@@ -55,7 +55,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [ ] **Ajouter une épice ou un insert pour ce produit** : chercher (ex : figue) → cliquer → apparaît dans « En plus »
 - [ ] Taper un nom qui n'existe pas → **Créer et ajouter** (épice ou insert) → proposé sur ce produit seulement, pas ailleurs
 - [ ] Changer la catégorie du produit → les épices suivent la nouvelle catégorie, vos ajouts / retraits restent ; « Tout remettre comme la catégorie »
-- [ ] Fiche : **Conservation pendant le séchage** et **Conservation une fois sec** ; en boutique : « Pendant le séchage : … » et « Une fois sec : … » (après le SQL `20261129_conservation_sec.sql`)
+- [ ] Fiche produit en boutique : « Conservation : une fois le séchage terminé, mettez la pièce sous vide… » (texte commun, plus de champ dans la fiche)
 - [ ] Après enregistrement, la fiche produit de la **boutique** propose bien ces épices / inserts
 
 ## 4. Les autres onglets du Catalogue (réglages)

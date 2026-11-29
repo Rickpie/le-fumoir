@@ -245,15 +245,13 @@ function ProduitDetail() {
             <dd style={{ color: 'var(--f-text)' }}>{produit.allergenes || 'Liste détaillée sur demande via la page contact.'}</dd>
           </div>
           <div className="flex gap-2">
-            <dt className="font-semibold shrink-0" style={{ color: 'var(--f-heading)' }}>Pendant le séchage :</dt>
-            <dd style={{ color: 'var(--f-text)' }}>{produit.conservation || 'Au réfrigérateur, entre 0 et 4 °C.'}</dd>
+            <dt className="font-semibold shrink-0" style={{ color: 'var(--f-heading)' }}>Conservation :</dt>
+            {/* Texte commun à tous les produits : la conservation dépend de ce que fait le client une fois le séchage fini */}
+            <dd style={{ color: 'var(--f-text)' }}>
+              Une fois le séchage terminé, mettez la pièce sous vide et gardez-la au réfrigérateur : elle se conserve plusieurs semaines.
+              Sans mise sous vide, elle continue de sécher et durcit jusqu'à devenir immangeable.
+            </dd>
           </div>
-          {produit.conservation_sec && (
-            <div className="flex gap-2">
-              <dt className="font-semibold shrink-0" style={{ color: 'var(--f-heading)' }}>Une fois sec :</dt>
-              <dd style={{ color: 'var(--f-text)' }}>{produit.conservation_sec}</dd>
-            </div>
-          )}
           <p style={{ color: 'var(--f-muted)' }}>Les épices choisies peuvent contenir des allergènes (moutarde, céleri, sésame…).</p>
         </dl>
         {estViande && (

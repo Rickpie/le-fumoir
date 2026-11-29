@@ -159,7 +159,7 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
       notifier(`« ${form.nom.trim()} » ${produit.id ? 'mis à jour' : 'créé'}${visible ? '' : ' en brouillon (masqué de la boutique)'}`)
       onEnregistre(id, enchainer ? {
         categorie_id: form.categorie_id,
-        allergenes: form.allergenes, conservation: form.conservation, conservation_sec: form.conservation_sec, visible,
+        allergenes: form.allergenes, visible,
       } : null)
     } catch (e) {
       notifier('Enregistrement impossible : ' + e.message, 'erreur')
@@ -274,14 +274,9 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
               <textarea value={form.allergenes || ''} onChange={e => maj('allergenes', e.target.value)} rows={2}
                 placeholder="ex : moutarde, céleri, sulfites — ou « Aucun allergène majeur »" className={champClasse + ' resize-y'} style={champStyle} />
             </Champ>
-            <Champ label="Conservation pendant le séchage (chez le client)">
-              <textarea value={form.conservation || ''} onChange={e => maj('conservation', e.target.value)} rows={2}
-                placeholder="ex : au réfrigérateur entre 0 et 4 °C, environ 3 semaines (vide = ce texte par défaut)" className={champClasse + ' resize-y'} style={champStyle} />
-            </Champ>
-            <Champ label="Conservation une fois sec">
-              <textarea value={form.conservation_sec || ''} onChange={e => maj('conservation_sec', e.target.value)} rows={2}
-                placeholder="ex : sous vide, au frais, jusqu'à 2 mois" className={champClasse + ' resize-y'} style={champStyle} />
-            </Champ>
+            <p className="text-xs" style={{ color: 'var(--f-muted)' }}>
+              Conservation : un texte commun s'affiche sur toutes les fiches (sous vide au réfrigérateur une fois sec, sinon le séchage continue).
+            </p>
           </Bloc>
         </div>
 
