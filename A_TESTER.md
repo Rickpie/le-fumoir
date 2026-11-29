@@ -55,7 +55,8 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [ ] **Ajouter une épice ou un insert pour ce produit** : chercher (ex : figue) → cliquer → apparaît dans « En plus »
 - [ ] Taper un nom qui n'existe pas → **Créer et ajouter** (épice ou insert) → proposé sur ce produit seulement, pas ailleurs
 - [ ] Changer la catégorie du produit → les épices suivent la nouvelle catégorie, vos ajouts / retraits restent ; « Tout remettre comme la catégorie »
-- [ ] Fiche produit en boutique : « Conservation : une fois le séchage terminé, mettez la pièce sous vide… » (texte commun, plus de champ dans la fiche)
+- [ ] **Catalogue → Conservation** : modèles (Viande, Poisson…) ; modifier un texte, en ajouter, en supprimer
+- [ ] Fiche produit : liste **Conservation** (modèle ou texte par défaut, aperçu dessous) → en boutique, la fiche affiche ce texte
 - [ ] Après enregistrement, la fiche produit de la **boutique** propose bien ces épices / inserts
 
 ## 4. Les autres onglets du Catalogue (réglages)

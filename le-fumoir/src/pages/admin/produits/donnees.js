@@ -3,7 +3,7 @@ import { calculerPrixSuggere } from '../../../utils/prixSuggere'
 
 // Charge en une fois tout ce dont l'écran Produits a besoin.
 export async function chargerCatalogue() {
-  const [produits, liensEpices, liensInserts, photos, categories, epices, inserts, morceaux, observations, config, frais] =
+  const [produits, liensEpices, liensInserts, photos, categories, epices, inserts, morceaux, observations, config, frais, modelesConservation] =
     await Promise.all([
       supabase.from('produits').select('*').order('nom'),
       supabase.from('produit_epices').select('produit_id, epice_id'),
@@ -16,6 +16,7 @@ export async function chargerCatalogue() {
       supabase.from('observations_marche').select('morceau_id, prix_kg, poids_g'),
       supabase.from('config_calculateur').select('*'),
       supabase.from('frais_variables_profil').select('*'),
+      supabase.from('modeles_conservation').select('id, nom, texte').order('ordre').order('nom'),
     ])
 
   const grouper = (lignes, cle) => (lignes || []).reduce((acc, l) => {
@@ -48,6 +49,7 @@ export async function chargerCatalogue() {
     epices: epices.data || [],
     inserts: inserts.data || [],
     morceaux: morceaux.data || [],
+    modelesConservation: modelesConservation.data || [],
     prixSuggerePour,
   }
 }
@@ -59,7 +61,7 @@ export async function enregistrerProduit(p) {
     description: p.description || null,
     allergenes: p.allergenes || null,
     conservation: p.conservation || null, // pendant le séchage
-    conservation_sec: p.conservation_sec || null, // une fois sec
+    conservation_modele_id: p.conservation_modele_id || null, // modèle de conservation (Catalogue → Conservation)
     prix: parseFloat(p.prix) || 0,
     photo_url: p.photo_url || null,
     photo_legende: p.photo_legende || null,
@@ -110,7 +112,7 @@ export async function creerOption(table, nom, prixSupplement = 0, categorieId = 
 export function produitVide(modele = {}) {
   return {
     nom: '', description: '', prix: '', categorie_id: '', morceau_id: '', visible: true,
-    allergenes: '', conservation: '', conservation_sec: '', photos: [], epices: [], inserts: [],
+    allergenes: '', conservation: '', conservation_modele_id: '', photos: [], epices: [], inserts: [],
     ...modele,
   }
 }

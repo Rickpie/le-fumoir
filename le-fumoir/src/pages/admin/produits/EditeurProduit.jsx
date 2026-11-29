@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { X, Sparkles, Save, CopyPlus, Eye, EyeOff } from 'lucide-react'
 import ZonePhotos from './ZonePhotos'
 import OptionsProduit from './OptionsProduit'
+import { TEXTE_CONSERVATION_DEFAUT } from '../../../utils/conservation'
 import { enregistrerProduit, optionsParDefaut } from './donnees'
 import { supabase } from '../../../supabase'
 import { fourchettePoids } from '../../../utils/prixSuggere'
@@ -159,7 +160,7 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
       notifier(`« ${form.nom.trim()} » ${produit.id ? 'mis à jour' : 'créé'}${visible ? '' : ' en brouillon (masqué de la boutique)'}`)
       onEnregistre(id, enchainer ? {
         categorie_id: form.categorie_id,
-        allergenes: form.allergenes, visible,
+        allergenes: form.allergenes, conservation_modele_id: form.conservation_modele_id, visible,
       } : null)
     } catch (e) {
       notifier('Enregistrement impossible : ' + e.message, 'erreur')
@@ -274,9 +275,17 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
               <textarea value={form.allergenes || ''} onChange={e => maj('allergenes', e.target.value)} rows={2}
                 placeholder="ex : moutarde, céleri, sulfites — ou « Aucun allergène majeur »" className={champClasse + ' resize-y'} style={champStyle} />
             </Champ>
-            <p className="text-xs" style={{ color: 'var(--f-muted)' }}>
-              Conservation : un texte commun s'affiche sur toutes les fiches (sous vide au réfrigérateur une fois sec, sinon le séchage continue).
-            </p>
+            <Champ label="Conservation">
+              <select value={form.conservation_modele_id || ''} onChange={e => maj('conservation_modele_id', e.target.value)}
+                className={champClasse} style={champStyle}>
+                <option value="">Texte par défaut</option>
+                {(catalogue.modelesConservation || []).map(m => <option key={m.id} value={m.id}>{m.nom}</option>)}
+              </select>
+              <p className="text-xs mt-1" style={{ color: 'var(--f-muted)' }}>
+                « {(catalogue.modelesConservation || []).find(m => m.id === form.conservation_modele_id)?.texte || TEXTE_CONSERVATION_DEFAUT} »
+                {' '}— modèles à gérer dans Catalogue → Conservation.
+              </p>
+            </Champ>
           </Bloc>
         </div>
 

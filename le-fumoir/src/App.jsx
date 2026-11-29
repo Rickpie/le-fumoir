@@ -53,6 +53,7 @@ import AdminReferentiel from './pages/admin/AdminReferentiel'
 import Bibliotheque from './pages/admin/bibliotheque/Bibliotheque'
 import CatalogueLayout from './pages/admin/CatalogueLayout'
 import VersBibliotheque from './pages/admin/VersBibliotheque'
+import AdminConservation from './pages/admin/AdminConservation'
 
 
 function App() {
@@ -98,6 +99,7 @@ function App() {
             <Route path="referentiel" element={<Bibliotheque onglet="pieces" />} />
             <Route path="methodes" element={<Bibliotheque onglet="methodes" />} />
             <Route path="options" element={<AdminOptions />} />
+            <Route path="conservation" element={<AdminConservation />} />
             <Route path="calculateur-config" element={<AdminCalculateurConfig />} />
             <Route path="promos" element={<AdminPromos />} />
           </Route>

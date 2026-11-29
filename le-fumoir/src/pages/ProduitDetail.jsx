@@ -11,6 +11,7 @@ import { useAuth } from '../context/AuthContext'
 import SEO from '../components/SEO'
 import Button from '../components/ui/Button'
 import { imageProduit } from '../utils/illustration'
+import { TEXTE_CONSERVATION_DEFAUT } from '../utils/conservation'
 
 function Carousel({ photos }) {
   const [idx, setIdx] = useState(0)
@@ -85,7 +86,7 @@ function ProduitDetail() {
   async function chargerProduit() {
     const [{ data: p }, { data: pe }, { data: pi }, { data: ph }] = await Promise.all([
       supabase.from('produits')
-        .select('*, categories(nom, est_viande)')
+        .select('*, categories(nom, est_viande), modele_conservation:conservation_modele_id(texte)')
         .eq('id', id).single(),
       supabase.from('produit_epices')
         .select('epice_id, epices:epice_id (id, nom, prix_supplement, visible)')
@@ -246,11 +247,8 @@ function ProduitDetail() {
           </div>
           <div className="flex gap-2">
             <dt className="font-semibold shrink-0" style={{ color: 'var(--f-heading)' }}>Conservation :</dt>
-            {/* Texte commun à tous les produits : la conservation dépend de ce que fait le client une fois le séchage fini */}
-            <dd style={{ color: 'var(--f-text)' }}>
-              Une fois le séchage terminé, mettez la pièce sous vide et gardez-la au réfrigérateur : elle se conserve plusieurs semaines.
-              Sans mise sous vide, elle continue de sécher et durcit jusqu'à devenir immangeable.
-            </dd>
+            {/* Modèle de conservation choisi dans la fiche (Catalogue → Conservation), sinon le texte par défaut */}
+            <dd style={{ color: 'var(--f-text)' }}>{produit.modele_conservation?.texte || TEXTE_CONSERVATION_DEFAUT}</dd>
           </div>
           <p style={{ color: 'var(--f-muted)' }}>Les épices choisies peuvent contenir des allergènes (moutarde, céleri, sésame…).</p>
         </dl>
