@@ -11,10 +11,10 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 
 ## 1. Aujourd'hui (Admin → Aujourd'hui)
 
-- [ ] La page s'ouvre en premier quand on clique sur « Admin »
-- [ ] Les tâches affichées correspondent à la réalité (commandes à valider, messages non lus…)
+- [x] La page s'ouvre en premier quand on clique sur « Admin »
+- [x] Les tâches affichées correspondent à la réalité (commandes à valider, messages non lus…)
 - [ ] Cliquer sur une tâche mène au bon endroit
-- [ ] Les 4 chiffres du bas s'affichent (encaissé ce mois, commandes, visiteurs, produits)
+- [x] Les 4 chiffres du bas s'affichent (encaissé ce mois, commandes, visiteurs, produits)
 - [ ] « Statistiques détaillées » ouvre l'ancien tableau de bord
 
 ## 2. Produits (Admin → Produits)

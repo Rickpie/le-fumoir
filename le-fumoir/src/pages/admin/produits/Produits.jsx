@@ -62,7 +62,11 @@ function Produits() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [catalogue, setCatalogue] = useState(null)
   const [recherche, setRecherche] = useState('')
-  const [filtre, setFiltre] = useState('tous')
+  // Filtre de départ depuis l'adresse (ex. tâche « sans photo » de la page Aujourd'hui : ?filtre=sans_photo)
+  const [filtre, setFiltre] = useState(() => {
+    const f = searchParams.get('filtre')
+    return FILTRES.some(x => x.id === f) ? f : 'tous'
+  })
   const [categorie, setCategorie] = useState('')
   const [selection, setSelection] = useState([])
   const [edition, setEdition] = useState(null) // produit ouvert dans le panneau
