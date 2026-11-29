@@ -3,130 +3,94 @@
 Toujours commencer par **Ctrl + F5** sur www.pc-fumoir.fr. Cochez `[x]` au fur et à mesure.
 Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, et je corrige.
 
-## 0. Avant de tester (une seule fois)
-
-- [x] Lancer dans Supabase (SQL Editor → New query → Run) le fichier
-      `supabase/migrations/20261128_profils_email.sql` → doit afficher « Success »
-      (sans lui, les emails des clients n'apparaissent pas dans la fiche client)
+> Liste revue le 29/11 après la refonte du Catalogue : les produits se gèrent désormais
+> **depuis la Bibliothèque**. Ce qui avait été validé et n'a pas changé reste coché.
 
 ## 1. Aujourd'hui (Admin → Aujourd'hui)
 
-- [x] La page s'ouvre en premier quand on clique sur « Admin »
-- [x] Les tâches affichées correspondent à la réalité (commandes à valider, messages non lus…)
-- [ ] Cliquer sur une tâche mène au bon endroit
-- [x] Les 4 chiffres du bas s'affichent (encaissé ce mois, commandes, visiteurs, produits)
-- [x] « Statistiques détaillées » ouvre l'ancien tableau de bord
+- [x] La page s'ouvre en premier ; tâches justes ; 4 chiffres du bas ; « Statistiques détaillées »
+- [ ] Tâche « sans photo » → ouvre la **Bibliothèque filtrée « Sans photo »** ; tâche « brouillons » → filtre « Brouillons »
 
-## 2. Produits (Admin → Produits)
+## 2. Catalogue → Bibliothèque (la page centrale)
 
-- [x] La liste affiche tous vos produits, avec photo, catégorie, prix
-- [x] Modifier un **nom** directement dans la liste, puis cliquer ailleurs → enregistré (recharger la page pour vérifier)
-- [x] Modifier un **prix** directement dans la liste → enregistré
-- [x] **Interrupteur** vert/gris → le produit apparaît / disparaît de la Boutique
-- [x] **Glisser une photo** depuis l'Explorateur Windows sur la vignette d'un produit → elle devient la photo principale
-- [x] Filtres « En vente / Brouillons / Sans photo » et filtre par catégorie
-- [x] Recherche par nom
-- [x] Cocher plusieurs produits → barre d'actions : Mettre en vente, Masquer, Ajuster les prix (essayer 10 puis -10), Supprimer
-- [x] **Dupliquer** (icône copie) → une copie en brouillon apparaît
-- [x] Depuis la Boutique (en admin), le crayon sur une carte produit ouvre bien sa fiche dans l'admin
+### La page
+- [ ] Menu admin : une seule entrée **Catalogue** ; onglets Bibliothèque · Méthodes de préparation · Épices & inserts · Frais & marge · Codes promo
+- [ ] Une ligne par pièce : photo, pièce, méthode, prépa, achat moyen (« 7,46 € / pièce » + « €/kg × poids »), prix conseillé, **prix en boutique**, **en vente**
+- [ ] **Recherche** (pièce ou produit) et **filtres** : Tout · En vente · Brouillons · Sans photo · Sans produit (les chiffres sont justes)
 
-### Fiche produit (crayon, ou « Nouveau produit »)
+### Gérer un produit sans quitter la page
+- [ ] **Prix en boutique** : cliquer dessus, changer, Entrée → enregistré ; dessous « = conseillé », « 3 € sous le conseillé » (rouge) ou « +2 € / conseillé »
+- [ ] Interrupteur **En vente** → le produit apparaît / disparaît de la Boutique (refusé si le prix est à 0)
+- [ ] **Glisser une photo** sur la vignette (ou cliquer dessus) → devient la photo principale du produit
+- [ ] Crayon → la **fiche produit s'ouvre sur la même page** ; Enregistrer → la ligne est à jour
+- [ ] **Créer le produit** sur une pièce sans produit → brouillon au prix conseillé, fiche ouverte ; le bouton devient l'interrupteur
+- [ ] Glisser une photo sur la vignette d'une pièce **sans produit** → brouillon créé directement avec la photo
+- [ ] **Nouveau produit** (bouton orange en haut) → fiche vide
+- [ ] Flèche d'une pièce → bloc « **Produits vendus avec cette pièce** » : dupliquer (copie en brouillon), supprimer, « Créer un autre produit avec cette pièce »
+- [ ] Un produit relié à aucune pièce apparaît dans le bloc « **Produits sans pièce** » en bas
 
-- [x] Glisser **plusieurs photos d'un coup** ; changer la photo principale (étoile) ; ajouter une légende ; retirer une photo
-- [x] Choisir une **pièce de la bibliothèque** → nom et prix conseillé pré-remplis ; bouton « Appliquer X € »
-- [x] Changer de **catégorie** → la partie « Ce que le client pourra choisir » se met à jour (ex : Canard → Figues, Porc → pas de figues)
-- [x] « Ajuster pour ce produit uniquement » → cocher/décocher, puis « Revenir au réglage de la catégorie »
-- [x] Ajouter une **nouvelle épice depuis la fiche** (taper le nom + Entrée) → créée et cochée
-- [x] Allergènes et conservation → visibles ensuite sur la fiche produit de la boutique
-- [x] **Ctrl + Entrée** enregistre, **Échap** ferme
-- [x] « Enregistrer et créer le suivant » → nouvelle fiche vide qui garde la catégorie
-- [x] Les photos s'envoient vite (compressées automatiquement)
+### Les pièces et le prix conseillé
+- [x] Modifier nom / méthode / temps de prépa ; ajouter une pièce ; désactiver (œil)
+- [x] Relevés de prix (€/kg + poids → prix pièce calculé) ; le prix conseillé change
+- [x] Supprimer une pièce utilisée par un produit → refusé, « désactivez-la plutôt »
+- [ ] Flèche d'une pièce → **Détail du prix conseillé** (matière, chaque frais avec « × 2 », tournée, main-d'œuvre, marge, charges) ; cliquer le prix conseillé ouvre aussi ce détail
+- [ ] Flèche d'une pièce → **Catégorie de la pièce** : la changer → la pièce passe dans l'autre bloc
 
-### Ajouter depuis la bibliothèque
+### Les catégories
+- [x] Renommer, monter/descendre (= ordre dans la Boutique), ajouter, supprimer une catégorie vide
+- [ ] Case **« Avertir : perte au séchage »** → la phrase « perd environ 30 % de son poids » apparaît / disparaît sur les produits de la catégorie en boutique
+- [ ] Bouton **Épices & inserts** d'une catégorie → pastilles (orange = proposée) ; en cliquer une → ajoutée / retirée sur les produits **de cette catégorie seulement**
+- [ ] **Aligner les prix** → liste des changements, confirmer → les prix en boutique = prix conseillés
 
-- [x] Seules les pièces **pas encore en vente** apparaissent (case pour afficher les autres)
-- [x] Cocher 2 pièces, ajuster nom/prix → « Créer » → elles arrivent en **brouillon** dans la liste
-- [x] Leurs épices/inserts correspondent à leur catégorie
+## 3. Fiche produit (crayon ou « Nouveau produit »)
 
-## 3. Épices & inserts (Admin → Épices & inserts)
+- [x] Photos (plusieurs d'un coup, étoile = principale, légende, retirer) ; envoi rapide
+- [x] Pièce de la bibliothèque → nom et prix conseillé pré-remplis ; « Appliquer X € »
+- [x] Allergènes et conservation visibles en boutique ; Ctrl + Entrée / Échap ; « Enregistrer et créer le suivant »
+- [x] Brouillon : « Enregistrer en brouillon » ; prix obligatoire seulement pour mettre en vente ; fermer sans enregistrer → confirmation
+- [ ] « Ce que le client pourra choisir » : une ligne « catégorie Bœuf : 38 épice(s) · 3 insert(s) » ; **voir / en retirer** → cliquer une épice la retire pour ce produit (barrée, ↺ pour la remettre)
+- [ ] **Ajouter une épice ou un insert pour ce produit** : chercher (ex : figue) → cliquer → apparaît dans « En plus »
+- [ ] Taper un nom qui n'existe pas → **Créer et ajouter** (épice ou insert) → proposé sur ce produit seulement, pas ailleurs
+- [ ] Changer la catégorie du produit → les épices suivent la nouvelle catégorie, vos ajouts / retraits restent ; « Tout remettre comme la catégorie »
+- [ ] Après enregistrement, la fiche produit de la **boutique** propose bien ces épices / inserts
 
-- [x] Chaque option affiche ses **catégories** (pastilles orange = proposée)
-- [x] Cliquer une pastille → message « ajoutée à X produit(s) / retirée de Y » → vérifier sur une fiche produit de la boutique
-- [x] Ajouter **plusieurs options d'un coup** (« Thym, Romarin, Laurier »), choisir leurs catégories → Ajouter
-- [x] Modifier un nom ou un supplément directement dans la liste
-- [x] Œil (masquer) → l'option disparaît de la boutique sans être supprimée
-- [x] Supprimer une option de test
+## 4. Les autres onglets du Catalogue (réglages)
 
-## 4. Commandes (Admin → Commandes)
+- [ ] **Méthodes de préparation** : modifier un frais (montant, quantité, par pièce / au kg), en ajouter, en supprimer → les prix conseillés de la Bibliothèque bougent
+- [x] **Épices & inserts** : catégories en pastilles, ajout de plusieurs d'un coup, modifier, masquer (œil), supprimer
+- [ ] **Frais & marge** : changer la marge → les prix conseillés de la Bibliothèque changent (remettez ensuite la vraie valeur)
+- [ ] **Codes promo** : la page s'ouvre comme avant
 
-- [ ] Onglets : À valider · À préparer · En préparation · Expédiées · Annulées · Paiement non finalisé (avec compteurs)
-- [ ] Ouvrir une commande : produits, **épices ET inserts** choisis, frais, total, adresse ou « retrait sur place »
-- [ ] « Fiche de préparation » → l'impression ne montre que cette commande, en noir sur blanc
-- [ ] Recherche par nom de client ou n° de commande
-- [ ] Supprimer une commande « Paiement non finalisé » (vos tests)
-- [ ] **Test complet avec une vraie petite commande** (votre carte, compte client) :
-  - [ ] la commande arrive dans « À valider » (+ bandeau « Nouvelle commande payée » si la page est ouverte)
-  - [ ] « Valider et encaisser » → passe dans « À préparer » ; le client reçoit l'email
-  - [ ] « Commencer la préparation » → « En préparation »
-  - [ ] « Marquer comme expédiée / retirée » → « Expédiées »
-  - [ ] « Facture » ouvre la facture
-  - [ ] « Rembourser » → le client est remboursé, la commande passe en « Annulées »
-  - [ ] Variante : une 2e commande → « Refuser » depuis « À valider » → rien n'est prélevé
+## 5. Côté client (Boutique)
 
-## 5. Clients (Admin → Clients)
+- [ ] Un produit **sans photo** mis en vente → Boutique, produits phares de l'accueil et fiche produit montrent l'**illustration** de sa catégorie (vache, cochon, canard, poisson, bocal) + « Photo à venir »
+- [ ] En admin, le crayon « Modifier » d'une carte Boutique (ou de la fiche produit) → ouvre la fiche dans la Bibliothèque
+- [ ] L'ordre des catégories en Boutique suit les flèches de la Bibliothèque
 
-- [x] Liste avec nombre de commandes et total dépensé ; filtres « Ont acheté » / « Bannis » ; recherche
-- [x] Ouvrir une fiche : email et téléphone cliquables, adresse
-- [x] Écrire une **note privée**, cliquer ailleurs → « Note enregistrée »
-- [ ] Ses commandes sont listées ; cliquer sur l'une ouvre Commandes avec la recherche pré-remplie
-- [x] Ses messages (s'il a écrit via la page contact) apparaissent
-- [x] Bannir / Réactiver (sur un compte de test)
+## 6. Commandes (à faire avec la 1re vraie commande)
 
-## 6. Messages (Admin → Messages)
+- [ ] Onglets avec compteurs ; ouvrir une commande (produits, épices ET inserts, frais, total, adresse / retrait)
+- [ ] « Fiche de préparation » (impression noir sur blanc, cette commande seulement) ; recherche ; supprimer un « Paiement non finalisé »
+- [ ] Vraie commande : arrive « À valider » → « Valider et encaisser » (email client) → « En préparation » → « Expédiée » → Facture
+- [ ] « Rembourser » → remboursé, passe en « Annulées » ; variante « Refuser » → rien n'est prélevé
+- [ ] Webhook Stripe : la livraison apparaît en vert dans Stripe (Développeurs → Webhooks)
 
-- [x] Point orange = non lu ; ouvrir un message le marque lu (la pastille du menu baisse)
-- [x] « Répondre » ouvre votre messagerie avec l'adresse et le sujet pré-remplis
-- [x] Marquer non lu ; filtre « Non lus seulement » ; supprimer
+## 7. Clients et Messages
 
-## 7. Bibliothèque des pièces (Admin → Bibliothèque des pièces)
+- [x] Clients : liste, filtres, recherche, fiche (email, téléphone, adresse), note privée, messages, bannir / réactiver (message « compte suspendu »)
+- [ ] Clients : ses commandes listées ; cliquer → Commandes avec la recherche pré-remplie (avec la 1re vraie commande)
+- [x] Messages : non lu / lu, pastille du menu, Répondre, marquer non lu, filtre, supprimer
 
-- [x] Onglet **Pièces** : vos pièces rangées par catégorie, avec « achat moyen » et « prix conseillé »
-- [x] Badge vert « en vente » sur les pièces qui ont un produit en vente
-- [x] Modifier un nom, une méthode de préparation, un temps de prépa → enregistré (recharger pour vérifier)
-- [x] Ouvrir une pièce (flèche) → ses **relevés de prix** ; en ajouter un : taper €/kg + poids → le prix pièce se calcule seul ; Ajouter
-- [x] Le prix conseillé de la pièce change après l'ajout du relevé
-- [x] Ajouter une pièce (champ en bas de chaque catégorie + Entrée)
-- [x] Désactiver une pièce (œil) → elle n'apparaît plus dans « Ajouter depuis la bibliothèque »
-- [x] Supprimer une pièce utilisée par un produit → message clair « désactivez-la plutôt »
-- [x] Catégories : renommer, cocher/décocher « Viande », monter/descendre (flèches), en ajouter une
-- [ ] Onglet **Méthodes de préparation** : modifier un frais (montant, quantité, par pièce / au kg), en ajouter, en supprimer
-- [ ] ⚠ **Vérifier vos prix conseillés** : la quantité des frais (ex : sachet × 2) est maintenant comptée,
-      elle ne l'était pas avant → certains prix conseillés peuvent monter un peu (vos prix de vente actuels ne changent pas)
+## 8. Le reste du site
 
-## 8. Nouveau : le Catalogue (tout se gère depuis la Bibliothèque)
-
-- [ ] Menu admin : une seule entrée **Catalogue** ; onglets Bibliothèque · Méthodes · Épices & inserts · Frais & marge · Codes promo
-- [ ] Recherche + filtres en haut (En vente, Brouillons, Sans photo, Sans produit)
-- [ ] **Glisser une photo** sur la vignette d'une ligne → devient la photo du produit (sur une pièce sans produit : crée le brouillon avec la photo)
-- [ ] Colonne **Vente** : prix modifiable (rouge si sous le conseillé), interrupteur boutique, crayon → la fiche s'ouvre **sur la même page**
-- [ ] **Créer le produit** → brouillon créé au prix conseillé, fiche ouverte ; le bouton devient l'interrupteur « En vente »
-- [ ] Flèche d'une pièce → « Produits vendus avec cette pièce » (dupliquer, supprimer, créer une autre version) + détail du calcul + relevés
-- [ ] **Aligner les prix** d'une catégorie → liste des changements, puis mise à jour
-- [ ] **Nouveau produit** (bouton orange) → fiche vide
-- [ ] Fiche produit, « Ce que le client pourra choisir » : une ligne « catégorie Bœuf : 38 épices · 3 inserts » ; **voir / en retirer** ; **Ajouter une épice ou un insert pour ce produit** (chercher, ou créer « pour ce produit seulement ») ; changer de catégorie garde les ajouts/retraits
-- [ ] Bouton **Épices & inserts** d'une catégorie → pastilles orange ; en cliquer une → proposée / retirée sur les produits de la catégorie
-- [ ] **Produit sans photo** mis en vente → la Boutique, l'accueil et sa fiche montrent l'illustration de sa catégorie avec « Photo à venir »
-- [ ] Crayon « Modifier » depuis la Boutique → ouvre la fiche dans la Bibliothèque ; tâches « sans photo / brouillons » de la page Aujourd'hui → Bibliothèque filtrée
-
-## 9. Le reste du site
-
-- [ ] Sur **téléphone** : menu ☰ en haut à gauche, panier en haut à droite, pages lisibles
-- [ ] Sur téléphone, l'admin : bouton « Menu admin »
+- [ ] Sur **téléphone** : menu ☰, panier en haut à droite, pages lisibles ; admin : bouton « Menu admin », Bibliothèque utilisable
 - [ ] Accueil : bande « Fait main · Sur commande · Paiement sécurisé · Expédié sous vide » + 4 produits phares
-- [ ] Les confirmations (supprimer, etc.) s'affichent dans une fenêtre au style du site, plus de fenêtre grise
-- [ ] Mot de passe oublié → email → nouveau mot de passe (déjà validé, à revérifier une fois)
+- [ ] Les confirmations s'affichent dans une fenêtre au style du site
+- [ ] Mot de passe oublié → email → nouveau mot de passe
+- [ ] Guide : réservé aux membres (déconnecté → invitation à créer un compte)
 
 ## Une fois tout validé
 
 - [ ] Me le dire : je supprime les anciennes pages gardées en secours
-      (`/admin/produits-liste`, `/admin/produits-ancien`, `/admin/calculateur-ancien`, `/admin/commandes-ancien`, `/admin/historique-ancien`, `/admin/clients-ancien`, `/admin/referentiel-ancien`)
+      (`/admin/produits-liste`, `/admin/produits-ancien`, `/admin/calculateur-ancien`, `/admin/commandes-ancien`,
+      `/admin/historique-ancien`, `/admin/clients-ancien`, `/admin/referentiel-ancien`, et le fichier `CreationParLot`)

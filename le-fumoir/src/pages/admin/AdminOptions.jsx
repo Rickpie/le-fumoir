@@ -63,7 +63,7 @@ function ListeOptions({ table, options, usages, categories, recharger }) {
       .select('id')
     if (error) return notifier('Ajout impossible : ' + error.message, 'erreur')
     try {
-      for (const o of data) await appliquerCategoriesOption(table, o.id, categoriesNouvelles)
+      for (const o of data) await appliquerCategoriesOption(table, o.id, categoriesNouvelles, [])
     } catch (e) { notifier('Ajoutée, mais pas encore proposée sur les produits : ' + e.message, 'erreur') }
 
     notifier(`${noms.length > 1 ? `${noms.length} options ajoutées` : `« ${noms[0]} » ajoutée`} et proposée${noms.length > 1 ? 's' : ''} sur les produits concernés`)

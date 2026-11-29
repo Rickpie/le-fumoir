@@ -101,7 +101,7 @@ export async function creerOption(table, nom, prixSupplement = 0, categorieId = 
     .insert({ nom: nom.trim(), prix_supplement: parseFloat(prixSupplement) || 0, visible: true, categories })
     .select().single()
   if (error) throw error
-  await appliquerCategoriesOption(table, data.id, categories)
+  await appliquerCategoriesOption(table, data.id, categories, [])
   return data
 }
 
@@ -134,10 +134,17 @@ export function optionsParDefaut(catalogue, categorieId) {
   }
 }
 
-// Change les catégories d'une option et met à jour tous les produits en conséquence :
-// ajoutée aux produits des catégories cochées, retirée des autres.
-export async function appliquerCategoriesOption(table, optionId, categories) {
+// Change les catégories d'une option et met à jour les produits des catégories qui CHANGENT seulement :
+// ajoutée aux produits des catégories nouvellement cochées, retirée de ceux des catégories décochées.
+// Les produits des autres catégories gardent leurs réglages faits à la main (ajouts / retraits pour ce produit).
+// `anciennes` : catégories avant le changement (lues en base si non fournies ; [] pour une option qui vient d'être créée).
+export async function appliquerCategoriesOption(table, optionId, categories, anciennes) {
   const { lien, cle } = TABLES_OPTIONS[table]
+  if (anciennes === undefined) {
+    const { data, error } = await supabase.from(table).select('categories').eq('id', optionId).single()
+    if (error) throw error
+    anciennes = data.categories
+  }
   const { error } = await supabase.from(table).update({ categories }).eq('id', optionId)
   if (error) throw error
 
@@ -146,9 +153,11 @@ export async function appliquerCategoriesOption(table, optionId, categories) {
     supabase.from(lien).select('produit_id').eq(cle, optionId),
   ])
   const dejaLies = new Set((liens || []).map(l => l.produit_id))
-  const concernes = p => categories == null || categories.includes(p.categorie_id)
-  const aAjouter = (produits || []).filter(p => concernes(p) && !dejaLies.has(p.id))
-  const aRetirer = (produits || []).filter(p => !concernes(p) && dejaLies.has(p.id))
+  const dans = (liste, catId) => liste == null || liste.includes(catId)
+  const gagne = p => dans(categories, p.categorie_id) && !dans(anciennes, p.categorie_id)
+  const perd = p => !dans(categories, p.categorie_id) && dans(anciennes, p.categorie_id)
+  const aAjouter = (produits || []).filter(p => gagne(p) && !dejaLies.has(p.id))
+  const aRetirer = (produits || []).filter(p => perd(p) && dejaLies.has(p.id))
 
   if (aAjouter.length) {
     const r = await supabase.from(lien).insert(aAjouter.map(p => ({ produit_id: p.id, [cle]: optionId })))
