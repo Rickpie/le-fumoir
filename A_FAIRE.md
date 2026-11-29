@@ -28,6 +28,8 @@ Dernière mise à jour : 28 novembre 2026.
 - [ ] Ajouter des **relevés de prix** à chaque achat (Bibliothèque → flèche de la pièce) : la moyenne affine prix et poids
 - [ ] Puis **aligner les prix** : Produits → tout cocher → « Aligner sur le prix conseillé » (vérifier la liste avant de valider)
 
+- [ ] À la **première vraie commande** : vérifier dans Stripe (Développeurs → Webhooks → Événements envoyés) que l'envoi est **vert**, et que la commande apparaît dans Admin → Aujourd'hui
+
 ## 🟡 Guide (tutos)
 
 - [x] **Décider : guide gratuit, réservé aux clients ou payant** → réservé aux membres inscrits (gratuit)
