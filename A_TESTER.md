@@ -16,15 +16,16 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 ### La page
 - [x] Menu admin : une seule entrée **Catalogue** ; onglets Bibliothèque · Méthodes de préparation · Épices & inserts · Frais & marge · Codes promo
 - [x] Une ligne par pièce : photo, pièce, méthode, prépa, achat moyen (« 7,46 € / pièce » + « €/kg × poids »), prix conseillé, **prix en boutique**, **en vente**
-- [x] **Recherche** (pièce ou produit) et **filtres** : Tout · En vente · Brouillons · Sans photo · Produit à créer (les chiffres sont justes)
+- [x] **Recherche** (pièce ou produit) et **filtres** : Tout · En vente · Brouillons (y compris les pièces jamais mises en vente) · Sans photo (les chiffres sont justes)
 
 ### Gérer un produit sans quitter la page
 - [x] **Prix en boutique** : cliquer dessus, changer, Entrée → enregistré ; dessous « = conseillé », « −3 € / conseillé » (rouge) ou « +2 € / conseillé »
 - [x] Interrupteur **En vente** → le produit apparaît / disparaît de la Boutique (refusé si le prix est à 0)
 - [x] **Glisser une photo** sur la vignette (ou cliquer dessus) → devient la photo principale du produit
 - [x] Crayon → la **fiche produit s'ouvre sur la même page** ; Enregistrer → la ligne est à jour
-- [ ] **Créer le produit** sur une pièce sans produit → brouillon au prix conseillé, fiche ouverte ; le bouton devient l'interrupteur
-- [ ] Glisser une photo sur la vignette d'une pièce **sans produit** → brouillon créé directement avec la photo
+- [ ] Pièce jamais mise en vente : **allumer son interrupteur** → mise en vente au prix conseillé (illustration) ; refusé s'il n'y a pas de relevé de prix
+- [ ] Pièce jamais mise en vente : **crayon** → fiche créée en brouillon et ouverte
+- [ ] Glisser une photo sur la vignette d'une pièce jamais mise en vente → brouillon créé directement avec la photo
 - [ ] En bas de chaque catégorie : **+ Nouvelle pièce…** (nom + Entrée) → la pièce est créée dans cette catégorie ; en haut : **+ Nouvelle catégorie** → ajoutée en bas de la liste
 - [ ] Fiche produit, liste Catégorie → **+ Nouvelle catégorie…** → créée et choisie
 - [ ] Flèche d'une pièce → bloc « **Produits vendus avec cette pièce** » : dupliquer (copie en brouillon), supprimer, « Créer un autre produit avec cette pièce »

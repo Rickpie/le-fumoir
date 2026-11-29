@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
-import { ChevronDown, ChevronUp, ChevronRight, Trash2, Eye, EyeOff, Plus, Pencil, Store, Sprout, Search, Sparkles } from 'lucide-react'
+import { ChevronDown, ChevronUp, ChevronRight, Trash2, Eye, EyeOff, Plus, Pencil, Sprout, Search, Sparkles } from 'lucide-react'
 import { supabase } from '../../../supabase'
 import Interrupteur from '../../../components/admin/Interrupteur'
 import {
@@ -182,7 +182,6 @@ const FILTRES = [
   { id: 'vente', label: 'En vente' },
   { id: 'brouillon', label: 'Brouillons' },
   { id: 'sans_photo', label: 'Sans photo' },
-  { id: 'pas_en_vente', label: 'Produit à créer' },
 ]
 
 function OngletPieces({ d, action, actions, filtreInitial }) {
@@ -190,7 +189,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
   const [ouverte, setOuverte] = useState(null)
   const [nouvelles, setNouvelles] = useState({}) // nom de pièce saisi par catégorie
   const [optionsOuvertes, setOptionsOuvertes] = useState(null) // catégorie dont on règle les épices
-  const [filtre, setFiltre] = useState(FILTRES.some(f => f.id === filtreInitial) ? filtreInitial : 'tout')
+  const [filtre, setFiltre] = useState(filtreInitial === 'pas_en_vente' ? 'brouillon' : FILTRES.some(f => f.id === filtreInitial) ? filtreInitial : 'tout')
   const [recherche, setRecherche] = useState('')
 
   const produitsParPiece = useMemo(() => grouper(d.produits, 'morceau_id'), [d.produits])
@@ -206,17 +205,17 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
     const produits = produitsParPiece[m.id] || []
     if (terme && !m.nom.toLowerCase().includes(terme) && !produits.some(p => p.nom.toLowerCase().includes(terme))) return false
     if (filtre === 'tout') return true
-    if (filtre === 'pas_en_vente') return produits.length === 0
+    if (filtre === 'brouillon' && produits.length === 0) return true // jamais mise en vente = brouillon
     return produits.some(produitCorrespond)
   }
   const filtreActif = filtre !== 'tout' || !!terme
   const compte = id => {
     if (id === 'tout') return d.pieces.length
-    if (id === 'pas_en_vente') return d.pieces.filter(m => !(produitsParPiece[m.id] || []).length).length
+    if (id === 'brouillon') return d.produits.filter(p => !p.visible).length + d.pieces.filter(m => !(produitsParPiece[m.id] || []).length).length
     return d.produits.filter(p => (id === 'vente' && p.visible) || (id === 'brouillon' && !p.visible) || (id === 'sans_photo' && !p.photo_url)).length
   }
   const sansPiece = d.produits.filter(p => !p.morceau_id || !idsPieces.has(p.morceau_id))
-    .filter(p => (!terme || p.nom.toLowerCase().includes(terme)) && filtre !== 'pas_en_vente' && produitCorrespond(p))
+    .filter(p => (!terme || p.nom.toLowerCase().includes(terme)) && produitCorrespond(p))
 
   async function alignerCategorie(cat) {
     const ids = d.produits.filter(p => p.categorie_id === cat.id && p.morceau_id).map(p => p.id)
@@ -365,21 +364,16 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                         </>
                       ) : (
                         <>
-                        <span className="w-24 text-right" style={{ color: 'var(--f-muted)' }}>—</span>
+                        <span className="w-24 text-right" style={{ color: 'var(--f-muted)' }} title="Jamais mise en vente : le prix conseillé sera appliqué">—</span>
                         <div className="w-32 flex justify-center">
-                        <button onClick={() => actions.creerDepuisPiece(m, c)} className="flex items-center gap-1 text-xs px-2 py-1 rounded-lg border hover:bg-white/5"
-                          style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }}
-                          title="Crée le produit en brouillon avec le prix conseillé, puis ouvre sa fiche">
-                          <Store size={13} /> Créer le produit
-                        </button>
+                          <Interrupteur actif={false} onClick={() => actions.mettreEnVente(m, c)} />
                         </div>
                         </>
                       )}
                     </div>
                     <div className="w-16 shrink-0 flex items-center justify-end gap-1.5">
-                      {produit
-                        ? <button onClick={() => actions.ouvrir(produit)} style={{ color: 'var(--f-text)' }} title="Ouvrir la fiche produit (photos, description, épices…)"><Pencil size={15} /></button>
-                        : <span className="w-[15px]" />}
+                      <button onClick={() => (produit ? actions.ouvrir(produit) : actions.creerDepuisPiece(m, c))} style={{ color: 'var(--f-text)' }}
+                        title="Fiche produit (photo, description, épices…)"><Pencil size={15} /></button>
                       <button title={m.actif === false ? 'Réactiver la pièce' : 'Désactiver la pièce (n\'apparaît plus dans les listes)'} style={{ color: 'var(--f-text)' }}
                         onClick={() => action(() => supabase.from('morceaux').update({ actif: m.actif === false }).eq('id', m.id))}>
                         {m.actif === false ? <EyeOff size={15} /> : <Eye size={15} />}
@@ -413,7 +407,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                           {produits.length === 0 && <p className="text-xs" style={{ color: 'var(--f-muted)' }}>Aucun pour l'instant.</p>}
                           {produits.map(p => <LigneProduit key={p.id} produit={p} illustration={illustration} prixConseille={conseille} actions={actions} />)}
                           <button onClick={() => actions.creerDepuisPiece(m, c)} className="mt-1 flex items-center gap-1 text-xs" style={{ color: 'var(--f-accent)' }}>
-                            <Plus size={13} /> {produits.length ? 'Créer un autre produit avec cette pièce (ex : une autre version)' : 'Créer le produit'}
+                            <Plus size={13} /> {produits.length ? 'Créer un autre produit avec cette pièce (ex : une autre version)' : 'Préparer la fiche produit'}
                           </button>
                         </div>
                         <Releves piece={m} releves={d.obsParPiece[m.id] || []}
@@ -436,7 +430,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                     if (e.key !== 'Enter' || !nom) return
                     setNouvelles(n => ({ ...n, [cat.id]: '' }))
                     action(() => supabase.from('morceaux').insert({ nom, categorie_id: cat.id, profil_id: null, temps_prep_min: 0, actif: true }),
-                      `« ${nom} » ajoutée : choisissez sa méthode, ajoutez un relevé de prix (flèche), puis « Créer le produit »`)
+                      `« ${nom} » ajoutée : choisissez sa méthode, ajoutez un relevé de prix (flèche), puis le crayon pour sa fiche ou l'interrupteur pour la vendre`)
                   }}
                   className={`${champ} flex-1`} style={champStyle} />
               </div>
@@ -609,7 +603,22 @@ function Bibliotheque({ onglet = 'pieces' }) {
   const actions = {
     ouvrir: p => setEdition(p),
 
-    // Crée le produit en brouillon (nom, prix conseillé, options de la catégorie) puis ouvre sa fiche
+    // Pièce jamais vendue : l'interrupteur crée sa fiche et la met en vente au prix conseillé (illustration si pas de photo)
+    async mettreEnVente(m, c) {
+      if (!c?.donneesSuffisantes) {
+        return notifier(`« ${m.nom} » n'a pas encore de prix conseillé : ajoutez un relevé de prix (flèche), ou ouvrez sa fiche (crayon) pour fixer un prix.`, 'info')
+      }
+      try {
+        await enregistrerProduit({
+          ...optionsParDefaut(d.catalogue, m.categorie_id),
+          nom: m.nom, prix: c.prix, morceau_id: m.id, categorie_id: m.categorie_id, visible: true, photos: [],
+        })
+        notifier(`« ${m.nom} » mis en vente à ${c.prix} € (illustration en attendant une photo)`)
+        charger()
+      } catch (e) { notifier('Mise en vente impossible : ' + e.message, 'erreur') }
+    },
+
+    // Crée la fiche en brouillon (nom, prix conseillé, options de la catégorie) puis l'ouvre
     async creerDepuisPiece(m, c, photoUrl) {
       try {
         const id = await enregistrerProduit({
@@ -618,8 +627,7 @@ function Bibliotheque({ onglet = 'pieces' }) {
           visible: false, photo_url: photoUrl || null, photos: [],
         })
         const nd = await charger()
-        if (photoUrl) return notifier(`« ${m.nom} » créé en brouillon avec sa photo. Allumez l'interrupteur pour le mettre en vente.`)
-        notifier(`« ${m.nom} » créé en brouillon : complétez la fiche, puis mettez-le en vente.`)
+        if (photoUrl) return notifier(`Photo ajoutée à « ${m.nom} » (en brouillon). Allumez l'interrupteur pour le mettre en vente.`)
         setEdition(nd.produits.find(p => p.id === id) || null)
       } catch (e) { notifier('Produit non créé : ' + e.message, 'erreur') }
     },

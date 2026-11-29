@@ -52,7 +52,7 @@ function Aujourdhui() {
     d.sansPhoto && { Icon: ImageOff, couleur: 'var(--f-soft-danger)', lien: '/admin/referentiel?filtre=sans_photo',
       titre: `${d.sansPhoto} produit${d.sansPhoto > 1 ? 's' : ''} en vente sans photo`, detail: "Une illustration s'affiche en attendant — glissez une photo dans la Bibliothèque" },
     d.brouillons && { Icon: FilePen, couleur: 'var(--f-muted)', lien: '/admin/referentiel?filtre=brouillon',
-      titre: `${d.brouillons} produit${d.brouillons > 1 ? 's' : ''} en brouillon`, detail: 'Pas encore visibles sur la boutique' },
+      titre: `${d.brouillons} fiche${d.brouillons > 1 ? 's' : ''} produit en brouillon`, detail: 'Préparées mais pas encore en vente : allumez leur interrupteur dans la Bibliothèque' },
   ].filter(Boolean)
 
   const chiffres = [
