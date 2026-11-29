@@ -1,13 +1,21 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { ChevronDown, ChevronUp, ChevronRight, Trash2, Eye, EyeOff, Plus, Pencil, Store, Sprout } from 'lucide-react'
+import { useSearchParams } from 'react-router-dom'
+import { AnimatePresence } from 'framer-motion'
+import { ChevronDown, ChevronUp, ChevronRight, Trash2, Eye, EyeOff, Plus, Pencil, Store, Sprout, Search, Sparkles } from 'lucide-react'
 import { supabase } from '../../../supabase'
 import Interrupteur from '../../../components/admin/Interrupteur'
-import { enregistrerProduit, optionsParDefaut, estProposee, appliquerCategoriesOption } from '../produits/donnees'
+import {
+  chargerCatalogue, enregistrerProduit, optionsParDefaut, estProposee, appliquerCategoriesOption, produitVide,
+  calculerAlignements, texteAlignements, appliquerAlignements,
+} from '../produits/donnees'
+import EditeurProduit from '../produits/EditeurProduit'
+import { Vignette, ChampPrix, LigneProduit } from './LigneProduit'
 import { useNotifications } from '../../../context/NotificationContext'
 import { calculerPrixSuggere, coutFrais } from '../../../utils/prixSuggere'
+import { illustrationPour } from '../../../utils/illustration'
+import { envoyerPhoto } from '../../../utils/photos'
 
-// Bibliothèque des pièces : ce que vous achetez et transformez (sert au prix conseillé des produits).
+// Bibliothèque : la page centrale du catalogue. Une ligne = une pièce achetée + le(s) produit(s) vendu(s) avec.
 //  - Pièces (table morceaux), rangées par catégorie, avec leurs relevés de prix d'achat (observations_marche)
 //  - Méthodes de préparation (profils_preparation) et leurs frais (frais_variables_profil)
 //  - Colonne « Vente » : prix et mise en vente du produit lié, sans quitter la page
@@ -168,43 +176,56 @@ function DetailCalcul({ piece, c, frais }) {
   )
 }
 
-// ── Onglet Pièces ────────────────────────────────────────────────────────────
-function OngletPieces({ d, action }) {
-  const navigate = useNavigate()
+// ── Onglet Pièces : ce que j'achète + ce que je vends ────────────────────────
+const FILTRES = [
+  { id: 'tout', label: 'Tout' },
+  { id: 'vente', label: 'En vente' },
+  { id: 'brouillon', label: 'Brouillons' },
+  { id: 'sans_photo', label: 'Sans photo' },
+  { id: 'pas_en_vente', label: 'Pas encore en vente' },
+]
+
+function OngletPieces({ d, action, actions, filtreInitial }) {
+  const { confirmer } = useNotifications()
   const [ouverte, setOuverte] = useState(null)
   const [nouvelles, setNouvelles] = useState({}) // nom saisi par catégorie
   const [nouvelleCat, setNouvelleCat] = useState('')
   const [optionsOuvertes, setOptionsOuvertes] = useState(null) // catégorie dont on règle les épices
+  const [filtre, setFiltre] = useState(FILTRES.some(f => f.id === filtreInitial) ? filtreInitial : 'tout')
+  const [recherche, setRecherche] = useState('')
 
   const produitsParPiece = useMemo(() => grouper(d.produits, 'morceau_id'), [d.produits])
+  const idsPieces = useMemo(() => new Set(d.pieces.map(m => m.id)), [d.pieces])
+  const nomCategorie = id => d.categories.find(c => c.id === id)?.nom
   const calcul = m => calculerPrixSuggere(m, { observations: d.obsParPiece[m.id] || [], fraisProfil: d.fraisParMethode[m.profil_id] || [], config: d.config })
 
-  // Crée le produit en brouillon (nom, prix conseillé, options de la catégorie) puis ouvre sa fiche pour les photos
-  async function mettreEnVente(m, c) {
-    try {
-      const id = await enregistrerProduit({
-        ...optionsParDefaut(d, m.categorie_id),
-        nom: m.nom, prix: c.donneesSuffisantes ? c.prix : 0, morceau_id: m.id, categorie_id: m.categorie_id,
-        visible: false, photos: [],
-      })
-      action(null, null, `« ${m.nom} » créé en brouillon : ajoutez une photo, puis mettez-le en vente.`)
-      navigate(`/admin/produits?edit=${id}`)
-    } catch (e) {
-      action(null, null, 'Produit non créé : ' + e.message)
-    }
+  // Filtre et recherche : sur la pièce et ses produits
+  const terme = recherche.trim().toLowerCase()
+  const produitCorrespond = p => (filtre === 'tout'
+    || (filtre === 'vente' && p.visible) || (filtre === 'brouillon' && !p.visible) || (filtre === 'sans_photo' && !p.photo_url))
+  function pieceVisible(m) {
+    const produits = produitsParPiece[m.id] || []
+    if (terme && !m.nom.toLowerCase().includes(terme) && !produits.some(p => p.nom.toLowerCase().includes(terme))) return false
+    if (filtre === 'tout') return true
+    if (filtre === 'pas_en_vente') return produits.length === 0
+    return produits.some(produitCorrespond)
   }
-
-  function changerPrix(produit, valeur) {
-    const prix = parseFloat(String(valeur).replace(',', '.'))
-    if (!(prix >= 0)) return action(null, null, 'Prix invalide.')
-    if (produit.visible && !(prix > 0)) return action(null, null, "Un produit en vente doit avoir un prix : retirez-le d'abord de la boutique.")
-    action(() => supabase.from('produits').update({ prix }).eq('id', produit.id), `Prix de « ${produit.nom} » : ${prix.toFixed(2)} €`)
+  const filtreActif = filtre !== 'tout' || !!terme
+  const compte = id => {
+    if (id === 'tout') return d.pieces.length
+    if (id === 'pas_en_vente') return d.pieces.filter(m => !(produitsParPiece[m.id] || []).length).length
+    return d.produits.filter(p => (id === 'vente' && p.visible) || (id === 'brouillon' && !p.visible) || (id === 'sans_photo' && !p.photo_url)).length
   }
+  const sansPiece = d.produits.filter(p => !p.morceau_id || !idsPieces.has(p.morceau_id))
+    .filter(p => (!terme || p.nom.toLowerCase().includes(terme)) && filtre !== 'pas_en_vente' && produitCorrespond(p))
 
-  function basculerVente(produit) {
-    if (!produit.visible && !(parseFloat(produit.prix) > 0)) return action(null, null, `« ${produit.nom} » n'a pas de prix : indiquez-le avant de le mettre en vente.`)
-    action(() => supabase.from('produits').update({ visible: !produit.visible }).eq('id', produit.id),
-      `« ${produit.nom} » ${produit.visible ? 'retiré de la boutique' : 'mis en vente'}`)
+  async function alignerCategorie(cat) {
+    const ids = d.produits.filter(p => p.categorie_id === cat.id && p.morceau_id).map(p => p.id)
+    const r = calculerAlignements(d.catalogue, ids)
+    if (!r.changements.length) return action(null, null, `Les prix « ${cat.nom} » sont déjà alignés sur les prix conseillés.`)
+    if (!(await confirmer(`Aligner ${r.changements.length} prix « ${cat.nom} » sur le prix conseillé ?\n\n${texteAlignements(r)}`))) return
+    action(async () => { try { await appliquerAlignements(r.changements); return {} } catch (e) { return { error: e } } },
+      `${r.changements.length} prix mis à jour`)
   }
 
   function deplacerCategorie(index, sens) {
@@ -219,14 +240,35 @@ function OngletPieces({ d, action }) {
 
   return (
     <div className="flex flex-col gap-5">
+      {/* Recherche, filtres, nouveau produit */}
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="relative flex-1 min-w-[200px]">
+          <Search size={15} className="absolute left-2.5 top-1/2 -translate-y-1/2" style={{ color: 'var(--f-muted)' }} />
+          <input value={recherche} onChange={e => setRecherche(e.target.value)} placeholder="Rechercher une pièce ou un produit…"
+            className={`${champ} w-full pl-8 py-2`} style={champStyle} />
+        </div>
+        {FILTRES.map(f => (
+          <button key={f.id} onClick={() => setFiltre(f.id)} className="text-xs px-2.5 py-1.5 rounded-full border"
+            style={filtre === f.id ? { borderColor: 'var(--f-accent)', background: 'rgba(217,113,43,0.15)', color: 'var(--f-heading)' } : { borderColor: 'var(--f-border)', color: 'var(--f-text)' }}>
+            {f.label} <span style={{ color: 'var(--f-muted)' }}>{compte(f.id)}</span>
+          </button>
+        ))}
+        <button onClick={() => actions.nouveau()} className="flex items-center gap-1 text-sm px-3 py-1.5 rounded-lg font-semibold"
+          style={{ background: 'var(--f-accent)', color: '#fff' }} title="Créer un produit (sans passer par une pièce)">
+          <Plus size={15} /> Nouveau produit
+        </button>
+      </div>
+
       {d.categories.map((cat, i) => {
-        const pieces = d.pieces.filter(m => m.categorie_id === cat.id)
+        const toutes = d.pieces.filter(m => m.categorie_id === cat.id)
+        const pieces = toutes.filter(pieceVisible)
+        if (filtreActif && pieces.length === 0) return null
         return (
           <section key={cat.id} className="rounded-2xl border overflow-hidden" style={{ borderColor: 'var(--f-border)', background: 'var(--f-card)' }}>
             <header className="flex flex-wrap items-center gap-2 px-3 py-2 border-b" style={{ borderColor: 'var(--f-border)', background: 'var(--f-sidebar)' }}>
               <div className="flex flex-col">
-                <button onClick={() => deplacerCategorie(i, -1)} disabled={i === 0} title="Monter" style={{ color: 'var(--f-muted)', opacity: i === 0 ? 0.3 : 1 }}><ChevronUp size={14} /></button>
-                <button onClick={() => deplacerCategorie(i, 1)} disabled={i === d.categories.length - 1} title="Descendre" style={{ color: 'var(--f-muted)', opacity: i === d.categories.length - 1 ? 0.3 : 1 }}><ChevronDown size={14} /></button>
+                <button onClick={() => deplacerCategorie(i, -1)} disabled={i === 0} title="Monter (ordre dans la Boutique)" style={{ color: 'var(--f-muted)', opacity: i === 0 ? 0.3 : 1 }}><ChevronUp size={14} /></button>
+                <button onClick={() => deplacerCategorie(i, 1)} disabled={i === d.categories.length - 1} title="Descendre (ordre dans la Boutique)" style={{ color: 'var(--f-muted)', opacity: i === d.categories.length - 1 ? 0.3 : 1 }}><ChevronDown size={14} /></button>
               </div>
               <ChampSurPlace valeur={cat.nom} className="text-lg f-display flex-1 min-w-[120px]" style={{ ...champDiscret, color: 'var(--f-accent)' }}
                 onValide={v => v.trim() && action(() => supabase.from('categories').update({ nom: v.trim() }).eq('id', cat.id), 'Catégorie renommée')} />
@@ -241,10 +283,15 @@ function OngletPieces({ d, action }) {
                 title="Choisir les épices et inserts proposés aux clients pour cette catégorie">
                 <Sprout size={13} /> Épices & inserts ({d.epices.filter(o => estProposee(o, cat.id)).length + d.inserts.filter(o => estProposee(o, cat.id)).length})
               </button>
-              <span className="text-xs" style={{ color: 'var(--f-muted)' }}>{pieces.length} pièce(s)</span>
-              <button title="Supprimer la catégorie" style={{ color: 'var(--f-danger)', opacity: pieces.length ? 0.3 : 1 }}
-                onClick={() => (pieces.length
-                  ? action(null, null, `Videz d'abord la catégorie (${pieces.length} pièce(s)).`)
+              <button type="button" onClick={() => alignerCategorie(cat)}
+                className="flex items-center gap-1 text-xs px-2 py-1 rounded-lg border hover:bg-white/5" style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }}
+                title="Mettre le prix de vente de chaque produit de la catégorie au prix conseillé (vous verrez la liste avant)">
+                <Sparkles size={13} /> Aligner les prix
+              </button>
+              <span className="text-xs" style={{ color: 'var(--f-muted)' }}>{toutes.length} pièce(s)</span>
+              <button title="Supprimer la catégorie" style={{ color: 'var(--f-danger)', opacity: toutes.length ? 0.3 : 1 }}
+                onClick={() => (toutes.length
+                  ? action(null, null, `Videz d'abord la catégorie (${toutes.length} pièce(s)).`)
                   : action(() => supabase.from('categories').delete().eq('id', cat.id), 'Catégorie supprimée', null, `Supprimer la catégorie « ${cat.nom} » ?`))}>
                 <Trash2 size={15} />
               </button>
@@ -253,7 +300,7 @@ function OngletPieces({ d, action }) {
 
             {pieces.length > 0 && (
               <div className="hidden md:flex gap-3 px-3 pt-2 text-[10px] uppercase tracking-wider" style={{ color: 'var(--f-muted)' }}>
-                <span className="w-5" /><span className="flex-1">Pièce</span><span className="w-40">Méthode de préparation</span>
+                <span className="w-5" /><span className="w-11">Photo</span><span className="flex-1">Pièce</span><span className="w-40">Méthode de préparation</span>
                 <span className="w-20">Prépa (min)</span><span className="w-36 text-right">Achat moyen</span><span className="w-24 text-right">Prix conseillé</span><span className="w-48 text-right">Vente (boutique)</span><span className="w-16" />
               </div>
             )}
@@ -262,16 +309,19 @@ function OngletPieces({ d, action }) {
               const nbReleves = (d.obsParPiece[m.id] || []).length
               const produits = produitsParPiece[m.id] || []
               const produit = produits.find(p => p.visible) || produits[0]
-              const sousConseille = produit && c.donneesSuffisantes && parseFloat(produit.prix) < c.prix
+              const illustration = illustrationPour(cat.nom, m.nom)
+              const conseille = c.donneesSuffisantes ? c.prix : null
               return (
                 <div key={m.id} className="border-b last:border-b-0" style={{ borderColor: 'var(--f-border)', opacity: m.actif === false ? 0.5 : 1 }}>
                   <div className="flex flex-wrap md:flex-nowrap items-center gap-3 px-3 py-1.5">
-                    <button onClick={() => setOuverte(ouverte === m.id ? null : m.id)} title="Relevés de prix" style={{ color: 'var(--f-muted)' }}>
+                    <button onClick={() => setOuverte(ouverte === m.id ? null : m.id)} title="Détail : produits, calcul, relevés de prix" style={{ color: 'var(--f-muted)' }}>
                       <ChevronRight size={16} style={{ transform: ouverte === m.id ? 'rotate(90deg)' : 'none' }} />
                     </button>
+                    <Vignette photo={produit?.photo_url} illustration={illustration} onFichier={f => actions.photo(produit, f, m, c)} />
                     <div className="flex-1 min-w-[140px] flex items-center gap-2">
                       <ChampSurPlace valeur={m.nom} className="flex-1 min-w-0 font-medium"
                         onValide={v => v.trim() && action(() => supabase.from('morceaux').update({ nom: v.trim() }).eq('id', m.id))} />
+                      {produits.length > 1 && <span className="text-[10px] px-1.5 py-0.5 rounded-full shrink-0" style={{ background: 'var(--f-bg)', color: 'var(--f-muted)' }}>{produits.length} produits</span>}
                     </div>
                     <select value={m.profil_id || ''} className={`${champ} w-40`} style={champStyle}
                       onChange={e => action(() => supabase.from('morceaux').update({ profil_id: e.target.value || null }).eq('id', m.id))}>
@@ -296,36 +346,31 @@ function OngletPieces({ d, action }) {
                     <div className="w-48 flex items-center justify-end gap-2">
                       {produit ? (
                         <>
-                          <ChampSurPlace type="number" step="0.01" min="0" valeur={produit.prix} className="w-20 text-right"
-                            style={{ ...champStyle, color: sousConseille ? 'var(--f-soft-danger)' : 'var(--f-heading)' }}
-                            title={sousConseille ? `En dessous du prix conseillé (${c.prix} €)` : 'Prix de vente en boutique'}
-                            onValide={v => changerPrix(produit, v)} />
-                          <span className="text-xs" style={{ color: 'var(--f-muted)' }}>€</span>
-                          <Interrupteur actif={produit.visible} onClick={() => basculerVente(produit)} />
-                          <button onClick={() => navigate(`/admin/produits?edit=${produit.id}`)} style={{ color: 'var(--f-text)' }}
-                            title={`Ouvrir la fiche produit (photos, description…)${produits.length > 1 ? ` — ${produits.length} produits utilisent cette pièce` : ''}`}>
+                          <ChampPrix produit={produit} prixConseille={conseille} onValide={v => actions.prix(produit, v)} />
+                          <Interrupteur actif={produit.visible} onClick={() => actions.vente(produit)} />
+                          <button onClick={() => actions.ouvrir(produit)} style={{ color: 'var(--f-text)' }} title="Ouvrir la fiche produit (photos, description, épices…)">
                             <Pencil size={14} />
                           </button>
                         </>
                       ) : (
-                        <button onClick={() => mettreEnVente(m, c)} className="flex items-center gap-1 text-xs px-2 py-1 rounded-lg border hover:bg-white/5"
+                        <button onClick={() => actions.creerDepuisPiece(m, c)} className="flex items-center gap-1 text-xs px-2 py-1 rounded-lg border hover:bg-white/5"
                           style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }}
-                          title="Crée le produit en brouillon avec le prix conseillé, puis ouvre sa fiche pour ajouter une photo">
+                          title="Crée le produit en brouillon avec le prix conseillé, puis ouvre sa fiche">
                           <Store size={13} /> Mettre en vente
                         </button>
                       )}
                     </div>
                     <div className="w-16 flex justify-end gap-1">
-                      <button title={m.actif === false ? 'Réactiver' : 'Désactiver (n\'apparaît plus dans les listes)'} style={{ color: 'var(--f-text)' }}
+                      <button title={m.actif === false ? 'Réactiver la pièce' : 'Désactiver la pièce (n\'apparaît plus dans les listes)'} style={{ color: 'var(--f-text)' }}
                         onClick={() => action(() => supabase.from('morceaux').update({ actif: m.actif === false }).eq('id', m.id))}>
                         {m.actif === false ? <EyeOff size={15} /> : <Eye size={15} />}
                       </button>
-                      <button title="Supprimer" style={{ color: 'var(--f-danger)' }}
-                        onClick={() => (d.produits.some(p => p.morceau_id === m.id)
+                      <button title="Supprimer la pièce" style={{ color: 'var(--f-danger)' }}
+                        onClick={() => (produits.length
                           ? action(null, null, `Impossible : un produit utilise « ${m.nom} ». Désactivez-la plutôt (œil).`)
                           : action(() => supabase.from('morceaux').delete().eq('id', m.id), 'Pièce supprimée',
-                          'Impossible : un produit utilise cette pièce. Désactivez-la plutôt (œil).',
-                          `Supprimer « ${m.nom} » et ses relevés de prix ?`))}>
+                            'Impossible : un produit utilise cette pièce. Désactivez-la plutôt (œil).',
+                            `Supprimer « ${m.nom} » et ses relevés de prix ?`))}>
                         <Trash2 size={15} />
                       </button>
                     </div>
@@ -336,17 +381,22 @@ function OngletPieces({ d, action }) {
                         <label className="flex items-center gap-2 text-xs" style={{ color: 'var(--f-muted)' }}>
                           Catégorie de la pièce :
                           <select value={m.categorie_id} className={`${champ} flex-1`} style={champStyle}
-                            onChange={e => {
-                              const nouvelle = d.categories.find(x => String(x.id) === e.target.value)
-                              action(() => supabase.from('morceaux').update({ categorie_id: e.target.value }).eq('id', m.id),
-                                `« ${m.nom} » déplacée dans ${nouvelle?.nom}`)
-                            }}>
+                            onChange={e => action(() => supabase.from('morceaux').update({ categorie_id: e.target.value }).eq('id', m.id),
+                              `« ${m.nom} » déplacée dans ${nomCategorie(d.categories.find(x => String(x.id) === e.target.value)?.id)}`)}>
                             {d.categories.map(x => <option key={x.id} value={x.id}>{x.nom}</option>)}
                           </select>
                         </label>
                         <DetailCalcul piece={m} c={c} frais={d.fraisParMethode[m.profil_id] || []} />
                       </div>
-                      <div className="flex-1 min-w-0">
+                      <div className="flex-1 min-w-0 flex flex-col gap-3">
+                        <div className="rounded-lg p-2" style={{ background: 'var(--f-bg-subtle)' }}>
+                          <p className="text-xs font-semibold mb-1" style={{ color: 'var(--f-accent)' }}>Produits vendus avec cette pièce</p>
+                          {produits.length === 0 && <p className="text-xs" style={{ color: 'var(--f-muted)' }}>Aucun pour l'instant.</p>}
+                          {produits.map(p => <LigneProduit key={p.id} produit={p} illustration={illustration} prixConseille={conseille} actions={actions} />)}
+                          <button onClick={() => actions.creerDepuisPiece(m, c)} className="mt-1 flex items-center gap-1 text-xs" style={{ color: 'var(--f-accent)' }}>
+                            <Plus size={13} /> {produits.length ? 'Créer un autre produit avec cette pièce (ex : une autre version)' : 'Mettre en vente'}
+                          </button>
+                        </div>
                         <Releves piece={m} releves={d.obsParPiece[m.id] || []}
                           onAjoute={payload => action(() => supabase.from('observations_marche').insert(payload), 'Relevé ajouté')}
                           onSupprime={o => action(() => supabase.from('observations_marche').delete().eq('id', o.id))} />
@@ -357,31 +407,51 @@ function OngletPieces({ d, action }) {
               )
             })}
 
-            <div className="flex gap-2 px-3 py-2" style={{ background: 'var(--f-bg-subtle)' }}>
-              <input value={nouvelles[cat.id] || ''} onChange={e => setNouvelles(n => ({ ...n, [cat.id]: e.target.value }))}
-                placeholder={`Nouvelle pièce ${cat.nom.toLowerCase()}… (Entrée)`}
-                onKeyDown={e => {
-                  const nom = (nouvelles[cat.id] || '').trim()
-                  if (e.key !== 'Enter' || !nom) return
-                  setNouvelles(n => ({ ...n, [cat.id]: '' }))
-                  action(() => supabase.from('morceaux').insert({ nom, categorie_id: cat.id, profil_id: null, temps_prep_min: 0, actif: true }), `« ${nom} » ajoutée`)
-                }}
-                className={`${champ} flex-1`} style={champStyle} />
-            </div>
+            {!filtreActif && (
+              <div className="flex gap-2 px-3 py-2" style={{ background: 'var(--f-bg-subtle)' }}>
+                <input value={nouvelles[cat.id] || ''} onChange={e => setNouvelles(n => ({ ...n, [cat.id]: e.target.value }))}
+                  placeholder={`Nouvelle pièce ${cat.nom.toLowerCase()}… (Entrée)`}
+                  onKeyDown={e => {
+                    const nom = (nouvelles[cat.id] || '').trim()
+                    if (e.key !== 'Enter' || !nom) return
+                    setNouvelles(n => ({ ...n, [cat.id]: '' }))
+                    action(() => supabase.from('morceaux').insert({ nom, categorie_id: cat.id, profil_id: null, temps_prep_min: 0, actif: true }), `« ${nom} » ajoutée`)
+                  }}
+                  className={`${champ} flex-1`} style={champStyle} />
+              </div>
+            )}
           </section>
         )
       })}
 
-      <div className="flex gap-2">
-        <input value={nouvelleCat} onChange={e => setNouvelleCat(e.target.value)} placeholder="Nouvelle catégorie (ex : Agneau)… (Entrée)"
-          onKeyDown={e => {
-            const nom = nouvelleCat.trim()
-            if (e.key !== 'Enter' || !nom) return
-            setNouvelleCat('')
-            action(() => supabase.from('categories').insert({ nom, ordre: d.categories.length + 1, est_viande: true }), `Catégorie « ${nom} » ajoutée`)
-          }}
-          className={`${champ} flex-1 py-2`} style={champStyle} />
-      </div>
+      {sansPiece.length > 0 && (
+        <section className="rounded-2xl border overflow-hidden" style={{ borderColor: 'var(--f-border)', background: 'var(--f-card)' }}>
+          <header className="px-3 py-2 border-b" style={{ borderColor: 'var(--f-border)', background: 'var(--f-sidebar)' }}>
+            <p className="text-lg f-display" style={{ color: 'var(--f-accent)' }}>Produits sans pièce</p>
+            <p className="text-xs" style={{ color: 'var(--f-muted)' }}>Pas de prix conseillé : ouvrez la fiche et choisissez une pièce de la bibliothèque pour en avoir un.</p>
+          </header>
+          <div className="px-3 py-1">
+            {sansPiece.map(p => <LigneProduit key={p.id} produit={p} illustration={illustrationPour(nomCategorie(p.categorie_id), p.nom)} actions={actions} />)}
+          </div>
+        </section>
+      )}
+
+      {filtreActif && !d.categories.some(cat => d.pieces.some(m => m.categorie_id === cat.id && pieceVisible(m))) && !sansPiece.length && (
+        <p className="text-sm text-center py-6" style={{ color: 'var(--f-muted)' }}>Rien ne correspond.</p>
+      )}
+
+      {!filtreActif && (
+        <div className="flex gap-2">
+          <input value={nouvelleCat} onChange={e => setNouvelleCat(e.target.value)} placeholder="Nouvelle catégorie (ex : Agneau)… (Entrée)"
+            onKeyDown={e => {
+              const nom = nouvelleCat.trim()
+              if (e.key !== 'Enter' || !nom) return
+              setNouvelleCat('')
+              action(() => supabase.from('categories').insert({ nom, ordre: d.categories.length + 1, est_viande: true }), `Catégorie « ${nom} » ajoutée`)
+            }}
+            className={`${champ} flex-1 py-2`} style={champStyle} />
+        </div>
+      )}
     </div>
   )
 }
@@ -479,29 +549,39 @@ function OngletMethodes({ d, action }) {
 
 function Bibliotheque({ onglet = 'pieces' }) {
   const { notifier, confirmer } = useNotifications()
+  const [searchParams, setSearchParams] = useSearchParams()
   const [d, setD] = useState(null)
+  const [edition, setEdition] = useState(null) // produit ouvert dans le panneau (fiche)
 
   const charger = useCallback(async () => {
-    const [cats, pieces, obs, methodes, frais, config, produits, epices, inserts] = await Promise.all([
+    const [cats, pieces, obs, methodes, frais, config, catalogue] = await Promise.all([
       supabase.from('categories').select('*').order('ordre', { nullsFirst: false }).order('nom'),
       supabase.from('morceaux').select('*').order('nom'),
       supabase.from('observations_marche').select('*').order('date_observation', { ascending: false }),
       supabase.from('profils_preparation').select('*').order('nom'),
       supabase.from('frais_variables_profil').select('*').order('ordre'),
       supabase.from('config_calculateur').select('*'),
-      supabase.from('produits').select('id, nom, prix, visible, morceau_id').order('nom'),
-      supabase.from('epices').select('id, nom, visible, categories').order('nom'),
-      supabase.from('inserts').select('id, nom, visible, categories').order('nom'),
+      chargerCatalogue(),
     ])
-    setD({
+    const nouveau = {
       categories: cats.data || [], pieces: pieces.data || [], methodes: methodes.data || [],
       obsParPiece: grouper(obs.data, 'morceau_id'), fraisParMethode: grouper(frais.data, 'profil_id'),
-      config: config.data || [], produits: produits.data || [],
-      epices: epices.data || [], inserts: inserts.data || [],
-    })
+      config: config.data || [], catalogue, produits: catalogue.produits, epices: catalogue.epices, inserts: catalogue.inserts,
+    }
+    setD(nouveau)
+    return nouveau
   }, [])
 
-  useEffect(() => { charger() }, [charger])
+  useEffect(() => {
+    charger().then(nd => {
+      // Lien « modifier » (boutique, fiche produit) : /admin/referentiel?edit=<id>
+      const id = searchParams.get('edit')
+      const p = id && nd.produits.find(x => x.id === id)
+      if (p) setEdition(p)
+      if (id) setSearchParams(prev => { const n = new URLSearchParams(prev); n.delete('edit'); return n }, { replace: true })
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [charger])
 
   // Exécute une écriture, affiche le résultat, recharge. `question` = confirmation préalable.
   // `messageErreur` remplace le message technique en cas d'échec (ex : pièce utilisée par un produit).
@@ -512,7 +592,76 @@ function Bibliotheque({ onglet = 'pieces' }) {
     const erreur = Array.isArray(r) ? r.find(x => x?.error)?.error : r?.error
     if (erreur) notifier(messageErreur || 'Modification non enregistrée : ' + erreur.message, 'erreur')
     else if (succes) notifier(succes)
-    charger()
+    return charger()
+  }
+
+  // Toutes les actions sur les produits, depuis la Bibliothèque
+  const actions = {
+    ouvrir: p => setEdition(p),
+    nouveau: () => setEdition(produitVide()),
+
+    // Crée le produit en brouillon (nom, prix conseillé, options de la catégorie) puis ouvre sa fiche
+    async creerDepuisPiece(m, c, photoUrl) {
+      try {
+        const id = await enregistrerProduit({
+          ...optionsParDefaut(d.catalogue, m.categorie_id),
+          nom: m.nom, prix: c?.donneesSuffisantes ? c.prix : 0, morceau_id: m.id, categorie_id: m.categorie_id,
+          visible: false, photo_url: photoUrl || null, photos: [],
+        })
+        const nd = await charger()
+        if (photoUrl) return notifier(`« ${m.nom} » créé en brouillon avec sa photo. Allumez l'interrupteur pour le mettre en vente.`)
+        notifier(`« ${m.nom} » créé en brouillon : complétez la fiche, puis mettez-le en vente.`)
+        setEdition(nd.produits.find(p => p.id === id) || null)
+      } catch (e) { notifier('Produit non créé : ' + e.message, 'erreur') }
+    },
+
+    // Photo glissée sur une vignette : devient la photo principale (l'ancienne passe dans le carrousel).
+    // Sur une pièce sans produit : crée le produit en brouillon avec cette photo.
+    async photo(produit, fichier, piece, c) {
+      try {
+        const url = await envoyerPhoto(fichier)
+        if (!produit) return actions.creerDepuisPiece(piece, c, url)
+        const anciennes = produit.photo_url ? [{ url: produit.photo_url, legende: produit.photo_legende || '' }, ...produit.photos] : produit.photos
+        await enregistrerProduit({ ...produit, photo_url: url, photo_legende: null, photos: anciennes })
+        notifier(`Photo ajoutée à « ${produit.nom} »`)
+        charger()
+      } catch (e) { notifier('Photo non envoyée : ' + e.message, 'erreur') }
+    },
+
+    prix(produit, valeur) {
+      const prix = parseFloat(String(valeur).replace(',', '.'))
+      if (!(prix >= 0)) return action(null, null, 'Prix invalide.')
+      if (produit.visible && !(prix > 0)) return action(null, null, "Un produit en vente doit avoir un prix : retirez-le d'abord de la boutique.")
+      action(() => supabase.from('produits').update({ prix }).eq('id', produit.id), `Prix de « ${produit.nom} » : ${prix.toFixed(2)} €`)
+    },
+
+    vente(produit) {
+      if (!produit.visible && !(parseFloat(produit.prix) > 0)) return action(null, null, `« ${produit.nom} » n'a pas de prix : indiquez-le avant de le mettre en vente.`)
+      action(() => supabase.from('produits').update({ visible: !produit.visible }).eq('id', produit.id),
+        `« ${produit.nom} » ${produit.visible ? 'retiré de la boutique' : 'mis en vente'}`)
+    },
+
+    async dupliquer(produit) {
+      try {
+        await enregistrerProduit({ ...produit, id: undefined, nom: `${produit.nom} (copie)`, visible: false })
+        notifier(`« ${produit.nom} » dupliqué (en brouillon)`)
+        charger()
+      } catch (e) { notifier('Duplication impossible : ' + e.message, 'erreur') }
+    },
+
+    supprimer(produit) {
+      action(() => supabase.from('produits').delete().eq('id', produit.id), 'Produit supprimé', null,
+        `Supprimer définitivement « ${produit.nom} » ?\nLa pièce et ses relevés restent dans la bibliothèque. Les commandes passées ne sont pas affectées.`)
+    },
+  }
+
+  // Option créée depuis la fiche (épice, insert, pièce) : ajoutée tout de suite pour la fiche ouverte
+  function ajouterOption(table, option) {
+    setD(x => {
+      const liste = [...x.catalogue[table], option].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'))
+      const catalogue = { ...x.catalogue, [table]: liste }
+      return { ...x, catalogue, epices: catalogue.epices, inserts: catalogue.inserts }
+    })
   }
 
   if (!d) return <p style={{ color: 'var(--f-muted)' }}>Chargement de la bibliothèque…</p>
@@ -520,14 +669,33 @@ function Bibliotheque({ onglet = 'pieces' }) {
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <h2 className="text-2xl" style={{ color: 'var(--f-heading)' }}>{onglet === 'pieces' ? 'Bibliothèque des pièces' : 'Méthodes de préparation'}</h2>
+        <h2 className="text-2xl" style={{ color: 'var(--f-heading)' }}>{onglet === 'pieces' ? 'Bibliothèque' : 'Méthodes de préparation'}</h2>
         <p className="text-xs" style={{ color: 'var(--f-muted)' }}>
           {onglet === 'pieces'
-            ? "Ce que vous achetez, son prix conseillé et son prix en boutique. Cliquez un prix conseillé pour voir le détail. Tout s'enregistre automatiquement."
+            ? "Une ligne = ce que vous achetez + ce que vous vendez. Glissez une photo sur la vignette, cliquez un prix conseillé pour voir le détail. Tout s'enregistre automatiquement."
             : "Les frais de chaque préparation, ajoutés au prix conseillé des pièces qui l'utilisent. Tout s'enregistre automatiquement."}
         </p>
       </div>
-      {onglet === 'pieces' ? <OngletPieces d={d} action={action} /> : <OngletMethodes d={d} action={action} />}
+      {onglet === 'pieces'
+        ? <OngletPieces d={d} action={action} actions={actions} filtreInitial={searchParams.get('filtre')} />
+        : <OngletMethodes d={d} action={action} />}
+
+      <AnimatePresence>
+        {edition && (
+          <EditeurProduit
+            key={edition.id || edition._cle || 'nouveau'}
+            produit={edition}
+            catalogue={d.catalogue}
+            onFerme={() => setEdition(null)}
+            onOptionCreee={ajouterOption}
+            onEnregistre={async (_id, enchainement) => {
+              await charger()
+              // « Enregistrer et créer le suivant » : nouveau formulaire qui garde catégorie, options et infos
+              setEdition(enchainement ? { ...produitVide(enchainement), _cle: Date.now() } : null)
+            }}
+          />
+        )}
+      </AnimatePresence>
     </div>
   )
 }

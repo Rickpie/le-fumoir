@@ -103,15 +103,19 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [ ] ⚠ **Vérifier vos prix conseillés** : la quantité des frais (ex : sachet × 2) est maintenant comptée,
       elle ne l'était pas avant → certains prix conseillés peuvent monter un peu (vos prix de vente actuels ne changent pas)
 
-## 8. Nouveau : le Catalogue (tout au même endroit)
+## 8. Nouveau : le Catalogue (tout se gère depuis la Bibliothèque)
 
-- [ ] Menu admin : une seule entrée **Catalogue** ; en haut, les onglets Bibliothèque · Produits · Méthodes · Épices & inserts · Frais & marge · Codes promo
-- [ ] Bibliothèque, colonne **Vente (boutique)** : modifier le prix d'un produit → enregistré ; en rouge s'il est sous le prix conseillé
-- [ ] Interrupteur de la colonne Vente → le produit apparaît / disparaît de la Boutique ; crayon → ouvre sa fiche
-- [ ] **Mettre en vente** sur une pièce sans produit → brouillon créé (prix conseillé) et sa fiche s'ouvre pour la photo
-- [ ] Cliquer un **prix conseillé** → détail du calcul (matière, frais avec « × 2 », tournée, main-d'œuvre, marge, charges)
+- [ ] Menu admin : une seule entrée **Catalogue** ; onglets Bibliothèque · Méthodes · Épices & inserts · Frais & marge · Codes promo
+- [ ] Recherche + filtres en haut (En vente, Brouillons, Sans photo, Pas encore en vente)
+- [ ] **Glisser une photo** sur la vignette d'une ligne → devient la photo du produit (sur une pièce sans produit : crée le brouillon avec la photo)
+- [ ] Colonne **Vente** : prix modifiable (rouge si sous le conseillé), interrupteur boutique, crayon → la fiche s'ouvre **sur la même page**
+- [ ] **Mettre en vente** → brouillon créé au prix conseillé, fiche ouverte
+- [ ] Flèche d'une pièce → « Produits vendus avec cette pièce » (dupliquer, supprimer, créer une autre version) + détail du calcul + relevés
+- [ ] **Aligner les prix** d'une catégorie → liste des changements, puis mise à jour
+- [ ] **Nouveau produit** (bouton orange) → fiche vide
 - [ ] Bouton **Épices & inserts** d'une catégorie → pastilles orange ; en cliquer une → proposée / retirée sur les produits de la catégorie
-- [ ] **Produit sans photo** mis en vente → la Boutique, l'accueil et sa fiche montrent l'illustration de sa catégorie (vache, cochon, canard, poisson, bocal) avec « Photo à venir »
+- [ ] **Produit sans photo** mis en vente → la Boutique, l'accueil et sa fiche montrent l'illustration de sa catégorie avec « Photo à venir »
+- [ ] Crayon « Modifier » depuis la Boutique → ouvre la fiche dans la Bibliothèque ; tâches « sans photo / brouillons » de la page Aujourd'hui → Bibliothèque filtrée
 
 ## 9. Le reste du site
 
@@ -124,4 +128,4 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 ## Une fois tout validé
 
 - [ ] Me le dire : je supprime les anciennes pages gardées en secours
-      (`/admin/produits-ancien`, `/admin/commandes-ancien`, `/admin/historique-ancien`, `/admin/clients-ancien`, `/admin/referentiel-ancien`)
+      (`/admin/produits-liste`, `/admin/produits-ancien`, `/admin/calculateur-ancien`, `/admin/commandes-ancien`, `/admin/historique-ancien`, `/admin/clients-ancien`, `/admin/referentiel-ancien`)

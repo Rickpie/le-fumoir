@@ -68,7 +68,7 @@ function Boutique() {
 
   function modifierProduit(e, produitId) {
     e.stopPropagation()
-    navigate(`/admin/produits?edit=${produitId}`)
+    navigate(`/admin/referentiel?edit=${produitId}`)
   }
 
   const terme = recherche.toLowerCase().trim()

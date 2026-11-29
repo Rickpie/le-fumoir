@@ -52,6 +52,7 @@ import AdminCalculateurConfig from './pages/admin/AdminCalculateurConfig'
 import AdminReferentiel from './pages/admin/AdminReferentiel'
 import Bibliotheque from './pages/admin/bibliotheque/Bibliotheque'
 import CatalogueLayout from './pages/admin/CatalogueLayout'
+import VersBibliotheque from './pages/admin/VersBibliotheque'
 
 
 function App() {
@@ -94,13 +95,15 @@ function App() {
           <Route path="statistiques" element={<Admin />} />
           {/* Catalogue : une entrée de menu, des onglets */}
           <Route element={<CatalogueLayout />}>
-            <Route path="produits" element={<Produits />} />
             <Route path="referentiel" element={<Bibliotheque onglet="pieces" />} />
             <Route path="methodes" element={<Bibliotheque onglet="methodes" />} />
             <Route path="options" element={<AdminOptions />} />
             <Route path="calculateur-config" element={<AdminCalculateurConfig />} />
             <Route path="promos" element={<AdminPromos />} />
           </Route>
+          {/* Produits : tout se gère dans la Bibliothèque (anciens liens ?edit= et ?filtre= conservés) */}
+          <Route path="produits" element={<VersBibliotheque />} />
+          <Route path="produits-liste" element={<Produits />} />
           {/* « Calculer un prix » : remplacé par le détail du calcul dans la Bibliothèque */}
           <Route path="calculateur" element={<Navigate to="/admin/referentiel" replace />} />
           <Route path="calculateur-ancien" element={<AdminCalculateur />} />

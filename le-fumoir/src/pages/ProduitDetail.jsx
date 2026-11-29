@@ -203,7 +203,7 @@ function ProduitDetail() {
         </button>
         {estAdmin && (
           <Button variant="secondary" size="sm" icon={<Pencil size={13} strokeWidth={2} />}
-            onClick={() => navigate(`/admin/produits?edit=${produit.id}`)}
+            onClick={() => navigate(`/admin/referentiel?edit=${produit.id}`)}
             style={{ background: 'rgba(217,113,43,0.2)', color: 'var(--f-accent)', border: '1px solid rgba(217,113,43,0.4)' }}>
             Modifier
           </Button>

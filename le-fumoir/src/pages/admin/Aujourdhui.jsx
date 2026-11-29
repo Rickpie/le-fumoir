@@ -49,9 +49,9 @@ function Aujourdhui() {
     d.messages.length && { Icon: Inbox, couleur: 'var(--f-blue)', lien: '/admin/messages',
       titre: `${d.messages.length} message${d.messages.length > 1 ? 's' : ''} non lu${d.messages.length > 1 ? 's' : ''}`,
       detail: d.messages[0] ? `Dernier : ${d.messages[0].nom || 'anonyme'} — « ${(d.messages[0].message || '').slice(0, 60)}… »` : '' },
-    d.sansPhoto && { Icon: ImageOff, couleur: 'var(--f-soft-danger)', lien: '/admin/produits?filtre=sans_photo',
+    d.sansPhoto && { Icon: ImageOff, couleur: 'var(--f-soft-danger)', lien: '/admin/referentiel?filtre=sans_photo',
       titre: `${d.sansPhoto} produit${d.sansPhoto > 1 ? 's' : ''} en vente sans photo`, detail: 'Filtre « Sans photo » dans Produits' },
-    d.brouillons && { Icon: FilePen, couleur: 'var(--f-muted)', lien: '/admin/produits?filtre=brouillon',
+    d.brouillons && { Icon: FilePen, couleur: 'var(--f-muted)', lien: '/admin/referentiel?filtre=brouillon',
       titre: `${d.brouillons} produit${d.brouillons > 1 ? 's' : ''} en brouillon`, detail: 'Pas encore visibles sur la boutique' },
   ].filter(Boolean)
 
