@@ -4,10 +4,12 @@ import { X, Sparkles, Save, CopyPlus, Eye, EyeOff, SlidersHorizontal, RotateCcw 
 import ZonePhotos from './ZonePhotos'
 import ChoixOptions from './ChoixOptions'
 import { enregistrerProduit, optionsParDefaut } from './donnees'
+import { supabase } from '../../../supabase'
 import { fourchettePoids } from '../../../utils/prixSuggere'
 import Button from '../../../components/ui/Button'
 import { useNotifications } from '../../../context/NotificationContext'
 
+const NOUVELLE_PIECE = '__nouvelle__'
 const champStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
 const champClasse = 'w-full px-3 py-2 rounded-lg border text-sm outline-none focus:border-[var(--f-accent)]'
 
@@ -43,7 +45,7 @@ function versFormulaire(p) {
 }
 
 function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCreee }) {
-  const { notifier, confirmer } = useNotifications()
+  const { notifier, confirmer, demanderTexte } = useNotifications()
   const [form, setForm] = useState(() => {
     const f = versFormulaire(produit)
     // Nouveau produit : options proposées réglées d'après la catégorie
@@ -104,6 +106,21 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
     if (optionsPerso && categorieId) {
       notifier('Épices et inserts ajustés à la main pour ce produit : ils ne changent pas avec la catégorie. Cliquez sur « Revenir au réglage de la catégorie » pour les mettre à jour.', 'info')
     }
+  }
+
+  // Crée la pièce dans la bibliothèque sans quitter la fiche (prix et poids à relever plus tard)
+  async function creerPiece() {
+    const nom = (await demanderTexte(`Nom de la nouvelle pièce (catégorie « ${nomCategorie} ») :`, {
+      titre: 'Nouvelle pièce', valeur: form.nom.trim(), texteBouton: 'Créer la pièce',
+    }))?.trim()
+    if (!nom) return
+    const { data, error } = await supabase.from('morceaux')
+      .insert({ nom, categorie_id: form.categorie_id, profil_id: null, temps_prep_min: 0, actif: true })
+      .select().single()
+    if (error) return notifier('Pièce non créée : ' + error.message, 'erreur')
+    onOptionCreee('morceaux', data)
+    setForm(f => ({ ...f, morceau_id: data.id, nom: f.nom || nom }))
+    notifier(`Pièce « ${nom} » ajoutée à la bibliothèque. Ajoutez-y des relevés de prix pour obtenir un prix conseillé.`)
   }
 
   function revenirAuxOptionsDeLaCategorie() {
@@ -186,9 +203,11 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
                 </select>
               </Champ>
               <Champ label="Pièce de la bibliothèque" aide="Remplit le nom et le prix conseillé">
-                <select value={form.morceau_id || ''} onChange={e => choisirPiece(e.target.value)} className={champClasse} style={champStyle}>
+                <select value={form.morceau_id || ''} onChange={e => e.target.value === NOUVELLE_PIECE ? creerPiece() : choisirPiece(e.target.value)}
+                  className={champClasse} style={champStyle}>
                   <option value="">— Aucune —</option>
                   {piecesDeLaCategorie.map(m => <option key={m.id} value={m.id}>{m.nom}</option>)}
+                  {form.categorie_id && <option value={NOUVELLE_PIECE}>+ Nouvelle pièce…</option>}
                 </select>
               </Champ>
             </div>
