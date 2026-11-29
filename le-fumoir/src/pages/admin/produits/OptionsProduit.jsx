@@ -17,6 +17,7 @@ function OptionsProduit({ catalogue, categorieId, nomCategorie, selection, onCha
   const [ajout, setAjout] = useState(false)
   const [recherche, setRecherche] = useState('')
   const [tableNouvelle, setTableNouvelle] = useState('epices')
+  const [supplement, setSupplement] = useState('')
 
   const defaut = optionsParDefaut(catalogue, categorieId)
   const nom = (table, id) => catalogue[table].find(o => o.id === id)?.nom || '?'
@@ -39,11 +40,12 @@ function OptionsProduit({ catalogue, categorieId, nomCategorie, selection, onCha
     const propre = recherche.trim()
     if (!propre) return
     const { data, error } = await supabase.from(tableNouvelle)
-      .insert({ nom: propre, prix_supplement: 0, visible: true, categories: [] }).select().single()
+      .insert({ nom: propre, prix_supplement: tableNouvelle === 'inserts' ? parseFloat(String(supplement).replace(',', '.')) || 0 : 0, visible: true, categories: [] }).select().single()
     if (error) return notifier(`Impossible de créer « ${propre} » : ${error.message}`, 'erreur')
     onCree(tableNouvelle, data)
     ajouter(tableNouvelle, data.id)
     setRecherche('')
+    setSupplement('')
   }
 
   if (!categorieId) {
@@ -144,6 +146,13 @@ function OptionsProduit({ catalogue, categorieId, nomCategorie, selection, onCha
                 <option value="epices">épice</option>
                 <option value="inserts">insert</option>
               </select>
+              {tableNouvelle === 'inserts' && (
+                <label className="flex items-center gap-1" style={{ color: 'var(--f-muted)' }}>
+                  supplément
+                  <input type="number" step="0.01" min="0" value={supplement} onChange={e => setSupplement(e.target.value)} placeholder="0"
+                    className="w-16 px-2 py-1 rounded border text-xs text-right" style={{ borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }} /> €
+                </label>
+              )}
               <button type="button" onClick={creer} className="px-2 py-1 rounded font-semibold" style={{ background: 'var(--f-accent)', color: '#fff' }}>Créer et ajouter</button>
               <span style={{ color: 'var(--f-muted)' }}>(pour ce produit seulement)</span>
             </div>

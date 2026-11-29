@@ -52,9 +52,9 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [x] Pièce de la bibliothèque → nom et prix conseillé pré-remplis ; « Appliquer X € »
 - [x] Allergènes et conservation visibles en boutique ; Ctrl + Entrée / Échap ; « Enregistrer et créer le suivant »
 - [x] Brouillon : « Enregistrer en brouillon » ; prix obligatoire seulement pour mettre en vente ; fermer sans enregistrer → confirmation
-- [ ] « Ce que le client pourra choisir » : une ligne « catégorie Bœuf : 38 épice(s) · 3 insert(s) » ; **voir / en retirer** → cliquer une épice la retire pour ce produit (barrée, ↺ pour la remettre)
-- [ ] **Ajouter une épice ou un insert pour ce produit** : chercher (ex : figue) → cliquer → apparaît dans « En plus »
-- [ ] Taper un nom qui n'existe pas → **Créer et ajouter** (épice ou insert) → proposé sur ce produit seulement, pas ailleurs
+- [x] « Ce que le client pourra choisir » : une ligne « catégorie Bœuf : 38 épice(s) · 3 insert(s) » ; **voir / en retirer** → cliquer une épice la retire pour ce produit (barrée, ↺ pour la remettre)
+- [x] **Ajouter une épice ou un insert pour ce produit** : chercher (ex : figue) → cliquer → apparaît dans « En plus »
+- [ ] Taper un nom qui n'existe pas → **Créer et ajouter** (insert : avec son **supplément**) → proposé sur ce produit seulement ; fiche fermée **sans enregistrer** → l'option créée disparaît
 - [ ] Changer la catégorie du produit → les épices suivent la nouvelle catégorie, vos ajouts / retraits restent ; « Tout remettre comme la catégorie »
 - [x] **Catalogue → Conservation** : modèles (Viande, Poisson…) ; modifier un texte, en ajouter, en supprimer
 - [x] Fiche produit : liste **Conservation** (modèle ou texte par défaut, aperçu dessous) → en boutique, la fiche affiche ce texte

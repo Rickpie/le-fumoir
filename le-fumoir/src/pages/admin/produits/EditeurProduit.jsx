@@ -58,6 +58,12 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
   // Fiche telle qu'à l'ouverture : sert à savoir s'il y a des modifications à ne pas perdre
   const [formInitial] = useState(() => JSON.stringify(form))
   const confirmationOuverte = useRef(false)
+  // Épices / inserts créés depuis cette fiche : supprimés si on ferme sans enregistrer
+  const optionsCreees = useRef([])
+  function optionCreee(table, option) {
+    optionsCreees.current.push({ table, id: option.id })
+    onOptionCreee(table, option)
+  }
 
   // Fermeture (clic à côté, Échap, croix) : on demande confirmation si la fiche a été modifiée
   async function fermer() {
@@ -70,6 +76,7 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
       confirmationOuverte.current = false
       if (!ok) return
     }
+    for (const { table, id } of optionsCreees.current) await supabase.from(table).delete().eq('id', id)
     onFerme()
   }
   const maj = (champ, valeur) => setForm(f => ({ ...f, [champ]: valeur }))
@@ -283,7 +290,7 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
 
           <Bloc titre="Ce que le client pourra choisir à la commande">
             <OptionsProduit catalogue={catalogue} categorieId={form.categorie_id} nomCategorie={nomCategorie}
-              selection={{ epices: form.epices, inserts: form.inserts }} onChange={maj} onCree={onOptionCreee} />
+              selection={{ epices: form.epices, inserts: form.inserts }} onChange={maj} onCree={optionCreee} />
           </Bloc>
 
           <Bloc titre="Informations alimentaires">
