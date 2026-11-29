@@ -2,8 +2,6 @@ import { useRef, useState } from 'react'
 import { Pencil, Copy, Trash2, Loader2, ImagePlus } from 'lucide-react'
 import Interrupteur from '../../../components/admin/Interrupteur'
 
-const champ = 'px-2 py-1 rounded border text-sm outline-none focus:border-[var(--f-accent)]'
-const champStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
 
 // Vignette photo : cliquer pour choisir une image, ou glisser une photo depuis l'Explorateur.
 // Sans photo : l'illustration de la catégorie apparaît en transparence.
@@ -46,9 +44,10 @@ export function ChampPrix({ produit, prixConseille, onValide }) {
       <input type="number" step="0.01" min="0" defaultValue={produit.prix ?? ''} key={String(produit.prix)}
         onBlur={e => { if (String(e.target.value) !== String(produit.prix ?? '')) onValide(e.target.value) }}
         onKeyDown={e => e.key === 'Enter' && e.currentTarget.blur()}
-        title={sous ? `En dessous du prix conseillé (${prixConseille} €)` : 'Prix de vente en boutique'}
-        className={`${champ} w-20 text-right`} style={{ ...champStyle, color: sous ? 'var(--f-soft-danger)' : 'var(--f-heading)' }} />
-      <span className="text-xs" style={{ color: 'var(--f-muted)' }}>€</span>
+        title={`Prix de vente actuel en boutique — cliquer pour le modifier${sous ? ` (en dessous du prix conseillé : ${prixConseille} €)` : ''}`}
+        className="w-16 px-1 py-0.5 rounded border text-right text-base font-semibold outline-none bg-transparent hover:border-[var(--f-border)] focus:border-[var(--f-accent)] focus:bg-[var(--f-bg)] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+        style={{ borderColor: 'transparent', color: sous ? 'var(--f-soft-danger)' : 'var(--f-heading)' }} />
+      <span className="text-base font-semibold" style={{ color: sous ? 'var(--f-soft-danger)' : 'var(--f-heading)' }}>€</span>
       {prixConseille > 0 && (() => {
         const ecart = Math.round((parseFloat(produit.prix) - prixConseille) * 100) / 100
         if (!ecart) return <span className="text-[11px] w-9" style={{ color: 'var(--f-success)' }} title="Égal au prix conseillé">✓</span>
