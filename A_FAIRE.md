@@ -1,7 +1,7 @@
 # À faire — PC Le Fumoir
 
 Liste de travail personnelle (n'apparaît pas sur le site). Cochez `[x]` au fur et à mesure.
-Dernière mise à jour : 28 novembre 2026.
+Dernière mise à jour : 29 novembre 2026.
 
 ---
 
@@ -14,19 +14,20 @@ Dernière mise à jour : 28 novembre 2026.
 - [ ] **Remplir `le-fumoir/src/config/entreprise.js`** (SIRET, adresse, email, médiateur, délai de préparation…)
 - [ ] **Activer les pages légales** : dans ce même fichier, passer `PAGES_LEGALES_ACTIVES` à `true` (et me demander de les remettre dans le plan du site Google)
 - [ ] Faire relire CGV / mentions légales (chambre des métiers, juriste)
-- [ ] **Allergènes et conservation** de chaque produit dans l'admin (Produits → fiche)
+- [ ] **Relire `contenu/fiches-produits.md`** (descriptions, allergènes, conservation de chaque produit) puis dire « fiches relues » à Claude, qui remplit toutes les fiches d'un coup
 
 ## 🟠 Admin (nouvelle version)
 
 - [x] Lancer `supabase/migrations/20261128_profils_email.sql` dans Supabase (emails des clients dans l'admin)
-- [ ] Faire les tests de **`A_TESTER.md`**
-- [ ] Une fois validé : me demander de **supprimer les anciennes pages** (`/admin/...-ancien`)
-- [ ] Vérifier la **remise multi-pièces** (Frais & suppléments) — valeur conseillée = frais de tournée + marge
+- [x] Faire les tests de **`A_TESTER.md`** (reste : téléphone, et la partie commandes à la 1re vraie commande)
+- [x] Anciennes pages supprimées (29/11) — sauf Commandes, à supprimer après la 1re vraie commande
+- [ ] Vérifier la **remise multi-pièces** (Catalogue → Frais & marge) — valeur conseillée = frais de tournée + marge
 - [x] Lancer `supabase/migrations/20261128_poids_et_charges.sql` (poids visibles par les clients + charges dans le prix conseillé)
 - [x] Lancer `supabase/migrations/20261129_securite_photos_factures.sql` (sécurité des photos produits, factures protégées) puis relancer `supabase/verification_securite.sql` et envoyer le résultat à Claude
-- [ ] Frais & suppléments : cotisations à **0** tant qu'il n'y a pas d'entreprise (à remettre ensuite), choisir la **marge** (15 % conseillé : le temps est déjà payé au taux horaire) → Enregistrer → accepter la mise à jour des prix
-- [ ] Ajouter des **relevés de prix** à chaque achat (Bibliothèque → flèche de la pièce) : la moyenne affine prix et poids
-- [ ] Puis **aligner les prix** : Produits → tout cocher → « Aligner sur le prix conseillé » (vérifier la liste avant de valider)
+- [ ] Catalogue → Frais & marge : cotisations à **0** tant qu'il n'y a pas d'entreprise (à remettre ensuite), choisir la **marge** (15 % conseillé : le temps est déjà payé au taux horaire) → Enregistrer → accepter la mise à jour des prix
+- [ ] Ajouter des **relevés de prix** à chaque achat (Bibliothèque → flèche de la pièce) — manquent encore : Poitrine de bœuf, haddock
+- [ ] Puis **aligner les prix** : Bibliothèque → bouton « Aligner les prix » de chaque catégorie (la liste s'affiche avant de valider)
+- [ ] **Photos** des produits (glisser sur la vignette dans la Bibliothèque) puis allumer les interrupteurs
 
 - [ ] À la **première vraie commande** : vérifier dans Stripe (Développeurs → Webhooks → Événements envoyés) que l'envoi est **vert**, et que la commande apparaît dans Admin → Aujourd'hui
 
