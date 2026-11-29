@@ -106,10 +106,10 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 ## 8. Nouveau : le Catalogue (tout se gère depuis la Bibliothèque)
 
 - [ ] Menu admin : une seule entrée **Catalogue** ; onglets Bibliothèque · Méthodes · Épices & inserts · Frais & marge · Codes promo
-- [ ] Recherche + filtres en haut (En vente, Brouillons, Sans photo, Pas encore en vente)
+- [ ] Recherche + filtres en haut (En vente, Brouillons, Sans photo, Sans produit)
 - [ ] **Glisser une photo** sur la vignette d'une ligne → devient la photo du produit (sur une pièce sans produit : crée le brouillon avec la photo)
 - [ ] Colonne **Vente** : prix modifiable (rouge si sous le conseillé), interrupteur boutique, crayon → la fiche s'ouvre **sur la même page**
-- [ ] **Mettre en vente** → brouillon créé au prix conseillé, fiche ouverte
+- [ ] **Créer le produit** → brouillon créé au prix conseillé, fiche ouverte ; le bouton devient l'interrupteur « En vente »
 - [ ] Flèche d'une pièce → « Produits vendus avec cette pièce » (dupliquer, supprimer, créer une autre version) + détail du calcul + relevés
 - [ ] **Aligner les prix** d'une catégorie → liste des changements, puis mise à jour
 - [ ] **Nouveau produit** (bouton orange) → fiche vide

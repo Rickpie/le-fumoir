@@ -182,7 +182,7 @@ const FILTRES = [
   { id: 'vente', label: 'En vente' },
   { id: 'brouillon', label: 'Brouillons' },
   { id: 'sans_photo', label: 'Sans photo' },
-  { id: 'pas_en_vente', label: 'Pas encore en vente' },
+  { id: 'pas_en_vente', label: 'Sans produit' },
 ]
 
 function OngletPieces({ d, action, actions, filtreInitial }) {
@@ -361,7 +361,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                         <button onClick={() => actions.creerDepuisPiece(m, c)} className="flex items-center gap-1 text-xs px-2 py-1 rounded-lg border hover:bg-white/5"
                           style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }}
                           title="Crée le produit en brouillon avec le prix conseillé, puis ouvre sa fiche">
-                          <Store size={13} /> Mettre en vente
+                          <Store size={13} /> Créer le produit
                         </button>
                         </div>
                         </>
@@ -401,7 +401,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                           {produits.length === 0 && <p className="text-xs" style={{ color: 'var(--f-muted)' }}>Aucun pour l'instant.</p>}
                           {produits.map(p => <LigneProduit key={p.id} produit={p} illustration={illustration} prixConseille={conseille} actions={actions} />)}
                           <button onClick={() => actions.creerDepuisPiece(m, c)} className="mt-1 flex items-center gap-1 text-xs" style={{ color: 'var(--f-accent)' }}>
-                            <Plus size={13} /> {produits.length ? 'Créer un autre produit avec cette pièce (ex : une autre version)' : 'Mettre en vente'}
+                            <Plus size={13} /> {produits.length ? 'Créer un autre produit avec cette pièce (ex : une autre version)' : 'Créer le produit'}
                           </button>
                         </div>
                         <Releves piece={m} releves={d.obsParPiece[m.id] || []}
