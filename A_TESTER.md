@@ -43,8 +43,8 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 ### Les catégories
 - [x] Renommer, monter/descendre (= ordre dans la Boutique), ajouter, supprimer une catégorie vide
 - [x] Case **« Avertir : perte au séchage »** → la phrase « perd environ 30 % de son poids » apparaît / disparaît sur les produits de la catégorie en boutique
-- [ ] Bouton **Épices & inserts** d'une catégorie → pastilles (orange = proposée) ; en cliquer une → ajoutée / retirée sur les produits **de cette catégorie seulement**
-- [ ] **Aligner les prix** → liste des changements, confirmer → les prix en boutique = prix conseillés
+- [x] Bouton **Épices & inserts** d'une catégorie → pastilles (orange = proposée) ; en cliquer une → ajoutée / retirée sur les produits **de cette catégorie seulement**
+- [x] **Aligner les prix** → liste des changements, confirmer → les prix en boutique = prix conseillés
 
 ## 3. Fiche produit (crayon ou « Nouveau produit »)
 
