@@ -61,7 +61,6 @@ export async function enregistrerProduit(p) {
     nom: p.nom.trim(),
     description: p.description || null,
     allergenes: p.allergenes || null,
-    conservation: p.conservation || null, // pendant le séchage
     conservation_modele_id: p.conservation_modele_id || null, // modèle de conservation (Catalogue → Conservation)
     prix: parseFloat(p.prix) || 0,
     photo_url: p.photo_url || null,
@@ -101,7 +100,7 @@ export async function enregistrerProduit(p) {
 export function produitVide(modele = {}) {
   return {
     nom: '', description: '', prix: '', categorie_id: '', morceau_id: '', visible: true,
-    allergenes: '', conservation: '', conservation_modele_id: '', photos: [], epices: [], inserts: [],
+    allergenes: '', conservation_modele_id: '', photos: [], epices: [], inserts: [],
     ...modele,
   }
 }
