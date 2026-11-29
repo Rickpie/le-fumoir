@@ -25,7 +25,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [x] **Glisser une photo** sur la vignette (ou cliquer dessus) → devient la photo principale du produit
 - [x] Crayon → la **fiche produit s'ouvre sur la même page** ; Enregistrer → la ligne est à jour
 - [x] Pièce jamais mise en vente : **allumer son interrupteur** → mise en vente au prix conseillé (illustration) ; refusé s'il n'y a pas de relevé de prix
-- [ ] Pièce jamais mise en vente : **crayon** → fiche créée en brouillon et ouverte
+- [x] Pièce jamais mise en vente : **crayon** → fiche créée en brouillon et ouverte
 - [ ] Glisser une photo sur la vignette d'une pièce jamais mise en vente → brouillon créé directement avec la photo
 - [ ] En bas de chaque catégorie : **+ Nouvelle pièce…** (nom + Entrée) → la pièce est créée dans cette catégorie ; en haut : **+ Nouvelle catégorie** → ajoutée en bas de la liste
 - [ ] Fiche produit, liste Catégorie → **+ Nouvelle catégorie…** → créée et choisie
@@ -36,7 +36,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [x] Modifier nom / méthode / temps de prépa ; désactiver (œil)
 - [x] Relevés de prix (€/kg + poids → prix pièce calculé) ; le prix conseillé change
 - [x] Supprimer une pièce utilisée par un produit → refusé, « désactivez-la plutôt »
-- [ ] Flèche d'une pièce → **Détail du prix conseillé** (matière, chaque frais avec « × 2 », tournée, main-d'œuvre, marge, charges) ; cliquer le prix conseillé ouvre aussi ce détail
+- [x] Flèche d'une pièce → **Détail du prix conseillé** (matière, chaque frais avec « × 2 », tournée, main-d'œuvre, marge, charges) ; cliquer le prix conseillé ouvre aussi ce détail
 - [ ] Flèche d'une pièce → **Catégorie de la pièce** : la changer → la pièce passe dans l'autre bloc
 
 ### Les catégories

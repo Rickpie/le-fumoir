@@ -342,7 +342,6 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                       <div className="flex items-center gap-2">
                         <ChampSurPlace valeur={m.nom} className="flex-1 min-w-0 font-medium"
                           onValide={v => v.trim() && action(() => supabase.from('morceaux').update({ nom: v.trim() }).eq('id', m.id))} />
-                        {produits.length > 1 && <span className="text-[10px] px-1.5 py-0.5 rounded-full shrink-0" style={{ background: 'var(--f-bg)', color: 'var(--f-muted)' }}>{produits.length} produits</span>}
                       </div>
                       {produit && (() => {
                         const manque = manquesFiche(produit)
@@ -408,6 +407,12 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                       </button>
                     </div>
                   </div>
+                  {/* Autres produits de la même pièce (autre version, copie…) : toujours visibles sous la ligne */}
+                  {ouverte !== m.id && produits.filter(p => p !== produit).map(p => (
+                    <div key={p.id} className="pl-[4.75rem] pr-3 pb-1 -mt-1">
+                      <LigneProduit produit={p} illustration={illustration} prixConseille={conseille} actions={actions} />
+                    </div>
+                  ))}
                   {ouverte === m.id && (
                     <div className="flex flex-col lg:flex-row gap-4 pl-10 pr-2 pb-3">
                       <div className="flex flex-col gap-3 lg:w-80 shrink-0">
