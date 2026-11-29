@@ -50,7 +50,7 @@ export function ChampPrix({ produit, prixConseille, onValide }) {
   const couleur = ecart < 0 ? 'var(--f-soft-danger)' : 'var(--f-heading)'
 
   return (
-    <span className="flex flex-col items-end min-w-[6rem] leading-tight whitespace-nowrap">
+    <span className="flex flex-col items-end leading-tight whitespace-nowrap">
       {edition ? (
         <input type="number" step="0.01" min="0" autoFocus defaultValue={produit.prix ?? ''}
           onBlur={e => { setEdition(false); if (String(e.target.value) !== String(produit.prix ?? '')) onValide(e.target.value) }}
