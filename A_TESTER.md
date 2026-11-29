@@ -71,7 +71,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 ## 5. Côté client (Boutique)
 
 - [x] Un produit **sans photo** mis en vente → Boutique, produits phares de l'accueil et fiche produit montrent l'**illustration** de sa catégorie (vache, cochon, canard, poisson, bocal) + « Photo à venir »
-- [ ] Bibliothèque : **vignette à gauche du nom de chaque catégorie** → glisser une image → elle remplace le dessin sur les produits sans photo de la catégorie (boutique) ; le **×** rouge revient au dessin par défaut
+- [x] Bibliothèque : **vignette à gauche du nom de chaque catégorie** → glisser une image → elle remplace le dessin sur les produits sans photo de la catégorie (boutique) ; le **×** rouge revient au dessin par défaut
 - [ ] En admin, le crayon « Modifier » d'une carte Boutique (ou de la fiche produit) → ouvre la fiche dans la Bibliothèque
 - [ ] L'ordre des catégories en Boutique suit les flèches de la Bibliothèque
 
