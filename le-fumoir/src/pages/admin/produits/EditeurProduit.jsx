@@ -74,7 +74,8 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
   }
   const maj = (champ, valeur) => setForm(f => ({ ...f, [champ]: valeur }))
 
-  const piecesDeLaCategorie = catalogue.morceaux.filter(m => !form.categorie_id || m.categorie_id === form.categorie_id)
+  // Pièces de la catégorie choisie (+ la pièce actuelle du produit : elle suivra la catégorie à l'enregistrement)
+  const piecesDeLaCategorie = catalogue.morceaux.filter(m => !form.categorie_id || m.categorie_id === form.categorie_id || m.id === form.morceau_id)
   const suggestion = useMemo(
     () => (form.morceau_id ? catalogue.prixSuggerePour(form.morceau_id) : null),
     [form.morceau_id, catalogue],
@@ -102,8 +103,9 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
     }))
   }
 
+  // Le produit et sa pièce restent ensemble : changer la catégorie garde la pièce, qui sera déplacée à l'enregistrement
   function changerCategorie(categorieId) {
-    setForm(f => ({ ...avecCategorie(f, categorieId), morceau_id: '' }))
+    setForm(f => avecCategorie(f, categorieId))
   }
 
   // Crée la pièce dans la bibliothèque sans quitter la fiche (prix et poids à relever plus tard)
@@ -149,6 +151,14 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
     setEnregistrement(true)
     const [principale, ...autres] = form.photos
     try {
+      // La pièce suit la catégorie du produit (une ligne de la Bibliothèque = la pièce + son produit)
+      const piece = catalogue.morceaux.find(m => m.id === form.morceau_id)
+      if (piece && piece.categorie_id !== form.categorie_id) {
+        const { error } = await supabase.from('morceaux').update({ categorie_id: form.categorie_id }).eq('id', piece.id)
+        if (error) throw error
+        // les autres produits de la même pièce (copies) suivent aussi
+        await supabase.from('produits').update({ categorie_id: form.categorie_id }).eq('morceau_id', piece.id)
+      }
       const id = await enregistrerProduit({
         ...form,
         visible,

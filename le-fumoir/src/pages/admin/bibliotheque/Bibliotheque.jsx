@@ -425,7 +425,11 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                         <label className="flex items-center gap-2 text-xs" style={{ color: 'var(--f-muted)' }}>
                           Catégorie de la pièce :
                           <select value={m.categorie_id} className={`${champ} flex-1`} style={champStyle}
-                            onChange={e => action(() => supabase.from('morceaux').update({ categorie_id: e.target.value }).eq('id', m.id),
+                            onChange={e => action(() => Promise.all([
+                              supabase.from('morceaux').update({ categorie_id: e.target.value }).eq('id', m.id),
+                              // ses produits suivent la pièce
+                              supabase.from('produits').update({ categorie_id: e.target.value }).eq('morceau_id', m.id),
+                            ]),
                               `« ${m.nom} » déplacée dans ${nomCategorie(d.categories.find(x => String(x.id) === e.target.value)?.id)}`)}>
                             {d.categories.map(x => <option key={x.id} value={x.id}>{x.nom}</option>)}
                           </select>
@@ -471,8 +475,11 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
       {sansPiece.length > 0 && (
         <section className="rounded-2xl border overflow-hidden" style={{ borderColor: 'var(--f-border)', background: 'var(--f-card)' }}>
           <header className="px-3 py-2 border-b" style={{ borderColor: 'var(--f-border)', background: 'var(--f-sidebar)' }}>
-            <p className="text-lg f-display" style={{ color: 'var(--f-accent)' }}>Produits sans pièce</p>
-            <p className="text-xs" style={{ color: 'var(--f-muted)' }}>Pas de prix conseillé : ouvrez la fiche et choisissez une pièce de la bibliothèque pour en avoir un.</p>
+            <p className="text-lg f-display" style={{ color: 'var(--f-accent)' }}>Produits à relier</p>
+            <p className="text-xs" style={{ color: 'var(--f-muted)' }}>
+              Ces fiches produit ne sont rattachées à aucune ligne de la bibliothèque (donc pas de prix conseillé).
+              Crayon → « Pièce de la bibliothèque » pour les rattacher, ou corbeille si elles ne servent à rien.
+            </p>
           </header>
           <div className="px-3 py-1">
             {sansPiece.map(p => <LigneProduit key={p.id} produit={p} illustration={illustrationPour(nomCategorie(p.categorie_id), p.nom)} actions={actions} />)}
