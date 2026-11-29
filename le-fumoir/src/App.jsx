@@ -14,8 +14,6 @@ import Aujourdhui from './pages/admin/Aujourdhui'
 import Commandes from './pages/admin/commandes/Commandes'
 import AdminLayout from './pages/admin/AdminLayout'
 import AdminOptions from './pages/admin/AdminOptions'
-import AdminProduits from './pages/admin/AdminProduits'
-import Produits from './pages/admin/produits/Produits'
 import AdminCommandesActives from './pages/admin/AdminCommandesActives'
 import AdminCommandesHistorique from './pages/admin/AdminCommandesHistorique'
 import ProduitDetail from './pages/ProduitDetail'
@@ -30,7 +28,6 @@ import AdminDocSechage from './pages/admin/AdminDocSechage'
 import AdminFacture from './pages/admin/AdminFacture'
 import AdminFactures from './pages/admin/AdminFactures'
 import AdminParametresFacturation from './pages/admin/AdminParametresFacturation'
-import AdminClients from './pages/admin/AdminClients'
 import Clients from './pages/admin/clients/Clients'
 import PaiementSucces from './pages/PaiementSucces'
 import PaiementAnnule from './pages/PaiementAnnule'
@@ -47,9 +44,7 @@ import GuideReserve from './guide/GuideReserve'
 import APropos from './pages/APropos'
 import AdminPromos from './pages/admin/AdminPromos'
 import AdminFAQ from './pages/admin/AdminFAQ'
-import AdminCalculateur from './pages/admin/AdminCalculateur'
 import AdminCalculateurConfig from './pages/admin/AdminCalculateurConfig'
-import AdminReferentiel from './pages/admin/AdminReferentiel'
 import Bibliotheque from './pages/admin/bibliotheque/Bibliotheque'
 import CatalogueLayout from './pages/admin/CatalogueLayout'
 import VersBibliotheque from './pages/admin/VersBibliotheque'
@@ -105,13 +100,9 @@ function App() {
           </Route>
           {/* Produits : tout se gère dans la Bibliothèque (anciens liens ?edit= et ?filtre= conservés) */}
           <Route path="produits" element={<VersBibliotheque />} />
-          <Route path="produits-liste" element={<Produits />} />
           {/* « Calculer un prix » : remplacé par le détail du calcul dans la Bibliothèque */}
           <Route path="calculateur" element={<Navigate to="/admin/referentiel" replace />} />
-          <Route path="calculateur-ancien" element={<AdminCalculateur />} />
           <Route path="mise-en-vente" element={<Navigate to="/admin/produits" replace />} />
-          {/* Ancienne page produits, gardée le temps de valider la nouvelle */}
-          <Route path="produits-ancien" element={<AdminProduits />} />
           <Route path="commandes" element={<Commandes />} />
           <Route path="historique-commandes" element={<Navigate to="/admin/commandes?onglet=expediee" replace />} />
           {/* Anciennes pages commandes, gardées le temps de valider la nouvelle */}
@@ -123,11 +114,9 @@ function App() {
           <Route path="facture/:commandeId" element={<AdminFacture />} />
           <Route path="parametres-facturation" element={<AdminParametresFacturation />} />
           <Route path="clients" element={<Clients />} />
-          <Route path="clients-ancien" element={<AdminClients />} />
           <Route path="contact" element={<AdminContact />} />
           <Route path="messages" element={<AdminMessages />} />
           <Route path="faq" element={<AdminFAQ />} />
-          <Route path="referentiel-ancien" element={<AdminReferentiel />} />
         </Route>
       </Route>
       <Route path="*" element={<NotFound />} />

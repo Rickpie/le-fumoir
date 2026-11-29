@@ -99,6 +99,5 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 
 ## Une fois tout validé
 
-- [ ] Me le dire : je supprime les anciennes pages gardées en secours
-      (`/admin/produits-liste`, `/admin/produits-ancien`, `/admin/calculateur-ancien`, `/admin/commandes-ancien`,
-      `/admin/historique-ancien`, `/admin/clients-ancien`, `/admin/referentiel-ancien`, et le fichier `CreationParLot`)
+- [x] Anciennes pages supprimées le 29/11 (produits, calculateur, bibliothèque, clients)
+- [ ] Après la 1re vraie commande : me le dire → je supprime aussi `/admin/commandes-ancien` et `/admin/historique-ancien`

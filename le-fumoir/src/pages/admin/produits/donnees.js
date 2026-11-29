@@ -97,18 +97,6 @@ export async function enregistrerProduit(p) {
   return id
 }
 
-// Ajoute rapidement une épice ou un insert et renvoie la ligne créée.
-// Créée depuis une fiche produit : proposée pour la catégorie de ce produit (et ses autres produits)
-export async function creerOption(table, nom, prixSupplement = 0, categorieId = null) {
-  const categories = categorieId ? [categorieId] : null
-  const { data, error } = await supabase.from(table)
-    .insert({ nom: nom.trim(), prix_supplement: parseFloat(prixSupplement) || 0, visible: true, categories })
-    .select().single()
-  if (error) throw error
-  await appliquerCategoriesOption(table, data.id, categories, [])
-  return data
-}
-
 // Formulaire vide pour un nouveau produit (`modele` = valeurs à reprendre, ex. « créer le suivant »)
 export function produitVide(modele = {}) {
   return {
