@@ -15,24 +15,24 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [x] Les tâches affichées correspondent à la réalité (commandes à valider, messages non lus…)
 - [ ] Cliquer sur une tâche mène au bon endroit
 - [x] Les 4 chiffres du bas s'affichent (encaissé ce mois, commandes, visiteurs, produits)
-- [ ] « Statistiques détaillées » ouvre l'ancien tableau de bord
+- [x] « Statistiques détaillées » ouvre l'ancien tableau de bord
 
 ## 2. Produits (Admin → Produits)
 
-- [ ] La liste affiche tous vos produits, avec photo, catégorie, prix
-- [ ] Modifier un **nom** directement dans la liste, puis cliquer ailleurs → enregistré (recharger la page pour vérifier)
-- [ ] Modifier un **prix** directement dans la liste → enregistré
-- [ ] **Interrupteur** vert/gris → le produit apparaît / disparaît de la Boutique
-- [ ] **Glisser une photo** depuis l'Explorateur Windows sur la vignette d'un produit → elle devient la photo principale
-- [ ] Filtres « En vente / Brouillons / Sans photo » et filtre par catégorie
-- [ ] Recherche par nom
-- [ ] Cocher plusieurs produits → barre d'actions : Mettre en vente, Masquer, Ajuster les prix (essayer 10 puis -10), Supprimer
-- [ ] **Dupliquer** (icône copie) → une copie en brouillon apparaît
-- [ ] Depuis la Boutique (en admin), le crayon sur une carte produit ouvre bien sa fiche dans l'admin
+- [x] La liste affiche tous vos produits, avec photo, catégorie, prix
+- [x] Modifier un **nom** directement dans la liste, puis cliquer ailleurs → enregistré (recharger la page pour vérifier)
+- [x] Modifier un **prix** directement dans la liste → enregistré
+- [x] **Interrupteur** vert/gris → le produit apparaît / disparaît de la Boutique
+- [x] **Glisser une photo** depuis l'Explorateur Windows sur la vignette d'un produit → elle devient la photo principale
+- [x] Filtres « En vente / Brouillons / Sans photo » et filtre par catégorie
+- [x] Recherche par nom
+- [x] Cocher plusieurs produits → barre d'actions : Mettre en vente, Masquer, Ajuster les prix (essayer 10 puis -10), Supprimer
+- [x] **Dupliquer** (icône copie) → une copie en brouillon apparaît
+- [x] Depuis la Boutique (en admin), le crayon sur une carte produit ouvre bien sa fiche dans l'admin
 
 ### Fiche produit (crayon, ou « Nouveau produit »)
 
-- [ ] Glisser **plusieurs photos d'un coup** ; changer la photo principale (étoile) ; ajouter une légende ; retirer une photo
+- [x] Glisser **plusieurs photos d'un coup** ; changer la photo principale (étoile) ; ajouter une légende ; retirer une photo
 - [ ] Choisir une **pièce de la bibliothèque** → nom et prix conseillé pré-remplis ; bouton « Appliquer X € »
 - [ ] Changer de **catégorie** → la partie « Ce que le client pourra choisir » se met à jour (ex : Canard → Figues, Porc → pas de figues)
 - [ ] « Ajuster pour ce produit uniquement » → cocher/décocher, puis « Revenir au réglage de la catégorie »
@@ -40,7 +40,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [ ] Allergènes et conservation → visibles ensuite sur la fiche produit de la boutique
 - [ ] **Ctrl + Entrée** enregistre, **Échap** ferme
 - [ ] « Enregistrer et créer le suivant » → nouvelle fiche vide qui garde la catégorie
-- [ ] Les photos s'envoient vite (compressées automatiquement)
+- [x] Les photos s'envoient vite (compressées automatiquement)
 
 ### Ajouter depuis la bibliothèque
 

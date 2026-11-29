@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { X, Sparkles, Save, CopyPlus, Eye, EyeOff, SlidersHorizontal, RotateCcw } from 'lucide-react'
 import ZonePhotos from './ZonePhotos'
@@ -43,7 +43,7 @@ function versFormulaire(p) {
 }
 
 function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCreee }) {
-  const { notifier } = useNotifications()
+  const { notifier, confirmer } = useNotifications()
   const [form, setForm] = useState(() => {
     const f = versFormulaire(produit)
     // Nouveau produit : options proposées réglées d'après la catégorie
@@ -57,6 +57,24 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
     return !(memes(produit.epices || [], def.epices) && memes(produit.inserts || [], def.inserts))
   })
   const [enregistrement, setEnregistrement] = useState(false)
+
+  // Fiche telle qu'à l'ouverture : sert à savoir s'il y a des modifications à ne pas perdre
+  const [formInitial] = useState(() => JSON.stringify(form))
+  const confirmationOuverte = useRef(false)
+
+  // Fermeture (clic à côté, Échap, croix) : on demande confirmation si la fiche a été modifiée
+  async function fermer() {
+    if (confirmationOuverte.current) return
+    if (JSON.stringify(form) !== formInitial) {
+      confirmationOuverte.current = true
+      const ok = await confirmer('Vous avez des modifications non enregistrées. Fermer quand même ? Elles seront perdues.', {
+        titre: 'Fermer sans enregistrer ?', texteBouton: 'Fermer sans enregistrer', danger: true,
+      })
+      confirmationOuverte.current = false
+      if (!ok) return
+    }
+    onFerme()
+  }
   const maj = (champ, valeur) => setForm(f => ({ ...f, [champ]: valeur }))
 
   const piecesDeLaCategorie = catalogue.morceaux.filter(m => !form.categorie_id || m.categorie_id === form.categorie_id)
@@ -119,7 +137,7 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
   // Raccourcis : Échap pour fermer, Ctrl+Entrée (ou Ctrl+S) pour enregistrer
   useEffect(() => {
     const surTouche = e => {
-      if (e.key === 'Escape') onFerme()
+      if (e.key === 'Escape' && !confirmationOuverte.current) fermer()
       if ((e.ctrlKey || e.metaKey) && (e.key === 'Enter' || e.key === 's')) { e.preventDefault(); enregistrer(false) }
     }
     window.addEventListener('keydown', surTouche)
@@ -129,7 +147,7 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
   return (
     <>
       <motion.div className="fixed inset-0 z-40" style={{ background: 'rgba(0,0,0,0.55)' }}
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onFerme} />
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={fermer} />
       <motion.aside
         className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-2xl flex flex-col border-l"
         style={{ background: 'var(--f-bg)', borderColor: 'var(--f-border)' }}
@@ -137,7 +155,7 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
       >
         <header className="flex items-center justify-between gap-3 px-5 py-4 border-b" style={{ borderColor: 'var(--f-border)' }}>
           <h2 className="text-xl truncate" style={{ color: 'var(--f-heading)' }}>{produit.id ? form.nom || 'Produit' : 'Nouveau produit'}</h2>
-          <button onClick={onFerme} aria-label="Fermer" style={{ color: 'var(--f-muted)' }}><X size={22} /></button>
+          <button onClick={fermer} aria-label="Fermer" style={{ color: 'var(--f-muted)' }}><X size={22} /></button>
         </header>
 
         <div className="flex-1 overflow-y-auto p-5 flex flex-col gap-4">
