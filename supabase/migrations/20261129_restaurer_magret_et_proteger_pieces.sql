@@ -1,6 +1,6 @@
 -- ============================================================================
--- 2026-11-29 — Restaurer la pièce « Magret » supprimée par erreur
---              + empêcher la base de supprimer une pièce utilisée par un produit
+-- 2026-11-29 — Reconnecter le produit « Magret de canard fumé » à la pièce « Magret »
+--              (recréée à la main) + empêcher la base de supprimer une pièce utilisée par un produit
 -- À exécuter en une fois dans Supabase > SQL Editor. Tout ou rien (transaction).
 -- ============================================================================
 begin;
@@ -19,27 +19,16 @@ begin
   end loop;
 end $$;
 
--- ── 2. RESTAURATION : recréer « Magret » (Canard, Viande fumée, 15 min) ──
--- Les 5 anciens relevés sont perdus : on en remet un seul, égal à leur moyenne
--- (20,37 €/kg · 431 g), pour retrouver le même prix conseillé (26 €).
-with piece as (
-  insert into public.morceaux (nom, categorie_id, profil_id, temps_prep_min, actif)
-  select 'Magret', '0a433a53-b888-4c43-9948-b5a836c6ddb5', 'e39a1ce5-c499-4ab3-a7b4-73a0ffcac432', 15, true
-  where not exists (select 1 from public.morceaux where nom = 'Magret'
-                    and categorie_id = '0a433a53-b888-4c43-9948-b5a836c6ddb5')
-  returning id
-), releve as (
-  insert into public.observations_marche (morceau_id, prix_kg, poids_g, prix_piece, magasin, date_observation)
-  select id, 20.37, 431, 8.78, 'Moyenne des anciens relevés', current_date from piece
-  returning morceau_id
-)
-update public.produits set morceau_id = (select morceau_id from releve)
-where id = '43a607ab-f15e-4524-8a95-f23d6f8cb8ac' and morceau_id is null
-  and exists (select 1 from releve);
+-- ── 2. RECONNEXION : le produit Magret retrouve sa pièce (celle nommée « Magret… » en Canard qui a le plus de relevés) ──
+update public.produits set morceau_id = (
+  select m.id from public.morceaux m
+  where m.nom ilike 'magret%' and m.categorie_id = '0a433a53-b888-4c43-9948-b5a836c6ddb5'
+  order by (select count(*) from public.observations_marche o where o.morceau_id = m.id) desc limit 1)
+where id = '43a607ab-f15e-4524-8a95-f23d6f8cb8ac' and morceau_id is null;
 
 commit;
 
--- Vérification (doit afficher « Magret de canard fumé | Magret ») :
-select p.nom as produit, m.nom as piece
+-- Vérification (doit afficher « Magret de canard fumé | Magret | 5 ») :
+select p.nom as produit, m.nom as piece, (select count(*) from public.observations_marche o where o.morceau_id = m.id) as releves
 from public.produits p left join public.morceaux m on m.id = p.morceau_id
 where p.id = '43a607ab-f15e-4524-8a95-f23d6f8cb8ac';
