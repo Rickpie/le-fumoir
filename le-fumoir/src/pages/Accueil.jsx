@@ -124,7 +124,7 @@ function Accueil() {
                   <div className="relative h-44 overflow-hidden" style={{ background: 'var(--f-bg-subtle)' }}>
                     <img src={imageProduit(p).src} alt={p.nom} loading="lazy"
                       className={`w-full h-full ${imageProduit(p).estIllustration ? 'object-contain' : 'object-cover'}`}
-                      style={imageProduit(p).estIllustration ? { background: '#1A1612' } : undefined} />
+                      style={imageProduit(p).estIllustration ? { background: 'radial-gradient(circle at 50% 45%, #2E261C, #1A1612 75%)' } : undefined} />
                     {imageProduit(p).estIllustration && <span className="absolute bottom-2 left-2 text-[10px] px-2 py-0.5 rounded-full" style={{ background: 'rgba(0,0,0,0.6)', color: '#E8D9C0' }}>Photo à venir</span>}
                   </div>
                   <div className="p-4 flex flex-col gap-1 flex-1">

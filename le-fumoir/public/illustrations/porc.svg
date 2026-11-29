@@ -5,7 +5,6 @@
       <stop offset="1" stop-color="#1A1612"/>
     </radialGradient>
   </defs>
-  <rect width="400" height="300" fill="url(#g)"/>
   <g fill="none" stroke="#D9712B" stroke-width="3" stroke-linecap="round" opacity="0.22">
     <path d="M330 70 q-14 -14 0 -28 q14 -14 0 -28"/>
     <path d="M352 82 q-12 -12 0 -24 q12 -12 0 -24"/>
