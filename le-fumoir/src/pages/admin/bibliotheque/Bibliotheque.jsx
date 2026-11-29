@@ -254,7 +254,7 @@ function OngletPieces({ d, action }) {
             {pieces.length > 0 && (
               <div className="hidden md:flex gap-3 px-3 pt-2 text-[10px] uppercase tracking-wider" style={{ color: 'var(--f-muted)' }}>
                 <span className="w-5" /><span className="flex-1">Pièce</span><span className="w-40">Méthode de préparation</span>
-                <span className="w-20">Prépa (min)</span><span className="w-40 text-right">Achat moyen</span><span className="w-24 text-right">Prix conseillé</span><span className="w-48 text-right">Vente (boutique)</span><span className="w-16" />
+                <span className="w-20">Prépa (min)</span><span className="w-36 text-right">Achat moyen</span><span className="w-24 text-right">Prix conseillé</span><span className="w-48 text-right">Vente (boutique)</span><span className="w-16" />
               </div>
             )}
             {pieces.map(m => {
@@ -280,9 +280,14 @@ function OngletPieces({ d, action }) {
                     </select>
                     <ChampSurPlace type="number" min="0" valeur={m.temps_prep_min || 0} className="w-20 text-right" style={champStyle}
                       onValide={v => action(() => supabase.from('morceaux').update({ temps_prep_min: parseInt(v) || 0 }).eq('id', m.id))} />
-                    <button onClick={() => setOuverte(ouverte === m.id ? null : m.id)} className="w-40 text-right text-xs" style={{ color: 'var(--f-text)' }}>
-                      {c.prixKg > 0 ? `${c.prixKg.toFixed(2)} €/kg` : <span style={{ color: 'var(--f-soft-danger)' }}>aucun relevé</span>}
-                      {c.poidsG > 0 && <span className="block" style={{ color: 'var(--f-muted)' }}>{c.poidsG} g = <b style={{ color: 'var(--f-heading)' }}>{euros(c.detail.coutMatiere)}</b> la pièce · {nbReleves} relevé(s)</span>}
+                    <button onClick={() => setOuverte(ouverte === m.id ? null : m.id)} className="w-36 text-right text-xs whitespace-nowrap" style={{ color: 'var(--f-text)' }}
+                      title={nbReleves ? `Moyenne de ${nbReleves} relevé(s) de prix` : ''}>
+                      {c.donneesSuffisantes ? (
+                        <>
+                          <span className="block text-sm font-medium" style={{ color: 'var(--f-heading)' }}>{euros(c.detail.coutMatiere)}<span className="text-xs font-normal" style={{ color: 'var(--f-muted)' }}> / pièce</span></span>
+                          <span className="block" style={{ color: 'var(--f-muted)' }}>{c.prixKg.toFixed(2)} €/kg × {c.poidsG} g</span>
+                        </>
+                      ) : <span style={{ color: 'var(--f-soft-danger)' }}>aucun relevé</span>}
                     </button>
                     <button onClick={() => setOuverte(ouverte === m.id ? null : m.id)} className="w-24 text-right font-semibold"
                       style={{ color: 'var(--f-accent)' }} title="Voir le détail du calcul">
