@@ -3,6 +3,8 @@ import { useAuth } from '../context/AuthContext'
 import { useNavigate, useLocation, Link } from 'react-router-dom'
 import SEO from '../components/SEO'
 
+const MESSAGE_BANNI = 'Ce compte a été suspendu. Pour en savoir plus, écrivez-nous via la page « Nous contacter ».'
+
 function Connexion() {
   const { seConnecter } = useAuth()
   const navigate = useNavigate()
@@ -12,7 +14,7 @@ function Connexion() {
   const [email, setEmail] = useState('')
   const [motDePasse, setMotDePasse] = useState('')
   const [visible, setVisible] = useState(false)
-  const [erreur, setErreur] = useState('')
+  const [erreur, setErreur] = useState(location.state?.banni ? MESSAGE_BANNI : '')
   const [chargement, setChargement] = useState(false)
 
   async function handleSubmit(e) {
@@ -21,7 +23,7 @@ function Connexion() {
     setErreur('')
     const { error } = await seConnecter(email, motDePasse)
     if (error) {
-      setErreur('Email ou mot de passe incorrect')
+      setErreur(error.banni ? MESSAGE_BANNI : 'Email ou mot de passe incorrect')
     } else {
       navigate(retour || '/')
     }

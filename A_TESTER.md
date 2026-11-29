@@ -79,12 +79,12 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [x] Ouvrir une fiche : email et téléphone cliquables, adresse
 - [x] Écrire une **note privée**, cliquer ailleurs → « Note enregistrée »
 - [ ] Ses commandes sont listées ; cliquer sur l'une ouvre Commandes avec la recherche pré-remplie
-- [ ] Ses messages (s'il a écrit via la page contact) apparaissent
+- [x] Ses messages (s'il a écrit via la page contact) apparaissent
 - [ ] Bannir / Réactiver (sur un compte de test)
 
 ## 6. Messages (Admin → Messages)
 
-- [ ] Point orange = non lu ; ouvrir un message le marque lu (la pastille du menu baisse)
+- [x] Point orange = non lu ; ouvrir un message le marque lu (la pastille du menu baisse)
 - [ ] « Répondre » ouvre votre messagerie avec l'adresse et le sujet pré-remplis
 - [ ] Marquer non lu ; filtre « Non lus seulement » ; supprimer
 

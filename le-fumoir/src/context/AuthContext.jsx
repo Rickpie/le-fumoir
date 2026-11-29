@@ -20,6 +20,8 @@ export function AuthProvider({ children }) {
       if (data?.banni) {
         await supabase.auth.signOut()
         setProfil(null)
+        // On explique pourquoi sur la page de connexion
+        navigate('/connexion', { replace: true, state: { banni: true } })
         return
       }
       setProfil(data)
@@ -58,8 +60,15 @@ export function AuthProvider({ children }) {
   }, [])
 
   async function seConnecter(email, motDePasse) {
-    const { error } = await supabase.auth.signInWithPassword({ email, password: motDePasse })
-    return { error }
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password: motDePasse })
+    if (error) return { error }
+    // Compte suspendu par l'admin : on refuse la connexion avec un message clair
+    const { data: p } = await supabase.from('profils').select('banni').eq('id', data.user.id).maybeSingle()
+    if (p?.banni) {
+      await supabase.auth.signOut()
+      return { error: { banni: true } }
+    }
+    return { error: null }
   }
 
   async function sInscrire(email, motDePasse, infos) {
