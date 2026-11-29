@@ -73,7 +73,7 @@ export function ChampPrix({ produit, prixConseille, onValide }) {
 }
 
 // Un produit vendu : vignette, nom, prix, en vente, fiche, dupliquer, supprimer
-export function LigneProduit({ produit, illustration, prixConseille, actions }) {
+export function LigneProduit({ produit, illustration, prixConseille, actions, etiquette }) {
   return (
     <div className="flex flex-wrap items-center gap-2 py-1">
       <Vignette photo={produit.photo_url} illustration={illustration} onFichier={f => actions.photo(produit, f)} taille="w-9 h-9" />
@@ -81,6 +81,7 @@ export function LigneProduit({ produit, illustration, prixConseille, actions }) 
         title="Ouvrir la fiche produit">
         {produit.nom}
         {!produit.visible && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-full" style={{ background: 'var(--f-bg)', color: 'var(--f-muted)' }}>brouillon</span>}
+        {etiquette && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-full" style={{ background: 'rgba(217,113,43,0.15)', color: 'var(--f-accent)' }}>{etiquette}</span>}
       </button>
       <ChampPrix produit={produit} prixConseille={prixConseille} onValide={v => actions.prix(produit, v)} />
       <Interrupteur actif={produit.visible} onClick={() => actions.vente(produit)} />

@@ -312,7 +312,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                   const produitsCat = d.produits.filter(p => p.categorie_id === cat.id)
                   if (toutes.length) return action(null, null, `Videz d'abord la catégorie (${toutes.length} pièce(s)).`)
                   if (produitsCat.length) {
-                    return action(null, null, `Impossible : ${produitsCat.length} produit(s) sont rangés dans « ${cat.nom} » (${produitsCat.map(p => p.nom).join(', ')}). Ouvrez leur fiche et changez leur catégorie d'abord.`)
+                    return action(null, null, `Impossible : ${produitsCat.length} produit(s) sont rangés dans « ${cat.nom} » (${produitsCat.map(p => p.nom).join(', ')})${produitsCat.some(p => !p.morceau_id || !idsPieces.has(p.morceau_id)) ? ', visibles dans « Produits à relier » en bas de la page' : ''}. Supprimez-les ou changez leur catégorie d'abord.`)
                   }
                   action(() => supabase.from('categories').delete().eq('id', cat.id), 'Catégorie supprimée',
                     `Impossible : des produits utilisent encore « ${cat.nom} ».`, `Supprimer la catégorie « ${cat.nom} » ?`)
@@ -482,7 +482,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
             </p>
           </header>
           <div className="px-3 py-1">
-            {sansPiece.map(p => <LigneProduit key={p.id} produit={p} illustration={illustrationPour(nomCategorie(p.categorie_id), p.nom)} actions={actions} />)}
+            {sansPiece.map(p => <LigneProduit key={p.id} produit={p} illustration={illustrationPour(nomCategorie(p.categorie_id), p.nom)} actions={actions} etiquette={nomCategorie(p.categorie_id) || 'sans catégorie'} />)}
           </div>
         </section>
       )}
