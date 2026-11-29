@@ -8,6 +8,17 @@ import { NotificationProvider } from './context/NotificationContext'
 import './index.css'
 import App from './App.jsx'
 
+// Après une mise en ligne, un onglet resté ouvert peut réclamer un fichier qui n'existe plus
+// (ex. le guide) : on recharge la page une fois pour récupérer la nouvelle version.
+window.addEventListener('vite:preloadError', (e) => {
+  const dernier = Number(sessionStorage.getItem('rechargement-version') || 0)
+  if (Date.now() - dernier > 30000) {
+    e.preventDefault()
+    sessionStorage.setItem('rechargement-version', String(Date.now()))
+    window.location.reload()
+  }
+})
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <HelmetProvider>

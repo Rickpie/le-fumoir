@@ -80,7 +80,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [x] Écrire une **note privée**, cliquer ailleurs → « Note enregistrée »
 - [ ] Ses commandes sont listées ; cliquer sur l'une ouvre Commandes avec la recherche pré-remplie
 - [x] Ses messages (s'il a écrit via la page contact) apparaissent
-- [ ] Bannir / Réactiver (sur un compte de test)
+- [x] Bannir / Réactiver (sur un compte de test)
 
 ## 6. Messages (Admin → Messages)
 

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useNavigate, useLocation, Link } from 'react-router-dom'
 import SEO from '../components/SEO'
@@ -15,6 +15,8 @@ function Connexion() {
   const [motDePasse, setMotDePasse] = useState('')
   const [visible, setVisible] = useState(false)
   const [erreur, setErreur] = useState(location.state?.banni ? MESSAGE_BANNI : '')
+  // Compte suspendu détecté alors que la page est déjà ouverte
+  useEffect(() => { if (location.state?.banni) setErreur(MESSAGE_BANNI) }, [location.state])
   const [chargement, setChargement] = useState(false)
 
   async function handleSubmit(e) {

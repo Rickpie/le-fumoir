@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../supabase'
 
@@ -9,6 +9,8 @@ export function AuthProvider({ children }) {
   const [profil, setProfil] = useState(null)
   const [chargement, setChargement] = useState(true)
   const navigate = useNavigate()
+  // Mémorise qu'un compte suspendu vient d'être détecté (la déconnexion peut précéder la fin de seConnecter)
+  const banniDetecte = useRef(false)
 
   async function chargerProfil(userId) {
     try {
@@ -18,12 +20,14 @@ export function AuthProvider({ children }) {
         .eq('id', userId)
         .single()
       if (data?.banni) {
+        banniDetecte.current = true
         await supabase.auth.signOut()
         setProfil(null)
         // On explique pourquoi sur la page de connexion
         navigate('/connexion', { replace: true, state: { banni: true } })
         return
       }
+      banniDetecte.current = false
       setProfil(data)
     } catch {
       setProfil(null)
@@ -60,11 +64,12 @@ export function AuthProvider({ children }) {
   }, [])
 
   async function seConnecter(email, motDePasse) {
+    banniDetecte.current = false
     const { data, error } = await supabase.auth.signInWithPassword({ email, password: motDePasse })
     if (error) return { error }
     // Compte suspendu par l'admin : on refuse la connexion avec un message clair
     const { data: p } = await supabase.from('profils').select('banni').eq('id', data.user.id).maybeSingle()
-    if (p?.banni) {
+    if (p?.banni || banniDetecte.current) {
       await supabase.auth.signOut()
       return { error: { banni: true } }
     }
