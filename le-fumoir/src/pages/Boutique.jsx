@@ -194,8 +194,9 @@ function Boutique() {
 
                       {/* Photo */}
                       <div className="relative overflow-hidden" style={{ height: '210px' }}>
-                        <img src={imageProduit(produit).src} alt={produit.nom}
-                          className="w-full h-full object-cover" loading="lazy" />
+                        <img src={imageProduit(produit).src} alt={produit.nom} loading="lazy"
+                          className={`w-full h-full ${imageProduit(produit).estIllustration ? 'object-contain' : 'object-cover'}`}
+                          style={imageProduit(produit).estIllustration ? { background: '#1A1612' } : undefined} />
                         <div className="absolute inset-0" style={{
                           background: 'linear-gradient(to bottom, rgba(0,0,0,0.05) 30%, rgba(21,19,15,0.8) 100%)'
                         }} />

@@ -92,7 +92,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 ## 8. Le reste du site
 
 - [ ] Sur **téléphone** : menu ☰, panier en haut à droite, pages lisibles ; admin : bouton « Menu admin », Bibliothèque utilisable
-- [ ] Accueil : bande « Fait main · Sur commande · Paiement sécurisé · Expédié sous vide » + 4 produits phares
+- [x] Accueil : bande « Fait main · Sur commande · Paiement sécurisé · Expédié sous vide » + 4 produits phares
 - [x] Les confirmations s'affichent dans une fenêtre au style du site
 - [ ] Mot de passe oublié → email → nouveau mot de passe
 - [ ] Guide : réservé aux membres (déconnecté → invitation à créer un compte)
