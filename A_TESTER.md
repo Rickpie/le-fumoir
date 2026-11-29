@@ -9,12 +9,12 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 ## 1. Aujourd'hui (Admin → Aujourd'hui)
 
 - [x] La page s'ouvre en premier ; tâches justes ; 4 chiffres du bas ; « Statistiques détaillées »
-- [ ] Tâche « sans photo » → ouvre la **Bibliothèque filtrée « Sans photo »** ; tâche « brouillons » → filtre « Brouillons »
+- [x] Tâche « sans photo » → ouvre la **Bibliothèque filtrée « Sans photo »** ; tâche « brouillons » → filtre « Brouillons »
 
 ## 2. Catalogue → Bibliothèque (la page centrale)
 
 ### La page
-- [ ] Menu admin : une seule entrée **Catalogue** ; onglets Bibliothèque · Méthodes de préparation · Épices & inserts · Frais & marge · Codes promo
+- [x] Menu admin : une seule entrée **Catalogue** ; onglets Bibliothèque · Méthodes de préparation · Épices & inserts · Frais & marge · Codes promo
 - [ ] Une ligne par pièce : photo, pièce, méthode, prépa, achat moyen (« 7,46 € / pièce » + « €/kg × poids »), prix conseillé, **prix en boutique**, **en vente**
 - [ ] **Recherche** (pièce ou produit) et **filtres** : Tout · En vente · Brouillons · Sans photo · Sans produit (les chiffres sont justes)
 
