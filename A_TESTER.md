@@ -33,7 +33,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 ### Fiche produit (crayon, ou « Nouveau produit »)
 
 - [x] Glisser **plusieurs photos d'un coup** ; changer la photo principale (étoile) ; ajouter une légende ; retirer une photo
-- [ ] Choisir une **pièce de la bibliothèque** → nom et prix conseillé pré-remplis ; bouton « Appliquer X € »
+- [x] Choisir une **pièce de la bibliothèque** → nom et prix conseillé pré-remplis ; bouton « Appliquer X € »
 - [ ] Changer de **catégorie** → la partie « Ce que le client pourra choisir » se met à jour (ex : Canard → Figues, Porc → pas de figues)
 - [ ] « Ajuster pour ce produit uniquement » → cocher/décocher, puis « Revenir au réglage de la catégorie »
 - [ ] Ajouter une **nouvelle épice depuis la fiche** (taper le nom + Entrée) → créée et cochée

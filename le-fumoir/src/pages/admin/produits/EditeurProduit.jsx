@@ -99,6 +99,13 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
     }))
   }
 
+  function changerCategorie(categorieId) {
+    setForm(f => ({ ...avecCategorie(f, categorieId), morceau_id: '' }))
+    if (optionsPerso && categorieId) {
+      notifier('Épices et inserts ajustés à la main pour ce produit : ils ne changent pas avec la catégorie. Cliquez sur « Revenir au réglage de la catégorie » pour les mettre à jour.', 'info')
+    }
+  }
+
   function revenirAuxOptionsDeLaCategorie() {
     setOptionsPerso(false)
     setForm(f => ({ ...f, ...optionsParDefaut(catalogue, f.categorie_id) }))
@@ -172,7 +179,7 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
           <Bloc titre="Essentiel">
             <div className="grid sm:grid-cols-2 gap-3">
               <Champ label="Catégorie *">
-                <select value={form.categorie_id || ''} onChange={e => setForm(f => ({ ...avecCategorie(f, e.target.value), morceau_id: '' }))}
+                <select value={form.categorie_id || ''} onChange={e => changerCategorie(e.target.value)}
                   className={champClasse} style={champStyle}>
                   <option value="">— Choisir —</option>
                   {catalogue.categories.map(c => <option key={c.id} value={c.id}>{c.nom}</option>)}
@@ -251,6 +258,15 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
               </div>
             ) : (
               <>
+                <div className="flex flex-wrap items-center gap-2 rounded-lg border px-3 py-2 text-xs" style={{ borderColor: 'var(--f-border)', background: 'var(--f-bg-subtle)', color: 'var(--f-text)' }}>
+                  <SlidersHorizontal size={13} style={{ color: 'var(--f-accent)' }} />
+                  <span className="flex-1 min-w-0">Ajusté à la main pour ce produit : le changement de catégorie ne modifie pas ces choix.</span>
+                  {form.categorie_id && (
+                    <button type="button" onClick={revenirAuxOptionsDeLaCategorie} className="flex items-center gap-1 font-semibold" style={{ color: 'var(--f-accent)' }}>
+                      <RotateCcw size={13} /> Revenir au réglage « {nomCategorie} »
+                    </button>
+                  )}
+                </div>
                 <ChoixOptions titre="Épices" table="epices" options={catalogue.epices} categorieId={form.categorie_id}
                   selection={form.epices} onChange={v => maj('epices', v)} onCree={o => onOptionCreee('epices', o)}
                   aide="Le client choisit parmi celles-ci. La 1re est incluse, chaque épice en plus coûte 0,20 €." />
