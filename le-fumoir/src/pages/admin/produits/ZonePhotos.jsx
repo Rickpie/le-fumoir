@@ -41,7 +41,7 @@ function ZonePhotos({ photos, onChange }) {
           ? <Loader2 size={22} className="animate-spin" style={{ color: 'var(--f-accent)' }} />
           : <ImagePlus size={22} style={{ color: 'var(--f-accent)' }} />}
         <span className="text-xs" style={{ color: 'var(--f-text)' }}>
-          {envois > 0 ? `Envoi de ${envois} photo${envois > 1 ? 's' : ''}…` : 'Glissez vos photos ici ou cliquez (plusieurs à la fois possible)'}
+          {envois > 0 ? `Envoi de ${envois} photo${envois > 1 ? 's' : ''}…` : "Glissez vos photos ici ou cliquez (plusieurs à la fois possible) — JPEG ou PNG, de n'importe quelle taille : elles sont réduites automatiquement"}
         </span>
         <input type="file" accept="image/*" multiple className="hidden"
           onChange={e => { ajouterFichiers(e.target.files); e.target.value = '' }} />

@@ -291,8 +291,10 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
               <div className="relative" title="Illustration de la catégorie : affichée en boutique sur les produits sans photo. Cliquez ou glissez une image pour la changer.">
                 <Vignette photo={cat.illustration_url || illustrationPour(cat.nom, '')} taille="w-9 h-9"
                   onFichier={async f => {
-                    const url = await envoyerPhoto(f)
-                    action(() => supabase.from('categories').update({ illustration_url: url }).eq('id', cat.id), `Illustration de « ${cat.nom} » mise à jour`)
+                    try {
+                      const url = await envoyerPhoto(f)
+                      action(() => supabase.from('categories').update({ illustration_url: url }).eq('id', cat.id), `Illustration de « ${cat.nom} » mise à jour`)
+                    } catch (e) { action(null, null, 'Image non envoyée : ' + e.message) }
                   }} />
                 {cat.illustration_url && (
                   <button onClick={() => action(() => supabase.from('categories').update({ illustration_url: null }).eq('id', cat.id), 'Illustration retirée (dessin par défaut)')}

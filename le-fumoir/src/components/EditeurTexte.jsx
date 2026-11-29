@@ -4,7 +4,7 @@ import Image from '@tiptap/extension-image'
 import { TextStyle } from '@tiptap/extension-text-style'
 import Color from '@tiptap/extension-color'
 import Link from '@tiptap/extension-link'
-import { supabase } from '../supabase'
+import { envoyerPhoto } from '../utils/photos'
 import { useNotifications } from '../context/NotificationContext'
 
 
@@ -30,14 +30,11 @@ function EditeurTexte({ contenu, onChange }) {
     const fichier = e.target.files[0]
     if (!fichier || !editor) return
 
-    const nomFichier = `${Date.now()}_${fichier.name}`
-    const { error } = await supabase.storage.from('photos-produits').upload(nomFichier, fichier)
-
-    if (!error) {
-      const { data } = supabase.storage.from('photos-produits').getPublicUrl(nomFichier)
-      editor.chain().focus().setImage({ src: data.publicUrl }).run()
-    } else {
-      notifier('Erreur upload : ' + error.message, 'erreur')
+    try {
+      const url = await envoyerPhoto(fichier) // compressée automatiquement, comme les photos produits
+      editor.chain().focus().setImage({ src: url }).run()
+    } catch (err) {
+      notifier(err.message, 'erreur')
     }
     e.target.value = ''
   }
