@@ -97,7 +97,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [x] Le prix conseillé de la pièce change après l'ajout du relevé
 - [x] Ajouter une pièce (champ en bas de chaque catégorie + Entrée)
 - [x] Désactiver une pièce (œil) → elle n'apparaît plus dans « Ajouter depuis la bibliothèque »
-- [ ] Supprimer une pièce utilisée par un produit → message clair « désactivez-la plutôt »
+- [x] Supprimer une pièce utilisée par un produit → message clair « désactivez-la plutôt »
 - [ ] Catégories : renommer, cocher/décocher « Viande », monter/descendre (flèches), en ajouter une
 - [ ] Onglet **Méthodes de préparation** : modifier un frais (montant, quantité, par pièce / au kg), en ajouter, en supprimer
 - [ ] ⚠ **Vérifier vos prix conseillés** : la quantité des frais (ex : sachet × 2) est maintenant comptée,

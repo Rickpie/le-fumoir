@@ -119,10 +119,10 @@ function OngletPieces({ d, action }) {
               </div>
               <ChampSurPlace valeur={cat.nom} className="text-lg f-display flex-1 min-w-[120px]" style={{ ...champDiscret, color: 'var(--f-accent)' }}
                 onValide={v => v.trim() && action(() => supabase.from('categories').update({ nom: v.trim() }).eq('id', cat.id), 'Catégorie renommée')} />
-              <label className="flex items-center gap-1.5 text-xs" style={{ color: 'var(--f-text)' }} title="Les viandes affichent l'avertissement de perte de poids au séchage">
+              <label className="flex items-center gap-1.5 text-xs" style={{ color: 'var(--f-text)' }} title="Affiche aux clients (boutique et fiche produit) : « perte d'environ 30 % du poids en séchant ». À cocher pour ce qu'ils font sécher chez eux.">
                 <input type="checkbox" checked={!!cat.est_viande} style={{ accentColor: 'var(--f-accent)' }}
                   onChange={e => action(() => supabase.from('categories').update({ est_viande: e.target.checked }).eq('id', cat.id))} />
-                Viande
+                Avertir : perte au séchage
               </label>
               <span className="text-xs" style={{ color: 'var(--f-muted)' }}>{pieces.length} pièce(s)</span>
               <button title="Supprimer la catégorie" style={{ color: 'var(--f-danger)', opacity: pieces.length ? 0.3 : 1 }}
