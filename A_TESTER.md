@@ -25,12 +25,13 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [x] Crayon → la **fiche produit s'ouvre sur la même page** ; Enregistrer → la ligne est à jour
 - [ ] **Créer le produit** sur une pièce sans produit → brouillon au prix conseillé, fiche ouverte ; le bouton devient l'interrupteur
 - [ ] Glisser une photo sur la vignette d'une pièce **sans produit** → brouillon créé directement avec la photo
-- [ ] **Nouveau produit** (bouton orange en haut) → fiche vide ; liste Catégorie → **+ Nouvelle catégorie…** → créée et choisie (visible ensuite dans la Bibliothèque)
+- [ ] En haut : **+ Nouvelle pièce** (nom + catégorie → Ajouter) → la ligne apparaît dans sa catégorie ; **+ Nouvelle catégorie** → demandée par une fenêtre, ajoutée en bas
+- [ ] Fiche produit, liste Catégorie → **+ Nouvelle catégorie…** → créée et choisie
 - [ ] Flèche d'une pièce → bloc « **Produits vendus avec cette pièce** » : dupliquer (copie en brouillon), supprimer, « Créer un autre produit avec cette pièce »
 - [ ] Un produit relié à aucune pièce apparaît dans le bloc « **Produits sans pièce** » en bas
 
 ### Les pièces et le prix conseillé
-- [x] Modifier nom / méthode / temps de prépa ; ajouter une pièce ; désactiver (œil)
+- [x] Modifier nom / méthode / temps de prépa ; désactiver (œil)
 - [x] Relevés de prix (€/kg + poids → prix pièce calculé) ; le prix conseillé change
 - [x] Supprimer une pièce utilisée par un produit → refusé, « désactivez-la plutôt »
 - [ ] Flèche d'une pièce → **Détail du prix conseillé** (matière, chaque frais avec « × 2 », tournée, main-d'œuvre, marge, charges) ; cliquer le prix conseillé ouvre aussi ce détail
