@@ -3,6 +3,7 @@ import { Plus, X, RotateCcw, ChevronDown } from 'lucide-react'
 import { supabase } from '../../../supabase'
 import { optionsParDefaut } from './donnees'
 import { useNotifications } from '../../../context/NotificationContext'
+import { supplementConseille } from '../../../utils/prixSuggere'
 
 const TABLES = [['epices', 'épice', 'Épices'], ['inserts', 'insert', 'Inserts']]
 const pastille = actif => (actif
@@ -17,7 +18,9 @@ function OptionsProduit({ catalogue, categorieId, nomCategorie, selection, onCha
   const [ajout, setAjout] = useState(false)
   const [recherche, setRecherche] = useState('')
   const [tableNouvelle, setTableNouvelle] = useState('epices')
-  const [supplement, setSupplement] = useState('')
+  const [cout, setCout] = useState({ cout_achat: '', temps_min: '' }) // insert créé : achat et temps → supplément conseillé
+  const nombre = v => parseFloat(String(v).replace(',', '.')) || 0
+  const suggestionInsert = supplementConseille({ cout_achat: nombre(cout.cout_achat), temps_min: Math.round(nombre(cout.temps_min)) }, catalogue.config || [])
 
   const defaut = optionsParDefaut(catalogue, categorieId)
   const nom = (table, id) => catalogue[table].find(o => o.id === id)?.nom || '?'
@@ -40,12 +43,17 @@ function OptionsProduit({ catalogue, categorieId, nomCategorie, selection, onCha
     const propre = recherche.trim()
     if (!propre) return
     const { data, error } = await supabase.from(tableNouvelle)
-      .insert({ nom: propre, prix_supplement: tableNouvelle === 'inserts' ? parseFloat(String(supplement).replace(',', '.')) || 0 : 0, visible: true, categories: [] }).select().single()
+      .insert({
+        nom: propre, visible: true, categories: [],
+        ...(tableNouvelle === 'inserts'
+          ? { cout_achat: nombre(cout.cout_achat), temps_min: Math.round(nombre(cout.temps_min)), prix_supplement: suggestionInsert?.prix || 0 }
+          : { prix_supplement: 0 }),
+      }).select().single()
     if (error) return notifier(`Impossible de créer « ${propre} » : ${error.message}`, 'erreur')
     onCree(tableNouvelle, data)
     ajouter(tableNouvelle, data.id)
     setRecherche('')
-    setSupplement('')
+    setCout({ cout_achat: '', temps_min: '' })
   }
 
   if (!categorieId) {
@@ -147,11 +155,18 @@ function OptionsProduit({ catalogue, categorieId, nomCategorie, selection, onCha
                 <option value="inserts">insert</option>
               </select>
               {tableNouvelle === 'inserts' && (
-                <label className="flex items-center gap-1" style={{ color: 'var(--f-muted)' }}>
-                  supplément
-                  <input type="number" step="0.01" min="0" value={supplement} onChange={e => setSupplement(e.target.value)} placeholder="0"
-                    className="w-16 px-2 py-1 rounded border text-xs text-right" style={{ borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }} /> €
-                </label>
+                <>
+                  {[['cout_achat', 'achat', '€', '0.01'], ['temps_min', 'temps', 'min', '1']].map(([cle, label, unite, pas]) => (
+                    <label key={cle} className="flex items-center gap-1" style={{ color: 'var(--f-muted)' }}>
+                      {label}
+                      <input type="number" step={pas} min="0" value={cout[cle]} onChange={e => setCout(c => ({ ...c, [cle]: e.target.value }))} placeholder="0"
+                        className="w-14 px-2 py-1 rounded border text-xs text-right" style={{ borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }} /> {unite}
+                    </label>
+                  ))}
+                  <span style={{ color: 'var(--f-muted)' }}>
+                    → supplément <strong style={{ color: 'var(--f-accent)' }}>{suggestionInsert ? `${suggestionInsert.prix.toFixed(2)} €` : '0,00 €'}</strong>
+                  </span>
+                </>
               )}
               <button type="button" onClick={creer} className="px-2 py-1 rounded font-semibold" style={{ background: 'var(--f-accent)', color: '#fff' }}>Créer et ajouter</button>
               <span style={{ color: 'var(--f-muted)' }}>(pour ce produit seulement)</span>

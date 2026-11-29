@@ -50,6 +50,7 @@ export async function chargerCatalogue() {
     inserts: inserts.data || [],
     morceaux: morceaux.data || [],
     modelesConservation: modelesConservation.data || [],
+    config: config.data || [],
     prixSuggerePour,
   }
 }
