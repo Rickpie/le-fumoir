@@ -24,7 +24,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [x] Interrupteur **En vente** → le produit apparaît / disparaît de la Boutique (refusé si le prix est à 0)
 - [x] **Glisser une photo** sur la vignette (ou cliquer dessus) → devient la photo principale du produit
 - [x] Crayon → la **fiche produit s'ouvre sur la même page** ; Enregistrer → la ligne est à jour
-- [ ] Pièce jamais mise en vente : **allumer son interrupteur** → mise en vente au prix conseillé (illustration) ; refusé s'il n'y a pas de relevé de prix
+- [x] Pièce jamais mise en vente : **allumer son interrupteur** → mise en vente au prix conseillé (illustration) ; refusé s'il n'y a pas de relevé de prix
 - [ ] Pièce jamais mise en vente : **crayon** → fiche créée en brouillon et ouverte
 - [ ] Glisser une photo sur la vignette d'une pièce jamais mise en vente → brouillon créé directement avec la photo
 - [ ] En bas de chaque catégorie : **+ Nouvelle pièce…** (nom + Entrée) → la pièce est créée dans cette catégorie ; en haut : **+ Nouvelle catégorie** → ajoutée en bas de la liste
@@ -55,8 +55,8 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [ ] **Ajouter une épice ou un insert pour ce produit** : chercher (ex : figue) → cliquer → apparaît dans « En plus »
 - [ ] Taper un nom qui n'existe pas → **Créer et ajouter** (épice ou insert) → proposé sur ce produit seulement, pas ailleurs
 - [ ] Changer la catégorie du produit → les épices suivent la nouvelle catégorie, vos ajouts / retraits restent ; « Tout remettre comme la catégorie »
-- [ ] **Catalogue → Conservation** : modèles (Viande, Poisson…) ; modifier un texte, en ajouter, en supprimer
-- [ ] Fiche produit : liste **Conservation** (modèle ou texte par défaut, aperçu dessous) → en boutique, la fiche affiche ce texte
+- [x] **Catalogue → Conservation** : modèles (Viande, Poisson…) ; modifier un texte, en ajouter, en supprimer
+- [x] Fiche produit : liste **Conservation** (modèle ou texte par défaut, aperçu dessous) → en boutique, la fiche affiche ce texte
 - [ ] Après enregistrement, la fiche produit de la **boutique** propose bien ces épices / inserts
 
 ## 4. Les autres onglets du Catalogue (réglages)
