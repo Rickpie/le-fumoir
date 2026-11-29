@@ -62,11 +62,11 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 
 ## 4. Les autres onglets du Catalogue (réglages)
 
-- [ ] **Méthodes de préparation** : modifier un frais (montant, quantité, par pièce / au kg), en ajouter, en supprimer → les prix conseillés de la Bibliothèque bougent
+- [x] **Méthodes de préparation** : modifier un frais (montant, quantité, par pièce / au kg), en ajouter, en supprimer → les prix conseillés de la Bibliothèque bougent
 - [x] **Épices & inserts**, chaque insert : **Achat** (€) et **Temps** (min) → « conseillé X € » ; **Appliquer** → le supplément prend ce prix (après le SQL `20261129_inserts_cout_temps.sql`)
 - [x] **Épices & inserts** : catégories en pastilles, ajout de plusieurs d'un coup, modifier, masquer (œil), supprimer
-- [ ] **Frais & marge** : changer la marge → les prix conseillés de la Bibliothèque changent (remettez ensuite la vraie valeur)
-- [ ] **Codes promo** : la page s'ouvre comme avant
+- [x] **Frais & marge** : changer la marge → les prix conseillés de la Bibliothèque changent (remettez ensuite la vraie valeur)
+- [x] **Codes promo** : la page s'ouvre comme avant
 
 ## 5. Côté client (Boutique)
 
@@ -92,7 +92,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 
 - [ ] Sur **téléphone** : menu ☰, panier en haut à droite, pages lisibles ; admin : bouton « Menu admin », Bibliothèque utilisable
 - [ ] Accueil : bande « Fait main · Sur commande · Paiement sécurisé · Expédié sous vide » + 4 produits phares
-- [ ] Les confirmations s'affichent dans une fenêtre au style du site
+- [x] Les confirmations s'affichent dans une fenêtre au style du site
 - [ ] Mot de passe oublié → email → nouveau mot de passe
 - [ ] Guide : réservé aux membres (déconnecté → invitation à créer un compte)
 
