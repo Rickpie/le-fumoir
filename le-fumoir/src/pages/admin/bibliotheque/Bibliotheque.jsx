@@ -288,6 +288,18 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                 <button onClick={() => deplacerCategorie(i, -1)} disabled={i === 0} title="Monter (ordre dans la Boutique)" style={{ color: 'var(--f-muted)', opacity: i === 0 ? 0.3 : 1 }}><ChevronUp size={14} /></button>
                 <button onClick={() => deplacerCategorie(i, 1)} disabled={i === d.categories.length - 1} title="Descendre (ordre dans la Boutique)" style={{ color: 'var(--f-muted)', opacity: i === d.categories.length - 1 ? 0.3 : 1 }}><ChevronDown size={14} /></button>
               </div>
+              <div className="relative" title="Illustration de la catégorie : affichée en boutique sur les produits sans photo. Cliquez ou glissez une image pour la changer.">
+                <Vignette photo={cat.illustration_url || illustrationPour(cat.nom, '')} taille="w-9 h-9"
+                  onFichier={async f => {
+                    const url = await envoyerPhoto(f)
+                    action(() => supabase.from('categories').update({ illustration_url: url }).eq('id', cat.id), `Illustration de « ${cat.nom} » mise à jour`)
+                  }} />
+                {cat.illustration_url && (
+                  <button onClick={() => action(() => supabase.from('categories').update({ illustration_url: null }).eq('id', cat.id), 'Illustration retirée (dessin par défaut)')}
+                    className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full text-[10px] leading-none" style={{ background: 'var(--f-danger)', color: '#fff' }}
+                    title="Retirer cette illustration (revenir au dessin par défaut)">×</button>
+                )}
+              </div>
               <ChampSurPlace valeur={cat.nom} className="text-lg f-display flex-1 min-w-[120px]" style={{ ...champDiscret, color: 'var(--f-accent)' }}
                 onValide={v => v.trim() && action(() => supabase.from('categories').update({ nom: v.trim() }).eq('id', cat.id), 'Catégorie renommée')} />
               <label className="flex items-center gap-1.5 text-xs" style={{ color: 'var(--f-text)' }} title="Affiche aux clients (boutique et fiche produit) : « perte d'environ 30 % du poids en séchant ». À cocher pour ce qu'ils font sécher chez eux.">
@@ -335,7 +347,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
               const nbReleves = (d.obsParPiece[m.id] || []).length
               const produits = produitsParPiece[m.id] || []
               const produit = produits.find(p => p.visible) || produits[0]
-              const illustration = illustrationPour(cat.nom, m.nom)
+              const illustration = illustrationPour(cat.nom, m.nom, cat.illustration_url)
               const conseille = c.donneesSuffisantes ? c.prix : null
               return (
                 <div key={m.id} className="border-b last:border-b-0" style={{ borderColor: 'var(--f-border)', opacity: m.actif === false ? 0.5 : 1 }}>
@@ -495,7 +507,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
             </p>
           </header>
           <div className="px-3 py-1">
-            {sansPiece.map(p => <LigneProduit key={p.id} produit={p} illustration={illustrationPour(nomCategorie(p.categorie_id), p.nom)} actions={actions} etiquette={nomCategorie(p.categorie_id) || 'sans catégorie'} />)}
+            {sansPiece.map(p => <LigneProduit key={p.id} produit={p} illustration={illustrationPour(nomCategorie(p.categorie_id), p.nom, d.categories.find(c => c.id === p.categorie_id)?.illustration_url)} actions={actions} etiquette={nomCategorie(p.categorie_id) || 'sans catégorie'} />)}
           </div>
         </section>
       )}

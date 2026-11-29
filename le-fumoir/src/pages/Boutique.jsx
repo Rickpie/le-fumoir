@@ -43,7 +43,7 @@ function Boutique() {
 
     const { data: prods } = await supabase
       .from('produits')
-      .select('*, categories(nom, est_viande)')
+      .select('*, categories(nom, est_viande, illustration_url)')
       .eq('visible', true)
 
     const categoriesAvecProduits = (cats || []).filter(cat =>

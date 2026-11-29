@@ -86,7 +86,7 @@ function ProduitDetail() {
   async function chargerProduit() {
     const [{ data: p }, { data: pe }, { data: pi }, { data: ph }] = await Promise.all([
       supabase.from('produits')
-        .select('*, categories(nom, est_viande), modele_conservation:conservation_modele_id(texte)')
+        .select('*, categories(nom, est_viande, illustration_url), modele_conservation:conservation_modele_id(texte)')
         .eq('id', id).single(),
       supabase.from('produit_epices')
         .select('epice_id, epices:epice_id (id, nom, prix_supplement, visible)')

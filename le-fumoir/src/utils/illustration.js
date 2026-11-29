@@ -1,5 +1,5 @@
-// Illustration générique affichée quand un produit n'a pas encore de photo
-// (silhouette selon la catégorie, sinon selon le nom du produit). Fichiers : public/illustrations/
+// Illustration affichée quand un produit n'a pas encore de photo : celle choisie pour la catégorie
+// (Bibliothèque → vignette de la catégorie), sinon un dessin d'après le nom. Dessins : public/illustrations/
 const REGLES = [
   ['boeuf', /boeuf|vache|veau|bovin/],
   ['porc', /porc|cochon|jambon|lard|echine|rouelle|poitrine/],
@@ -14,7 +14,9 @@ const REGLES = [
 
 const normaliser = t => (t || '').toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[̀-ͯ]/g, '')
 
-export function illustrationPour(nomCategorie, nomProduit) {
+// `illustrationCategorie` : image choisie pour la catégorie dans la Bibliothèque (prioritaire)
+export function illustrationPour(nomCategorie, nomProduit, illustrationCategorie) {
+  if (illustrationCategorie) return illustrationCategorie
   for (const texte of [nomCategorie, nomProduit]) {
     const t = normaliser(texte)
     const regle = t && REGLES.find(([, re]) => re.test(t))
@@ -26,5 +28,5 @@ export function illustrationPour(nomCategorie, nomProduit) {
 // Photo du produit, ou son illustration. `estIllustration` sert à afficher « Photo à venir ».
 export function imageProduit(produit) {
   if (produit?.photo_url) return { src: produit.photo_url, estIllustration: false }
-  return { src: illustrationPour(produit?.categories?.nom, produit?.nom), estIllustration: true }
+  return { src: illustrationPour(produit?.categories?.nom, produit?.nom, produit?.categories?.illustration_url), estIllustration: true }
 }

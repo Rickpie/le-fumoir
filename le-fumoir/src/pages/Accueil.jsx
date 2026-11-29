@@ -40,7 +40,7 @@ function Accueil() {
         setChargement(false)
       })
     // Les 4 produits les plus consultés
-    supabase.from('produits').select('id, nom, prix, photo_url, description, categories(nom)')
+    supabase.from('produits').select('id, nom, prix, photo_url, description, categories(nom, illustration_url)')
       .eq('visible', true).order('nbr_clics', { ascending: false }).limit(4)
       .then(({ data }) => setVedettes(data || []))
   }, [])
