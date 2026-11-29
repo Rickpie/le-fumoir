@@ -70,7 +70,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 
 ## 5. Côté client (Boutique)
 
-- [ ] Un produit **sans photo** mis en vente → Boutique, produits phares de l'accueil et fiche produit montrent l'**illustration** de sa catégorie (vache, cochon, canard, poisson, bocal) + « Photo à venir »
+- [x] Un produit **sans photo** mis en vente → Boutique, produits phares de l'accueil et fiche produit montrent l'**illustration** de sa catégorie (vache, cochon, canard, poisson, bocal) + « Photo à venir »
 - [ ] En admin, le crayon « Modifier » d'une carte Boutique (ou de la fiche produit) → ouvre la fiche dans la Bibliothèque
 - [ ] L'ordre des catégories en Boutique suit les flèches de la Bibliothèque
 
