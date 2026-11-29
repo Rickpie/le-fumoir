@@ -186,10 +186,9 @@ const FILTRES = [
 ]
 
 function OngletPieces({ d, action, actions, filtreInitial }) {
-  const { confirmer } = useNotifications()
+  const { confirmer, demanderTexte } = useNotifications()
   const [ouverte, setOuverte] = useState(null)
   const [nouvelles, setNouvelles] = useState({}) // nom saisi par catégorie
-  const [nouvelleCat, setNouvelleCat] = useState('')
   const [optionsOuvertes, setOptionsOuvertes] = useState(null) // catégorie dont on règle les épices
   const [filtre, setFiltre] = useState(FILTRES.some(f => f.id === filtreInitial) ? filtreInitial : 'tout')
   const [recherche, setRecherche] = useState('')
@@ -228,6 +227,16 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
       `${r.changements.length} prix mis à jour`)
   }
 
+  async function nouvelleCategorie() {
+    const nom = (await demanderTexte('Nom de la nouvelle catégorie (ex : Agneau, Volaille…) :', {
+      titre: 'Nouvelle catégorie', texteBouton: 'Créer la catégorie',
+    }))?.trim()
+    if (!nom) return
+    const ordre = Math.max(0, ...d.categories.map(c => c.ordre || 0)) + 1
+    action(() => supabase.from('categories').insert({ nom, ordre, est_viande: true }),
+      `Catégorie « ${nom} » ajoutée en bas de la liste : réglez ses épices avec son bouton « Épices & inserts »`)
+  }
+
   function deplacerCategorie(index, sens) {
     const liste = [...d.categories]
     const cible = index + sens
@@ -253,6 +262,10 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
             {f.label} <span style={{ color: 'var(--f-muted)' }}>{compte(f.id)}</span>
           </button>
         ))}
+        <button onClick={nouvelleCategorie} className="flex items-center gap-1 text-sm px-3 py-1.5 rounded-lg border hover:bg-white/5"
+          style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }} title="Créer une catégorie (ex : Agneau)">
+          <Plus size={15} /> Nouvelle catégorie
+        </button>
         <button onClick={() => actions.nouveau()} className="flex items-center gap-1 text-sm px-3 py-1.5 rounded-lg font-semibold"
           style={{ background: 'var(--f-accent)', color: '#fff' }} title="Créer un produit (sans passer par une pièce)">
           <Plus size={15} /> Nouveau produit
@@ -450,18 +463,6 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
         <p className="text-sm text-center py-6" style={{ color: 'var(--f-muted)' }}>Rien ne correspond.</p>
       )}
 
-      {!filtreActif && (
-        <div className="flex gap-2">
-          <input value={nouvelleCat} onChange={e => setNouvelleCat(e.target.value)} placeholder="Nouvelle catégorie (ex : Agneau)… (Entrée)"
-            onKeyDown={e => {
-              const nom = nouvelleCat.trim()
-              if (e.key !== 'Enter' || !nom) return
-              setNouvelleCat('')
-              action(() => supabase.from('categories').insert({ nom, ordre: d.categories.length + 1, est_viande: true }), `Catégorie « ${nom} » ajoutée`)
-            }}
-            className={`${champ} flex-1 py-2`} style={champStyle} />
-        </div>
-      )}
     </div>
   )
 }
