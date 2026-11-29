@@ -28,21 +28,21 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [x] Pièce jamais mise en vente : **crayon** → fiche créée en brouillon et ouverte
 - [x] Glisser une photo sur la vignette d'une pièce jamais mise en vente → brouillon créé directement avec la photo
 - [x] En bas de chaque catégorie : **+ Nouvelle pièce…** (nom + Entrée) → la pièce est créée dans cette catégorie ; en haut : **+ Nouvelle catégorie** → ajoutée en bas de la liste
-- [ ] Fiche produit, liste Catégorie → **+ Nouvelle catégorie…** → créée et choisie
+- [x] Fiche produit, liste Catégorie → **+ Nouvelle catégorie…** → créée et choisie
 - [x] Flèche d'une pièce → bloc « **Produits vendus avec cette pièce** » : dupliquer (copie en brouillon, affichée sous la ligne de la pièce), supprimer
-- [ ] Un produit relié à aucune pièce apparaît dans le bloc « **Produits à relier** » en bas
+- [x] Un produit relié à aucune pièce apparaît dans le bloc « **Produits à relier** » en bas
 
 ### Les pièces et le prix conseillé
 - [x] Modifier nom / méthode / temps de prépa ; désactiver (œil)
 - [x] Relevés de prix (€/kg + poids → prix pièce calculé) ; le prix conseillé change
-- [ ] Supprimer une pièce : en vente → refusé (« éteignez son interrupteur ») ; fiche en brouillon → confirmation puis pièce + fiche supprimées
+- [x] Supprimer une pièce : en vente → refusé (« éteignez son interrupteur ») ; fiche en brouillon → confirmation puis pièce + fiche supprimées
 - [x] Flèche d'une pièce → **Détail du prix conseillé** (matière, chaque frais avec « × 2 », tournée, main-d'œuvre, marge, charges) ; cliquer le prix conseillé ouvre aussi ce détail
-- [ ] Flèche d'une pièce → **Catégorie de la pièce** : la changer → la pièce **et son produit** passent dans l'autre bloc
+- [x] Flèche d'une pièce → **Catégorie de la pièce** : la changer → la pièce **et son produit** passent dans l'autre bloc
 - [x] Fiche produit : changer la **Catégorie** puis Enregistrer → la ligne (pièce + produit) passe dans la nouvelle catégorie, la pièce reste reliée
 
 ### Les catégories
 - [x] Renommer, monter/descendre (= ordre dans la Boutique), ajouter, supprimer une catégorie vide
-- [ ] Case **« Avertir : perte au séchage »** → la phrase « perd environ 30 % de son poids » apparaît / disparaît sur les produits de la catégorie en boutique
+- [x] Case **« Avertir : perte au séchage »** → la phrase « perd environ 30 % de son poids » apparaît / disparaît sur les produits de la catégorie en boutique
 - [ ] Bouton **Épices & inserts** d'une catégorie → pastilles (orange = proposée) ; en cliquer une → ajoutée / retirée sur les produits **de cette catégorie seulement**
 - [ ] **Aligner les prix** → liste des changements, confirmer → les prix en boutique = prix conseillés
 
