@@ -19,7 +19,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [x] **Recherche** (pièce ou produit) et **filtres** : Tout · En vente · Brouillons (y compris les pièces jamais mises en vente) · À compléter (les chiffres sont justes)
 
 ### Gérer un produit sans quitter la page
-- [ ] Sous le nom de chaque produit : « à compléter : photo, description » (orange, clic → fiche) ou « ✓ fiche complète » (vert) ; filtre **À compléter**
+- [x] Sous le nom de chaque produit : « à compléter : photo, description » (orange, clic → fiche) ou « ✓ fiche complète » (vert) ; filtre **À compléter**
 - [x] **Prix en boutique** : cliquer dessus, changer, Entrée → enregistré ; dessous « = conseillé », « −3 € / conseillé » (rouge) ou « +2 € / conseillé »
 - [x] Interrupteur **En vente** → le produit apparaît / disparaît de la Boutique (refusé si le prix est à 0)
 - [x] **Glisser une photo** sur la vignette (ou cliquer dessus) → devient la photo principale du produit
@@ -27,9 +27,9 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [x] Pièce jamais mise en vente : **allumer son interrupteur** → mise en vente au prix conseillé (illustration) ; refusé s'il n'y a pas de relevé de prix
 - [x] Pièce jamais mise en vente : **crayon** → fiche créée en brouillon et ouverte
 - [ ] Glisser une photo sur la vignette d'une pièce jamais mise en vente → brouillon créé directement avec la photo
-- [ ] En bas de chaque catégorie : **+ Nouvelle pièce…** (nom + Entrée) → la pièce est créée dans cette catégorie ; en haut : **+ Nouvelle catégorie** → ajoutée en bas de la liste
+- [x] En bas de chaque catégorie : **+ Nouvelle pièce…** (nom + Entrée) → la pièce est créée dans cette catégorie ; en haut : **+ Nouvelle catégorie** → ajoutée en bas de la liste
 - [ ] Fiche produit, liste Catégorie → **+ Nouvelle catégorie…** → créée et choisie
-- [ ] Flèche d'une pièce → bloc « **Produits vendus avec cette pièce** » : dupliquer (copie en brouillon, affichée sous la ligne de la pièce), supprimer
+- [x] Flèche d'une pièce → bloc « **Produits vendus avec cette pièce** » : dupliquer (copie en brouillon, affichée sous la ligne de la pièce), supprimer
 - [ ] Un produit relié à aucune pièce apparaît dans le bloc « **Produits sans pièce** » en bas
 
 ### Les pièces et le prix conseillé
