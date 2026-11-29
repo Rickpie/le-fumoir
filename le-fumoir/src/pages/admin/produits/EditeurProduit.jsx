@@ -219,13 +219,9 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
                   <option value={NOUVELLE_CATEGORIE}>+ Nouvelle catégorie…</option>
                 </select>
               </Champ>
-              {/* Fiche ouverte depuis sa ligne de la Bibliothèque : la pièce est déjà connue, rien à choisir.
-                  Sinon (fiche « à relier ») : on la rattache à une pièce pour avoir le prix conseillé. */}
-              {pieceInitiale ? (
-                <Champ label="Ligne de la Bibliothèque">
-                  <p className="px-3 py-2 text-sm" style={{ color: 'var(--f-text)' }}>{pieceInitiale.nom}</p>
-                </Champ>
-              ) : (
+              {/* Fiche ouverte depuis sa ligne de la Bibliothèque : la pièce est déjà connue, rien à afficher.
+                  Fiche « à relier » seulement : on la rattache à une pièce pour avoir le prix conseillé. */}
+              {!pieceInitiale && (
                 <Champ label="Relier à une pièce de la Bibliothèque" aide="Donne le prix conseillé">
                   <select value={form.morceau_id || ''} onChange={e => e.target.value === NOUVELLE_PIECE ? creerPiece() : choisirPiece(e.target.value)}
                     className={champClasse} style={champStyle}>
