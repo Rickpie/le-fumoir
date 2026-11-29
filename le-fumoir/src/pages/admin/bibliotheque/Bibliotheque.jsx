@@ -188,7 +188,7 @@ const FILTRES = [
 function OngletPieces({ d, action, actions, filtreInitial }) {
   const { confirmer, demanderTexte } = useNotifications()
   const [ouverte, setOuverte] = useState(null)
-  const [nouvellePiece, setNouvellePiece] = useState(null) // { nom, categorie_id } quand le formulaire est ouvert
+  const [nouvelles, setNouvelles] = useState({}) // nom de pièce saisi par catégorie
   const [optionsOuvertes, setOptionsOuvertes] = useState(null) // catégorie dont on règle les épices
   const [filtre, setFiltre] = useState(FILTRES.some(f => f.id === filtreInitial) ? filtreInitial : 'tout')
   const [recherche, setRecherche] = useState('')
@@ -266,35 +266,8 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
           style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }} title="Créer une catégorie (ex : Agneau)">
           <Plus size={15} /> Nouvelle catégorie
         </button>
-        <button onClick={() => setNouvellePiece(n => (n ? null : { nom: '', categorie_id: d.categories[0]?.id || '' }))}
-          className="flex items-center gap-1 text-sm px-3 py-1.5 rounded-lg font-semibold"
-          style={{ background: 'var(--f-accent)', color: '#fff' }} title="Ajouter une pièce (ce que vous achetez) ; le produit se crée ensuite depuis sa ligne">
-          <Plus size={15} /> Nouvelle pièce
-        </button>
       </div>
 
-      {nouvellePiece && (
-        <form className="flex flex-wrap items-center gap-2 rounded-xl border p-3 -mt-2" style={{ borderColor: 'var(--f-accent)', background: 'var(--f-card)' }}
-          onSubmit={e => {
-            e.preventDefault()
-            const nom = nouvellePiece.nom.trim()
-            if (!nom || !nouvellePiece.categorie_id) return
-            const cat = d.categories.find(c => c.id === nouvellePiece.categorie_id)
-            setNouvellePiece(null)
-            setFiltre('tout'); setRecherche('')
-            action(() => supabase.from('morceaux').insert({ nom, categorie_id: cat.id, profil_id: null, temps_prep_min: 0, actif: true }),
-              `« ${nom} » ajoutée dans ${cat.nom} : choisissez sa méthode, ajoutez un relevé de prix (flèche), puis « Créer le produit »`)
-          }}>
-          <input autoFocus value={nouvellePiece.nom} onChange={e => setNouvellePiece(n => ({ ...n, nom: e.target.value }))}
-            placeholder="Nom de la pièce (ex : Gigot d'agneau)" className={`${champ} flex-1 min-w-[200px] py-1.5`} style={champStyle} />
-          <select value={nouvellePiece.categorie_id} onChange={e => setNouvellePiece(n => ({ ...n, categorie_id: e.target.value }))}
-            className={`${champ} py-1.5`} style={champStyle} aria-label="Catégorie">
-            {d.categories.map(c => <option key={c.id} value={c.id}>{c.nom}</option>)}
-          </select>
-          <button type="submit" className="px-3 py-1.5 rounded-lg text-sm font-semibold" style={{ background: 'var(--f-accent)', color: '#fff' }}>Ajouter</button>
-          <button type="button" onClick={() => setNouvellePiece(null)} className="text-sm px-2" style={{ color: 'var(--f-muted)' }}>Annuler</button>
-        </form>
-      )}
 
       {d.categories.map((cat, i) => {
         const toutes = d.pieces.filter(m => m.categorie_id === cat.id)
@@ -453,6 +426,21 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
               )
             })}
             </div></div>
+
+            {!filtreActif && (
+              <div className="flex gap-2 px-3 py-2" style={{ background: 'var(--f-bg-subtle)' }}>
+                <input value={nouvelles[cat.id] || ''} onChange={e => setNouvelles(n => ({ ...n, [cat.id]: e.target.value }))}
+                  placeholder={`+ Nouvelle pièce ${cat.nom.toLowerCase()}… (tapez le nom, puis Entrée)`}
+                  onKeyDown={e => {
+                    const nom = (nouvelles[cat.id] || '').trim()
+                    if (e.key !== 'Enter' || !nom) return
+                    setNouvelles(n => ({ ...n, [cat.id]: '' }))
+                    action(() => supabase.from('morceaux').insert({ nom, categorie_id: cat.id, profil_id: null, temps_prep_min: 0, actif: true }),
+                      `« ${nom} » ajoutée : choisissez sa méthode, ajoutez un relevé de prix (flèche), puis « Créer le produit »`)
+                  }}
+                  className={`${champ} flex-1`} style={champStyle} />
+              </div>
+            )}
 
           </section>
         )

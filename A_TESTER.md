@@ -25,7 +25,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [x] Crayon → la **fiche produit s'ouvre sur la même page** ; Enregistrer → la ligne est à jour
 - [ ] **Créer le produit** sur une pièce sans produit → brouillon au prix conseillé, fiche ouverte ; le bouton devient l'interrupteur
 - [ ] Glisser une photo sur la vignette d'une pièce **sans produit** → brouillon créé directement avec la photo
-- [ ] En haut : **+ Nouvelle pièce** (nom + catégorie → Ajouter) → la ligne apparaît dans sa catégorie ; **+ Nouvelle catégorie** → demandée par une fenêtre, ajoutée en bas
+- [ ] En bas de chaque catégorie : **+ Nouvelle pièce…** (nom + Entrée) → la pièce est créée dans cette catégorie ; en haut : **+ Nouvelle catégorie** → ajoutée en bas de la liste
 - [ ] Fiche produit, liste Catégorie → **+ Nouvelle catégorie…** → créée et choisie
 - [ ] Flèche d'une pièce → bloc « **Produits vendus avec cette pièce** » : dupliquer (copie en brouillon), supprimer, « Créer un autre produit avec cette pièce »
 - [ ] Un produit relié à aucune pièce apparaît dans le bloc « **Produits sans pièce** » en bas
