@@ -16,7 +16,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 ### La page
 - [x] Menu admin : une seule entrée **Catalogue** ; onglets Bibliothèque · Méthodes de préparation · Épices & inserts · Frais & marge · Codes promo
 - [x] Une ligne par pièce : photo, pièce, méthode, prépa, achat moyen (« 7,46 € / pièce » + « €/kg × poids »), prix conseillé, **prix en boutique**, **en vente**
-- [x] **Recherche** (pièce ou produit) et **filtres** : Tout · En vente · Brouillons · Sans photo · Sans produit (les chiffres sont justes)
+- [x] **Recherche** (pièce ou produit) et **filtres** : Tout · En vente · Brouillons · Sans photo · Produit à créer (les chiffres sont justes)
 
 ### Gérer un produit sans quitter la page
 - [x] **Prix en boutique** : cliquer dessus, changer, Entrée → enregistré ; dessous « = conseillé », « −3 € / conseillé » (rouge) ou « +2 € / conseillé »

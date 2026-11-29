@@ -182,7 +182,7 @@ const FILTRES = [
   { id: 'vente', label: 'En vente' },
   { id: 'brouillon', label: 'Brouillons' },
   { id: 'sans_photo', label: 'Sans photo' },
-  { id: 'pas_en_vente', label: 'Sans produit' },
+  { id: 'pas_en_vente', label: 'Produit à créer' },
 ]
 
 function OngletPieces({ d, action, actions, filtreInitial }) {
