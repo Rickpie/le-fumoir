@@ -38,7 +38,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [x] Supprimer une pièce utilisée par un produit → refusé, « désactivez-la plutôt »
 - [x] Flèche d'une pièce → **Détail du prix conseillé** (matière, chaque frais avec « × 2 », tournée, main-d'œuvre, marge, charges) ; cliquer le prix conseillé ouvre aussi ce détail
 - [ ] Flèche d'une pièce → **Catégorie de la pièce** : la changer → la pièce **et son produit** passent dans l'autre bloc
-- [ ] Fiche produit : changer la **Catégorie** puis Enregistrer → la ligne (pièce + produit) passe dans la nouvelle catégorie, la pièce reste reliée
+- [x] Fiche produit : changer la **Catégorie** puis Enregistrer → la ligne (pièce + produit) passe dans la nouvelle catégorie, la pièce reste reliée
 
 ### Les catégories
 - [x] Renommer, monter/descendre (= ordre dans la Boutique), ajouter, supprimer une catégorie vide
