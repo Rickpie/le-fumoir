@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { X, Sparkles, Save, CopyPlus, Eye, EyeOff, SlidersHorizontal, RotateCcw } from 'lucide-react'
+import { X, Sparkles, Save, CopyPlus, Eye, EyeOff } from 'lucide-react'
 import ZonePhotos from './ZonePhotos'
-import ChoixOptions from './ChoixOptions'
+import OptionsProduit from './OptionsProduit'
 import { enregistrerProduit, optionsParDefaut } from './donnees'
 import { supabase } from '../../../supabase'
 import { fourchettePoids } from '../../../utils/prixSuggere'
@@ -51,13 +51,6 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
     // Nouveau produit : options proposées réglées d'après la catégorie
     return produit.id ? f : { ...f, ...optionsParDefaut(catalogue, f.categorie_id) }
   })
-  // false = épices/inserts suivent automatiquement la catégorie ; true = ajustés à la main pour ce produit
-  const [optionsPerso, setOptionsPerso] = useState(() => {
-    if (!produit.id) return false
-    const def = optionsParDefaut(catalogue, produit.categorie_id)
-    const memes = (a, b) => a.length === b.length && a.every(x => b.includes(x))
-    return !(memes(produit.epices || [], def.epices) && memes(produit.inserts || [], def.inserts))
-  })
   const [enregistrement, setEnregistrement] = useState(false)
 
   // Fiche telle qu'à l'ouverture : sert à savoir s'il y a des modifications à ne pas perdre
@@ -85,9 +78,15 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
     [form.morceau_id, catalogue],
   )
 
-  // Applique la catégorie, et les options qui vont avec (sauf si ajustées à la main)
+  // Applique la catégorie et ses options, en gardant ce qui a été ajouté ou retiré pour ce produit seulement
   function avecCategorie(f, categorieId) {
-    return { ...f, categorie_id: categorieId, ...(optionsPerso ? {} : optionsParDefaut(catalogue, categorieId)) }
+    const ancien = optionsParDefaut(catalogue, f.categorie_id)
+    const nouveau = optionsParDefaut(catalogue, categorieId)
+    const ajuste = t => [...new Set([
+      ...nouveau[t].filter(id => !(ancien[t].includes(id) && !f[t].includes(id))), // sauf celles retirées à la main
+      ...f[t].filter(id => !ancien[t].includes(id)), // + celles ajoutées à la main
+    ])]
+    return { ...f, categorie_id: categorieId, epices: ajuste('epices'), inserts: ajuste('inserts') }
   }
 
   function choisirPiece(morceauId) {
@@ -103,9 +102,6 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
 
   function changerCategorie(categorieId) {
     setForm(f => ({ ...avecCategorie(f, categorieId), morceau_id: '' }))
-    if (optionsPerso && categorieId) {
-      notifier('Épices et inserts ajustés à la main pour ce produit : ils ne changent pas avec la catégorie. Cliquez sur « Revenir au réglage de la catégorie » pour les mettre à jour.', 'info')
-    }
   }
 
   // Crée la pièce dans la bibliothèque sans quitter la fiche (prix et poids à relever plus tard)
@@ -123,14 +119,6 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
     notifier(`Pièce « ${nom} » ajoutée à la bibliothèque. Ajoutez-y des relevés de prix pour obtenir un prix conseillé.`)
   }
 
-  function revenirAuxOptionsDeLaCategorie() {
-    setOptionsPerso(false)
-    setForm(f => ({ ...f, ...optionsParDefaut(catalogue, f.categorie_id) }))
-  }
-
-  const nomsOptions = (liste, ids) => liste.filter(o => ids.includes(o.id)).map(o => o.nom)
-  const epicesProposees = nomsOptions(catalogue.epices, form.epices)
-  const insertsProposes = nomsOptions(catalogue.inserts, form.inserts)
   const nomCategorie = catalogue.categories.find(c => c.id === form.categorie_id)?.nom
 
   // brouillon = enregistré mais masqué de la boutique : prix et photos peuvent attendre
@@ -261,43 +249,8 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
           </Bloc>
 
           <Bloc titre="Ce que le client pourra choisir à la commande">
-            {!optionsPerso ? (
-              <div className="flex flex-col gap-2 text-sm" style={{ color: 'var(--f-text)' }}>
-                <p><strong style={{ color: 'var(--f-heading)' }}>Épices ({epicesProposees.length}) :</strong> {epicesProposees.join(', ') || 'aucune'}</p>
-                <p><strong style={{ color: 'var(--f-heading)' }}>Inserts ({insertsProposes.length}) :</strong> {insertsProposes.join(', ') || 'aucun'}</p>
-                <p className="text-xs" style={{ color: 'var(--f-muted)' }}>
-                  {form.categorie_id
-                    ? `Réglé automatiquement pour la catégorie « ${nomCategorie} » (modifiable dans Épices & inserts).`
-                    : 'Choisissez une catégorie : les options correspondantes seront proposées automatiquement.'}
-                </p>
-                <button type="button" onClick={() => setOptionsPerso(true)}
-                  className="self-start flex items-center gap-1.5 text-xs font-semibold" style={{ color: 'var(--f-accent)' }}>
-                  <SlidersHorizontal size={13} /> Ajuster pour ce produit uniquement
-                </button>
-              </div>
-            ) : (
-              <>
-                <div className="flex flex-wrap items-center gap-2 rounded-lg border px-3 py-2 text-xs" style={{ borderColor: 'var(--f-border)', background: 'var(--f-bg-subtle)', color: 'var(--f-text)' }}>
-                  <SlidersHorizontal size={13} style={{ color: 'var(--f-accent)' }} />
-                  <span className="flex-1 min-w-0">Ajusté à la main pour ce produit : le changement de catégorie ne modifie pas ces choix.</span>
-                  {form.categorie_id && (
-                    <button type="button" onClick={revenirAuxOptionsDeLaCategorie} className="flex items-center gap-1 font-semibold" style={{ color: 'var(--f-accent)' }}>
-                      <RotateCcw size={13} /> Revenir au réglage « {nomCategorie} »
-                    </button>
-                  )}
-                </div>
-                <ChoixOptions titre="Épices" table="epices" options={catalogue.epices} categorieId={form.categorie_id}
-                  selection={form.epices} onChange={v => maj('epices', v)} onCree={o => onOptionCreee('epices', o)}
-                  aide="Le client choisit parmi celles-ci. La 1re est incluse, chaque épice en plus coûte 0,20 €." />
-                <div className="h-px" style={{ background: 'var(--f-border)' }} />
-                <ChoixOptions titre="Inserts / garnitures" table="inserts" options={catalogue.inserts} categorieId={form.categorie_id}
-                  selection={form.inserts} onChange={v => maj('inserts', v)} onCree={o => onOptionCreee('inserts', o)} />
-                <button type="button" onClick={revenirAuxOptionsDeLaCategorie}
-                  className="self-start flex items-center gap-1.5 text-xs" style={{ color: 'var(--f-muted)' }}>
-                  <RotateCcw size={13} /> Revenir au réglage de la catégorie
-                </button>
-              </>
-            )}
+            <OptionsProduit catalogue={catalogue} categorieId={form.categorie_id} nomCategorie={nomCategorie}
+              selection={{ epices: form.epices, inserts: form.inserts }} onChange={maj} onCree={onOptionCreee} />
           </Bloc>
 
           <Bloc titre="Informations alimentaires">

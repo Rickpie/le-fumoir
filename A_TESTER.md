@@ -113,6 +113,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [ ] Flèche d'une pièce → « Produits vendus avec cette pièce » (dupliquer, supprimer, créer une autre version) + détail du calcul + relevés
 - [ ] **Aligner les prix** d'une catégorie → liste des changements, puis mise à jour
 - [ ] **Nouveau produit** (bouton orange) → fiche vide
+- [ ] Fiche produit, « Ce que le client pourra choisir » : une ligne « catégorie Bœuf : 38 épices · 3 inserts » ; **voir / en retirer** ; **Ajouter une épice ou un insert pour ce produit** (chercher, ou créer « pour ce produit seulement ») ; changer de catégorie garde les ajouts/retraits
 - [ ] Bouton **Épices & inserts** d'une catégorie → pastilles orange ; en cliquer une → proposée / retirée sur les produits de la catégorie
 - [ ] **Produit sans photo** mis en vente → la Boutique, l'accueil et sa fiche montrent l'illustration de sa catégorie avec « Photo à venir »
 - [ ] Crayon « Modifier » depuis la Boutique → ouvre la fiche dans la Bibliothèque ; tâches « sans photo / brouillons » de la page Aujourd'hui → Bibliothèque filtrée
