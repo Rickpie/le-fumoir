@@ -75,9 +75,9 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 
 ## 5. Clients (Admin → Clients)
 
-- [ ] Liste avec nombre de commandes et total dépensé ; filtres « Ont acheté » / « Bannis » ; recherche
-- [ ] Ouvrir une fiche : email et téléphone cliquables, adresse
-- [ ] Écrire une **note privée**, cliquer ailleurs → « Note enregistrée »
+- [x] Liste avec nombre de commandes et total dépensé ; filtres « Ont acheté » / « Bannis » ; recherche
+- [x] Ouvrir une fiche : email et téléphone cliquables, adresse
+- [x] Écrire une **note privée**, cliquer ailleurs → « Note enregistrée »
 - [ ] Ses commandes sont listées ; cliquer sur l'une ouvre Commandes avec la recherche pré-remplie
 - [ ] Ses messages (s'il a écrit via la page contact) apparaissent
 - [ ] Bannir / Réactiver (sur un compte de test)

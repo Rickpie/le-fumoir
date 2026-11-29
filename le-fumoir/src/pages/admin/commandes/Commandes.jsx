@@ -77,6 +77,7 @@ function Commandes() {
       : { data: [] }
     const parId = Object.fromEntries((profils || []).map(p => [p.id, p]))
     setCommandes((data || []).map(c => ({ ...c, client: parId[c.profil_id] || null })))
+    window.dispatchEvent(new Event('fumoir:compteurs')) // pastilles du menu à jour
   }, [])
 
   useEffect(() => {

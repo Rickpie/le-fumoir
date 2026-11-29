@@ -44,6 +44,9 @@ function Sidebar({ ouvert = false }) {
   useEffect(() => {
     if (!estAdmin) return
     chargerNotifs()
+    // Rafraîchie quand l'admin lit un message ou traite une commande
+    window.addEventListener('fumoir:compteurs', chargerNotifs)
+    return () => window.removeEventListener('fumoir:compteurs', chargerNotifs)
   }, [estAdmin])
 
   async function handleDeconnexion() {

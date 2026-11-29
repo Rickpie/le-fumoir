@@ -71,6 +71,11 @@ function AdminLayout() {
 
   // Rafraîchit les pastilles à chaque changement de page de l'admin
   useEffect(() => { chargerCompteurs() }, [pathname])
+  // … et dès qu'une page signale un changement (message lu, commande traitée…)
+  useEffect(() => {
+    window.addEventListener('fumoir:compteurs', chargerCompteurs)
+    return () => window.removeEventListener('fumoir:compteurs', chargerCompteurs)
+  }, [])
 
   return (
     <div className="flex flex-col gap-4">

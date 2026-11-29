@@ -23,6 +23,8 @@ function AdminMessages() {
   async function marquer(m, lu) {
     setMessages(l => l.map(x => (x.id === m.id ? { ...x, lu } : x)))
     await supabase.from('messages_contact').update({ lu }).eq('id', m.id)
+    // Met à jour les pastilles du menu (Admin, Messages)
+    window.dispatchEvent(new Event('fumoir:compteurs'))
   }
 
   function ouvrir(m) {
