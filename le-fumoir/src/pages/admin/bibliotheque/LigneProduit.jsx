@@ -49,6 +49,16 @@ export function ChampPrix({ produit, prixConseille, onValide }) {
         title={sous ? `En dessous du prix conseillé (${prixConseille} €)` : 'Prix de vente en boutique'}
         className={`${champ} w-20 text-right`} style={{ ...champStyle, color: sous ? 'var(--f-soft-danger)' : 'var(--f-heading)' }} />
       <span className="text-xs" style={{ color: 'var(--f-muted)' }}>€</span>
+      {prixConseille > 0 && (() => {
+        const ecart = Math.round((parseFloat(produit.prix) - prixConseille) * 100) / 100
+        if (!ecart) return <span className="text-[11px] w-9" style={{ color: 'var(--f-success)' }} title="Égal au prix conseillé">✓</span>
+        return (
+          <span className="text-[11px] w-9 font-semibold" style={{ color: ecart < 0 ? 'var(--f-soft-danger)' : 'var(--f-success)' }}
+            title={ecart < 0 ? `${Math.abs(ecart)} € sous le prix conseillé` : `${ecart} € au-dessus du prix conseillé`}>
+            {ecart > 0 ? '+' : '−'}{Math.abs(ecart)}
+          </span>
+        )
+      })()}
     </span>
   )
 }

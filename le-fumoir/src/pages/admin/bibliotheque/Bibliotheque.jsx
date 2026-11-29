@@ -301,7 +301,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
             {pieces.length > 0 && (
               <div className="hidden md:flex gap-3 px-3 pt-2 text-[10px] uppercase tracking-wider" style={{ color: 'var(--f-muted)' }}>
                 <span className="w-5" /><span className="w-11">Photo</span><span className="flex-1">Pièce</span><span className="w-40">Méthode de préparation</span>
-                <span className="w-20">Prépa (min)</span><span className="w-36 text-right">Achat moyen</span><span className="w-24 text-right">Prix conseillé</span><span className="w-48 text-right">Vente (boutique)</span><span className="w-16" />
+                <span className="w-20">Prépa (min)</span><span className="w-36 text-right">Achat moyen</span><span className="w-24 text-right">Prix conseillé</span><span className="w-56 text-right">Prix en boutique</span><span className="w-16" />
               </div>
             )}
             {pieces.map(m => {
@@ -343,7 +343,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                       style={{ color: 'var(--f-accent)' }} title="Voir le détail du calcul">
                       {c.donneesSuffisantes ? `${c.prix} €` : '—'}
                     </button>
-                    <div className="w-48 flex items-center justify-end gap-2">
+                    <div className="w-56 flex items-center justify-end gap-2">
                       {produit ? (
                         <>
                           <ChampPrix produit={produit} prixConseille={conseille} onValide={v => actions.prix(produit, v)} />
