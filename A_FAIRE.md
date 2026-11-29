@@ -18,21 +18,23 @@ Dernière mise à jour : 28 novembre 2026.
 
 ## 🟠 Admin (nouvelle version)
 
-- [ ] Lancer `supabase/migrations/20261128_profils_email.sql` dans Supabase (emails des clients dans l'admin)
+- [x] Lancer `supabase/migrations/20261128_profils_email.sql` dans Supabase (emails des clients dans l'admin)
 - [ ] Faire les tests de **`A_TESTER.md`**
 - [ ] Une fois validé : me demander de **supprimer les anciennes pages** (`/admin/...-ancien`)
 - [ ] Vérifier la **remise multi-pièces** (Frais & suppléments) — valeur conseillée = frais de tournée + marge
-- [ ] Lancer `supabase/migrations/20261128_poids_et_charges.sql` (poids visibles par les clients + charges dans le prix conseillé)
+- [x] Lancer `supabase/migrations/20261128_poids_et_charges.sql` (poids visibles par les clients + charges dans le prix conseillé)
+- [ ] Lancer `supabase/migrations/20261129_securite_photos_factures.sql` (sécurité des photos produits, factures protégées) puis relancer `supabase/verification_securite.sql` et envoyer le résultat à Claude
 - [ ] Frais & suppléments : cotisations à **0** tant qu'il n'y a pas d'entreprise (à remettre ensuite), choisir la **marge** (15 % conseillé : le temps est déjà payé au taux horaire) → Enregistrer → accepter la mise à jour des prix
 - [ ] Ajouter des **relevés de prix** à chaque achat (Bibliothèque → flèche de la pièce) : la moyenne affine prix et poids
 - [ ] Puis **aligner les prix** : Produits → tout cocher → « Aligner sur le prix conseillé » (vérifier la liste avant de valider)
 
 ## 🟡 Guide (tutos)
 
-- [ ] **Décider : guide gratuit, réservé aux clients ou payant** (voir ma recommandation dans la conversation)
+- [x] **Décider : guide gratuit, réservé aux clients ou payant** → réservé aux membres inscrits (gratuit)
 - [ ] Relire les brouillons dans `le-fumoir/src/guide/textes/`
-- [ ] Valider la **maquette** de mise en page (je la prépare)
-- [ ] Mise en ligne du guide sur le site
+- [x] Maquette de mise en page en ligne
+- [x] Lien « Guide » dans le menu, lecture réservée aux membres connectés
+- [ ] Faire relire le guide par quelques personnes (elles doivent se créer un compte)
 - [ ] Récupérer les **photos et le plan du fumoir** de l'ancien site pour la page « Fabriquer son fumoir »
 - [ ] Après la mise en ligne : **désactiver les anciens sites GitHub Pages** (`rickpie.github.io/Fumoir-de-Pierrick` et `…/fumoirdePierrick`) pour ne pas avoir deux versions sur Google
 - [ ] ⚠ **Sécher la sciure** : arrêter le micro-ondes « fort et longtemps » (risque d'incendie avec un matériau sec) — la stocker au sec suffit en général

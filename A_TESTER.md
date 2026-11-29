@@ -5,7 +5,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 
 ## 0. Avant de tester (une seule fois)
 
-- [ ] Lancer dans Supabase (SQL Editor → New query → Run) le fichier
+- [x] Lancer dans Supabase (SQL Editor → New query → Run) le fichier
       `supabase/migrations/20261128_profils_email.sql` → doit afficher « Success »
       (sans lui, les emails des clients n'apparaissent pas dans la fiche client)
 
