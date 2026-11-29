@@ -111,6 +111,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [ ] **Mettre en vente** sur une pièce sans produit → brouillon créé (prix conseillé) et sa fiche s'ouvre pour la photo
 - [ ] Cliquer un **prix conseillé** → détail du calcul (matière, frais avec « × 2 », tournée, main-d'œuvre, marge, charges)
 - [ ] Bouton **Épices & inserts** d'une catégorie → pastilles orange ; en cliquer une → proposée / retirée sur les produits de la catégorie
+- [ ] **Produit sans photo** mis en vente → la Boutique, l'accueil et sa fiche montrent l'illustration de sa catégorie (vache, cochon, canard, poisson, bocal) avec « Photo à venir »
 
 ## 9. Le reste du site
 

@@ -10,6 +10,7 @@ import { usePanier } from '../context/PanierContext'
 import { useAuth } from '../context/AuthContext'
 import SEO from '../components/SEO'
 import Button from '../components/ui/Button'
+import { imageProduit } from '../utils/illustration'
 
 function Carousel({ photos }) {
   const [idx, setIdx] = useState(0)
@@ -158,7 +159,7 @@ function ProduitDetail() {
       id: `${produit.id}_${Date.now()}`,
       produit_id: produit.id,
       nom: produit.nom,
-      photo_url: produit.photo_url,
+      photo_url: produit.photo_url || imageProduit(produit).src,
       prix_unitaire: prixUnitaire,
       quantite,
       epices: epicesChoisies,
@@ -210,12 +211,12 @@ function ProduitDetail() {
       </div>
 
       <div className="rounded-2xl border p-6 sm:p-8" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
-        {(produit.photo_url || photosSupp.length > 0) && (
-          <Carousel photos={[
+        <Carousel photos={produit.photo_url || photosSupp.length > 0
+          ? [
             ...(produit.photo_url ? [{ url: produit.photo_url, legende: produit.photo_legende || '' }] : []),
             ...photosSupp
-          ]} />
-        )}
+          ]
+          : [{ url: imageProduit(produit).src, legende: 'Illustration : la photo du produit arrive bientôt' }]} />
 
         {produit.categories?.nom && (
           <span className="inline-block text-xs mb-3 px-2 py-0.5 rounded-full font-medium"

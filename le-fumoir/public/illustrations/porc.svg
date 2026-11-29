@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#2E261C"/>
+      <stop offset="1" stop-color="#1A1612"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#g)"/>
+  <g fill="none" stroke="#D9712B" stroke-width="3" stroke-linecap="round" opacity="0.22">
+    <path d="M330 70 q-14 -14 0 -28 q14 -14 0 -28"/>
+    <path d="M352 82 q-12 -12 0 -24 q12 -12 0 -24"/>
+  </g>
+  <line x1="60" y1="246" x2="340" y2="246" stroke="#D9712B" stroke-width="2" opacity="0.25"/>
+  <g fill="#D9712B">
+    <ellipse cx="212" cy="160" rx="98" ry="58"/>
+    <circle cx="118" cy="150" r="40"/>
+    <rect x="70" y="138" width="26" height="30" rx="10"/>
+    <path d="M110 116 L130 86 L148 122 Z"/>
+    <rect x="140" y="196" width="20" height="44" rx="5"/>
+    <rect x="168" y="200" width="20" height="40" rx="5"/>
+    <rect x="240" y="200" width="20" height="40" rx="5"/>
+    <rect x="268" y="196" width="20" height="44" rx="5"/>
+    <path d="M306 146 q22 -6 18 -22 q-4 -12 -14 -4 q-8 8 4 12" fill="none" stroke="#D9712B" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="78" cy="148" rx="3" ry="5" fill="#1A1612"/>
+    <ellipse cx="88" cy="148" rx="3" ry="5" fill="#1A1612"/>
+    <circle cx="112" cy="136" r="5" fill="#1A1612"/>
+  </g>
+</svg>

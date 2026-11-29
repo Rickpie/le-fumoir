@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ShoppingBag, Hand, ShieldCheck, Snowflake, Clock, Flame, ArrowRight } from 'lucide-react'
+import { ShoppingBag, Hand, ShieldCheck, Snowflake, Clock, ArrowRight } from 'lucide-react'
 import Card from '../components/ui/Card'
 import { supabase } from '../supabase'
 import SEO from '../components/SEO'
+import { imageProduit } from '../utils/illustration'
 
 const heroVariants = {
   hidden: {},
@@ -39,7 +40,7 @@ function Accueil() {
         setChargement(false)
       })
     // Les 4 produits les plus consultés
-    supabase.from('produits').select('id, nom, prix, photo_url, description')
+    supabase.from('produits').select('id, nom, prix, photo_url, description, categories(nom)')
       .eq('visible', true).order('nbr_clics', { ascending: false }).limit(4)
       .then(({ data }) => setVedettes(data || []))
   }, [])
@@ -120,10 +121,9 @@ function Accueil() {
                 viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5, delay: i * 0.08 }}>
                 <Card hover className="cursor-pointer h-full flex flex-col"
                   onClick={() => navigate(`/produit/${p.id}`)}>
-                  <div className="h-44 overflow-hidden" style={{ background: 'var(--f-bg-subtle)' }}>
-                    {p.photo_url
-                      ? <img src={p.photo_url} alt={p.nom} className="w-full h-full object-cover" loading="lazy" />
-                      : <div className="w-full h-full flex items-center justify-center"><Flame size={40} strokeWidth={1.5} style={{ color: 'var(--f-muted)' }} /></div>}
+                  <div className="relative h-44 overflow-hidden" style={{ background: 'var(--f-bg-subtle)' }}>
+                    <img src={imageProduit(p).src} alt={p.nom} className="w-full h-full object-cover" loading="lazy" />
+                    {imageProduit(p).estIllustration && <span className="absolute bottom-2 left-2 text-[10px] px-2 py-0.5 rounded-full" style={{ background: 'rgba(0,0,0,0.6)', color: '#E8D9C0' }}>Photo à venir</span>}
                   </div>
                   <div className="p-4 flex flex-col gap-1 flex-1">
                     <h3 className="text-sm font-semibold" style={{ color: 'var(--f-heading)' }}>{p.nom}</h3>

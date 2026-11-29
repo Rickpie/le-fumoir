@@ -9,6 +9,7 @@ import SEO from '../components/SEO'
 import Card from '../components/ui/Card'
 import Button from '../components/ui/Button'
 import { useNotifications } from '../context/NotificationContext'
+import { imageProduit } from '../utils/illustration'
 
 const gridVariants = {
   hidden: {},
@@ -42,7 +43,7 @@ function Boutique() {
 
     const { data: prods } = await supabase
       .from('produits')
-      .select('*, categories(est_viande)')
+      .select('*, categories(nom, est_viande)')
       .eq('visible', true)
 
     const categoriesAvecProduits = (cats || []).filter(cat =>
@@ -193,18 +194,12 @@ function Boutique() {
 
                       {/* Photo */}
                       <div className="relative overflow-hidden" style={{ height: '210px' }}>
-                        {produit.photo_url ? (
-                          <img src={produit.photo_url} alt={produit.nom}
-                            className="w-full h-full object-cover" />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center"
-                            style={{ background: 'var(--f-bg-subtle)' }}>
-                            <Flame size={44} strokeWidth={1.5} style={{ color: 'var(--f-muted)' }} />
-                          </div>
-                        )}
+                        <img src={imageProduit(produit).src} alt={produit.nom}
+                          className="w-full h-full object-cover" loading="lazy" />
                         <div className="absolute inset-0" style={{
                           background: 'linear-gradient(to bottom, rgba(0,0,0,0.05) 30%, rgba(21,19,15,0.8) 100%)'
                         }} />
+                        {imageProduit(produit).estIllustration && <span className="absolute bottom-2 left-2 text-[10px] px-2 py-0.5 rounded-full" style={{ background: 'rgba(0,0,0,0.6)', color: '#E8D9C0' }}>Photo à venir</span>}
                       </div>
 
                       {/* Infos */}
