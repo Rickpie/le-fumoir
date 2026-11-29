@@ -62,7 +62,7 @@ function AdminContact() {
         <div>
           <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Email de contact affiché</label>
           <input value={emailContact} onChange={e => setEmailContact(e.target.value)}
-            placeholder="contact@lefumoir.fr"
+            placeholder="pc.lefumoir@gmail.com"
             className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
         </div>
 

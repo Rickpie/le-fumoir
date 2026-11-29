@@ -15,7 +15,7 @@ export const ENTREPRISE = {
   statut: '',               // ex : 'Entrepreneur individuel (micro-entreprise)'
   siret: '',                // 14 chiffres
   adresse: '',              // Adresse du siège / du laboratoire
-  email: '',                // Adresse de contact affichée aux clients
+  email: 'pc.lefumoir@gmail.com',                // Adresse de contact affichée aux clients
   telephone: '',            // Facultatif
   tvaIntracom: '',          // Laisser vide si non assujetti (franchise en base de TVA)
   agrementSanitaire: '',    // N° d'agrément ou de déclaration DDPP, si applicable

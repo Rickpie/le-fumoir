@@ -43,7 +43,7 @@ function htmlConfirmationCommande(lignes: any[], total: number, adresse: string 
       </tr></tfoot>
     </table>
     ${adresse ? `<p style="color:#666;font-size:0.9em">📦 Livraison : ${adresse}</p>` : ''}
-    <p style="color:#666;font-size:0.85em;margin-top:24px">Vous recevrez un email dès que votre commande est expédiée.<br>Pour toute question : <a href="mailto:contact@lefumoir.fr" style="color:#4A3820">contact@lefumoir.fr</a></p>
+    <p style="color:#666;font-size:0.85em;margin-top:24px">Vous recevrez un email dès que votre commande est expédiée.<br>Pour toute question : <a href="mailto:pc.lefumoir@gmail.com" style="color:#4A3820">pc.lefumoir@gmail.com</a></p>
   </div>`
 }
 
@@ -116,7 +116,7 @@ Deno.serve(async (req) => {
             <h2 style="color:#4A3820;margin-bottom:4px">Commande reçue ✅</h2>
             <p style="color:#666;margin-top:0">Merci ! Votre commande a bien été reçue et votre paiement est pré-autorisé.</p>
             <p style="color:#666">Votre carte <strong>ne sera débitée qu'à la validation</strong> de votre commande par notre équipe (sous 48h).</p>
-            <p style="color:#666;font-size:0.85em;margin-top:24px">Pour toute question : <a href="mailto:contact@lefumoir.fr" style="color:#4A3820">contact@lefumoir.fr</a></p>
+            <p style="color:#666;font-size:0.85em;margin-top:24px">Pour toute question : <a href="mailto:pc.lefumoir@gmail.com" style="color:#4A3820">pc.lefumoir@gmail.com</a></p>
             ${guideHtml}
           </div>`
         )

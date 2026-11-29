@@ -81,7 +81,7 @@ Deno.serve(async (req) => {
                     : `Votre commande a été annulée. Votre carte n'a pas été débitée.`
                   }
                 </p>
-                <p style="color:#666;font-size:0.85em;margin-top:24px">Pour toute question : <a href="mailto:contact@lefumoir.fr" style="color:#4A3820">contact@lefumoir.fr</a></p>
+                <p style="color:#666;font-size:0.85em;margin-top:24px">Pour toute question : <a href="mailto:pc.lefumoir@gmail.com" style="color:#4A3820">pc.lefumoir@gmail.com</a></p>
               </div>`,
           }),
         })
