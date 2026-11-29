@@ -58,7 +58,8 @@ export async function enregistrerProduit(p) {
     nom: p.nom.trim(),
     description: p.description || null,
     allergenes: p.allergenes || null,
-    conservation: p.conservation || null,
+    conservation: p.conservation || null, // pendant le séchage
+    conservation_sec: p.conservation_sec || null, // une fois sec
     prix: parseFloat(p.prix) || 0,
     photo_url: p.photo_url || null,
     photo_legende: p.photo_legende || null,
@@ -109,7 +110,7 @@ export async function creerOption(table, nom, prixSupplement = 0, categorieId = 
 export function produitVide(modele = {}) {
   return {
     nom: '', description: '', prix: '', categorie_id: '', morceau_id: '', visible: true,
-    allergenes: '', conservation: '', photos: [], epices: [], inserts: [],
+    allergenes: '', conservation: '', conservation_sec: '', photos: [], epices: [], inserts: [],
     ...modele,
   }
 }
