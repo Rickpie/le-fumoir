@@ -181,15 +181,25 @@ const FILTRES = [
   { id: 'tout', label: 'Tout' },
   { id: 'vente', label: 'En vente' },
   { id: 'brouillon', label: 'Brouillons' },
-  { id: 'sans_photo', label: 'Sans photo' },
+  { id: 'a_completer', label: 'À compléter' },
 ]
+
+// Ce qui manque à une fiche produit (les allergènes ne sont pas comptés pour l'instant)
+const manquesFiche = p => [
+  !p.photo_url && 'photo',
+  !p.description?.trim() && 'description',
+  !p.conservation?.trim() && 'conservation',
+].filter(Boolean)
 
 function OngletPieces({ d, action, actions, filtreInitial }) {
   const { confirmer, demanderTexte } = useNotifications()
   const [ouverte, setOuverte] = useState(null)
   const [nouvelles, setNouvelles] = useState({}) // nom de pièce saisi par catégorie
   const [optionsOuvertes, setOptionsOuvertes] = useState(null) // catégorie dont on règle les épices
-  const [filtre, setFiltre] = useState(filtreInitial === 'pas_en_vente' ? 'brouillon' : FILTRES.some(f => f.id === filtreInitial) ? filtreInitial : 'tout')
+  const [filtre, setFiltre] = useState(() => {
+    const f = { pas_en_vente: 'brouillon', sans_photo: 'a_completer' }[filtreInitial] || filtreInitial
+    return FILTRES.some(x => x.id === f) ? f : 'tout'
+  })
   const [recherche, setRecherche] = useState('')
 
   const produitsParPiece = useMemo(() => grouper(d.produits, 'morceau_id'), [d.produits])
@@ -200,7 +210,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
   // Filtre et recherche : sur la pièce et ses produits
   const terme = recherche.trim().toLowerCase()
   const produitCorrespond = p => (filtre === 'tout'
-    || (filtre === 'vente' && p.visible) || (filtre === 'brouillon' && !p.visible) || (filtre === 'sans_photo' && !p.photo_url))
+    || (filtre === 'vente' && p.visible) || (filtre === 'brouillon' && !p.visible) || (filtre === 'a_completer' && manquesFiche(p).length > 0))
   function pieceVisible(m) {
     const produits = produitsParPiece[m.id] || []
     if (terme && !m.nom.toLowerCase().includes(terme) && !produits.some(p => p.nom.toLowerCase().includes(terme))) return false
@@ -212,7 +222,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
   const compte = id => {
     if (id === 'tout') return d.pieces.length
     if (id === 'brouillon') return d.produits.filter(p => !p.visible).length + d.pieces.filter(m => !(produitsParPiece[m.id] || []).length).length
-    return d.produits.filter(p => (id === 'vente' && p.visible) || (id === 'brouillon' && !p.visible) || (id === 'sans_photo' && !p.photo_url)).length
+    return d.produits.filter(p => (id === 'vente' && p.visible) || (id === 'a_completer' && manquesFiche(p).length > 0)).length
   }
   const sansPiece = d.produits.filter(p => !p.morceau_id || !idsPieces.has(p.morceau_id))
     .filter(p => (!terme || p.nom.toLowerCase().includes(terme)) && produitCorrespond(p))
@@ -329,10 +339,21 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                       <ChevronRight size={16} style={{ transform: ouverte === m.id ? 'rotate(90deg)' : 'none' }} />
                     </button>
                     <Vignette photo={produit?.photo_url} illustration={illustration} onFichier={f => actions.photo(produit, f, m, c)} />
-                    <div className="flex-1 min-w-[110px] flex items-center gap-2">
-                      <ChampSurPlace valeur={m.nom} className="flex-1 min-w-0 font-medium"
-                        onValide={v => v.trim() && action(() => supabase.from('morceaux').update({ nom: v.trim() }).eq('id', m.id))} />
-                      {produits.length > 1 && <span className="text-[10px] px-1.5 py-0.5 rounded-full shrink-0" style={{ background: 'var(--f-bg)', color: 'var(--f-muted)' }}>{produits.length} produits</span>}
+                    <div className="flex-1 min-w-[110px] flex flex-col">
+                      <div className="flex items-center gap-2">
+                        <ChampSurPlace valeur={m.nom} className="flex-1 min-w-0 font-medium"
+                          onValide={v => v.trim() && action(() => supabase.from('morceaux').update({ nom: v.trim() }).eq('id', m.id))} />
+                        {produits.length > 1 && <span className="text-[10px] px-1.5 py-0.5 rounded-full shrink-0" style={{ background: 'var(--f-bg)', color: 'var(--f-muted)' }}>{produits.length} produits</span>}
+                      </div>
+                      {produit && (() => {
+                        const manque = manquesFiche(produit)
+                        return (
+                          <button onClick={() => actions.ouvrir(produit)} className="self-start px-2 text-[11px] hover:underline"
+                            style={{ color: manque.length ? 'var(--f-amber)' : 'var(--f-success)' }} title="Ouvrir la fiche produit">
+                            {manque.length ? `à compléter : ${manque.join(', ')}` : '✓ fiche complète'}
+                          </button>
+                        )
+                      })()}
                     </div>
                     <select value={m.profil_id || ''} className={`${champ} w-32 shrink-0`} style={champStyle}
                       onChange={e => action(() => supabase.from('morceaux').update({ profil_id: e.target.value || null }).eq('id', m.id))}>

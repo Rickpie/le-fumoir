@@ -9,16 +9,17 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 ## 1. Aujourd'hui (Admin → Aujourd'hui)
 
 - [x] La page s'ouvre en premier ; tâches justes ; 4 chiffres du bas ; « Statistiques détaillées »
-- [x] Tâche « sans photo » → ouvre la **Bibliothèque filtrée « Sans photo »** ; tâche « brouillons » → filtre « Brouillons »
+- [x] Tâche « sans photo » → ouvre la **Bibliothèque filtrée « À compléter »** ; tâche « brouillons » → filtre « Brouillons »
 
 ## 2. Catalogue → Bibliothèque (la page centrale)
 
 ### La page
 - [x] Menu admin : une seule entrée **Catalogue** ; onglets Bibliothèque · Méthodes de préparation · Épices & inserts · Frais & marge · Codes promo
 - [x] Une ligne par pièce : photo, pièce, méthode, prépa, achat moyen (« 7,46 € / pièce » + « €/kg × poids »), prix conseillé, **prix en boutique**, **en vente**
-- [x] **Recherche** (pièce ou produit) et **filtres** : Tout · En vente · Brouillons (y compris les pièces jamais mises en vente) · Sans photo (les chiffres sont justes)
+- [x] **Recherche** (pièce ou produit) et **filtres** : Tout · En vente · Brouillons (y compris les pièces jamais mises en vente) · À compléter (les chiffres sont justes)
 
 ### Gérer un produit sans quitter la page
+- [ ] Sous le nom de chaque produit : « à compléter : photo, description, conservation » (orange, clic → fiche) ou « ✓ fiche complète » (vert) ; filtre **À compléter**
 - [x] **Prix en boutique** : cliquer dessus, changer, Entrée → enregistré ; dessous « = conseillé », « −3 € / conseillé » (rouge) ou « +2 € / conseillé »
 - [x] Interrupteur **En vente** → le produit apparaît / disparaît de la Boutique (refusé si le prix est à 0)
 - [x] **Glisser une photo** sur la vignette (ou cliquer dessus) → devient la photo principale du produit
