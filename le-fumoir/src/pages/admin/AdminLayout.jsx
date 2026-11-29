@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import {
-  LayoutDashboard, Inbox, Package, Beef, Calculator, History, Receipt, House, HelpCircle, Mail,
-  Users, TicketPercent, Sprout, SlidersHorizontal, Thermometer, Library, FileText, Menu, X,
+  LayoutDashboard, Inbox, Package, Beef, History, Receipt, House, HelpCircle, Mail,
+  Users, Thermometer, FileText, Menu, X,
 } from 'lucide-react'
 import { supabase } from '../../supabase'
+import { ONGLETS_CATALOGUE } from './ongletsCatalogue'
 
 // `compteur` : nom du compteur affiché en pastille à côté du lien
 const ADMIN_NAV = [
@@ -13,18 +14,9 @@ const ADMIN_NAV = [
     items: [
       { path: '/admin', label: "Aujourd'hui", Icon: LayoutDashboard, exact: true },
       { path: '/admin/commandes', label: 'Commandes', Icon: Package, compteur: 'commandes' },
-      { path: '/admin/produits', label: 'Produits', Icon: Beef },
+      { path: '/admin/referentiel', label: 'Catalogue', Icon: Beef, actifSur: ONGLETS_CATALOGUE.map(o => o.path) },
       { path: '/admin/messages', label: 'Messages', Icon: Inbox, compteur: 'messages' },
       { path: '/admin/clients', label: 'Clients', Icon: Users },
-    ],
-  },
-  {
-    groupe: 'Catalogue',
-    items: [
-      { path: '/admin/options', label: 'Épices & inserts', Icon: Sprout },
-      { path: '/admin/referentiel', label: 'Bibliothèque des pièces', Icon: Library },
-      { path: '/admin/calculateur', label: 'Calculer un prix', Icon: Calculator },
-      { path: '/admin/promos', label: 'Codes de réduction', Icon: TicketPercent },
     ],
   },
   {
@@ -39,7 +31,6 @@ const ADMIN_NAV = [
   {
     groupe: 'Réglages',
     items: [
-      { path: '/admin/calculateur-config', label: 'Frais & suppléments', Icon: SlidersHorizontal },
       { path: '/admin/factures', label: 'Factures', Icon: Receipt },
       { path: '/admin/parametres-facturation', label: 'Modèle de facture', Icon: FileText },
       { path: '/admin/statistiques', label: 'Statistiques', Icon: History },
@@ -103,14 +94,14 @@ function AdminLayout() {
                   {section.groupe}
                 </p>
               )}
-              {section.items.map(({ path, label, Icon, exact, compteur }) => (
+              {section.items.map(({ path, label, Icon, exact, compteur, actifSur }) => (
                 <NavLink
                   key={path}
                   to={path}
                   end={exact}
                   onClick={() => setMenuOuvert(false)}
                   className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium border-l-2 transition-colors hover:bg-white/5"
-                  style={({ isActive }) => lienStyle(isActive)}
+                  style={({ isActive }) => lienStyle(isActive || !!actifSur?.some(p => pathname.startsWith(p)))}
                 >
                   <Icon size={16} strokeWidth={2} className="shrink-0" />
                   <span className="flex-1">{label}</span>

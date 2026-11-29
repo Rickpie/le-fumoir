@@ -1,12 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { ChevronDown, ChevronUp, ChevronRight, Trash2, Eye, EyeOff, Plus } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { ChevronDown, ChevronUp, ChevronRight, Trash2, Eye, EyeOff, Plus, Pencil, Store, Sprout } from 'lucide-react'
 import { supabase } from '../../../supabase'
+import Interrupteur from '../../../components/admin/Interrupteur'
+import { enregistrerProduit, optionsParDefaut, estProposee, appliquerCategoriesOption } from '../produits/donnees'
 import { useNotifications } from '../../../context/NotificationContext'
 import { calculerPrixSuggere, coutFrais } from '../../../utils/prixSuggere'
 
 // Bibliothèque des pièces : ce que vous achetez et transformez (sert au prix conseillé des produits).
 //  - Pièces (table morceaux), rangées par catégorie, avec leurs relevés de prix d'achat (observations_marche)
 //  - Méthodes de préparation (profils_preparation) et leurs frais (frais_variables_profil)
+//  - Colonne « Vente » : prix et mise en vente du produit lié, sans quitter la page
 
 const AUJOURDHUI = new Date().toISOString().slice(0, 10)
 const champ = 'px-2 py-1 rounded border text-sm outline-none focus:border-[var(--f-accent)]'
@@ -53,7 +57,7 @@ function Releves({ piece, releves, onAjoute, onSupprime }) {
   }
 
   return (
-    <div className="flex flex-col gap-2 pl-7 pr-2 pb-3">
+    <div className="flex flex-col gap-2">
       <p className="text-xs" style={{ color: 'var(--f-muted)' }}>
         Relevés de prix d'achat — la moyenne sert au calcul du prix conseillé.
       </p>
@@ -87,14 +91,121 @@ function Releves({ piece, releves, onAjoute, onSupprime }) {
   )
 }
 
+// ── Épices & inserts proposés aux clients pour une catégorie ─────────────────
+// Pastille orange = proposée sur tous les produits de la catégorie (même réglage que la page Épices & inserts)
+function OptionsCategorie({ cat, d, action }) {
+  async function basculer(table, o) {
+    const toutes = d.categories.map(c => c.id)
+    const actuelles = o.categories == null ? toutes : o.categories
+    const suivantes = actuelles.includes(cat.id) ? actuelles.filter(x => x !== cat.id) : [...actuelles, cat.id]
+    const valeur = suivantes.length === toutes.length ? null : suivantes
+    action(async () => {
+      try {
+        const { ajoutes, retires } = await appliquerCategoriesOption(table, o.id, valeur)
+        action(null, null, `« ${o.nom} » ${actuelles.includes(cat.id) ? `retirée des ${cat.nom.toLowerCase()} (${retires} produit(s))` : `proposée pour ${cat.nom.toLowerCase()} (${ajoutes} produit(s))`}`)
+        return {}
+      } catch (e) { return { error: e } }
+    })
+  }
+
+  return (
+    <div className="flex flex-col gap-2 px-3 py-2 border-b" style={{ borderColor: 'var(--f-border)', background: 'var(--f-bg-subtle)' }}>
+      {[['epices', 'Épices'], ['inserts', 'Inserts']].map(([table, titre]) => {
+        const options = d[table].filter(o => o.visible !== false)
+        return (
+          <div key={table} className="flex flex-wrap items-center gap-1">
+            <span className="text-xs w-16 shrink-0" style={{ color: 'var(--f-muted)' }}>{titre}</span>
+            {options.length === 0 && <span className="text-xs" style={{ color: 'var(--f-muted)' }}>aucune</span>}
+            {options.map(o => {
+              const on = estProposee(o, cat.id)
+              return (
+                <button key={o.id} type="button" onClick={() => basculer(table, o)}
+                  className="text-xs px-2 py-0.5 rounded-full border transition-colors"
+                  title={on ? 'Proposée — cliquer pour la retirer de cette catégorie' : 'Non proposée — cliquer pour la proposer'}
+                  style={on
+                    ? { background: 'rgba(217,113,43,0.18)', borderColor: 'var(--f-accent)', color: 'var(--f-heading)' }
+                    : { background: 'transparent', borderColor: 'var(--f-border)', color: 'var(--f-muted)' }}>
+                  {o.nom}
+                </button>
+              )
+            })}
+          </div>
+        )
+      })}
+      <p className="text-[11px]" style={{ color: 'var(--f-muted)' }}>
+        Orange = proposée au client sur tous les produits de la catégorie. Un produit peut être ajusté à part depuis sa fiche.
+      </p>
+    </div>
+  )
+}
+
+// ── Détail du prix conseillé d'une pièce ─────────────────────────────────────
+function DetailCalcul({ piece, c, frais }) {
+  if (!c.donneesSuffisantes) {
+    return <p className="text-xs" style={{ color: 'var(--f-muted)' }}>Ajoutez un relevé (€/kg et poids) pour obtenir le prix conseillé.</p>
+  }
+  const ligne = (label, detail, montant, fort) => (
+    <div key={label} className="flex items-baseline gap-2 text-xs" style={{ color: fort ? 'var(--f-heading)' : 'var(--f-text)', fontWeight: fort ? 600 : 400 }}>
+      <span className="flex-1">{label}{detail && <span style={{ color: 'var(--f-muted)', fontWeight: 400 }}> · {detail}</span>}</span>
+      <span style={{ fontVariantNumeric: 'tabular-nums' }}>{montant}</span>
+    </div>
+  )
+  const dt = c.detail
+  return (
+    <div className="flex flex-col gap-1 rounded-lg p-3" style={{ background: 'var(--f-bg-subtle)' }}>
+      <p className="text-xs font-semibold mb-1" style={{ color: 'var(--f-accent)' }}>Détail du prix conseillé</p>
+      {ligne('Matière', `${c.prixKg.toFixed(2)} €/kg × ${c.poidsG} g`, euros(dt.coutMatiere))}
+      {frais.length === 0 && ligne('Frais de préparation', piece.profil_id ? 'aucun frais' : 'aucune méthode', euros(0))}
+      {frais.map(f => ligne(f.label, `${euros(f.montant)}${(parseInt(f.quantite) || 1) > 1 ? ` × ${f.quantite}` : ''}${f.type_calcul === 'poids' ? ' au kg' : ''}`, euros(coutFrais(f, c.poidsG))))}
+      {ligne('Part de tournée', `${euros(dt.totalTournee)} ÷ ${dt.nbPiecesTournee} pièces`, euros(dt.fraisTournee))}
+      {ligne("Main-d'œuvre", `${piece.temps_prep_min || 0} min × ${dt.tauxHoraire} €/h`, euros(dt.mainOeuvre))}
+      <div className="border-t my-1" style={{ borderColor: 'var(--f-border)' }} />
+      {ligne('Prix de revient', '', euros(c.prixRevient), true)}
+      {ligne('Marge', `${c.marge} %`, '')}
+      {ligne('Charges sur la vente', 'cotisations, paiement', euros(c.charges))}
+      {ligne('Prix conseillé', "arrondi à l'euro", `${c.prix} €`, true)}
+    </div>
+  )
+}
+
 // ── Onglet Pièces ────────────────────────────────────────────────────────────
 function OngletPieces({ d, action }) {
+  const navigate = useNavigate()
   const [ouverte, setOuverte] = useState(null)
   const [nouvelles, setNouvelles] = useState({}) // nom saisi par catégorie
   const [nouvelleCat, setNouvelleCat] = useState('')
+  const [optionsOuvertes, setOptionsOuvertes] = useState(null) // catégorie dont on règle les épices
 
-  const enVente = useMemo(() => new Set(d.produits.filter(p => p.visible).map(p => p.morceau_id)), [d.produits])
+  const produitsParPiece = useMemo(() => grouper(d.produits, 'morceau_id'), [d.produits])
   const calcul = m => calculerPrixSuggere(m, { observations: d.obsParPiece[m.id] || [], fraisProfil: d.fraisParMethode[m.profil_id] || [], config: d.config })
+
+  // Crée le produit en brouillon (nom, prix conseillé, options de la catégorie) puis ouvre sa fiche pour les photos
+  async function mettreEnVente(m, c) {
+    try {
+      const id = await enregistrerProduit({
+        ...optionsParDefaut(d, m.categorie_id),
+        nom: m.nom, prix: c.donneesSuffisantes ? c.prix : 0, morceau_id: m.id, categorie_id: m.categorie_id,
+        visible: false, photos: [],
+      })
+      action(null, null, `« ${m.nom} » créé en brouillon : ajoutez une photo, puis mettez-le en vente.`)
+      navigate(`/admin/produits?edit=${id}`)
+    } catch (e) {
+      action(null, null, 'Produit non créé : ' + e.message)
+    }
+  }
+
+  function changerPrix(produit, valeur) {
+    const prix = parseFloat(String(valeur).replace(',', '.'))
+    if (!(prix >= 0)) return action(null, null, 'Prix invalide.')
+    if (produit.visible && !(prix > 0)) return action(null, null, "Un produit en vente doit avoir un prix : retirez-le d'abord de la boutique.")
+    action(() => supabase.from('produits').update({ prix }).eq('id', produit.id), `Prix de « ${produit.nom} » : ${prix.toFixed(2)} €`)
+  }
+
+  function basculerVente(produit) {
+    if (!produit.visible && !(parseFloat(produit.prix) > 0)) return action(null, null, `« ${produit.nom} » n'a pas de prix : indiquez-le avant de le mettre en vente.`)
+    action(() => supabase.from('produits').update({ visible: !produit.visible }).eq('id', produit.id),
+      `« ${produit.nom} » ${produit.visible ? 'retiré de la boutique' : 'mis en vente'}`)
+  }
 
   function deplacerCategorie(index, sens) {
     const liste = [...d.categories]
@@ -124,6 +235,12 @@ function OngletPieces({ d, action }) {
                   onChange={e => action(() => supabase.from('categories').update({ est_viande: e.target.checked }).eq('id', cat.id))} />
                 Avertir : perte au séchage
               </label>
+              <button type="button" onClick={() => setOptionsOuvertes(optionsOuvertes === cat.id ? null : cat.id)}
+                className="flex items-center gap-1 text-xs px-2 py-1 rounded-lg border hover:bg-white/5"
+                style={optionsOuvertes === cat.id ? { borderColor: 'var(--f-accent)', color: 'var(--f-heading)' } : { borderColor: 'var(--f-border)', color: 'var(--f-text)' }}
+                title="Choisir les épices et inserts proposés aux clients pour cette catégorie">
+                <Sprout size={13} /> Épices & inserts ({d.epices.filter(o => estProposee(o, cat.id)).length + d.inserts.filter(o => estProposee(o, cat.id)).length})
+              </button>
               <span className="text-xs" style={{ color: 'var(--f-muted)' }}>{pieces.length} pièce(s)</span>
               <button title="Supprimer la catégorie" style={{ color: 'var(--f-danger)', opacity: pieces.length ? 0.3 : 1 }}
                 onClick={() => (pieces.length
@@ -132,16 +249,20 @@ function OngletPieces({ d, action }) {
                 <Trash2 size={15} />
               </button>
             </header>
+            {optionsOuvertes === cat.id && <OptionsCategorie cat={cat} d={d} action={action} />}
 
             {pieces.length > 0 && (
               <div className="hidden md:flex gap-3 px-3 pt-2 text-[10px] uppercase tracking-wider" style={{ color: 'var(--f-muted)' }}>
                 <span className="w-5" /><span className="flex-1">Pièce</span><span className="w-40">Méthode de préparation</span>
-                <span className="w-20">Prépa (min)</span><span className="w-28 text-right">Achat moyen</span><span className="w-24 text-right">Prix conseillé</span><span className="w-16" />
+                <span className="w-20">Prépa (min)</span><span className="w-28 text-right">Achat moyen</span><span className="w-24 text-right">Prix conseillé</span><span className="w-48 text-right">Vente (boutique)</span><span className="w-16" />
               </div>
             )}
             {pieces.map(m => {
               const c = calcul(m)
               const nbReleves = (d.obsParPiece[m.id] || []).length
+              const produits = produitsParPiece[m.id] || []
+              const produit = produits.find(p => p.visible) || produits[0]
+              const sousConseille = produit && c.donneesSuffisantes && parseFloat(produit.prix) < c.prix
               return (
                 <div key={m.id} className="border-b last:border-b-0" style={{ borderColor: 'var(--f-border)', opacity: m.actif === false ? 0.5 : 1 }}>
                   <div className="flex flex-wrap md:flex-nowrap items-center gap-3 px-3 py-1.5">
@@ -151,7 +272,6 @@ function OngletPieces({ d, action }) {
                     <div className="flex-1 min-w-[140px] flex items-center gap-2">
                       <ChampSurPlace valeur={m.nom} className="flex-1 min-w-0 font-medium"
                         onValide={v => v.trim() && action(() => supabase.from('morceaux').update({ nom: v.trim() }).eq('id', m.id))} />
-                      {enVente.has(m.id) && <span className="text-[10px] px-1.5 py-0.5 rounded-full shrink-0" style={{ background: 'rgba(130,186,94,0.15)', color: 'var(--f-success)' }}>en vente</span>}
                     </div>
                     <select value={m.profil_id || ''} className={`${champ} w-40`} style={champStyle}
                       onChange={e => action(() => supabase.from('morceaux').update({ profil_id: e.target.value || null }).eq('id', m.id))}>
@@ -164,10 +284,32 @@ function OngletPieces({ d, action }) {
                       {c.prixKg > 0 ? `${c.prixKg.toFixed(2)} €/kg` : <span style={{ color: 'var(--f-soft-danger)' }}>aucun relevé</span>}
                       {c.poidsG > 0 && <span className="block" style={{ color: 'var(--f-muted)' }}>{c.poidsG} g · {nbReleves} relevé(s)</span>}
                     </button>
-                    <span className="w-24 text-right font-semibold" style={{ color: 'var(--f-accent)' }}
-                      title={c.donneesSuffisantes ? `Revient ${c.prixRevient.toFixed(2)} € + ${c.marge} %` : ''}>
+                    <button onClick={() => setOuverte(ouverte === m.id ? null : m.id)} className="w-24 text-right font-semibold"
+                      style={{ color: 'var(--f-accent)' }} title="Voir le détail du calcul">
                       {c.donneesSuffisantes ? `${c.prix} €` : '—'}
-                    </span>
+                    </button>
+                    <div className="w-48 flex items-center justify-end gap-2">
+                      {produit ? (
+                        <>
+                          <ChampSurPlace type="number" step="0.01" min="0" valeur={produit.prix} className="w-20 text-right"
+                            style={{ ...champStyle, color: sousConseille ? 'var(--f-soft-danger)' : 'var(--f-heading)' }}
+                            title={sousConseille ? `En dessous du prix conseillé (${c.prix} €)` : 'Prix de vente en boutique'}
+                            onValide={v => changerPrix(produit, v)} />
+                          <span className="text-xs" style={{ color: 'var(--f-muted)' }}>€</span>
+                          <Interrupteur actif={produit.visible} onClick={() => basculerVente(produit)} />
+                          <button onClick={() => navigate(`/admin/produits?edit=${produit.id}`)} style={{ color: 'var(--f-text)' }}
+                            title={`Ouvrir la fiche produit (photos, description…)${produits.length > 1 ? ` — ${produits.length} produits utilisent cette pièce` : ''}`}>
+                            <Pencil size={14} />
+                          </button>
+                        </>
+                      ) : (
+                        <button onClick={() => mettreEnVente(m, c)} className="flex items-center gap-1 text-xs px-2 py-1 rounded-lg border hover:bg-white/5"
+                          style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }}
+                          title="Crée le produit en brouillon avec le prix conseillé, puis ouvre sa fiche pour ajouter une photo">
+                          <Store size={13} /> Mettre en vente
+                        </button>
+                      )}
+                    </div>
                     <div className="w-16 flex justify-end gap-1">
                       <button title={m.actif === false ? 'Réactiver' : 'Désactiver (n\'apparaît plus dans les listes)'} style={{ color: 'var(--f-text)' }}
                         onClick={() => action(() => supabase.from('morceaux').update({ actif: m.actif === false }).eq('id', m.id))}>
@@ -184,22 +326,27 @@ function OngletPieces({ d, action }) {
                     </div>
                   </div>
                   {ouverte === m.id && (
-                    <label className="flex items-center gap-2 pl-10 pr-2 pb-2 text-xs" style={{ color: 'var(--f-muted)' }}>
-                      Catégorie de la pièce :
-                      <select value={m.categorie_id} className={`${champ} w-40`} style={champStyle}
-                        onChange={e => {
-                          const nouvelle = d.categories.find(c => String(c.id) === e.target.value)
-                          action(() => supabase.from('morceaux').update({ categorie_id: e.target.value }).eq('id', m.id),
-                            `« ${m.nom} » déplacée dans ${nouvelle?.nom}`)
-                        }}>
-                        {d.categories.map(c => <option key={c.id} value={c.id}>{c.nom}</option>)}
-                      </select>
-                    </label>
-                  )}
-                  {ouverte === m.id && (
-                    <Releves piece={m} releves={d.obsParPiece[m.id] || []}
-                      onAjoute={payload => action(() => supabase.from('observations_marche').insert(payload), 'Relevé ajouté')}
-                      onSupprime={o => action(() => supabase.from('observations_marche').delete().eq('id', o.id))} />
+                    <div className="flex flex-col lg:flex-row gap-4 pl-10 pr-2 pb-3">
+                      <div className="flex flex-col gap-3 lg:w-80 shrink-0">
+                        <label className="flex items-center gap-2 text-xs" style={{ color: 'var(--f-muted)' }}>
+                          Catégorie de la pièce :
+                          <select value={m.categorie_id} className={`${champ} flex-1`} style={champStyle}
+                            onChange={e => {
+                              const nouvelle = d.categories.find(x => String(x.id) === e.target.value)
+                              action(() => supabase.from('morceaux').update({ categorie_id: e.target.value }).eq('id', m.id),
+                                `« ${m.nom} » déplacée dans ${nouvelle?.nom}`)
+                            }}>
+                            {d.categories.map(x => <option key={x.id} value={x.id}>{x.nom}</option>)}
+                          </select>
+                        </label>
+                        <DetailCalcul piece={m} c={c} frais={d.fraisParMethode[m.profil_id] || []} />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <Releves piece={m} releves={d.obsParPiece[m.id] || []}
+                          onAjoute={payload => action(() => supabase.from('observations_marche').insert(payload), 'Relevé ajouté')}
+                          onSupprime={o => action(() => supabase.from('observations_marche').delete().eq('id', o.id))} />
+                      </div>
+                    </div>
                   )}
                 </div>
               )
@@ -325,25 +472,27 @@ function OngletMethodes({ d, action }) {
   )
 }
 
-function Bibliotheque() {
+function Bibliotheque({ onglet = 'pieces' }) {
   const { notifier, confirmer } = useNotifications()
   const [d, setD] = useState(null)
-  const [onglet, setOnglet] = useState('pieces')
 
   const charger = useCallback(async () => {
-    const [cats, pieces, obs, methodes, frais, config, produits] = await Promise.all([
+    const [cats, pieces, obs, methodes, frais, config, produits, epices, inserts] = await Promise.all([
       supabase.from('categories').select('*').order('ordre', { nullsFirst: false }).order('nom'),
       supabase.from('morceaux').select('*').order('nom'),
       supabase.from('observations_marche').select('*').order('date_observation', { ascending: false }),
       supabase.from('profils_preparation').select('*').order('nom'),
       supabase.from('frais_variables_profil').select('*').order('ordre'),
       supabase.from('config_calculateur').select('*'),
-      supabase.from('produits').select('morceau_id, visible'),
+      supabase.from('produits').select('id, nom, prix, visible, morceau_id').order('nom'),
+      supabase.from('epices').select('id, nom, visible, categories').order('nom'),
+      supabase.from('inserts').select('id, nom, visible, categories').order('nom'),
     ])
     setD({
       categories: cats.data || [], pieces: pieces.data || [], methodes: methodes.data || [],
       obsParPiece: grouper(obs.data, 'morceau_id'), fraisParMethode: grouper(frais.data, 'profil_id'),
       config: config.data || [], produits: produits.data || [],
+      epices: epices.data || [], inserts: inserts.data || [],
     })
   }, [])
 
@@ -366,18 +515,12 @@ function Bibliotheque() {
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <h2 className="text-2xl" style={{ color: 'var(--f-heading)' }}>Bibliothèque des pièces</h2>
+        <h2 className="text-2xl" style={{ color: 'var(--f-heading)' }}>{onglet === 'pieces' ? 'Bibliothèque des pièces' : 'Méthodes de préparation'}</h2>
         <p className="text-xs" style={{ color: 'var(--f-muted)' }}>
-          Ce que vous achetez et transformez. Sert à calculer le prix conseillé de vos produits. Tout se modifie directement (enregistré automatiquement).
+          {onglet === 'pieces'
+            ? "Ce que vous achetez, son prix conseillé et son prix en boutique. Cliquez un prix conseillé pour voir le détail. Tout s'enregistre automatiquement."
+            : "Les frais de chaque préparation, ajoutés au prix conseillé des pièces qui l'utilisent. Tout s'enregistre automatiquement."}
         </p>
-      </div>
-      <div className="flex gap-1">
-        {[['pieces', `Pièces (${d.pieces.length})`], ['methodes', `Méthodes de préparation (${d.methodes.length})`]].map(([id, label]) => (
-          <button key={id} onClick={() => setOnglet(id)} className="text-sm px-3 py-2 rounded-lg border"
-            style={onglet === id ? { borderColor: 'var(--f-accent)', background: 'var(--f-card)', color: 'var(--f-heading)' } : { borderColor: 'transparent', color: 'var(--f-text)' }}>
-            {label}
-          </button>
-        ))}
       </div>
       {onglet === 'pieces' ? <OngletPieces d={d} action={action} /> : <OngletMethodes d={d} action={action} />}
     </div>

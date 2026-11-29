@@ -1,0 +1,24 @@
+import { NavLink, Outlet } from 'react-router-dom'
+import { ONGLETS_CATALOGUE } from './ongletsCatalogue'
+
+
+function CatalogueLayout() {
+  return (
+    <div className="flex flex-col gap-5">
+      <nav className="flex flex-wrap gap-1 border-b pb-2 -mt-1" style={{ borderColor: 'var(--f-border)' }}>
+        {ONGLETS_CATALOGUE.map(({ path, label, Icon }) => (
+          <NavLink key={path} to={path}
+            className="flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-lg border transition-colors hover:bg-white/5"
+            style={({ isActive }) => (isActive
+              ? { borderColor: 'var(--f-accent)', background: 'rgba(217,113,43,0.12)', color: 'var(--f-heading)' }
+              : { borderColor: 'transparent', color: 'var(--f-text)' })}>
+            <Icon size={15} strokeWidth={2} /> {label}
+          </NavLink>
+        ))}
+      </nav>
+      <Outlet />
+    </div>
+  )
+}
+
+export default CatalogueLayout

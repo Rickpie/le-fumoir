@@ -98,15 +98,19 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [x] Ajouter une pièce (champ en bas de chaque catégorie + Entrée)
 - [x] Désactiver une pièce (œil) → elle n'apparaît plus dans « Ajouter depuis la bibliothèque »
 - [x] Supprimer une pièce utilisée par un produit → message clair « désactivez-la plutôt »
-- [ ] Catégories : renommer, cocher/décocher « Viande », monter/descendre (flèches), en ajouter une
+- [x] Catégories : renommer, cocher/décocher « Viande », monter/descendre (flèches), en ajouter une
 - [ ] Onglet **Méthodes de préparation** : modifier un frais (montant, quantité, par pièce / au kg), en ajouter, en supprimer
 - [ ] ⚠ **Vérifier vos prix conseillés** : la quantité des frais (ex : sachet × 2) est maintenant comptée,
       elle ne l'était pas avant → certains prix conseillés peuvent monter un peu (vos prix de vente actuels ne changent pas)
 
-## 8. Calculer un prix (Admin → Calculer un prix)
+## 8. Nouveau : le Catalogue (tout au même endroit)
 
-- [ ] Choisir une pièce → même prix conseillé que dans la Bibliothèque
-- [ ] Le détail des frais affiche « × 2 » quand un frais a une quantité
+- [ ] Menu admin : une seule entrée **Catalogue** ; en haut, les onglets Bibliothèque · Produits · Méthodes · Épices & inserts · Frais & marge · Codes promo
+- [ ] Bibliothèque, colonne **Vente (boutique)** : modifier le prix d'un produit → enregistré ; en rouge s'il est sous le prix conseillé
+- [ ] Interrupteur de la colonne Vente → le produit apparaît / disparaît de la Boutique ; crayon → ouvre sa fiche
+- [ ] **Mettre en vente** sur une pièce sans produit → brouillon créé (prix conseillé) et sa fiche s'ouvre pour la photo
+- [ ] Cliquer un **prix conseillé** → détail du calcul (matière, frais avec « × 2 », tournée, main-d'œuvre, marge, charges)
+- [ ] Bouton **Épices & inserts** d'une catégorie → pastilles orange ; en cliquer une → proposée / retirée sur les produits de la catégorie
 
 ## 9. Le reste du site
 

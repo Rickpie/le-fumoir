@@ -9,6 +9,7 @@ import CreationParLot from './CreationParLot'
 import Button from '../../../components/ui/Button'
 import { envoyerPhoto } from '../../../utils/photos'
 import { useNotifications } from '../../../context/NotificationContext'
+import Interrupteur from '../../../components/admin/Interrupteur'
 
 const FILTRES = [
   { id: 'tous', label: 'Tous' },
@@ -17,18 +18,6 @@ const FILTRES = [
   { id: 'sans_photo', label: 'Sans photo' },
 ]
 const champStyle = { borderColor: 'transparent', background: 'transparent', color: 'var(--f-heading)' }
-
-// Interrupteur visuel "en vente / masqué"
-function Interrupteur({ actif, onClick }) {
-  return (
-    <button type="button" onClick={onClick} role="switch" aria-checked={actif}
-      title={actif ? 'En vente — cliquer pour masquer' : 'Masqué — cliquer pour mettre en vente'}
-      className="relative w-10 h-6 rounded-full transition-colors shrink-0"
-      style={{ background: actif ? 'var(--f-success)' : 'var(--f-border)' }}>
-      <span className="absolute top-1 w-4 h-4 rounded-full bg-white transition-all" style={{ left: actif ? 20 : 4 }} />
-    </button>
-  )
-}
 
 // Vignette : cliquer = ouvrir la fiche ; glisser une photo dessus = elle devient la photo principale
 function Vignette({ produit, onPhoto, onOuvrir }) {

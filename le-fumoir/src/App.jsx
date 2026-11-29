@@ -51,6 +51,7 @@ import AdminCalculateur from './pages/admin/AdminCalculateur'
 import AdminCalculateurConfig from './pages/admin/AdminCalculateurConfig'
 import AdminReferentiel from './pages/admin/AdminReferentiel'
 import Bibliotheque from './pages/admin/bibliotheque/Bibliotheque'
+import CatalogueLayout from './pages/admin/CatalogueLayout'
 
 
 function App() {
@@ -91,9 +92,19 @@ function App() {
         >
           <Route index element={<Aujourdhui />} />
           <Route path="statistiques" element={<Admin />} />
-          <Route path="options" element={<AdminOptions />} />
+          {/* Catalogue : une entrée de menu, des onglets */}
+          <Route element={<CatalogueLayout />}>
+            <Route path="produits" element={<Produits />} />
+            <Route path="referentiel" element={<Bibliotheque onglet="pieces" />} />
+            <Route path="methodes" element={<Bibliotheque onglet="methodes" />} />
+            <Route path="options" element={<AdminOptions />} />
+            <Route path="calculateur-config" element={<AdminCalculateurConfig />} />
+            <Route path="promos" element={<AdminPromos />} />
+          </Route>
+          {/* « Calculer un prix » : remplacé par le détail du calcul dans la Bibliothèque */}
+          <Route path="calculateur" element={<Navigate to="/admin/referentiel" replace />} />
+          <Route path="calculateur-ancien" element={<AdminCalculateur />} />
           <Route path="mise-en-vente" element={<Navigate to="/admin/produits" replace />} />
-          <Route path="produits" element={<Produits />} />
           {/* Ancienne page produits, gardée le temps de valider la nouvelle */}
           <Route path="produits-ancien" element={<AdminProduits />} />
           <Route path="commandes" element={<Commandes />} />
@@ -110,11 +121,7 @@ function App() {
           <Route path="clients-ancien" element={<AdminClients />} />
           <Route path="contact" element={<AdminContact />} />
           <Route path="messages" element={<AdminMessages />} />
-          <Route path="promos" element={<AdminPromos />} />
           <Route path="faq" element={<AdminFAQ />} />
-          <Route path="calculateur" element={<AdminCalculateur />} />
-          <Route path="calculateur-config" element={<AdminCalculateurConfig />} />
-          <Route path="referentiel" element={<Bibliotheque />} />
           <Route path="referentiel-ancien" element={<AdminReferentiel />} />
         </Route>
       </Route>
