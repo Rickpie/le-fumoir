@@ -262,8 +262,8 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
             {f.label} <span style={{ color: 'var(--f-muted)' }}>{compte(f.id)}</span>
           </button>
         ))}
-        <button onClick={nouvelleCategorie} className="flex items-center gap-1 text-sm px-3 py-1.5 rounded-lg border hover:bg-white/5"
-          style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }} title="Créer une catégorie (ex : Agneau)">
+        <button onClick={nouvelleCategorie} className="flex items-center gap-1 text-sm px-3 py-1.5 rounded-lg font-semibold"
+          style={{ background: 'var(--f-accent)', color: '#fff' }} title="Créer une catégorie (ex : Agneau)">
           <Plus size={15} /> Nouvelle catégorie
         </button>
       </div>
