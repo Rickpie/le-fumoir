@@ -130,6 +130,12 @@ function Produits() {
   }
 
   async function visibiliteLot(visible) {
+    if (visible) {
+      const sansPrix = catalogue.produits.filter(p => selection.includes(p.id) && !(parseFloat(p.prix) > 0))
+      if (sansPrix.length) {
+        return notifier(`Impossible de mettre en vente sans prix : ${sansPrix.map(p => `« ${p.nom} »`).join(', ')}. Indiquez d'abord un prix.`, 'erreur')
+      }
+    }
     const { error } = await supabase.from('produits').update({ visible }).in('id', selection)
     if (error) return notifier(error.message, 'erreur')
     selection.forEach(id => majLocale(id, { visible }))
@@ -282,7 +288,9 @@ function Produits() {
                 <span className="text-xs" style={{ color: 'var(--f-muted)' }}>€</span>
               </div>
               <div className="w-12 flex justify-center">
-                <Interrupteur actif={p.visible} onClick={() => majProduit(p.id, { visible: !p.visible }, `« ${p.nom} » ${p.visible ? 'masqué' : 'mis en vente'}`)} />
+                <Interrupteur actif={p.visible} onClick={() => (!p.visible && !(parseFloat(p.prix) > 0))
+                  ? notifier(`« ${p.nom} » n'a pas encore de prix : indiquez-le avant de le mettre en vente.`, 'erreur')
+                  : majProduit(p.id, { visible: !p.visible }, `« ${p.nom} » ${p.visible ? 'masqué' : 'mis en vente'}`)} />
               </div>
               <div className="w-24 flex justify-end gap-1">
                 <button onClick={() => ouvrir(p)} title="Modifier" className="p-1.5 rounded hover:bg-white/5" style={{ color: 'var(--f-text)' }}><Pencil size={15} /></button>

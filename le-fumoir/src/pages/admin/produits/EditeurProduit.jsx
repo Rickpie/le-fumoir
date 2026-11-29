@@ -109,24 +109,30 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
   const insertsProposes = nomsOptions(catalogue.inserts, form.inserts)
   const nomCategorie = catalogue.categories.find(c => c.id === form.categorie_id)?.nom
 
-  async function enregistrer(enchainer = false) {
+  // brouillon = enregistré mais masqué de la boutique : prix et photos peuvent attendre
+  async function enregistrer(enchainer = false, brouillon = false) {
+    const visible = brouillon ? false : form.visible
     if (!form.nom.trim()) return notifier('Donnez un nom au produit.', 'erreur')
     if (!form.categorie_id) return notifier('Choisissez une catégorie.', 'erreur')
-    if (!(parseFloat(form.prix) > 0)) return notifier('Indiquez un prix de vente.', 'erreur')
+    if (visible && !(parseFloat(form.prix) > 0)) {
+      return notifier('Indiquez un prix de vente, ou enregistrez en brouillon pour le compléter plus tard.', 'erreur')
+    }
 
     setEnregistrement(true)
     const [principale, ...autres] = form.photos
     try {
       const id = await enregistrerProduit({
         ...form,
+        visible,
+        prix: parseFloat(form.prix) || 0,
         photo_url: principale?.url || null,
         photo_legende: principale?.legende || null,
         photos: autres,
       })
-      notifier(`« ${form.nom.trim()} » ${produit.id ? 'mis à jour' : 'créé'}${form.visible ? '' : ' (masqué de la boutique)'}`)
+      notifier(`« ${form.nom.trim()} » ${produit.id ? 'mis à jour' : 'créé'}${visible ? '' : ' en brouillon (masqué de la boutique)'}`)
       onEnregistre(id, enchainer ? {
         categorie_id: form.categorie_id,
-        allergenes: form.allergenes, conservation: form.conservation, visible: form.visible,
+        allergenes: form.allergenes, conservation: form.conservation, visible,
       } : null)
     } catch (e) {
       notifier('Enregistrement impossible : ' + e.message, 'erreur')
@@ -273,6 +279,11 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
 
         <footer className="flex flex-wrap items-center justify-end gap-2 px-5 py-3 border-t" style={{ borderColor: 'var(--f-border)', background: 'var(--f-sidebar)' }}>
           <span className="text-[11px] mr-auto hidden sm:block" style={{ color: 'var(--f-muted)' }}>Ctrl + Entrée pour enregistrer · Échap pour fermer</span>
+          {form.visible && (
+            <Button variant="ghost" size="sm" disabled={enregistrement} onClick={() => enregistrer(false, true)} icon={<EyeOff size={15} />}>
+              Enregistrer en brouillon
+            </Button>
+          )}
           {!produit.id && (
             <Button variant="secondary" size="sm" disabled={enregistrement} onClick={() => enregistrer(true)} icon={<CopyPlus size={15} />}>
               Enregistrer et créer le suivant
