@@ -35,7 +35,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 ### Les pièces et le prix conseillé
 - [x] Modifier nom / méthode / temps de prépa ; désactiver (œil)
 - [x] Relevés de prix (€/kg + poids → prix pièce calculé) ; le prix conseillé change
-- [x] Supprimer une pièce utilisée par un produit → refusé, « désactivez-la plutôt »
+- [ ] Supprimer une pièce : en vente → refusé (« éteignez son interrupteur ») ; fiche en brouillon → confirmation puis pièce + fiche supprimées
 - [x] Flèche d'une pièce → **Détail du prix conseillé** (matière, chaque frais avec « × 2 », tournée, main-d'œuvre, marge, charges) ; cliquer le prix conseillé ouvre aussi ce détail
 - [ ] Flèche d'une pièce → **Catégorie de la pièce** : la changer → la pièce **et son produit** passent dans l'autre bloc
 - [x] Fiche produit : changer la **Catégorie** puis Enregistrer → la ligne (pièce + produit) passe dans la nouvelle catégorie, la pièce reste reliée

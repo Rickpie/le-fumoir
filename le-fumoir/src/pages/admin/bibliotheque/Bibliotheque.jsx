@@ -404,11 +404,24 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                         {m.actif === false ? <EyeOff size={15} /> : <Eye size={15} />}
                       </button>
                       <button title="Supprimer la pièce" style={{ color: 'var(--f-danger)' }}
-                        onClick={() => (produits.length
-                          ? action(null, null, `Impossible : un produit utilise « ${m.nom} ». Désactivez-la plutôt (œil).`)
-                          : action(() => supabase.from('morceaux').delete().eq('id', m.id), 'Pièce supprimée',
-                            'Impossible : un produit utilise cette pièce. Désactivez-la plutôt (œil).',
-                            `Supprimer « ${m.nom} » et ses relevés de prix ?`))}>
+                        onClick={() => {
+                          // Produit en vente : on protège (l'éteindre d'abord). Fiches en brouillon : supprimées avec la pièce.
+                          if (produits.some(p => p.visible)) {
+                            return action(null, null, `« ${m.nom} » est en vente : éteignez son interrupteur avant de la supprimer (ou désactivez la pièce avec l'œil).`)
+                          }
+                          const brouillons = produits.length
+                          action(async () => {
+                            if (brouillons) {
+                              const r = await supabase.from('produits').delete().eq('morceau_id', m.id)
+                              if (r.error) return r
+                            }
+                            return supabase.from('morceaux').delete().eq('id', m.id)
+                          }, brouillons ? 'Pièce et fiche brouillon supprimées' : 'Pièce supprimée',
+                          'Suppression impossible : un produit utilise encore cette pièce.',
+                          brouillons
+                            ? `Supprimer « ${m.nom} », ses relevés de prix ET sa fiche produit en brouillon (photo, description) ?`
+                            : `Supprimer « ${m.nom} » et ses relevés de prix ?`)
+                        }}>
                         <Trash2 size={15} />
                       </button>
                     </div>
