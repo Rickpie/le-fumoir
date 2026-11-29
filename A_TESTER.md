@@ -29,7 +29,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [ ] Glisser une photo sur la vignette d'une pièce jamais mise en vente → brouillon créé directement avec la photo
 - [ ] En bas de chaque catégorie : **+ Nouvelle pièce…** (nom + Entrée) → la pièce est créée dans cette catégorie ; en haut : **+ Nouvelle catégorie** → ajoutée en bas de la liste
 - [ ] Fiche produit, liste Catégorie → **+ Nouvelle catégorie…** → créée et choisie
-- [ ] Flèche d'une pièce → bloc « **Produits vendus avec cette pièce** » : dupliquer (copie en brouillon), supprimer, « Créer un autre produit avec cette pièce »
+- [ ] Flèche d'une pièce → bloc « **Produits vendus avec cette pièce** » : dupliquer (copie en brouillon, affichée sous la ligne de la pièce), supprimer
 - [ ] Un produit relié à aucune pièce apparaît dans le bloc « **Produits sans pièce** » en bas
 
 ### Les pièces et le prix conseillé

@@ -57,6 +57,7 @@ Dernière mise à jour : 28 novembre 2026.
 - [ ] Avis clients
 - [ ] Statistiques de visite respectueuses de la vie privée (ex. Plausible)
 - [ ] Refonte des pages admin restantes : Frais & suppléments, contenu du site
+- [ ] **Option « type de sciure »** (hêtre, pommier, cerisier…) sur un produit : à définir ensemble — choisie par le client à la commande (comme les épices, avec un supplément ?) ou fixée par produit (ex : « Magret fumé au cerisier », copie d'un magret avec une autre sciure)
 
 ## ℹ️ À savoir
 

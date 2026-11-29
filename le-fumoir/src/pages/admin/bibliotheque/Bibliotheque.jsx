@@ -429,11 +429,8 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                       <div className="flex-1 min-w-0 flex flex-col gap-3">
                         <div className="rounded-lg p-2" style={{ background: 'var(--f-bg-subtle)' }}>
                           <p className="text-xs font-semibold mb-1" style={{ color: 'var(--f-accent)' }}>Produits vendus avec cette pièce</p>
-                          {produits.length === 0 && <p className="text-xs" style={{ color: 'var(--f-muted)' }}>Aucun pour l'instant.</p>}
+                          {produits.length === 0 && <p className="text-xs" style={{ color: 'var(--f-muted)' }}>Pas encore de fiche : le crayon de la ligne la crée.</p>}
                           {produits.map(p => <LigneProduit key={p.id} produit={p} illustration={illustration} prixConseille={conseille} actions={actions} />)}
-                          <button onClick={() => actions.creerDepuisPiece(m, c)} className="mt-1 flex items-center gap-1 text-xs" style={{ color: 'var(--f-accent)' }}>
-                            <Plus size={13} /> {produits.length ? 'Créer un autre produit avec cette pièce (ex : une autre version)' : 'Préparer la fiche produit'}
-                          </button>
                         </div>
                         <Releves piece={m} releves={d.obsParPiece[m.id] || []}
                           onAjoute={payload => action(() => supabase.from('observations_marche').insert(payload), 'Relevé ajouté')}
