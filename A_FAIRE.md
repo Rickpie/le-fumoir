@@ -57,7 +57,11 @@ Dernière mise à jour : 28 novembre 2026.
 - [ ] Avis clients
 - [ ] Statistiques de visite respectueuses de la vie privée (ex. Plausible)
 - [ ] Refonte des pages admin restantes : Frais & suppléments, contenu du site
-- [ ] **Option « type de sciure »** (hêtre, pommier, cerisier…) sur un produit : à définir ensemble — choisie par le client à la commande (comme les épices, avec un supplément ?) ou fixée par produit (ex : « Magret fumé au cerisier », copie d'un magret avec une autre sciure)
+- [ ] **Choix de la sciure** (décidé le 29/11) :
+  - Par défaut : **« Fumage au bois de hêtre »**, affiché sur la fiche produit, le client ne choisit rien
+  - Admin → Catalogue → nouvel onglet **Sciures** : hêtre (de base) + ajout d'autres (pommier, cerisier…), chacune avec une **description** (avantages, différences) et un **interrupteur** actif / inactif
+  - Dès qu'une autre sciure est activée, le client **choisit** sa sciure sur la fiche produit, avec un petit **(i)** qui affiche la description
+  - Le choix suit la commande jusqu'à l'admin (détail de commande, fiche de préparation) — touche au paiement : à tester avec une vraie commande
 
 ## ℹ️ À savoir
 
