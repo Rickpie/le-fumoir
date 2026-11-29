@@ -75,3 +75,18 @@ export function fourchettePoids(g) {
   if (bas >= 1000) return `${(bas / 1000).toFixed(1)}–${((bas + pas) / 1000).toFixed(1)} kg`
   return `${bas}–${bas + pas} g`
 }
+
+// Supplément conseillé d'un insert : (coût d'achat + temps × taux horaire) avec la marge,
+// puis les charges prélevées sur la vente (cotisations, frais de paiement en %), arrondi aux 10 centimes supérieurs.
+export function supplementConseille(insert, config = []) {
+  const valeur = cle => parseFloat(config.find(c => c.cle === cle)?.valeur) || 0
+  const tauxHoraire = valeur('taux_horaire')
+  const marge = valeur('marge_defaut') || 30
+  const pct = Math.min(90, valeur('charges_cotisations_pct') + valeur('charges_paiement_pct'))
+  const cout = parseFloat(insert?.cout_achat) || 0
+  const mainOeuvre = ((parseInt(insert?.temps_min) || 0) / 60) * tauxHoraire
+  const revient = cout + mainOeuvre
+  if (revient <= 0) return null
+  const prix = Math.ceil(Number(((revient * (1 + marge / 100)) / (1 - pct / 100) * 10).toFixed(6))) / 10
+  return { prix, revient, cout, mainOeuvre, tauxHoraire, marge }
+}

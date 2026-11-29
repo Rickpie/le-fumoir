@@ -4,6 +4,7 @@ import { supabase } from '../../supabase'
 import { useNotifications } from '../../context/NotificationContext'
 import { appliquerCategoriesOption, TABLES_OPTIONS } from './produits/donnees'
 import Button from '../../components/ui/Button'
+import { supplementConseille } from '../../utils/prixSuggere'
 
 const champStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
 
@@ -40,7 +41,40 @@ function ChoixCategories({ valeur, categories, onChange, compact = false }) {
 
 // Une liste d'options (épices ou inserts) : ajout rapide (plusieurs à la fois), catégories où
 // l'option est proposée au client, modification sur place, masquage et suppression.
-function ListeOptions({ table, options, usages, categories, recharger }) {
+// Coût d'un insert (achat + temps de travail) et supplément conseillé, comme pour les pièces de la Bibliothèque
+function CoutInsert({ o, config, modifier }) {
+  const s = supplementConseille(o, config)
+  const actuel = parseFloat(o.prix_supplement) || 0
+  const champ = (cle, label, unite, pas) => (
+    <label className="flex items-center gap-1" title={label}>
+      {label}
+      <input type="number" step={pas} min="0" defaultValue={o[cle] ?? 0} key={`${cle}${o.id}${o[cle]}`}
+        onBlur={e => { const v = parseFloat(e.target.value) || 0; if (v !== (parseFloat(o[cle]) || 0)) modifier(o, { [cle]: cle === 'temps_min' ? Math.round(v) : v }) }}
+        onKeyDown={e => e.key === 'Enter' && e.currentTarget.blur()}
+        className="w-14 px-1.5 py-0.5 rounded border text-xs text-right outline-none" style={champStyle} />
+      {unite}
+    </label>
+  )
+  return (
+    <div className="flex flex-wrap items-center gap-3 pl-2 text-xs" style={{ color: 'var(--f-muted)' }}>
+      {champ('cout_achat', 'Achat', '€', '0.01')}
+      {champ('temps_min', 'Temps', 'min', '1')}
+      {s ? (
+        <span className="flex items-center gap-2" title={`Revient ${s.revient.toFixed(2)} € (achat ${s.cout.toFixed(2)} € + ${s.mainOeuvre.toFixed(2)} € de travail à ${s.tauxHoraire} €/h), + ${s.marge} % de marge et les charges`}>
+          → conseillé <strong style={{ color: 'var(--f-accent)' }}>{s.prix.toFixed(2)} €</strong>
+          {Math.abs(s.prix - actuel) >= 0.01 && (
+            <button type="button" onClick={() => modifier(o, { prix_supplement: s.prix })}
+              className="px-1.5 py-0.5 rounded border" style={{ borderColor: 'var(--f-accent)', color: 'var(--f-accent)' }}>
+              Appliquer
+            </button>
+          )}
+        </span>
+      ) : <span>→ indiquez l'achat et/ou le temps pour avoir un supplément conseillé</span>}
+    </div>
+  )
+}
+
+function ListeOptions({ config, table, options, usages, categories, recharger }) {
   const { notifier, confirmer } = useNotifications()
   const { titre, exemple } = TEXTES[table]
   const { lien, cle } = TABLES_OPTIONS[table]
@@ -158,6 +192,7 @@ function ListeOptions({ table, options, usages, categories, recharger }) {
                 <Trash2 size={15} />
               </button>
             </div>
+            {table === 'inserts' && <CoutInsert o={o} config={config} modifier={modifier} />}
             <div className="pl-2">
               <ChoixCategories compact valeur={o.categories} categories={categories} onChange={v => changerCategories(o, v)} />
             </div>
@@ -173,17 +208,18 @@ function AdminOptions() {
   const [donnees, setDonnees] = useState(null)
 
   const recharger = useCallback(async () => {
-    const [e, i, le, li, c] = await Promise.all([
+    const [e, i, le, li, c, cfg] = await Promise.all([
       supabase.from('epices').select('*'),
       supabase.from('inserts').select('*'),
       supabase.from('produit_epices').select('epice_id'),
       supabase.from('produit_inserts').select('insert_id'),
       supabase.from('categories').select('id, nom').order('ordre', { nullsFirst: false }).order('nom'),
+      supabase.from('config_calculateur').select('*'),
     ])
     const trier = l => (l || []).sort((a, b) => a.nom.localeCompare(b.nom, 'fr', { sensitivity: 'base' }))
     const compter = (l, k) => (l || []).reduce((acc, x) => ({ ...acc, [x[k]]: (acc[x[k]] || 0) + 1 }), {})
     setDonnees({
-      epices: trier(e.data), inserts: trier(i.data), categories: c.data || [],
+      epices: trier(e.data), inserts: trier(i.data), categories: c.data || [], config: cfg.data || [],
       usagesEpices: compter(le.data, 'epice_id'), usagesInserts: compter(li.data, 'insert_id'),
     })
   }, [])
@@ -203,7 +239,7 @@ function AdminOptions() {
       </div>
       <div className="grid xl:grid-cols-2 gap-4 items-start">
         <ListeOptions table="epices" options={donnees.epices} usages={donnees.usagesEpices} categories={donnees.categories} recharger={recharger} />
-        <ListeOptions table="inserts" options={donnees.inserts} usages={donnees.usagesInserts} categories={donnees.categories} recharger={recharger} />
+        <ListeOptions table="inserts" config={donnees.config} options={donnees.inserts} usages={donnees.usagesInserts} categories={donnees.categories} recharger={recharger} />
       </div>
     </div>
   )

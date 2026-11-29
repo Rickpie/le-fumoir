@@ -57,6 +57,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 ## 4. Les autres onglets du Catalogue (réglages)
 
 - [ ] **Méthodes de préparation** : modifier un frais (montant, quantité, par pièce / au kg), en ajouter, en supprimer → les prix conseillés de la Bibliothèque bougent
+- [ ] **Épices & inserts**, chaque insert : **Achat** (€) et **Temps** (min) → « conseillé X € » ; **Appliquer** → le supplément prend ce prix (après le SQL `20261129_inserts_cout_temps.sql`)
 - [x] **Épices & inserts** : catégories en pastilles, ajout de plusieurs d'un coup, modifier, masquer (œil), supprimer
 - [ ] **Frais & marge** : changer la marge → les prix conseillés de la Bibliothèque changent (remettez ensuite la vraie valeur)
 - [ ] **Codes promo** : la page s'ouvre comme avant
