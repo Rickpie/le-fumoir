@@ -65,7 +65,7 @@ export function ChampPrix({ produit, prixConseille, onValide }) {
       )}
       {ecart !== null && (
         <span className="text-[11px] px-1" style={{ color: ecart < 0 ? 'var(--f-soft-danger)' : ecart > 0 ? 'var(--f-success)' : 'var(--f-muted)' }}>
-          {ecart === 0 ? '= conseillé' : ecart < 0 ? `${formatPrix(-ecart)} sous le conseillé` : `+${formatPrix(ecart)} / conseillé`}
+          {ecart === 0 ? '= conseillé' : ecart < 0 ? `−${formatPrix(-ecart)} / conseillé` : `+${formatPrix(ecart)} / conseillé`}
         </span>
       )}
     </span>

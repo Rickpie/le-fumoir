@@ -298,10 +298,12 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
             </header>
             {optionsOuvertes === cat.id && <OptionsCategorie cat={cat} d={d} action={action} />}
 
+            {/* Colonnes à largeur fixe : alignées avec les titres ; défilement horizontal sur petit écran */}
+            <div className="overflow-x-auto"><div className="min-w-[1040px]">
             {pieces.length > 0 && (
-              <div className="hidden md:flex gap-3 px-3 pt-2 text-[10px] uppercase tracking-wider" style={{ color: 'var(--f-muted)' }}>
-                <span className="w-5" /><span className="w-11">Photo</span><span className="flex-1">Pièce</span><span className="w-40">Méthode de préparation</span>
-                <span className="w-20">Prépa (min)</span><span className="w-36 text-right">Achat moyen</span><span className="w-24 text-right">Prix conseillé</span><span className="w-32 text-right">Prix en boutique</span><span className="w-36 text-center">En vente</span><span className="w-16" />
+              <div className="flex gap-3 px-3 pt-2 text-[10px] uppercase tracking-wider" style={{ color: 'var(--f-muted)' }}>
+                <span className="w-4 shrink-0" /><span className="w-11 shrink-0">Photo</span><span className="flex-1 min-w-[140px]">Pièce</span><span className="w-36 shrink-0">Méthode de préparation</span>
+                <span className="w-16 shrink-0">Prépa (min)</span><span className="w-32 shrink-0 text-right">Achat moyen</span><span className="w-20 shrink-0 text-right">Conseillé</span><span className="w-28 shrink-0 text-right">Prix en boutique</span><span className="w-32 shrink-0 text-center">En vente</span><span className="w-16 shrink-0" />
               </div>
             )}
             {pieces.map(m => {
@@ -313,8 +315,8 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
               const conseille = c.donneesSuffisantes ? c.prix : null
               return (
                 <div key={m.id} className="border-b last:border-b-0" style={{ borderColor: 'var(--f-border)', opacity: m.actif === false ? 0.5 : 1 }}>
-                  <div className="flex flex-wrap md:flex-nowrap items-center gap-3 px-3 py-1.5">
-                    <button onClick={() => setOuverte(ouverte === m.id ? null : m.id)} title="Détail : produits, calcul, relevés de prix" style={{ color: 'var(--f-muted)' }}>
+                  <div className="flex items-center gap-3 px-3 py-1.5">
+                    <button onClick={() => setOuverte(ouverte === m.id ? null : m.id)} title="Détail : produits, calcul, relevés de prix" className="w-4 shrink-0" style={{ color: 'var(--f-muted)' }}>
                       <ChevronRight size={16} style={{ transform: ouverte === m.id ? 'rotate(90deg)' : 'none' }} />
                     </button>
                     <Vignette photo={produit?.photo_url} illustration={illustration} onFichier={f => actions.photo(produit, f, m, c)} />
@@ -323,14 +325,14 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                         onValide={v => v.trim() && action(() => supabase.from('morceaux').update({ nom: v.trim() }).eq('id', m.id))} />
                       {produits.length > 1 && <span className="text-[10px] px-1.5 py-0.5 rounded-full shrink-0" style={{ background: 'var(--f-bg)', color: 'var(--f-muted)' }}>{produits.length} produits</span>}
                     </div>
-                    <select value={m.profil_id || ''} className={`${champ} w-40`} style={champStyle}
+                    <select value={m.profil_id || ''} className={`${champ} w-36 shrink-0`} style={champStyle}
                       onChange={e => action(() => supabase.from('morceaux').update({ profil_id: e.target.value || null }).eq('id', m.id))}>
                       <option value="">— Aucune —</option>
                       {d.methodes.map(p => <option key={p.id} value={p.id}>{p.nom}</option>)}
                     </select>
-                    <ChampSurPlace type="number" min="0" valeur={m.temps_prep_min || 0} className="w-20 text-right" style={champStyle}
+                    <ChampSurPlace type="number" min="0" valeur={m.temps_prep_min || 0} className="w-16 shrink-0 text-right" style={champStyle}
                       onValide={v => action(() => supabase.from('morceaux').update({ temps_prep_min: parseInt(v) || 0 }).eq('id', m.id))} />
-                    <button onClick={() => setOuverte(ouverte === m.id ? null : m.id)} className="w-36 text-right text-xs whitespace-nowrap" style={{ color: 'var(--f-text)' }}
+                    <button onClick={() => setOuverte(ouverte === m.id ? null : m.id)} className="w-32 shrink-0 text-right text-xs whitespace-nowrap" style={{ color: 'var(--f-text)' }}
                       title={nbReleves ? `Moyenne de ${nbReleves} relevé(s) de prix` : ''}>
                       {c.donneesSuffisantes ? (
                         <>
@@ -339,15 +341,15 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                         </>
                       ) : <span style={{ color: 'var(--f-soft-danger)' }}>aucun relevé</span>}
                     </button>
-                    <button onClick={() => setOuverte(ouverte === m.id ? null : m.id)} className="w-24 text-right font-semibold"
+                    <button onClick={() => setOuverte(ouverte === m.id ? null : m.id)} className="w-20 shrink-0 text-right font-semibold"
                       style={{ color: 'var(--f-accent)' }} title="Voir le détail du calcul">
                       {c.donneesSuffisantes ? `${c.prix} €` : '—'}
                     </button>
-                    <div className="w-[17.75rem] flex items-center gap-3">
+                    <div className="w-[15.75rem] shrink-0 flex items-center gap-3">
                       {produit ? (
                         <>
-                          <div className="w-32 flex justify-end"><ChampPrix produit={produit} prixConseille={conseille} onValide={v => actions.prix(produit, v)} /></div>
-                          <div className="w-36 flex items-center justify-center gap-2">
+                          <div className="w-28 flex justify-end"><ChampPrix produit={produit} prixConseille={conseille} onValide={v => actions.prix(produit, v)} /></div>
+                          <div className="w-32 flex items-center justify-center gap-2">
                             <Interrupteur actif={produit.visible} onClick={() => actions.vente(produit)} />
                             <button onClick={() => actions.ouvrir(produit)} style={{ color: 'var(--f-text)' }} title="Ouvrir la fiche produit (photos, description, épices…)">
                               <Pencil size={14} />
@@ -356,8 +358,8 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                         </>
                       ) : (
                         <>
-                        <span className="w-32 text-right" style={{ color: 'var(--f-muted)' }}>—</span>
-                        <div className="w-36 flex justify-center">
+                        <span className="w-28 text-right" style={{ color: 'var(--f-muted)' }}>—</span>
+                        <div className="w-32 flex justify-center">
                         <button onClick={() => actions.creerDepuisPiece(m, c)} className="flex items-center gap-1 text-xs px-2 py-1 rounded-lg border hover:bg-white/5"
                           style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }}
                           title="Crée le produit en brouillon avec le prix conseillé, puis ouvre sa fiche">
@@ -367,7 +369,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                         </>
                       )}
                     </div>
-                    <div className="w-16 flex justify-end gap-1">
+                    <div className="w-16 shrink-0 flex justify-end gap-1">
                       <button title={m.actif === false ? 'Réactiver la pièce' : 'Désactiver la pièce (n\'apparaît plus dans les listes)'} style={{ color: 'var(--f-text)' }}
                         onClick={() => action(() => supabase.from('morceaux').update({ actif: m.actif === false }).eq('id', m.id))}>
                         {m.actif === false ? <EyeOff size={15} /> : <Eye size={15} />}
@@ -413,6 +415,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                 </div>
               )
             })}
+            </div></div>
 
             {!filtreActif && (
               <div className="flex gap-2 px-3 py-2" style={{ background: 'var(--f-bg-subtle)' }}>
