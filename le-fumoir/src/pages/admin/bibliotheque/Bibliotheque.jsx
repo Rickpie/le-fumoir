@@ -308,9 +308,15 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
               </button>
               <span className="text-xs" style={{ color: 'var(--f-muted)' }}>{toutes.length} pièce(s)</span>
               <button title="Supprimer la catégorie" style={{ color: 'var(--f-danger)', opacity: toutes.length ? 0.3 : 1 }}
-                onClick={() => (toutes.length
-                  ? action(null, null, `Videz d'abord la catégorie (${toutes.length} pièce(s)).`)
-                  : action(() => supabase.from('categories').delete().eq('id', cat.id), 'Catégorie supprimée', null, `Supprimer la catégorie « ${cat.nom} » ?`))}>
+                onClick={() => {
+                  const produitsCat = d.produits.filter(p => p.categorie_id === cat.id)
+                  if (toutes.length) return action(null, null, `Videz d'abord la catégorie (${toutes.length} pièce(s)).`)
+                  if (produitsCat.length) {
+                    return action(null, null, `Impossible : ${produitsCat.length} produit(s) sont rangés dans « ${cat.nom} » (${produitsCat.map(p => p.nom).join(', ')}). Ouvrez leur fiche et changez leur catégorie d'abord.`)
+                  }
+                  action(() => supabase.from('categories').delete().eq('id', cat.id), 'Catégorie supprimée',
+                    `Impossible : des produits utilisent encore « ${cat.nom} ».`, `Supprimer la catégorie « ${cat.nom} » ?`)
+                }}>
                 <Trash2 size={15} />
               </button>
             </header>
