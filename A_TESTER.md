@@ -34,28 +34,28 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 
 - [x] Glisser **plusieurs photos d'un coup** ; changer la photo principale (étoile) ; ajouter une légende ; retirer une photo
 - [x] Choisir une **pièce de la bibliothèque** → nom et prix conseillé pré-remplis ; bouton « Appliquer X € »
-- [ ] Changer de **catégorie** → la partie « Ce que le client pourra choisir » se met à jour (ex : Canard → Figues, Porc → pas de figues)
-- [ ] « Ajuster pour ce produit uniquement » → cocher/décocher, puis « Revenir au réglage de la catégorie »
-- [ ] Ajouter une **nouvelle épice depuis la fiche** (taper le nom + Entrée) → créée et cochée
-- [ ] Allergènes et conservation → visibles ensuite sur la fiche produit de la boutique
-- [ ] **Ctrl + Entrée** enregistre, **Échap** ferme
-- [ ] « Enregistrer et créer le suivant » → nouvelle fiche vide qui garde la catégorie
+- [x] Changer de **catégorie** → la partie « Ce que le client pourra choisir » se met à jour (ex : Canard → Figues, Porc → pas de figues)
+- [x] « Ajuster pour ce produit uniquement » → cocher/décocher, puis « Revenir au réglage de la catégorie »
+- [x] Ajouter une **nouvelle épice depuis la fiche** (taper le nom + Entrée) → créée et cochée
+- [x] Allergènes et conservation → visibles ensuite sur la fiche produit de la boutique
+- [x] **Ctrl + Entrée** enregistre, **Échap** ferme
+- [x] « Enregistrer et créer le suivant » → nouvelle fiche vide qui garde la catégorie
 - [x] Les photos s'envoient vite (compressées automatiquement)
 
 ### Ajouter depuis la bibliothèque
 
-- [ ] Seules les pièces **pas encore en vente** apparaissent (case pour afficher les autres)
-- [ ] Cocher 2 pièces, ajuster nom/prix → « Créer » → elles arrivent en **brouillon** dans la liste
-- [ ] Leurs épices/inserts correspondent à leur catégorie
+- [x] Seules les pièces **pas encore en vente** apparaissent (case pour afficher les autres)
+- [x] Cocher 2 pièces, ajuster nom/prix → « Créer » → elles arrivent en **brouillon** dans la liste
+- [x] Leurs épices/inserts correspondent à leur catégorie
 
 ## 3. Épices & inserts (Admin → Épices & inserts)
 
-- [ ] Chaque option affiche ses **catégories** (pastilles orange = proposée)
-- [ ] Cliquer une pastille → message « ajoutée à X produit(s) / retirée de Y » → vérifier sur une fiche produit de la boutique
-- [ ] Ajouter **plusieurs options d'un coup** (« Thym, Romarin, Laurier »), choisir leurs catégories → Ajouter
-- [ ] Modifier un nom ou un supplément directement dans la liste
-- [ ] Œil (masquer) → l'option disparaît de la boutique sans être supprimée
-- [ ] Supprimer une option de test
+- [x] Chaque option affiche ses **catégories** (pastilles orange = proposée)
+- [x] Cliquer une pastille → message « ajoutée à X produit(s) / retirée de Y » → vérifier sur une fiche produit de la boutique
+- [x] Ajouter **plusieurs options d'un coup** (« Thym, Romarin, Laurier »), choisir leurs catégories → Ajouter
+- [x] Modifier un nom ou un supplément directement dans la liste
+- [x] Œil (masquer) → l'option disparaît de la boutique sans être supprimée
+- [x] Supprimer une option de test
 
 ## 4. Commandes (Admin → Commandes)
 

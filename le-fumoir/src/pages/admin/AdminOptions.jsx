@@ -114,11 +114,16 @@ function ListeOptions({ table, options, usages, categories, recharger }) {
           <ChoixCategories valeur={categoriesNouvelles} categories={categories} onChange={setCategoriesNouvelles} />
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <label className="flex items-center gap-1 text-xs" style={{ color: 'var(--f-text)' }}>
-            Supplément
-            <input type="number" step="0.01" min="0" value={prix} onChange={e => setPrix(e.target.value)} placeholder="0"
-              className="w-16 px-2 py-1 rounded border text-xs outline-none" style={champStyle} /> €
-          </label>
+          {/* Les épices ont un prix fixe (1re gratuite, +0,20 € les suivantes) : pas de supplément par épice */}
+          {table === 'epices' ? (
+            <span className="text-xs" style={{ color: 'var(--f-muted)' }}>Prix : 1ʳᵉ épice gratuite, +0,20 € par épice en plus</span>
+          ) : (
+            <label className="flex items-center gap-1 text-xs" style={{ color: 'var(--f-text)' }}>
+              Supplément
+              <input type="number" step="0.01" min="0" value={prix} onChange={e => setPrix(e.target.value)} placeholder="0"
+                className="w-16 px-2 py-1 rounded border text-xs outline-none" style={champStyle} /> €
+            </label>
+          )}
           <Button size="sm" className="ml-auto" icon={<Plus size={14} />} onClick={ajouter} disabled={!saisie.trim()}>Ajouter</Button>
         </div>
       </div>
@@ -137,12 +142,14 @@ function ListeOptions({ table, options, usages, categories, recharger }) {
               <span className="text-[11px] whitespace-nowrap" style={{ color: 'var(--f-muted)' }} title="Nombre de produits qui la proposent">
                 {usages[o.id] || 0} produit{(usages[o.id] || 0) > 1 ? 's' : ''}
               </span>
+{table !== 'epices' && (<>
               <input type="number" step="0.01" min="0" defaultValue={parseFloat(o.prix_supplement) || 0} key={`p${o.id}${o.prix_supplement}`}
                 aria-label="Supplément" title="Supplément de prix pour le client"
                 onBlur={e => { const v = parseFloat(e.target.value) || 0; if (v !== (parseFloat(o.prix_supplement) || 0)) modifier(o, { prix_supplement: v }) }}
                 onKeyDown={e => e.key === 'Enter' && e.currentTarget.blur()}
                 className="w-16 px-2 py-1 rounded border text-sm text-right outline-none" style={champStyle} />
               <span className="text-xs" style={{ color: 'var(--f-muted)' }}>€</span>
+              </>)}
               <button onClick={() => modifier(o, { visible: o.visible === false })} title={o.visible === false ? 'Rendre visible' : 'Masquer de la boutique'}
                 className="p-1.5 rounded hover:bg-white/5" style={{ color: 'var(--f-text)' }}>
                 {o.visible === false ? <EyeOff size={15} /> : <Eye size={15} />}
