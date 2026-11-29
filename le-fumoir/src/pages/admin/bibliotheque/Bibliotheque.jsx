@@ -313,7 +313,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
             {pieces.length > 0 && (
               <div className="flex gap-2 px-3 pt-2 text-[10px] uppercase tracking-wider" style={{ color: 'var(--f-muted)' }}>
                 <span className="w-4 shrink-0" /><span className="w-11 shrink-0">Photo</span><span className="flex-1 min-w-[110px]">Pièce</span><span className="w-32 shrink-0">Méthode</span>
-                <span className="w-14 shrink-0">Prépa</span><span className="w-28 shrink-0 text-right">Achat moyen</span><span className="w-20 shrink-0 text-right">Conseillé</span><span className="w-24 shrink-0 text-right">En boutique</span><span className="w-32 shrink-0 text-center">En vente</span><span className="w-12 shrink-0" />
+                <span className="w-14 shrink-0">Prépa</span><span className="w-28 shrink-0 text-right">Achat moyen</span><span className="w-20 shrink-0 text-right">Conseillé</span><span className="w-24 shrink-0 text-right">En boutique</span><span className="w-32 shrink-0 text-right pr-1">En vente</span><span className="w-10 shrink-0" />
               </div>
             )}
             {pieces.map(m => {
@@ -359,7 +359,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                       {produit ? (
                         <>
                           <div className="w-24 flex justify-end"><ChampPrix produit={produit} prixConseille={conseille} onValide={v => actions.prix(produit, v)} /></div>
-                          <div className="w-32 flex items-center justify-center gap-2">
+                          <div className="w-32 flex items-center justify-end gap-2">
                             <Interrupteur actif={produit.visible} onClick={() => actions.vente(produit)} />
                             <button onClick={() => actions.ouvrir(produit)} style={{ color: 'var(--f-text)' }} title="Ouvrir la fiche produit (photos, description, épices…)">
                               <Pencil size={14} />
@@ -369,7 +369,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                       ) : (
                         <>
                         <span className="w-24 text-right" style={{ color: 'var(--f-muted)' }}>—</span>
-                        <div className="w-32 flex justify-center">
+                        <div className="w-32 flex justify-end">
                         <button onClick={() => actions.creerDepuisPiece(m, c)} className="flex items-center gap-1 text-xs px-2 py-1 rounded-lg border hover:bg-white/5"
                           style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }}
                           title="Crée le produit en brouillon avec le prix conseillé, puis ouvre sa fiche">
@@ -379,7 +379,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                         </>
                       )}
                     </div>
-                    <div className="w-12 shrink-0 flex justify-end gap-1">
+                    <div className="w-10 shrink-0 flex justify-end gap-1">
                       <button title={m.actif === false ? 'Réactiver la pièce' : 'Désactiver la pièce (n\'apparaît plus dans les listes)'} style={{ color: 'var(--f-text)' }}
                         onClick={() => action(() => supabase.from('morceaux').update({ actif: m.actif === false }).eq('id', m.id))}>
                         {m.actif === false ? <EyeOff size={15} /> : <Eye size={15} />}
