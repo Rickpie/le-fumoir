@@ -3,9 +3,13 @@
 const REGLES = [
   ['boeuf', /boeuf|vache|veau|bovin/],
   ['porc', /porc|cochon|jambon|lard|echine|rouelle|poitrine/],
-  ['canard', /canard|magret|volaille|oie|poulet|dinde/],
+  ['canard', /canard|magret|foie gras|\boie\b/],
+  ['volaille', /volaille|poulet|poule|dinde|chapon|pintade|caille/],
+  ['agneau', /agneau|mouton|gigot|brebis/],
+  ['fromage', /fromage|camembert|cammebert|comte|emmental|tomme|chevre|brie|roquefort|\bbleu\b|maroil/],
+  ['huile', /huile/],
   ['poisson', /poisson|saumon|truite|haddock|maquereau|sardine|hareng|thon/],
-  ['epicerie', /epicerie|sel|huile|epice|poivre|sucre/],
+  ['epicerie', /epicerie|sel|epice|poivre|sucre/],
 ]
 
 const normaliser = t => (t || '').toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[̀-ͯ]/g, '')

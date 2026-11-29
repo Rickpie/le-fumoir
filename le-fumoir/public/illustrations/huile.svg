@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#2E261C"/>
+      <stop offset="1" stop-color="#1A1612"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#g)"/>
+  <g fill="none" stroke="#D9712B" stroke-width="3" stroke-linecap="round" opacity="0.22">
+    <path d="M330 70 q-14 -14 0 -28 q14 -14 0 -28"/>
+    <path d="M352 82 q-12 -12 0 -24 q12 -12 0 -24"/>
+  </g>
+  <line x1="60" y1="246" x2="340" y2="246" stroke="#D9712B" stroke-width="2" opacity="0.25"/>
+  <g fill="#D9712B">
+    <rect x="182" y="70" width="36" height="20" rx="4"/>
+    <path d="M188 90 L212 90 L214 118 Q252 134 252 172 L252 228 Q252 242 238 242 L162 242 Q148 242 148 228 L148 172 Q148 134 186 118 Z"/>
+    <rect x="164" y="170" width="72" height="44" rx="6" fill="#1A1612"/>
+    <path d="M178 186 h44 M178 200 h30" stroke="#D9712B" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+    <path d="M300 150 Q316 176 316 192 A16 16 0 0 1 284 192 Q284 176 300 150 Z"/>
+    <path d="M110 210 Q120 226 120 234 A10 10 0 0 1 100 234 Q100 226 110 210 Z" opacity="0.8"/>
+  </g>
+</svg>

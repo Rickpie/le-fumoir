@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#2E261C"/>
+      <stop offset="1" stop-color="#1A1612"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#g)"/>
+  <g fill="none" stroke="#D9712B" stroke-width="3" stroke-linecap="round" opacity="0.22">
+    <path d="M330 70 q-14 -14 0 -28 q14 -14 0 -28"/>
+    <path d="M352 82 q-12 -12 0 -24 q12 -12 0 -24"/>
+  </g>
+  <line x1="60" y1="246" x2="340" y2="246" stroke="#D9712B" stroke-width="2" opacity="0.25"/>
+  <g fill="#D9712B">
+    <circle cx="170" cy="150" r="30"/><circle cx="205" cy="138" r="32"/><circle cx="242" cy="148" r="30"/>
+    <circle cx="265" cy="172" r="26"/><circle cx="235" cy="188" r="30"/><circle cx="195" cy="190" r="30"/>
+    <circle cx="160" cy="178" r="28"/>
+    <ellipse cx="122" cy="160" rx="26" ry="20" fill="#B85A20"/>
+    <ellipse cx="112" cy="146" rx="12" ry="6" fill="#B85A20" transform="rotate(-30 112 146)"/>
+    <circle cx="116" cy="157" r="4" fill="#1A1612"/>
+    <rect x="168" y="206" width="12" height="38" rx="4" fill="#B85A20"/>
+    <rect x="190" y="210" width="12" height="34" rx="4" fill="#B85A20"/>
+    <rect x="228" y="210" width="12" height="34" rx="4" fill="#B85A20"/>
+    <rect x="250" y="206" width="12" height="38" rx="4" fill="#B85A20"/>
+  </g>
+</svg>
