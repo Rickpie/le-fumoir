@@ -301,7 +301,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
             {pieces.length > 0 && (
               <div className="hidden md:flex gap-3 px-3 pt-2 text-[10px] uppercase tracking-wider" style={{ color: 'var(--f-muted)' }}>
                 <span className="w-5" /><span className="w-11">Photo</span><span className="flex-1">Pièce</span><span className="w-40">Méthode de préparation</span>
-                <span className="w-20">Prépa (min)</span><span className="w-36 text-right">Achat moyen</span><span className="w-24 text-right">Prix conseillé</span><span className="w-56 text-right">Prix en boutique</span><span className="w-16" />
+                <span className="w-20">Prépa (min)</span><span className="w-36 text-right">Achat moyen</span><span className="w-24 text-right">Prix conseillé</span><span className="w-32 text-right">Prix en boutique</span><span className="w-20 text-center">En vente</span><span className="w-16" />
               </div>
             )}
             {pieces.map(m => {
@@ -343,17 +343,19 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                       style={{ color: 'var(--f-accent)' }} title="Voir le détail du calcul">
                       {c.donneesSuffisantes ? `${c.prix} €` : '—'}
                     </button>
-                    <div className="w-56 flex items-center justify-end gap-2">
+                    <div className="w-[13.75rem] flex items-center gap-3">
                       {produit ? (
                         <>
-                          <ChampPrix produit={produit} prixConseille={conseille} onValide={v => actions.prix(produit, v)} />
-                          <Interrupteur actif={produit.visible} onClick={() => actions.vente(produit)} />
-                          <button onClick={() => actions.ouvrir(produit)} style={{ color: 'var(--f-text)' }} title="Ouvrir la fiche produit (photos, description, épices…)">
-                            <Pencil size={14} />
-                          </button>
+                          <div className="w-32 flex justify-end"><ChampPrix produit={produit} prixConseille={conseille} onValide={v => actions.prix(produit, v)} /></div>
+                          <div className="w-20 flex items-center justify-center gap-2">
+                            <Interrupteur actif={produit.visible} onClick={() => actions.vente(produit)} />
+                            <button onClick={() => actions.ouvrir(produit)} style={{ color: 'var(--f-text)' }} title="Ouvrir la fiche produit (photos, description, épices…)">
+                              <Pencil size={14} />
+                            </button>
+                          </div>
                         </>
                       ) : (
-                        <button onClick={() => actions.creerDepuisPiece(m, c)} className="flex items-center gap-1 text-xs px-2 py-1 rounded-lg border hover:bg-white/5"
+                        <button onClick={() => actions.creerDepuisPiece(m, c)} className="mx-auto flex items-center gap-1 text-xs px-2 py-1 rounded-lg border hover:bg-white/5"
                           style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }}
                           title="Crée le produit en brouillon avec le prix conseillé, puis ouvre sa fiche">
                           <Store size={13} /> Mettre en vente
