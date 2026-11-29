@@ -37,27 +37,37 @@ export function Vignette({ photo, illustration, onFichier, taille = 'w-11 h-11' 
 }
 
 // Champ prix enregistré quand on quitte le champ (ou Entrée)
+const formatPrix = v => {
+  const n = parseFloat(v) || 0
+  return `${Number.isInteger(n) ? n : n.toFixed(2).replace('.', ',')} €`
+}
+
+// Prix en boutique : affiché comme un prix (cliquer pour le modifier), avec l'écart au prix conseillé dessous
 export function ChampPrix({ produit, prixConseille, onValide }) {
-  const sous = prixConseille && parseFloat(produit.prix) < prixConseille
+  const [edition, setEdition] = useState(false)
+  const prix = parseFloat(produit.prix) || 0
+  const ecart = prixConseille > 0 ? Math.round((prix - prixConseille) * 100) / 100 : null
+  const couleur = ecart < 0 ? 'var(--f-soft-danger)' : 'var(--f-heading)'
+
   return (
-    <span className="flex items-center gap-1">
-      <input type="number" step="0.01" min="0" defaultValue={produit.prix ?? ''} key={String(produit.prix)}
-        onBlur={e => { if (String(e.target.value) !== String(produit.prix ?? '')) onValide(e.target.value) }}
-        onKeyDown={e => e.key === 'Enter' && e.currentTarget.blur()}
-        title={`Prix de vente actuel en boutique — cliquer pour le modifier${sous ? ` (en dessous du prix conseillé : ${prixConseille} €)` : ''}`}
-        className="w-16 px-1 py-0.5 rounded border text-right text-base font-semibold outline-none bg-transparent hover:border-[var(--f-border)] focus:border-[var(--f-accent)] focus:bg-[var(--f-bg)] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
-        style={{ borderColor: 'transparent', color: sous ? 'var(--f-soft-danger)' : 'var(--f-heading)' }} />
-      <span className="text-base font-semibold" style={{ color: sous ? 'var(--f-soft-danger)' : 'var(--f-heading)' }}>€</span>
-      {prixConseille > 0 && (() => {
-        const ecart = Math.round((parseFloat(produit.prix) - prixConseille) * 100) / 100
-        if (!ecart) return <span className="text-[11px] w-9" style={{ color: 'var(--f-success)' }} title="Égal au prix conseillé">✓</span>
-        return (
-          <span className="text-[11px] w-9 font-semibold" style={{ color: ecart < 0 ? 'var(--f-soft-danger)' : 'var(--f-success)' }}
-            title={ecart < 0 ? `${Math.abs(ecart)} € sous le prix conseillé` : `${ecart} € au-dessus du prix conseillé`}>
-            {ecart > 0 ? '+' : '−'}{Math.abs(ecart)}
-          </span>
-        )
-      })()}
+    <span className="flex flex-col items-end min-w-[6rem] leading-tight whitespace-nowrap">
+      {edition ? (
+        <input type="number" step="0.01" min="0" autoFocus defaultValue={produit.prix ?? ''}
+          onBlur={e => { setEdition(false); if (String(e.target.value) !== String(produit.prix ?? '')) onValide(e.target.value) }}
+          onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') setEdition(false) }}
+          className="w-20 px-2 py-0.5 rounded border text-right text-sm font-semibold outline-none"
+          style={{ borderColor: 'var(--f-accent)', background: 'var(--f-bg)', color: 'var(--f-heading)' }} />
+      ) : (
+        <button type="button" onClick={() => setEdition(true)} title="Cliquer pour modifier le prix en boutique"
+          className="text-base font-semibold px-1 rounded hover:bg-white/5" style={{ color: couleur }}>
+          {formatPrix(prix)}
+        </button>
+      )}
+      {ecart !== null && (
+        <span className="text-[11px] px-1" style={{ color: ecart < 0 ? 'var(--f-soft-danger)' : ecart > 0 ? 'var(--f-success)' : 'var(--f-muted)' }}>
+          {ecart === 0 ? '= conseillé' : ecart < 0 ? `${formatPrix(-ecart)} sous le conseillé` : `+${formatPrix(ecart)} / conseillé`}
+        </span>
+      )}
     </span>
   )
 }
