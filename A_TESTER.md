@@ -16,16 +16,16 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 ### La page
 - [x] Menu admin : une seule entrée **Catalogue** ; onglets Bibliothèque · Méthodes de préparation · Épices & inserts · Frais & marge · Codes promo
 - [x] Une ligne par pièce : photo, pièce, méthode, prépa, achat moyen (« 7,46 € / pièce » + « €/kg × poids »), prix conseillé, **prix en boutique**, **en vente**
-- [ ] **Recherche** (pièce ou produit) et **filtres** : Tout · En vente · Brouillons · Sans photo · Sans produit (les chiffres sont justes)
+- [x] **Recherche** (pièce ou produit) et **filtres** : Tout · En vente · Brouillons · Sans photo · Sans produit (les chiffres sont justes)
 
 ### Gérer un produit sans quitter la page
-- [ ] **Prix en boutique** : cliquer dessus, changer, Entrée → enregistré ; dessous « = conseillé », « −3 € / conseillé » (rouge) ou « +2 € / conseillé »
-- [ ] Interrupteur **En vente** → le produit apparaît / disparaît de la Boutique (refusé si le prix est à 0)
-- [ ] **Glisser une photo** sur la vignette (ou cliquer dessus) → devient la photo principale du produit
-- [ ] Crayon → la **fiche produit s'ouvre sur la même page** ; Enregistrer → la ligne est à jour
+- [x] **Prix en boutique** : cliquer dessus, changer, Entrée → enregistré ; dessous « = conseillé », « −3 € / conseillé » (rouge) ou « +2 € / conseillé »
+- [x] Interrupteur **En vente** → le produit apparaît / disparaît de la Boutique (refusé si le prix est à 0)
+- [x] **Glisser une photo** sur la vignette (ou cliquer dessus) → devient la photo principale du produit
+- [x] Crayon → la **fiche produit s'ouvre sur la même page** ; Enregistrer → la ligne est à jour
 - [ ] **Créer le produit** sur une pièce sans produit → brouillon au prix conseillé, fiche ouverte ; le bouton devient l'interrupteur
 - [ ] Glisser une photo sur la vignette d'une pièce **sans produit** → brouillon créé directement avec la photo
-- [ ] **Nouveau produit** (bouton orange en haut) → fiche vide
+- [ ] **Nouveau produit** (bouton orange en haut) → fiche vide ; liste Catégorie → **+ Nouvelle catégorie…** → créée et choisie (visible ensuite dans la Bibliothèque)
 - [ ] Flèche d'une pièce → bloc « **Produits vendus avec cette pièce** » : dupliquer (copie en brouillon), supprimer, « Créer un autre produit avec cette pièce »
 - [ ] Un produit relié à aucune pièce apparaît dans le bloc « **Produits sans pièce** » en bas
 
@@ -57,7 +57,7 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 ## 4. Les autres onglets du Catalogue (réglages)
 
 - [ ] **Méthodes de préparation** : modifier un frais (montant, quantité, par pièce / au kg), en ajouter, en supprimer → les prix conseillés de la Bibliothèque bougent
-- [ ] **Épices & inserts**, chaque insert : **Achat** (€) et **Temps** (min) → « conseillé X € » ; **Appliquer** → le supplément prend ce prix (après le SQL `20261129_inserts_cout_temps.sql`)
+- [x] **Épices & inserts**, chaque insert : **Achat** (€) et **Temps** (min) → « conseillé X € » ; **Appliquer** → le supplément prend ce prix (après le SQL `20261129_inserts_cout_temps.sql`)
 - [x] **Épices & inserts** : catégories en pastilles, ajout de plusieurs d'un coup, modifier, masquer (œil), supprimer
 - [ ] **Frais & marge** : changer la marge → les prix conseillés de la Bibliothèque changent (remettez ensuite la vraie valeur)
 - [ ] **Codes promo** : la page s'ouvre comme avant

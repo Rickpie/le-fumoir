@@ -696,7 +696,7 @@ function Bibliotheque({ onglet = 'pieces' }) {
             key={edition.id || edition._cle || 'nouveau'}
             produit={edition}
             catalogue={d.catalogue}
-            onFerme={() => setEdition(null)}
+            onFerme={() => { setEdition(null); charger() }}
             onOptionCreee={ajouterOption}
             onEnregistre={async (_id, enchainement) => {
               await charger()

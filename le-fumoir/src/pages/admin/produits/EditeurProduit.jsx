@@ -10,6 +10,7 @@ import Button from '../../../components/ui/Button'
 import { useNotifications } from '../../../context/NotificationContext'
 
 const NOUVELLE_PIECE = '__nouvelle__'
+const NOUVELLE_CATEGORIE = '__nouvelle_categorie__'
 const champStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
 const champClasse = 'w-full px-3 py-2 rounded-lg border text-sm outline-none focus:border-[var(--f-accent)]'
 
@@ -105,6 +106,20 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
   }
 
   // Crée la pièce dans la bibliothèque sans quitter la fiche (prix et poids à relever plus tard)
+  // Nouvelle catégorie (ex : Agneau) créée sans quitter la fiche ; elle apparaît aussi dans la Bibliothèque
+  async function creerCategorie() {
+    const nom = (await demanderTexte('Nom de la nouvelle catégorie (ex : Agneau, Volaille…) :', {
+      titre: 'Nouvelle catégorie', texteBouton: 'Créer la catégorie',
+    }))?.trim()
+    if (!nom) return
+    const ordre = Math.max(0, ...catalogue.categories.map(c => c.ordre || 0)) + 1
+    const { data, error } = await supabase.from('categories').insert({ nom, ordre, est_viande: true }).select().single()
+    if (error) return notifier('Catégorie non créée : ' + error.message, 'erreur')
+    onOptionCreee('categories', data)
+    changerCategorie(data.id)
+    notifier(`Catégorie « ${nom} » créée. Réglez ses épices et inserts depuis la Bibliothèque (bouton « Épices & inserts »).`)
+  }
+
   async function creerPiece() {
     const nom = (await demanderTexte(`Nom de la nouvelle pièce (catégorie « ${nomCategorie} ») :`, {
       titre: 'Nouvelle pièce', valeur: form.nom.trim(), texteBouton: 'Créer la pièce',
@@ -184,10 +199,11 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
           <Bloc titre="Essentiel">
             <div className="grid sm:grid-cols-2 gap-3">
               <Champ label="Catégorie *">
-                <select value={form.categorie_id || ''} onChange={e => changerCategorie(e.target.value)}
+                <select value={form.categorie_id || ''} onChange={e => (e.target.value === NOUVELLE_CATEGORIE ? creerCategorie() : changerCategorie(e.target.value))}
                   className={champClasse} style={champStyle}>
                   <option value="">— Choisir —</option>
                   {catalogue.categories.map(c => <option key={c.id} value={c.id}>{c.nom}</option>)}
+                  <option value={NOUVELLE_CATEGORIE}>+ Nouvelle catégorie…</option>
                 </select>
               </Champ>
               <Champ label="Pièce de la bibliothèque" aide="Remplit le nom et le prix conseillé">
