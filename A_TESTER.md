@@ -85,14 +85,14 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 ## 6. Messages (Admin → Messages)
 
 - [x] Point orange = non lu ; ouvrir un message le marque lu (la pastille du menu baisse)
-- [ ] « Répondre » ouvre votre messagerie avec l'adresse et le sujet pré-remplis
-- [ ] Marquer non lu ; filtre « Non lus seulement » ; supprimer
+- [x] « Répondre » ouvre votre messagerie avec l'adresse et le sujet pré-remplis
+- [x] Marquer non lu ; filtre « Non lus seulement » ; supprimer
 
 ## 7. Bibliothèque des pièces (Admin → Bibliothèque des pièces)
 
-- [ ] Onglet **Pièces** : vos pièces rangées par catégorie, avec « achat moyen » et « prix conseillé »
-- [ ] Badge vert « en vente » sur les pièces qui ont un produit en vente
-- [ ] Modifier un nom, une méthode de préparation, un temps de prépa → enregistré (recharger pour vérifier)
+- [x] Onglet **Pièces** : vos pièces rangées par catégorie, avec « achat moyen » et « prix conseillé »
+- [x] Badge vert « en vente » sur les pièces qui ont un produit en vente
+- [x] Modifier un nom, une méthode de préparation, un temps de prépa → enregistré (recharger pour vérifier)
 - [ ] Ouvrir une pièce (flèche) → ses **relevés de prix** ; en ajouter un : taper €/kg + poids → le prix pièce se calcule seul ; Ajouter
 - [ ] Le prix conseillé de la pièce change après l'ajout du relevé
 - [ ] Ajouter une pièce (champ en bas de chaque catégorie + Entrée)

@@ -182,6 +182,19 @@ function OngletPieces({ d, action }) {
                     </div>
                   </div>
                   {ouverte === m.id && (
+                    <label className="flex items-center gap-2 pl-10 pr-2 pb-2 text-xs" style={{ color: 'var(--f-muted)' }}>
+                      Catégorie de la pièce :
+                      <select value={m.categorie_id} className={`${champ} w-40`} style={champStyle}
+                        onChange={e => {
+                          const nouvelle = d.categories.find(c => String(c.id) === e.target.value)
+                          action(() => supabase.from('morceaux').update({ categorie_id: e.target.value }).eq('id', m.id),
+                            `« ${m.nom} » déplacée dans ${nouvelle?.nom}`)
+                        }}>
+                        {d.categories.map(c => <option key={c.id} value={c.id}>{c.nom}</option>)}
+                      </select>
+                    </label>
+                  )}
+                  {ouverte === m.id && (
                     <Releves piece={m} releves={d.obsParPiece[m.id] || []}
                       onAjoute={payload => action(() => supabase.from('observations_marche').insert(payload), 'Relevé ajouté')}
                       onSupprime={o => action(() => supabase.from('observations_marche').delete().eq('id', o.id))} />
