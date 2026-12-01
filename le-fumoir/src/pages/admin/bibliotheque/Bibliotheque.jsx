@@ -9,7 +9,7 @@ import {
   calculerAlignements, texteAlignements, appliquerAlignements,
 } from '../produits/donnees'
 import EditeurProduit from '../produits/EditeurProduit'
-import { Vignette, ChampPrix, LigneProduit } from './LigneProduit'
+import { Vignette, ChampPrix, LigneProduit, PrixAFixer } from './LigneProduit'
 import { useNotifications } from '../../../context/NotificationContext'
 import { calculerPrixSuggere, coutFrais } from '../../../utils/prixSuggere'
 import { illustrationPour } from '../../../utils/illustration'
@@ -413,7 +413,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                         </>
                       ) : (
                         <>
-                        <span className="w-24 text-right" style={{ color: 'var(--f-muted)' }} title="Jamais mise en vente : le prix conseillé sera appliqué">—</span>
+                        <div className="w-24 flex justify-end"><PrixAFixer prixConseille={conseille} onValide={v => actions.creerAvecPrix(m, v)} /></div>
                         <div className="w-32 flex justify-center">
                           <Interrupteur actif={false} onClick={() => actions.mettreEnVente(m, c)} />
                         </div>
@@ -485,6 +485,9 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                       <div className="flex-1 min-w-0 flex flex-col gap-3">
                         <div className="rounded-lg p-2" style={{ background: 'var(--f-bg-subtle)' }}>
                           <p className="text-xs font-semibold mb-1" style={{ color: 'var(--f-accent)' }}>Produits vendus avec cette pièce</p>
+                          <p className="text-[11px] mb-1" style={{ color: 'var(--f-muted)' }}>
+                            Plusieurs contenances sur la même carte (ex : 250 ml et 1 L) ? Crayon → bloc « Formats (contenances) ».
+                          </p>
                           {produits.length === 0 && <p className="text-xs" style={{ color: 'var(--f-muted)' }}>Pas encore de fiche : le crayon de la ligne la crée.</p>}
                           {produits.map(p => <LigneProduit key={p.id} produit={p} illustration={illustration} prixConseille={conseille} actions={actions} />)}
                         </div>
@@ -702,6 +705,20 @@ function Bibliotheque({ onglet = 'pieces' }) {
         notifier(`« ${m.nom} » mis en vente à ${c.prix} € (illustration en attendant une photo)`)
         charger()
       } catch (e) { notifier('Mise en vente impossible : ' + e.message, 'erreur') }
+    },
+
+    // Prix tapé sur une pièce sans fiche : crée la fiche en brouillon avec ce prix (sans l'ouvrir)
+    async creerAvecPrix(m, valeur) {
+      const prix = parseFloat(String(valeur).replace(',', '.'))
+      if (!(prix > 0)) return
+      try {
+        await enregistrerProduit({
+          ...optionsParDefaut(d.catalogue, m.categorie_id),
+          nom: m.nom, prix, morceau_id: m.id, categorie_id: m.categorie_id, visible: false, photos: [],
+        })
+        notifier(`« ${m.nom} » : fiche créée en brouillon à ${prix.toFixed(2)} €. Allumez l'interrupteur pour la mettre en vente.`)
+        charger()
+      } catch (e) { notifier('Fiche non créée : ' + e.message, 'erreur') }
     },
 
     // Crée la fiche en brouillon (nom, prix conseillé, options de la catégorie) puis l'ouvre
