@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
-import { ChevronDown, ChevronUp, ChevronRight, Trash2, Eye, EyeOff, Plus, Pencil, Sprout, Search, Sparkles, Camera } from 'lucide-react'
+import { ChevronDown, ChevronUp, ChevronRight, Trash2, Eye, EyeOff, Plus, Pencil, Sprout, Search, Sparkles } from 'lucide-react'
 import { supabase } from '../../../supabase'
 import Interrupteur from '../../../components/admin/Interrupteur'
 import {
@@ -10,7 +10,6 @@ import {
 } from '../produits/donnees'
 import EditeurProduit from '../produits/EditeurProduit'
 import { Vignette, ChampPrix, LigneProduit, PrixAFixer } from './LigneProduit'
-import ImportReleves from './ImportReleves'
 import { useNotifications } from '../../../context/NotificationContext'
 import { calculerPrixSuggere, coutFrais } from '../../../utils/prixSuggere'
 import { illustrationPour } from '../../../utils/illustration'
@@ -216,7 +215,6 @@ function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
   }, [pieceInitiale])
   const [nouvelles, setNouvelles] = useState({}) // nom de pièce saisi par catégorie
   const [optionsOuvertes, setOptionsOuvertes] = useState(null) // catégorie dont on règle les épices
-  const [importPhotos, setImportPhotos] = useState(false) // fenêtre « Relevés en photo »
   const [filtre, setFiltre] = useState(() => {
     const f = { pas_en_vente: 'brouillon', sans_photo: 'a_completer' }[filtreInitial] || filtreInitial
     return FILTRES.some(x => x.id === f) ? f : 'tout'
@@ -298,10 +296,6 @@ function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
             {f.label} <span style={{ color: 'var(--f-muted)' }}>{compte(f.id)}</span>
           </button>
         ))}
-        <button onClick={() => setImportPhotos(true)} className="flex items-center gap-1 text-sm px-3 py-1.5 rounded-lg border hover:bg-white/5"
-          style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }} title="Envoyer des photos d'étiquettes : le site lit les prix et remplit les relevés">
-          <Camera size={15} /> Relevés en photo
-        </button>
         <button onClick={() => alignerCategorie(null)} className="flex items-center gap-1 text-sm px-3 py-1.5 rounded-lg border hover:bg-white/5"
           style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }} title="Mettre tous les prix en boutique (et ceux de chaque format) au prix conseillé — la liste s'affiche avant de valider">
           <Sparkles size={15} /> Aligner tous les prix
@@ -576,10 +570,6 @@ function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
           </section>
         )
       })}
-
-      <AnimatePresence>
-        {importPhotos && <ImportReleves pieces={d.pieces} onFerme={() => setImportPhotos(false)} onTermine={() => { setImportPhotos(false); action(async () => ({}), 'Prix conseillés recalculés avec les nouveaux relevés') }} />}
-      </AnimatePresence>
 
       {sansPiece.length > 0 && (
         <section className="rounded-2xl border overflow-hidden" style={{ borderColor: 'var(--f-border)', background: 'var(--f-card)' }}>

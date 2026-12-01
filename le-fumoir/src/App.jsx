@@ -49,6 +49,7 @@ import Bibliotheque from './pages/admin/bibliotheque/Bibliotheque'
 import CatalogueLayout from './pages/admin/CatalogueLayout'
 import VersBibliotheque from './pages/admin/VersBibliotheque'
 import AdminConservation from './pages/admin/AdminConservation'
+import AdminReleves from './pages/admin/AdminReleves'
 
 
 function App() {
@@ -93,6 +94,7 @@ function App() {
           <Route element={<CatalogueLayout />}>
             <Route path="referentiel" element={<Bibliotheque onglet="pieces" />} />
             <Route path="methodes" element={<Bibliotheque onglet="methodes" />} />
+            <Route path="releves" element={<AdminReleves />} />
             <Route path="options" element={<AdminOptions />} />
             <Route path="conservation" element={<AdminConservation />} />
             <Route path="calculateur-config" element={<AdminCalculateurConfig />} />

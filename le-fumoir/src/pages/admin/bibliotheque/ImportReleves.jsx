@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react'
-import { motion } from 'framer-motion'
-import { X, Camera, Loader2, Trash2, AlertTriangle, Check } from 'lucide-react'
+import { Camera, Loader2, Trash2, AlertTriangle, Check } from 'lucide-react'
 import { supabase } from '../../../supabase'
 import { compresser } from '../../../utils/photos'
 import { useNotifications } from '../../../context/NotificationContext'
@@ -39,9 +38,9 @@ const versBase64 = blob => new Promise((ok, ko) => {
   lecteur.readAsDataURL(blob)
 })
 
-// Relevés de prix en photo : on glisse les photos d'étiquettes, le site les lit (Google Gemini),
+// Relevés de prix en photo (onglet Relevés) : on glisse les photos d'étiquettes, le site les lit (Google Gemini),
 // on vérifie le tableau, on ajoute tout d'un coup.
-function ImportReleves({ pieces, onFerme, onTermine }) {
+function ImportReleves({ pieces, onTermine }) {
   const { notifier } = useNotifications()
   const [magasin, setMagasin] = useState('')
   const [date, setDate] = useState(AUJOURDHUI)
@@ -101,29 +100,22 @@ function ImportReleves({ pieces, onFerme, onTermine }) {
     })))
     if (error) return notifier('Relevés non ajoutés : ' + error.message, 'erreur')
     notifier(`${pretes.length} relevé(s) ajouté(s)${lignes.length > pretes.length ? ` — ${lignes.length - pretes.length} ligne(s) ignorée(s) (sans pièce ou sans prix)` : ''}`)
+    setLignes([])
     onTermine()
   }
 
   const couleurStatut = { ok: 'var(--f-success)', douteux: 'var(--f-amber)', erreur: 'var(--f-danger)' }
 
   return (
-    <>
-      <motion.div className="fixed inset-0 z-40" style={{ background: 'rgba(0,0,0,0.55)' }}
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => !enCours && onFerme()} />
-      <motion.div className="fixed inset-2 sm:inset-6 z-50 rounded-2xl border flex flex-col overflow-hidden"
-        style={{ background: 'var(--f-bg)', borderColor: 'var(--f-border)' }}
-        initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }}>
-        <header className="flex items-center justify-between px-5 py-4 border-b" style={{ borderColor: 'var(--f-border)' }}>
-          <div>
-            <h2 className="text-xl" style={{ color: 'var(--f-heading)' }}>Relevés de prix en photo</h2>
-            <p className="text-xs" style={{ color: 'var(--f-muted)' }}>
-              Glissez vos photos d'étiquettes : le site lit les prix, vous vérifiez, puis « Ajouter ». Les photos ne sont pas conservées.
-            </p>
-          </div>
-          <button onClick={onFerme} disabled={enCours} aria-label="Fermer" style={{ color: 'var(--f-muted)' }}><X size={22} /></button>
+    <section className="rounded-2xl border flex flex-col overflow-hidden" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+        <header className="px-4 py-3 border-b" style={{ borderColor: 'var(--f-border)', background: 'var(--f-sidebar)' }}>
+          <h3 className="text-lg f-display" style={{ color: 'var(--f-accent)' }}>Ajouter des relevés en photo</h3>
+          <p className="text-xs" style={{ color: 'var(--f-muted)' }}>
+            Glissez vos photos d'étiquettes : le site lit les prix, vous vérifiez, puis « Ajouter ». Les photos ne sont pas conservées.
+          </p>
         </header>
 
-        <div className="flex-1 overflow-y-auto p-5 flex flex-col gap-4">
+        <div className="p-4 flex flex-col gap-4">
           <div className="flex flex-wrap items-end gap-3">
             <label className="flex flex-col text-xs gap-1" style={{ color: 'var(--f-muted)' }}>Magasin (pour toute la série)
               <input value={magasin} onChange={e => setMagasin(e.target.value)} placeholder="ex : Carrefour Lannion" className={`${champ} w-56`} style={champStyle} />
@@ -191,8 +183,7 @@ function ImportReleves({ pieces, onFerme, onTermine }) {
             Ajouter {pretes.length || ''} relevé(s)
           </button>
         </footer>
-      </motion.div>
-    </>
+    </section>
   )
 }
 
