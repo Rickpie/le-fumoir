@@ -42,16 +42,15 @@ export async function chargerCatalogue() {
   }
 
   // Prix conseillé d'un format (ex : 250 ml) : prix au kg / au litre de la pièce × quantité,
-  // + les frais de la méthode du format (bouteille, pot…), + son temps de travail, + tournée, marge, charges
+  // + son emballage (bouteille, pot…), + les frais de la méthode de la pièce, + son temps de travail, + fumage, marge, charges
   const prixSuggerePourFormat = (morceauId, format) => {
     const m = (morceaux.data || []).find(x => x.id === morceauId)
     if (!m || !(parseFloat(format.quantite) > 0)) return null
-    const profilId = format.profil_id || m.profil_id
     return calculerPrixSuggere({ ...m, temps_prep_min: parseInt(format.temps_min) || 0 }, {
       observations: obsParMorceau[morceauId] || [],
-      fraisProfil: fraisParProfil[profilId] || [],
+      fraisProfil: fraisParProfil[m.profil_id] || [], // frais communs de la méthode de la pièce (étiquette…)
       config: config.data || [],
-    }, { poidsG: parseFloat(format.quantite) })
+    }, { poidsG: parseFloat(format.quantite), emballage: parseFloat(format.cout_emballage) || 0 })
   }
 
   return {
@@ -60,7 +59,7 @@ export async function chargerCatalogue() {
       epices: (epicesParProduit[p.id] || []).map(l => l.epice_id),
       inserts: (insertsParProduit[p.id] || []).map(l => l.insert_id),
       photos: (photosParProduit[p.id] || []).map(l => ({ url: l.photo_url, legende: l.legende || '' })),
-      formats: (formatsParProduit[p.id] || []).slice().sort((a, b) => (parseFloat(a.quantite) || 0) - (parseFloat(b.quantite) || 0)).map(f => ({ id: f.id, nom: f.nom, quantite: f.quantite, profil_id: f.profil_id || '', temps_min: f.temps_min, prix: f.prix })),
+      formats: (formatsParProduit[p.id] || []).slice().sort((a, b) => (parseFloat(a.quantite) || 0) - (parseFloat(b.quantite) || 0)).map(f => ({ id: f.id, nom: f.nom, quantite: f.quantite, cout_emballage: f.cout_emballage ?? 0, temps_min: f.temps_min, prix: f.prix })),
     })),
     categories: categories.data || [],
     epices: epices.data || [],
@@ -115,7 +114,7 @@ export async function enregistrerProduit(p) {
     photos.length && supabase.from('produit_photos').insert(photos.map((ph, ordre) => ({ produit_id: id, photo_url: ph.url, legende: ph.legende || null, ordre }))),
     // Formats rangés par taille (du plus petit au plus grand), quel que soit l'ordre de saisie
     Array.isArray(p.formats) && p.formats.length && supabase.from('produit_formats').insert([...p.formats].sort((a, b) => (parseFloat(a.quantite) || 0) - (parseFloat(b.quantite) || 0)).map((f, ordre) => ({
-      produit_id: id, nom: f.nom.trim(), quantite: parseFloat(f.quantite) || 0, profil_id: f.profil_id || null,
+      produit_id: id, nom: f.nom.trim(), quantite: parseFloat(f.quantite) || 0, cout_emballage: parseFloat(f.cout_emballage) || 0,
       temps_min: parseInt(f.temps_min) || 0, prix: parseFloat(f.prix) || 0, ordre,
     }))),
   ])

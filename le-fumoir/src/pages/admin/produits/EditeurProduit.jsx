@@ -41,7 +41,7 @@ function versFormulaire(p) {
   return {
     ...p,
     prix: deuxDecimales(p.prix),
-    formats: (p.formats || []).map(f => ({ ...f, prix: deuxDecimales(f.prix) })),
+    formats: (p.formats || []).map(f => ({ ...f, prix: deuxDecimales(f.prix), cout_emballage: deuxDecimales(f.cout_emballage ?? 0) })),
     photos: [
       ...(p.photo_url ? [{ url: p.photo_url, legende: p.photo_legende || '' }] : []),
       ...(p.photos || []),

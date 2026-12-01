@@ -26,7 +26,8 @@ export function coutFrais(frais, poidsG) {
   return frais.type_calcul === 'poids' ? (poidsG / 1000) * montant : montant
 }
 
-// `ajustements` (calculateur) : { prixKg, poidsG, marge, tauxHoraire } remplacent les valeurs par défaut
+// `ajustements` : { prixKg, poidsG, marge, tauxHoraire } remplacent les valeurs par défaut ;
+// { emballage } = coût d'emballage d'un format (bouteille, pot…), ajouté au prix de revient
 export function calculerPrixSuggere(morceau, { observations = [], fraisProfil = [], config = [] }, ajustements = {}) {
   if (!morceau) return null
 
@@ -42,11 +43,14 @@ export function calculerPrixSuggere(morceau, { observations = [], fraisProfil = 
   const fraisPreparation = fraisProfil.reduce((s, f) => s + coutFrais(f, poidsG), 0)
   const totalTournee = config.filter(c => c.type === 'tournee').reduce((s, c) => s + (parseFloat(c.valeur) || 0), 0)
   const nbPiecesTournee = valeur('nb_pieces_tournee') || 5
-  // Pièce fumée d'avance (huile, sel…) : pas de tournée entière par article, le fumage passe par un frais de sa méthode
-  const fraisTournee = morceau.fume_avance ? 0 : totalTournee / nbPiecesTournee
+  // Pièce fumée d'avance (huile, sel…) : pas de tournée entière par article, mais son coût de fumage au kg / au litre
+  const fraisTournee = morceau.fume_avance
+    ? ((parseFloat(morceau.cout_fumage_kg) || 0) * poidsG) / 1000
+    : totalTournee / nbPiecesTournee
+  const emballage = nombre(ajustements.emballage) || 0
   const mainOeuvre = ((morceau.temps_prep_min || 0) / 60) * tauxHoraire
 
-  const prixRevient = coutMatiere + fraisPreparation + fraisTournee + mainOeuvre
+  const prixRevient = coutMatiere + fraisPreparation + fraisTournee + mainOeuvre + emballage
   const { prix, charges } = prixAvecCharges(prixRevient, marge, config)
   return {
     prix,
@@ -55,7 +59,7 @@ export function calculerPrixSuggere(morceau, { observations = [], fraisProfil = 
     marge,
     prixKg,
     poidsG: Math.round(poidsG),
-    detail: { coutMatiere, fraisPreparation, fraisTournee, totalTournee, nbPiecesTournee, mainOeuvre, tauxHoraire },
+    detail: { coutMatiere, fraisPreparation, fraisTournee, totalTournee, nbPiecesTournee, mainOeuvre, tauxHoraire, emballage, fumeAvance: !!morceau.fume_avance },
     donneesSuffisantes: prixKg > 0 && poidsG > 0,
   }
 }

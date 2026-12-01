@@ -169,7 +169,7 @@ function DetailCalcul({ piece, c, frais }) {
       {frais.length === 0 && ligne('Frais de préparation', piece.profil_id ? 'aucun frais' : 'aucune méthode', euros(0))}
       {frais.map(f => ligne(f.label, `${euros(f.montant)}${(parseInt(f.quantite) || 1) > 1 ? ` × ${f.quantite}` : ''}${f.type_calcul === 'poids' ? ' au kg' : ''}`, euros(coutFrais(f, c.poidsG))))}
       {piece.fume_avance
-        ? ligne('Part de tournée', "fumé d'avance : fumage compté dans la méthode", euros(0))
+        ? ligne('Fumage', `fumé d'avance : ${euros(piece.cout_fumage_kg || 0)} par ${unites(piece).prix.replace('€/', '')}`, euros(dt.fraisTournee))
         : ligne('Part de tournée', `${euros(dt.totalTournee)} ÷ ${dt.nbPiecesTournee} pièces`, euros(dt.fraisTournee))}
       {ligne("Main-d'œuvre", `${piece.temps_prep_min || 0} min × ${dt.tauxHoraire} €/h`, euros(dt.mainOeuvre))}
       <div className="border-t my-1" style={{ borderColor: 'var(--f-border)' }} />
@@ -374,6 +374,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                           <button onClick={() => actions.ouvrir(produit)} className="self-start px-2 text-[11px] hover:underline"
                             style={{ color: manque.length ? 'var(--f-amber)' : 'var(--f-success)' }} title="Ouvrir la fiche produit">
                             {manque.length ? `à compléter : ${manque.join(', ')}` : '✓ fiche complète'}
+                            {m.fume_avance && !(parseFloat(m.cout_fumage_kg) > 0) && <span style={{ color: 'var(--f-amber)' }}> · ⚠ coût du fumage</span>}
                           </button>
                         )
                       })()}
@@ -488,10 +489,19 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                             onChange={e => action(() => supabase.from('morceaux').update({ fume_avance: e.target.checked }).eq('id', m.id),
                               e.target.checked ? `« ${m.nom} » : fumé d'avance (sans tournée ni prix dégressif)` : `« ${m.nom} » : fumé à la commande`)} />
                           <span>
-                            <strong>Fumé d'avance</strong> (en stock) : pas de tournée dans le prix, pas de prix dégressif.
-                            <span className="block" style={{ color: 'var(--f-muted)' }}>Ajoutez le coût du fumage comme un frais de sa méthode (ex : « Part de fumage » 0.30 €).</span>
+                            <strong>Fumé d'avance</strong> (en stock) : pas de tournée entière dans le prix, pas de prix dégressif.
                           </span>
                         </label>
+                        {m.fume_avance && (
+                          <label className="flex flex-wrap items-center gap-2 text-xs pl-5" style={{ color: 'var(--f-text)' }}
+                            title="Ce que vous coûte le fumage pour 1 kg (ou 1 litre) : ex. une séance de 5 € pour 5 litres = 1.00 €">
+                            Coût du fumage :
+                            <ChampSurPlace type="number" step="0.01" min="0" valeur={deuxDecimales(m.cout_fumage_kg || 0)} className="w-20 text-right" style={champStyle}
+                              onValide={v => action(() => supabase.from('morceaux').update({ cout_fumage_kg: parseFloat(v) || 0 }).eq('id', m.id), 'Coût du fumage enregistré')} />
+                            € par {m.unite === 'L' ? 'litre' : 'kg'}
+                            {!(parseFloat(m.cout_fumage_kg) > 0) && <span style={{ color: 'var(--f-amber)' }}>⚠ à indiquer</span>}
+                          </label>
+                        )}
                         <DetailCalcul piece={m} c={c} frais={d.fraisParMethode[m.profil_id] || []} />
                       </div>
                       <div className="flex-1 min-w-0 flex flex-col gap-3">

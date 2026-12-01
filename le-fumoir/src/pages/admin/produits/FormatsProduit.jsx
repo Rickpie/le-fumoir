@@ -28,17 +28,22 @@ function FormatsProduit({ formats, onChange, catalogue, morceauId }) {
     }))
   }
   const completerNom = (i, nom) => (/^\d+([.,]\d+)?$/.test(nom.trim()) ? maj(i, 'nom', nomAuto(nom.trim().replace(',', '.'))) : null)
-  const ajouter = () => onChange([...formats, { nom: '', quantite: '', profil_id: '', temps_min: '', prix: '' }])
+  const ajouter = () => onChange([...formats, { nom: '', quantite: '', cout_emballage: '', temps_min: '', prix: '' }])
   const retirer = i => onChange(formats.filter((_, j) => j !== i))
 
   return (
     <div className="flex flex-col gap-2">
       <p className="text-xs" style={{ color: 'var(--f-muted)' }}>
         Vendu en plusieurs contenances (huile, sel…) ? Ajoutez un format par taille : le client choisira sur la fiche.
-        Sans format, le produit a un seul prix (vente à la pièce).
+        Sans format, le produit a un seul prix (vente à la pièce). Les frais de la méthode de la pièce (étiquette…) s'ajoutent à chaque format.
         {!piece && formats.length > 0 && ' Reliez le produit à une pièce pour obtenir un prix conseillé.'}
       </p>
 
+      {piece?.fume_avance && !(parseFloat(piece.cout_fumage_kg) > 0) && formats.length > 0 && (
+        <p className="text-xs rounded-lg px-3 py-2" style={{ background: 'rgba(232,148,74,0.12)', color: 'var(--f-amber)' }}>
+          ⚠ Pièce fumée d'avance sans coût de fumage : indiquez-le dans la Bibliothèque (flèche de la pièce), sinon le fumage n'est pas compté.
+        </p>
+      )}
       {formats.map((f, i) => {
         const s = piece ? catalogue.prixSuggerePourFormat(piece.id, f) : null
         return (
@@ -60,11 +65,10 @@ function FormatsProduit({ formats, onChange, catalogue, morceauId }) {
             </div>
             <div className="flex items-start gap-2">
               <label className="flex-1 min-w-0 flex flex-col gap-1">
-                <span className="text-[10px] uppercase tracking-wider" style={{ color: 'var(--f-muted)' }}>Méthode (emballage)</span>
-                <select value={f.profil_id || ''} onChange={e => maj(i, 'profil_id', e.target.value)} className={champ} style={champStyle}>
-                  <option value="">Méthode de la pièce</option>
-                  {(catalogue.methodes || []).map(m => <option key={m.id} value={m.id}>{m.nom}</option>)}
-                </select>
+                <span className="text-[10px] uppercase tracking-wider" style={{ color: 'var(--f-muted)' }}>Emballage (€)</span>
+                <input type="number" step="0.01" min="0" value={f.cout_emballage ?? ''} onChange={e => maj(i, 'cout_emballage', e.target.value)}
+                  onBlur={e => maj(i, 'cout_emballage', deuxDecimales(e.target.value))} placeholder="0.00 (bouteille, pot…)"
+                  className={`${champ} text-right`} style={champStyle} />
               </label>
               <label className="w-20 flex flex-col gap-1">
                 <span className="text-[10px] uppercase tracking-wider" style={{ color: 'var(--f-muted)' }}>Temps (min)</span>
