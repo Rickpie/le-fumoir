@@ -52,6 +52,32 @@ function ImportReleves({ pieces, onTermine }) {
 
   const majLigne = (id, champs) => setLignes(l => l.map(x => (x.id === id ? { ...x, ...champs } : x)))
 
+  // Lit une photo ; en cas de surcharge de Google, attend puis réessaie (3 fois maximum)
+  async function lireUne(ligne) {
+    majLigne(ligne.id, { statut: 'lecture', lu: '' })
+    for (let essai = 0; essai < 4; essai++) {
+      try {
+        const blob = await compresser(ligne.fichier)
+        const { data, error } = await supabase.functions.invoke('lire-etiquette', { body: { image: await versBase64(blob), type: 'image/jpeg' } })
+        let message = data?.error
+        if (error) { try { message = (await error.context.json()).error } catch { message = error.message } }
+        if (message && /patientez|surcharg|demand/i.test(message) && essai < 3) { setPause(true); await attendre(30000); setPause(false); continue }
+        if (message || !data) throw new Error(message || 'Lecture impossible')
+        const c = completer(data)
+        majLigne(ligne.id, {
+          statut: data.lisible ? 'ok' : 'douteux',
+          lu: [data.marque, data.produit].filter(Boolean).join(' — ') + (data.promo ? ' (promo)' : ''),
+          piece_id: devinerPiece(pieces, `${data.produit} ${data.marque || ''}`),
+          prix_kg: c.prix_kg ?? '', poids_g: c.quantite ?? '', prix_piece: c.prix ?? '',
+        })
+        return
+      } catch (e) {
+        majLigne(ligne.id, { statut: 'erreur', lu: e.message })
+        return
+      }
+    }
+  }
+
   async function lire(fichiers) {
     const images = [...fichiers].filter(f => f.type.startsWith('image/'))
     if (!images.length) return
@@ -59,30 +85,13 @@ function ImportReleves({ pieces, onTermine }) {
     setLignes(l => [...l, ...nouvelles])
     setEnCours(true)
     // Une photo à la fois : l'offre gratuite de Gemini limite le nombre de lectures par minute
-    for (const ligne of nouvelles) {
-      majLigne(ligne.id, { statut: 'lecture' })
-      for (let essai = 0; essai < 3; essai++) {
-        try {
-          const blob = await compresser(ligne.fichier)
-          const { data, error } = await supabase.functions.invoke('lire-etiquette', { body: { image: await versBase64(blob), type: 'image/jpeg' } })
-          let message = data?.error
-          if (error) { try { message = (await error.context.json()).error } catch { message = error.message } }
-          if (message && /patientez/.test(message) && essai < 2) { setPause(true); await attendre(30000); setPause(false); continue }
-          if (message || !data) throw new Error(message || 'Lecture impossible')
-          const c = completer(data)
-          majLigne(ligne.id, {
-            statut: data.lisible ? 'ok' : 'douteux',
-            lu: [data.marque, data.produit].filter(Boolean).join(' — ') + (data.promo ? ' (promo)' : ''),
-            piece_id: devinerPiece(pieces, `${data.produit} ${data.marque || ''}`),
-            prix_kg: c.prix_kg ?? '', poids_g: c.quantite ?? '', prix_piece: c.prix ?? '',
-          })
-          break
-        } catch (e) {
-          majLigne(ligne.id, { statut: 'erreur', lu: e.message })
-          break
-        }
-      }
-    }
+    for (const ligne of nouvelles) await lireUne(ligne)
+    setEnCours(false)
+  }
+
+  async function relire(ligne) {
+    setEnCours(true)
+    await lireUne(ligne)
     setEnCours(false)
   }
 
@@ -164,6 +173,10 @@ function ImportReleves({ pieces, onTermine }) {
                         </label>
                       ))}
                     </>
+                  )}
+                  {l.statut === 'erreur' && (
+                    <button onClick={() => relire(l)} disabled={enCours} className="text-xs px-2 py-1 rounded border"
+                      style={{ borderColor: 'var(--f-accent)', color: 'var(--f-accent)', opacity: enCours ? 0.5 : 1 }}>Réessayer</button>
                   )}
                   <button onClick={() => setLignes(x => x.filter(y => y.id !== l.id))} title="Retirer cette ligne" style={{ color: 'var(--f-danger)' }}>
                     <Trash2 size={15} />

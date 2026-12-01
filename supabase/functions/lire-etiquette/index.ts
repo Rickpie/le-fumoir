@@ -57,12 +57,14 @@ Deno.serve(async (req) => {
         }),
       })
       resultat = await appel.json()
-      if (appel.status !== 404) break // modèle introuvable : on essaie le suivant
+      // Modèle introuvable (404) ou surchargé (503 / 429) : on essaie le suivant
+      if (![404, 429, 503].includes(appel.status)) break
     }
     if (!appel) return reponse({ error: 'Aucun modèle Gemini disponible' }, 502)
     if (!appel.ok) {
       const message = resultat?.error?.message || `Erreur Gemini ${appel.status}`
-      return reponse({ error: appel.status === 429 ? 'Trop de photos d\'un coup : patientez une minute puis réessayez.' : message }, 502)
+      const surcharge = appel.status === 429 || appel.status === 503
+      return reponse({ error: surcharge ? 'Google est surchargé ou la limite gratuite est atteinte : patientez une minute, la lecture reprend.' : message }, 502)
     }
 
     const texte = resultat?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text || '').join('') || ''
