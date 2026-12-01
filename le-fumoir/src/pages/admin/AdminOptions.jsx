@@ -5,6 +5,7 @@ import { useNotifications } from '../../context/NotificationContext'
 import { appliquerCategoriesOption, TABLES_OPTIONS } from './produits/donnees'
 import Button from '../../components/ui/Button'
 import { supplementConseille } from '../../utils/prixSuggere'
+import { deuxDecimales } from '../../utils/montant'
 
 const champStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
 
@@ -48,7 +49,7 @@ function CoutInsert({ o, config, modifier }) {
   const champ = (cle, label, unite, pas) => (
     <label className="flex items-center gap-1" title={label}>
       {label}
-      <input type="number" step={pas} min="0" defaultValue={o[cle] ?? 0} key={`${cle}${o.id}${o[cle]}`}
+      <input type="number" step={pas} min="0" defaultValue={cle === 'cout_achat' ? deuxDecimales(o[cle] ?? 0) : (o[cle] ?? 0)} key={`${cle}${o.id}${o[cle]}`}
         onBlur={e => { const v = parseFloat(e.target.value) || 0; if (v !== (parseFloat(o[cle]) || 0)) modifier(o, { [cle]: cle === 'temps_min' ? Math.round(v) : v }) }}
         onKeyDown={e => e.key === 'Enter' && e.currentTarget.blur()}
         className="w-14 px-1.5 py-0.5 rounded border text-xs text-right outline-none" style={champStyle} />
@@ -177,7 +178,7 @@ function ListeOptions({ config, table, options, usages, categories, recharger })
                 {usages[o.id] || 0} produit{(usages[o.id] || 0) > 1 ? 's' : ''}
               </span>
 {table !== 'epices' && (<>
-              <input type="number" step="0.01" min="0" defaultValue={parseFloat(o.prix_supplement) || 0} key={`p${o.id}${o.prix_supplement}`}
+              <input type="number" step="0.01" min="0" defaultValue={deuxDecimales(o.prix_supplement || 0)} key={`p${o.id}${o.prix_supplement}`}
                 aria-label="Supplément" title="Supplément de prix pour le client"
                 onBlur={e => { const v = parseFloat(e.target.value) || 0; if (v !== (parseFloat(o.prix_supplement) || 0)) modifier(o, { prix_supplement: v }) }}
                 onKeyDown={e => e.key === 'Enter' && e.currentTarget.blur()}

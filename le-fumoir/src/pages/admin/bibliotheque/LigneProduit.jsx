@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Pencil, Copy, Trash2, Loader2, ImagePlus } from 'lucide-react'
 import Interrupteur from '../../../components/admin/Interrupteur'
+import { deuxDecimales } from '../../../utils/montant'
 
 
 // Vignette photo : cliquer pour choisir une image, ou glisser une photo depuis l'Explorateur.
@@ -52,8 +53,8 @@ export function ChampPrix({ produit, prixConseille, onValide }) {
   return (
     <span className="flex flex-col items-end leading-tight whitespace-nowrap">
       {edition ? (
-        <input type="number" step="0.01" min="0" autoFocus defaultValue={produit.prix ?? ''}
-          onBlur={e => { setEdition(false); if (String(e.target.value) !== String(produit.prix ?? '')) onValide(e.target.value) }}
+        <input type="number" step="0.01" min="0" autoFocus defaultValue={deuxDecimales(produit.prix)}
+          onBlur={e => { setEdition(false); if (parseFloat(e.target.value) !== parseFloat(produit.prix)) onValide(e.target.value) }}
           onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') setEdition(false) }}
           className="w-20 px-2 py-0.5 rounded border text-right text-sm font-semibold outline-none"
           style={{ borderColor: 'var(--f-accent)', background: 'var(--f-bg)', color: 'var(--f-heading)' }} />

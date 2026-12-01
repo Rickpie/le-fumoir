@@ -14,6 +14,7 @@ import { useNotifications } from '../../../context/NotificationContext'
 import { calculerPrixSuggere, coutFrais } from '../../../utils/prixSuggere'
 import { illustrationPour } from '../../../utils/illustration'
 import { envoyerPhoto } from '../../../utils/photos'
+import { deuxDecimales } from '../../../utils/montant'
 
 // Bibliothèque : la page centrale du catalogue. Une ligne = une pièce achetée + le(s) produit(s) vendu(s) avec.
 //  - Pièces (table morceaux), rangées par catégorie, avec leurs relevés de prix d'achat (observations_marche)
@@ -593,7 +594,7 @@ function OngletMethodes({ d, action }) {
               <div key={f.id} className="flex flex-wrap items-center gap-2 px-3 py-1.5 border-b" style={{ borderColor: 'var(--f-border)' }}>
                 <ChampSurPlace valeur={f.label} className="flex-1 min-w-[140px]"
                   onValide={v => v.trim() && action(() => supabase.from('frais_variables_profil').update({ label: v.trim() }).eq('id', f.id))} />
-                <ChampSurPlace type="number" step="0.01" min="0" valeur={f.montant} className="w-20 text-right" style={champStyle}
+                <ChampSurPlace type="number" step="0.01" min="0" valeur={deuxDecimales(f.montant)} className="w-20 text-right" style={champStyle}
                   onValide={v => action(() => supabase.from('frais_variables_profil').update({ montant: parseFloat(v) || 0 }).eq('id', f.id))} />
                 <span className="text-xs" style={{ color: 'var(--f-muted)' }}>€ ×</span>
                 <ChampSurPlace type="number" min="1" valeur={f.quantite || 1} className="w-14 text-right" style={champStyle}

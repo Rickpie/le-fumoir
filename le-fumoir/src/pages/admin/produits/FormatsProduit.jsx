@@ -1,4 +1,5 @@
 import { Plus, Trash2, Sparkles } from 'lucide-react'
+import { deuxDecimales } from '../../../utils/montant'
 
 const champ = 'px-2 py-1.5 rounded-lg border text-sm outline-none focus:border-[var(--f-accent)]'
 const champStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
@@ -41,7 +42,7 @@ function FormatsProduit({ formats, onChange, catalogue, morceauId }) {
               </select>
               <input type="number" min="0" value={f.temps_min} onChange={e => maj(i, 'temps_min', e.target.value)} placeholder="0"
                 className={`${champ} text-right`} style={champStyle} />
-              <input type="number" step="0.01" min="0" value={f.prix} onChange={e => maj(i, 'prix', e.target.value)} placeholder="0"
+              <input type="number" step="0.01" min="0" value={f.prix} onChange={e => maj(i, 'prix', e.target.value)} onBlur={e => maj(i, 'prix', deuxDecimales(e.target.value))} placeholder="0.00"
                 className={`${champ} text-right`} style={champStyle} />
               <button type="button" onClick={() => retirer(i)} title="Retirer ce format" className="justify-self-end p-1" style={{ color: 'var(--f-danger)' }}>
                 <Trash2 size={15} />
@@ -55,8 +56,8 @@ function FormatsProduit({ formats, onChange, catalogue, morceauId }) {
                       Conseillé : <strong style={{ color: 'var(--f-accent)' }}>{s.prix} €</strong>
                       {' '}(matière {s.detail.coutMatiere.toFixed(2)} € + frais et travail)
                     </span>
-                    {String(f.prix) !== String(s.prix) && (
-                      <button type="button" onClick={() => maj(i, 'prix', s.prix)} className="flex items-center gap-1 font-semibold" style={{ color: 'var(--f-accent)' }}>
+                    {parseFloat(f.prix) !== s.prix && (
+                      <button type="button" onClick={() => maj(i, 'prix', deuxDecimales(s.prix))} className="flex items-center gap-1 font-semibold" style={{ color: 'var(--f-accent)' }}>
                         <Sparkles size={12} /> Appliquer {s.prix} €
                       </button>
                     )}

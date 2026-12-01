@@ -10,6 +10,7 @@ import { supabase } from '../../../supabase'
 import { fourchettePoids } from '../../../utils/prixSuggere'
 import Button from '../../../components/ui/Button'
 import { useNotifications } from '../../../context/NotificationContext'
+import { deuxDecimales } from '../../../utils/montant'
 
 const NOUVELLE_PIECE = '__nouvelle__'
 const NOUVELLE_CATEGORIE = '__nouvelle_categorie__'
@@ -39,8 +40,8 @@ function Champ({ label, children, aide }) {
 function versFormulaire(p) {
   return {
     ...p,
-    prix: p.prix ?? '',
-    formats: p.formats || [],
+    prix: deuxDecimales(p.prix),
+    formats: (p.formats || []).map(f => ({ ...f, prix: deuxDecimales(f.prix) })),
     photos: [
       ...(p.photo_url ? [{ url: p.photo_url, legende: p.photo_legende || '' }] : []),
       ...(p.photos || []),
@@ -258,7 +259,7 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
             ) : (
             <div className="grid sm:grid-cols-2 gap-3 items-start">
                 <Champ label="Prix de vente (€) *">
-                  <input type="number" step="0.01" min="0" value={form.prix} onChange={e => maj('prix', e.target.value)}
+                  <input type="number" step="0.01" min="0" value={form.prix} onChange={e => maj('prix', e.target.value)} onBlur={e => maj('prix', deuxDecimales(e.target.value))}
                     className={champClasse} style={champStyle} />
                 </Champ>
                 {suggestion && (
@@ -270,8 +271,8 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
                           {' '}(revient {suggestion.prixRevient.toFixed(2)} € + {suggestion.marge} %)
                         </span>
                         {fourchettePoids(suggestion.poidsG) && <span style={{ color: 'var(--f-muted)' }}>Poids moyen : {fourchettePoids(suggestion.poidsG)}</span>}
-                        {String(form.prix) !== String(suggestion.prix) && (
-                          <button type="button" onClick={() => maj('prix', suggestion.prix)}
+                        {parseFloat(form.prix) !== suggestion.prix && (
+                          <button type="button" onClick={() => maj('prix', deuxDecimales(suggestion.prix))}
                             className="self-start flex items-center gap-1 font-semibold" style={{ color: 'var(--f-accent)' }}>
                             <Sparkles size={13} /> Appliquer {suggestion.prix} €
                           </button>
