@@ -573,6 +573,43 @@ function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
   )
 }
 
+// Liste des pièces qui utilisent une méthode : résumé par catégorie, détail dépliable au-delà de 3 pièces
+function UsageMethode({ pieces, categories, onOuvrir }) {
+  const [ouvert, setOuvert] = useState(false)
+  const parCategorie = categories
+    .map(c => ({ ...c, pieces: pieces.filter(m => m.categorie_id === c.id) }))
+    .filter(c => c.pieces.length)
+  const etiquette = m => (
+    <button key={m.id} type="button" onClick={() => onOuvrir(m.id)}
+      className="px-2 py-0.5 rounded-full border hover:bg-white/5" style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }}
+      title="Ouvrir cette pièce dans la Bibliothèque">{m.nom} →</button>
+  )
+  const court = pieces.length <= 3
+  return (
+    <div className="flex flex-col gap-1.5 px-3 py-2 border-b text-xs" style={{ borderColor: 'var(--f-border)', background: 'var(--f-bg-subtle)' }}>
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span style={{ color: 'var(--f-muted)' }}>Utilisée par :</span>
+        {pieces.length === 0 && <span style={{ color: 'var(--f-muted)' }}>aucune pièce (supprimable)</span>}
+        {court ? pieces.map(etiquette) : (
+          <>
+            <span style={{ color: 'var(--f-text)' }}>{pieces.length} pièces —</span>
+            <span style={{ color: 'var(--f-muted)' }}>{parCategorie.map(c => `${c.nom} (${c.pieces.length})`).join(' · ')}</span>
+            <button type="button" onClick={() => setOuvert(o => !o)} className="flex items-center gap-1 font-semibold" style={{ color: 'var(--f-accent)' }}>
+              {ouvert ? 'masquer' : 'voir'} <ChevronDown size={12} style={{ transform: ouvert ? 'rotate(180deg)' : 'none' }} />
+            </button>
+          </>
+        )}
+      </div>
+      {!court && ouvert && parCategorie.map(c => (
+        <div key={c.id} className="flex flex-wrap items-center gap-1.5 pl-2">
+          <span className="w-20 shrink-0" style={{ color: 'var(--f-muted)' }}>{c.nom}</span>
+          {c.pieces.map(etiquette)}
+        </div>
+      ))}
+    </div>
+  )
+}
+
 // ── Onglet Méthodes de préparation ───────────────────────────────────────────
 function OngletMethodes({ d, action }) {
   const navigate = useNavigate()
@@ -601,7 +638,6 @@ function OngletMethodes({ d, action }) {
         const frais = d.fraisParMethode[p.id] || []
         const piecesUtilisatrices = d.pieces.filter(m => m.profil_id === p.id)
         const utilisateurs = piecesUtilisatrices.length
-        const nomCat = id => d.categories.find(c => c.id === id)?.nom || ''
         const usage = utilisateurs ? `${utilisateurs} pièce(s)` : 'aucune pièce'
         const totalParPiece = frais.filter(f => f.type_calcul !== 'poids').reduce((s, f) => s + coutFrais(f, 0), 0)
         const totalAuKg = frais.filter(f => f.type_calcul === 'poids').reduce((s, f) => s + coutFrais(f, 1000), 0)
@@ -623,18 +659,8 @@ function OngletMethodes({ d, action }) {
                 <Trash2 size={15} />
               </button>
             </header>
-            {/* Pièces qui utilisent cette méthode : un clic ouvre la pièce dans la Bibliothèque */}
-            <div className="flex flex-wrap items-center gap-1.5 px-3 py-2 border-b text-xs" style={{ borderColor: 'var(--f-border)', background: 'var(--f-bg-subtle)' }}>
-              <span style={{ color: 'var(--f-muted)' }}>Utilisée par :</span>
-              {piecesUtilisatrices.length === 0 && <span style={{ color: 'var(--f-muted)' }}>aucune pièce (supprimable)</span>}
-              {piecesUtilisatrices.map(m => (
-                <button key={m.id} type="button" onClick={() => navigate(`/admin/referentiel?piece=${m.id}`)}
-                  className="px-2 py-0.5 rounded-full border hover:bg-white/5" style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }}
-                  title="Ouvrir cette pièce dans la Bibliothèque">
-                  {m.nom} <span style={{ color: 'var(--f-muted)' }}>· {nomCat(m.categorie_id)}</span> →
-                </button>
-              ))}
-            </div>
+            {/* Pièces qui utilisent cette méthode, par catégorie (repliable) : un clic ouvre la pièce dans la Bibliothèque */}
+            <UsageMethode pieces={piecesUtilisatrices} categories={d.categories} onOuvrir={id => navigate(`/admin/referentiel?piece=${id}`)} />
             {frais.map(f => (
               <div key={f.id} className="flex flex-wrap items-center gap-2 px-3 py-1.5 border-b" style={{ borderColor: 'var(--f-border)' }}>
                 <ChampSurPlace valeur={f.label} className="flex-1 min-w-[140px]"
