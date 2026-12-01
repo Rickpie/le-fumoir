@@ -9,7 +9,7 @@ const POIDS_MAX = 2 * 1024 * 1024 // 2 Mo après compression : au-delà, on refu
 const FORMAT_ILLISIBLE = "Format de photo non pris en charge (RAW d'appareil photo, HEIC d'iPhone…). Enregistrez-la en JPEG depuis votre appareil ou votre logiciel photo, puis réessayez."
 
 // Redimensionne et compresse une image dans le navigateur avant l'envoi (JPEG).
-async function compresser(fichier) {
+export async function compresser(fichier) {
   if (fichier.type === 'image/gif') return fichier
   try {
     const image = await createImageBitmap(fichier)
