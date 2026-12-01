@@ -43,7 +43,7 @@ function Boutique() {
 
     const { data: prods } = await supabase
       .from('produits')
-      .select('*, categories(nom, est_viande, illustration_url)')
+      .select('*, categories(nom, est_viande, illustration_url, accompagnement)')
       .eq('visible', true)
 
     const categoriesAvecProduits = (cats || []).filter(cat =>
@@ -212,6 +212,11 @@ function Boutique() {
                         {produit.description && (
                           <p className="text-xs line-clamp-2" style={{ color: 'var(--f-text)' }}>
                             {produit.description}
+                          </p>
+                        )}
+                        {produit.categories?.accompagnement && (
+                          <p className="text-xs mt-2 flex items-start gap-1.5" style={{ color: 'var(--f-accent)' }}>
+                            🔥 À ajouter à une commande de viande ou de poisson : fumé en même temps.
                           </p>
                         )}
                         {produit.categories?.est_viande && (

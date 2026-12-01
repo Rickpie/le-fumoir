@@ -32,6 +32,8 @@ function Panier() {
   const fraisActifs = modeRetrait === 'sur_place' ? [] : fraisCommande
   const totalFrais = fraisActifs.reduce((s, f) => s + parseFloat(f.valeur), 0)
   const remise = calculerRemise(nombrePiecesRemise, remiseParPiece, totalRemise)
+  // Accompagnements (huile, sel…) : jamais commandés seuls
+  const seulementAccompagnements = items.length > 0 && items.every(i => i.accompagnement)
   const totalAvecFrais = total - remise + totalFrais
 
   async function passerCommande() {
@@ -220,12 +222,19 @@ function Panier() {
           </div>
         ))}
 
+        {seulementAccompagnements && (
+          <p className="text-sm rounded-lg px-3 py-2" style={{ background: 'rgba(217,113,43,0.1)', color: 'var(--f-accent)' }}>
+            🔥 Les huiles et sels fumés sont fumés en même temps qu'une pièce de viande ou de poisson :
+            ajoutez au moins une pièce à votre panier pour pouvoir commander.
+          </p>
+        )}
+
         {/* Séparateur + Total */}
         <div className="pt-3 border-t flex items-center justify-between flex-wrap gap-3" style={{ borderColor: 'var(--f-border)' }}>
           <span className="text-lg font-semibold" style={{ color: 'var(--f-heading)' }}>Total : {totalAvecFrais.toFixed(2)} €</span>
           <Button
             onClick={passerCommande}
-            disabled={chargementPaiement || !cgvAcceptees}
+            disabled={chargementPaiement || !cgvAcceptees || seulementAccompagnements}
             icon={<CreditCard size={16} strokeWidth={2} />}
           >
             {chargementPaiement ? 'Redirection...' : 'Commander et payer'}

@@ -39,11 +39,6 @@ function FormatsProduit({ formats, onChange, catalogue, morceauId }) {
         {!piece && formats.length > 0 && ' Reliez le produit à une pièce pour obtenir un prix conseillé.'}
       </p>
 
-      {piece?.fume_avance && !(parseFloat(piece.cout_fumage_kg) > 0) && formats.length > 0 && (
-        <p className="text-xs rounded-lg px-3 py-2" style={{ background: 'rgba(232,148,74,0.12)', color: 'var(--f-amber)' }}>
-          ⚠ Pièce fumée d'avance sans coût de fumage : indiquez-le dans la Bibliothèque (flèche de la pièce), sinon le fumage n'est pas compté.
-        </p>
-      )}
       {formats.map((f, i) => {
         const s = piece ? catalogue.prixSuggerePourFormat(piece.id, f) : null
         return (

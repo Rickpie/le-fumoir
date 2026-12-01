@@ -58,7 +58,7 @@ Deno.serve(async (req) => {
     // ── Données de référence : tout vient de la base, rien du navigateur ──
     const idsProduits = [...new Set(items.map((i: any) => String(i.produit_id)))]
     const [{ data: produits }, { data: liensEpices }, { data: liensInserts }, { data: config }, { data: formatsRef }] = await Promise.all([
-      supabase.from('produits').select('id, nom, prix, photo_url, visible, morceau_id').in('id', idsProduits),
+      supabase.from('produits').select('id, nom, prix, photo_url, visible, morceau_id, categories(accompagnement)').in('id', idsProduits),
       supabase.from('produit_epices').select('produit_id, epices:epice_id (id, nom, visible)').in('produit_id', idsProduits),
       supabase.from('produit_inserts').select('produit_id, inserts:insert_id (id, nom, prix_supplement, visible)').in('produit_id', idsProduits),
       supabase.from('config_calculateur').select('type, cle, label, valeur').in('type', ['commande', 'remise']).order('ordre'),
@@ -124,9 +124,16 @@ Deno.serve(async (req) => {
         quantite,
         epices,
         inserts,
-        hors_remise: piecesAvance.has(produit.morceau_id),
+        // Accompagnement (huile, sel…) ou pièce fumée d'avance : hors prix dégressif
+        accompagnement: !!produit.categories?.accompagnement,
+        hors_remise: piecesAvance.has(produit.morceau_id) || !!produit.categories?.accompagnement,
       }
     })
+
+    // Les accompagnements sont fumés avec une pièce de viande ou de poisson : jamais commandés seuls
+    if (lignes.every(l => l.accompagnement)) {
+      throw new ErreurPanier('Les huiles et sels fumés se commandent avec au moins une pièce de viande ou de poisson')
+    }
 
     // ── Frais de commande (livraison), depuis la configuration ──
     // Les frais de tournée ne sont PAS facturés en plus : ils sont déjà répartis dans le prix des produits.

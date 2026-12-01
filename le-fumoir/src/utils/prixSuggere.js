@@ -43,10 +43,11 @@ export function calculerPrixSuggere(morceau, { observations = [], fraisProfil = 
   const fraisPreparation = fraisProfil.reduce((s, f) => s + coutFrais(f, poidsG), 0)
   const totalTournee = config.filter(c => c.type === 'tournee').reduce((s, c) => s + (parseFloat(c.valeur) || 0), 0)
   const nbPiecesTournee = valeur('nb_pieces_tournee') || 5
-  // Pièce fumée d'avance (huile, sel…) : pas de tournée entière par article, mais son coût de fumage au kg / au litre
-  const fraisTournee = morceau.fume_avance
-    ? ((parseFloat(morceau.cout_fumage_kg) || 0) * poidsG) / 1000
-    : totalTournee / nbPiecesTournee
+  // Accompagnement (huile, sel… fumés avec une commande de viande) : aucune séance de fumoir dans le prix.
+  // Pièce fumée d'avance (futurs produits en stock) : son coût de fumage au kg / au litre.
+  const fraisTournee = morceau.accompagnement ? 0
+    : morceau.fume_avance ? ((parseFloat(morceau.cout_fumage_kg) || 0) * poidsG) / 1000
+      : totalTournee / nbPiecesTournee
   const emballage = nombre(ajustements.emballage) || 0
   const mainOeuvre = ((morceau.temps_prep_min || 0) / 60) * tauxHoraire
 
@@ -59,7 +60,7 @@ export function calculerPrixSuggere(morceau, { observations = [], fraisProfil = 
     marge,
     prixKg,
     poidsG: Math.round(poidsG),
-    detail: { coutMatiere, fraisPreparation, fraisTournee, totalTournee, nbPiecesTournee, mainOeuvre, tauxHoraire, emballage, fumeAvance: !!morceau.fume_avance },
+    detail: { coutMatiere, fraisPreparation, fraisTournee, totalTournee, nbPiecesTournee, mainOeuvre, tauxHoraire, emballage, fumeAvance: !!morceau.fume_avance, accompagnement: !!morceau.accompagnement },
     donneesSuffisantes: prixKg > 0 && poidsG > 0,
   }
 }

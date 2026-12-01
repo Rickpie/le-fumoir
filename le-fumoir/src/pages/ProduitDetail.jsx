@@ -88,7 +88,7 @@ function ProduitDetail() {
   async function chargerProduit() {
     const [{ data: p }, { data: pe }, { data: pi }, { data: ph }, { data: fo }] = await Promise.all([
       supabase.from('produits')
-        .select('*, categories(nom, est_viande, illustration_url), modele_conservation:conservation_modele_id(texte)')
+        .select('*, categories(nom, est_viande, illustration_url, accompagnement), modele_conservation:conservation_modele_id(texte)')
         .eq('id', id).single(),
       supabase.from('produit_epices')
         .select('epice_id, epices:epice_id (id, nom, prix_supplement, visible)')
@@ -121,10 +121,13 @@ function ProduitDetail() {
   // Prix dégressif : affiché comme argument sous le bouton
   const [remiseParPiece, setRemiseParPiece] = useState(0)
   // Produit fumé d'avance (huile, sel…) : hors prix dégressif
-  const [horsRemise, setHorsRemise] = useState(false)
+  const [fumeAvance, setFumeAvance] = useState(false)
   useEffect(() => {
-    supabase.rpc('produit_fume_avance', { p_id: id }).then(({ data }) => setHorsRemise(!!data))
+    supabase.rpc('produit_fume_avance', { p_id: id }).then(({ data }) => setFumeAvance(!!data))
   }, [id])
+  // Accompagnement (huile, sel… fumés avec une commande) : hors prix dégressif, ne se commande pas seul
+  const accompagnement = !!produit?.categories?.accompagnement
+  const horsRemise = fumeAvance || accompagnement
   useEffect(() => {
     supabase.from('config_calculateur').select('valeur').eq('cle', 'remise_piece_supplementaire').maybeSingle()
       .then(({ data }) => setRemiseParPiece(parseFloat(data?.valeur) || 0))
@@ -174,7 +177,8 @@ function ProduitDetail() {
       produit_id: produit.id,
       nom: format ? `${produit.nom} — ${format.nom}` : produit.nom,
       format_id: format?.id || null,
-      hors_remise: horsRemise, // fumé d'avance : ne compte pas dans le prix dégressif (le serveur revérifie)
+      hors_remise: horsRemise, // fumé d'avance / accompagnement : ne compte pas dans le prix dégressif (le serveur revérifie)
+      accompagnement, // ne peut pas être commandé seul
       photo_url: produit.photo_url || imageProduit(produit).src,
       prix_unitaire: prixUnitaire,
       quantite,
@@ -267,6 +271,14 @@ function ProduitDetail() {
           </div>
           {epices.length > 0 && <p style={{ color: 'var(--f-muted)' }}>Les épices choisies peuvent contenir des allergènes (moutarde, céleri, sésame…).</p>}
         </dl>
+        {accompagnement && (
+          <div className="flex items-start gap-2 mb-6 p-3 rounded-lg" style={{ background: 'rgba(217,113,43,0.08)', border: '1px solid rgba(217,113,43,0.2)' }}>
+            <span>🔥</span>
+            <p className="text-xs" style={{ color: 'var(--f-heading)', lineHeight: '1.5' }}>
+              Fumé en même temps que vos pièces de viande ou de poisson : à ajouter à une commande qui en contient au moins une.
+            </p>
+          </div>
+        )}
         {estViande && (
           <div className="flex items-start gap-2 mb-6 p-3 rounded-lg" style={{ background: 'rgba(217,113,43,0.08)', border: '1px solid rgba(217,113,43,0.2)' }}>
             <Scale size={16} strokeWidth={2} className="shrink-0 mt-0.5" style={{ color: 'var(--f-accent)' }} />

@@ -32,8 +32,15 @@ export async function chargerCatalogue() {
   const fraisParProfil = grouper(frais.data, 'profil_id')
   const formatsParProduit = grouper(formats.data, 'produit_id')
 
+  // La pièce porte le réglage « accompagnement » de sa catégorie (pas de séance de fumoir dans le prix)
+  const categorieAccompagnement = new Set((categories.data || []).filter(c => c.accompagnement).map(c => c.id))
+  const piece = id => {
+    const m = (morceaux.data || []).find(x => x.id === id)
+    return m && { ...m, accompagnement: categorieAccompagnement.has(m.categorie_id) }
+  }
+
   const prixSuggerePour = morceauId => {
-    const m = (morceaux.data || []).find(x => x.id === morceauId)
+    const m = piece(morceauId)
     return calculerPrixSuggere(m, {
       observations: obsParMorceau[morceauId] || [],
       fraisProfil: fraisParProfil[m?.profil_id] || [],
@@ -44,7 +51,7 @@ export async function chargerCatalogue() {
   // Prix conseillé d'un format (ex : 250 ml) : prix au kg / au litre de la pièce × quantité,
   // + son emballage (bouteille, pot…), + les frais de la méthode de la pièce, + son temps de travail, + fumage, marge, charges
   const prixSuggerePourFormat = (morceauId, format) => {
-    const m = (morceaux.data || []).find(x => x.id === morceauId)
+    const m = piece(morceauId)
     if (!m || !(parseFloat(format.quantite) > 0)) return null
     return calculerPrixSuggere({ ...m, temps_prep_min: parseInt(format.temps_min) || 0 }, {
       observations: obsParMorceau[morceauId] || [],

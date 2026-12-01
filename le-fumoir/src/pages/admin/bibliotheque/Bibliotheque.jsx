@@ -168,7 +168,9 @@ function DetailCalcul({ piece, c, frais }) {
       {ligne('Matière', `${c.prixKg.toFixed(2)} ${unites(piece).prix} × ${c.poidsG} ${unites(piece).qte}`, euros(dt.coutMatiere))}
       {frais.length === 0 && ligne('Frais de préparation', piece.profil_id ? 'aucun frais' : 'aucune méthode', euros(0))}
       {frais.map(f => ligne(f.label, `${euros(f.montant)}${(parseInt(f.quantite) || 1) > 1 ? ` × ${f.quantite}` : ''}${f.type_calcul === 'poids' ? ' au kg' : ''}`, euros(coutFrais(f, c.poidsG))))}
-      {piece.fume_avance
+      {piece.accompagnement
+        ? ligne('Séance de fumoir', 'accompagnement : fumé avec une autre commande', euros(0))
+        : piece.fume_avance
         ? ligne('Fumage', `fumé d'avance : ${euros(piece.cout_fumage_kg || 0)} par ${unites(piece).prix.replace('€/', '')}`, euros(dt.fraisTournee))
         : ligne('Part de tournée', `${euros(dt.totalTournee)} ÷ ${dt.nbPiecesTournee} pièces`, euros(dt.fraisTournee))}
       {ligne("Main-d'œuvre", `${piece.temps_prep_min || 0} min × ${dt.tauxHoraire} €/h`, euros(dt.mainOeuvre))}
@@ -215,7 +217,8 @@ function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
   const produitsParPiece = useMemo(() => grouper(d.produits, 'morceau_id'), [d.produits])
   const idsPieces = useMemo(() => new Set(d.pieces.map(m => m.id)), [d.pieces])
   const nomCategorie = id => d.categories.find(c => c.id === id)?.nom
-  const calcul = m => calculerPrixSuggere(m, { observations: d.obsParPiece[m.id] || [], fraisProfil: d.fraisParMethode[m.profil_id] || [], config: d.config })
+  const estAccompagnement = m => !!d.categories.find(c => c.id === m.categorie_id)?.accompagnement
+  const calcul = m => calculerPrixSuggere({ ...m, accompagnement: estAccompagnement(m) }, { observations: d.obsParPiece[m.id] || [], fraisProfil: d.fraisParMethode[m.profil_id] || [], config: d.config })
 
   // Filtre et recherche : sur la pièce et ses produits
   const terme = recherche.trim().toLowerCase()
@@ -320,6 +323,13 @@ function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
                   onChange={e => action(() => supabase.from('categories').update({ est_viande: e.target.checked }).eq('id', cat.id))} />
                 Avertir : perte au séchage
               </label>
+              <label className="flex items-center gap-1.5 text-xs" style={{ color: 'var(--f-text)' }}
+                title="Huile, sel… fumés en même temps qu'une commande : pas de séance de fumoir dans le prix, pas de prix dégressif, ne se commande pas seul">
+                <input type="checkbox" checked={!!cat.accompagnement} style={{ accentColor: 'var(--f-accent)' }}
+                  onChange={e => action(() => supabase.from('categories').update({ accompagnement: e.target.checked }).eq('id', cat.id),
+                    e.target.checked ? `« ${cat.nom} » : accompagnement (sans séance de fumoir, à commander avec une viande ou un poisson)` : `« ${cat.nom} » : vendu seul, séance de fumoir comprise`)} />
+                Accompagnement
+              </label>
               <button type="button" onClick={() => setOptionsOuvertes(optionsOuvertes === cat.id ? null : cat.id)}
                 className="flex items-center gap-1 text-xs px-2 py-1 rounded-lg border hover:bg-white/5"
                 style={optionsOuvertes === cat.id ? { borderColor: 'var(--f-accent)', color: 'var(--f-heading)' } : { borderColor: 'var(--f-border)', color: 'var(--f-text)' }}
@@ -381,7 +391,6 @@ function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
                           <button onClick={() => actions.ouvrir(produit)} className="self-start px-2 text-[11px] hover:underline"
                             style={{ color: manque.length ? 'var(--f-amber)' : 'var(--f-success)' }} title="Ouvrir la fiche produit">
                             {manque.length ? `à compléter : ${manque.join(', ')}` : '✓ fiche complète'}
-                            {m.fume_avance && !(parseFloat(m.cout_fumage_kg) > 0) && <span style={{ color: 'var(--f-amber)' }}> · ⚠ coût du fumage</span>}
                           </button>
                         )
                       })()}
@@ -490,26 +499,7 @@ function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
                             <option value="L">litre (€/L, volume en ml)</option>
                           </select>
                         </label>
-                        <label className="flex items-start gap-2 text-xs" style={{ color: 'var(--f-text)' }}
-                          title="Pour ce que vous fumez à l'avance et en quantité (huile, sel…) : pas de tournée entière dans le prix, pas de prix dégressif">
-                          <input type="checkbox" checked={!!m.fume_avance} style={{ accentColor: 'var(--f-accent)' }} className="mt-0.5"
-                            onChange={e => action(() => supabase.from('morceaux').update({ fume_avance: e.target.checked }).eq('id', m.id),
-                              e.target.checked ? `« ${m.nom} » : fumé d'avance (sans tournée ni prix dégressif)` : `« ${m.nom} » : fumé à la commande`)} />
-                          <span>
-                            <strong>Fumé d'avance</strong> (en stock) : pas de tournée entière dans le prix, pas de prix dégressif.
-                          </span>
-                        </label>
-                        {m.fume_avance && (
-                          <label className="flex flex-wrap items-center gap-2 text-xs pl-5" style={{ color: 'var(--f-text)' }}
-                            title="Ce que vous coûte le fumage pour 1 kg (ou 1 litre) : ex. une séance de 5 € pour 5 litres = 1.00 €">
-                            Coût du fumage :
-                            <ChampSurPlace type="number" step="0.01" min="0" valeur={deuxDecimales(m.cout_fumage_kg || 0)} className="w-20 text-right" style={champStyle}
-                              onValide={v => action(() => supabase.from('morceaux').update({ cout_fumage_kg: parseFloat(v) || 0 }).eq('id', m.id), 'Coût du fumage enregistré')} />
-                            € par {m.unite === 'L' ? 'litre' : 'kg'}
-                            {!(parseFloat(m.cout_fumage_kg) > 0) && <span style={{ color: 'var(--f-amber)' }}>⚠ à indiquer</span>}
-                          </label>
-                        )}
-                        <DetailCalcul piece={m} c={c} frais={d.fraisParMethode[m.profil_id] || []} />
+                        <DetailCalcul piece={{ ...m, accompagnement: estAccompagnement(m) }} c={c} frais={d.fraisParMethode[m.profil_id] || []} />
                       </div>
                       <div className="flex-1 min-w-0 flex flex-col gap-3">
                         <div className="rounded-lg p-2" style={{ background: 'var(--f-bg-subtle)' }}>
