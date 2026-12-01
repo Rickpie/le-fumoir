@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import { ChevronDown, ChevronUp, ChevronRight, Trash2, Eye, EyeOff, Plus, Pencil, Sprout, Search, Sparkles } from 'lucide-react'
 import { supabase } from '../../../supabase'
@@ -195,9 +195,15 @@ const manquesFiche = p => [
   !p.description?.trim() && 'description',
 ].filter(Boolean)
 
-function OngletPieces({ d, action, actions, filtreInitial }) {
+function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
   const { confirmer, demanderTexte } = useNotifications()
-  const [ouverte, setOuverte] = useState(null)
+  const [ouverte, setOuverte] = useState(pieceInitiale || null)
+  // Arrivée depuis l'onglet Méthodes (?piece=…) : on fait défiler jusqu'à la pièce, dépliée et mise en évidence
+  useEffect(() => {
+    if (!pieceInitiale) return
+    const el = document.getElementById(`piece-${pieceInitiale}`)
+    el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }, [pieceInitiale])
   const [nouvelles, setNouvelles] = useState({}) // nom de pièce saisi par catégorie
   const [optionsOuvertes, setOptionsOuvertes] = useState(null) // catégorie dont on règle les épices
   const [filtre, setFiltre] = useState(() => {
@@ -357,7 +363,8 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
               const illustration = illustrationPour(cat.nom, m.nom, cat.illustration_url)
               const conseille = c.donneesSuffisantes ? c.prix : null
               return (
-                <div key={m.id} className="border-b last:border-b-0" style={{ borderColor: 'var(--f-border)', opacity: m.actif === false ? 0.5 : 1 }}>
+                <div key={m.id} id={`piece-${m.id}`} className="border-b last:border-b-0"
+                  style={{ borderColor: 'var(--f-border)', opacity: m.actif === false ? 0.5 : 1, ...(pieceInitiale === m.id ? { boxShadow: 'inset 3px 0 0 var(--f-accent)', background: 'rgba(217,113,43,0.06)' } : {}) }}>
                   <div className="flex items-center gap-2 px-3 py-1.5">
                     <button onClick={() => setOuverte(ouverte === m.id ? null : m.id)} title="Détail : produits, calcul, relevés de prix" className="w-4 shrink-0" style={{ color: 'var(--f-muted)' }}>
                       <ChevronRight size={16} style={{ transform: ouverte === m.id ? 'rotate(90deg)' : 'none' }} />
@@ -568,6 +575,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
 
 // ── Onglet Méthodes de préparation ───────────────────────────────────────────
 function OngletMethodes({ d, action }) {
+  const navigate = useNavigate()
   const [nouvelle, setNouvelle] = useState('')
   const [nouveauxFrais, setNouveauxFrais] = useState({})
   const fraisVide = { label: '', montant: '', quantite: '1', type_calcul: 'fixe' }
@@ -591,10 +599,10 @@ function OngletMethodes({ d, action }) {
       </p>
       {d.methodes.map(p => {
         const frais = d.fraisParMethode[p.id] || []
-        const nbPieces = d.pieces.filter(m => m.profil_id === p.id).length
-        const nbFormats = d.produits.reduce((n, pr) => n + (pr.formats || []).filter(f => f.profil_id === p.id).length, 0)
-        const utilisateurs = nbPieces + nbFormats
-        const usage = [nbPieces && `${nbPieces} pièce(s)`, nbFormats && `${nbFormats} format(s)`].filter(Boolean).join(' et ') || '0 pièce'
+        const piecesUtilisatrices = d.pieces.filter(m => m.profil_id === p.id)
+        const utilisateurs = piecesUtilisatrices.length
+        const nomCat = id => d.categories.find(c => c.id === id)?.nom || ''
+        const usage = utilisateurs ? `${utilisateurs} pièce(s)` : 'aucune pièce'
         const totalParPiece = frais.filter(f => f.type_calcul !== 'poids').reduce((s, f) => s + coutFrais(f, 0), 0)
         const totalAuKg = frais.filter(f => f.type_calcul === 'poids').reduce((s, f) => s + coutFrais(f, 1000), 0)
         const nf = nouveauxFrais[p.id] || fraisVide
@@ -607,7 +615,7 @@ function OngletMethodes({ d, action }) {
               <span className="text-xs" style={{ color: 'var(--f-muted)' }}>utilisée par {usage} · {euros(totalParPiece)} par unité{totalAuKg > 0 ? ` + ${euros(totalAuKg)} par kg` : ''}</span>
               <button title="Supprimer la méthode" style={{ color: 'var(--f-danger)', opacity: utilisateurs ? 0.3 : 1 }}
                 onClick={() => (utilisateurs
-                  ? action(null, null, `Utilisée par ${usage} : changez d'abord leur méthode (pièces : Bibliothèque ; formats : fiche produit).`)
+                  ? action(null, null, `Utilisée par : ${piecesUtilisatrices.map(m => m.nom).join(', ')}. Cliquez leur nom sous le titre de la méthode pour aller changer leur méthode.`)
                   : action(async () => {
                     await supabase.from('frais_variables_profil').delete().eq('profil_id', p.id)
                     return supabase.from('profils_preparation').delete().eq('id', p.id)
@@ -615,6 +623,18 @@ function OngletMethodes({ d, action }) {
                 <Trash2 size={15} />
               </button>
             </header>
+            {/* Pièces qui utilisent cette méthode : un clic ouvre la pièce dans la Bibliothèque */}
+            <div className="flex flex-wrap items-center gap-1.5 px-3 py-2 border-b text-xs" style={{ borderColor: 'var(--f-border)', background: 'var(--f-bg-subtle)' }}>
+              <span style={{ color: 'var(--f-muted)' }}>Utilisée par :</span>
+              {piecesUtilisatrices.length === 0 && <span style={{ color: 'var(--f-muted)' }}>aucune pièce (supprimable)</span>}
+              {piecesUtilisatrices.map(m => (
+                <button key={m.id} type="button" onClick={() => navigate(`/admin/referentiel?piece=${m.id}`)}
+                  className="px-2 py-0.5 rounded-full border hover:bg-white/5" style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }}
+                  title="Ouvrir cette pièce dans la Bibliothèque">
+                  {m.nom} <span style={{ color: 'var(--f-muted)' }}>· {nomCat(m.categorie_id)}</span> →
+                </button>
+              ))}
+            </div>
             {frais.map(f => (
               <div key={f.id} className="flex flex-wrap items-center gap-2 px-3 py-1.5 border-b" style={{ borderColor: 'var(--f-border)' }}>
                 <ChampSurPlace valeur={f.label} className="flex-1 min-w-[140px]"
@@ -825,7 +845,7 @@ function Bibliotheque({ onglet = 'pieces' }) {
         </p>
       </div>
       {onglet === 'pieces'
-        ? <OngletPieces d={d} action={action} actions={actions} filtreInitial={searchParams.get('filtre')} />
+        ? <OngletPieces d={d} action={action} actions={actions} filtreInitial={searchParams.get('filtre')} pieceInitiale={searchParams.get('piece')} />
         : <OngletMethodes d={d} action={action} />}
 
       <AnimatePresence>
