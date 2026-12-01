@@ -54,8 +54,7 @@ function AdminReleves() {
   const moyenne = valeurs => (valeurs.length ? valeurs.reduce((a, b) => a + b, 0) / valeurs.length : null)
   const moyKg = moyenne(liste.filter(o => o.prix_kg).map(o => parseFloat(o.prix_kg)))
   const moyPoids = moyenne(liste.filter(o => o.poids_g).map(o => parseInt(o.poids_g)))
-  const unitesSelection = new Set(liste.map(o => pieceParId[o.morceau_id]?.unite || 'kg'))
-  const enLitres = unitesSelection.size === 1 && unitesSelection.has('L')
+  const enLitres = pieceParId[filtrePiece]?.unite === 'L'
 
   async function supprimer(o) {
     if (!(await confirmer(`Supprimer ce relevé (${pieceParId[o.morceau_id]?.nom || '?'}, ${o.magasin || 'sans magasin'}) ?`, { danger: true }))) return
@@ -110,9 +109,9 @@ function AdminReleves() {
         {liste.length > 0 && (
           <p className="px-4 py-2 text-xs border-b" style={{ borderColor: 'var(--f-border)', background: 'var(--f-bg-subtle)', color: 'var(--f-text)' }}>
             {liste.length} relevé(s)
-            {moyKg != null && unitesSelection.size === 1 && <> · moyenne <strong style={{ color: 'var(--f-heading)' }}>{moyKg.toFixed(2)} {enLitres ? '€/L' : '€/kg'}</strong></>}
-            {moyPoids != null && unitesSelection.size === 1 && <> · {enLitres ? 'volume' : 'poids'} moyen <strong style={{ color: 'var(--f-heading)' }}>{Math.round(moyPoids)} {enLitres ? 'ml' : 'g'}</strong></>}
-            {unitesSelection.size > 1 && <span style={{ color: 'var(--f-muted)' }}> · choisissez une pièce pour voir les moyennes</span>}
+            {moyKg != null && filtrePiece && <> · moyenne <strong style={{ color: 'var(--f-heading)' }}>{moyKg.toFixed(2)} {enLitres ? '€/L' : '€/kg'}</strong></>}
+            {moyPoids != null && filtrePiece && <> · {enLitres ? 'volume' : 'poids'} moyen <strong style={{ color: 'var(--f-heading)' }}>{Math.round(moyPoids)} {enLitres ? 'ml' : 'g'}</strong></>}
+            {!filtrePiece && <span style={{ color: 'var(--f-muted)' }}> · choisissez une pièce pour voir ses moyennes</span>}
           </p>
         )}
 
