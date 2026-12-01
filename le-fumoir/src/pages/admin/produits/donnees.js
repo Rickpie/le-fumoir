@@ -200,14 +200,26 @@ export async function appliquerCategoriesOption(table, optionId, categories, anc
 // Renvoie les produits dont le prix diffère du prix conseillé de leur pièce,
 // et ceux qu'on ne peut pas calculer (pas de pièce ou pas de relevé de prix).
 export function calculerAlignements(catalogue, ids = catalogue.produits.map(p => p.id)) {
-  // Les produits vendus en formats ont un prix par format (fiche produit) : pas d'alignement global
-  const cibles = catalogue.produits.filter(p => ids.includes(p.id) && !p.formats?.length)
-  const avecCalcul = cibles.map(p => ({ p, s: p.morceau_id ? catalogue.prixSuggerePour(p.morceau_id) : null }))
-  return {
-    changements: avecCalcul.filter(x => x.s?.donneesSuffisantes && x.s.prix !== parseFloat(x.p.prix))
-      .map(({ p, s }) => ({ id: p.id, nom: p.nom, ancien: parseFloat(p.prix), nouveau: s.prix })),
-    sansCalcul: avecCalcul.filter(x => !x.s?.donneesSuffisantes).map(x => x.p.nom),
+  const cibles = catalogue.produits.filter(p => ids.includes(p.id))
+  const changements = []
+  const sansCalcul = []
+  for (const p of cibles) {
+    if (p.formats?.length) {
+      // Produit à formats (250 ml, 1 L…) : chaque format est aligné sur son propre prix conseillé
+      for (const f of p.formats) {
+        const s = p.morceau_id ? catalogue.prixSuggerePourFormat(p.morceau_id, f) : null
+        if (!s?.donneesSuffisantes) { sansCalcul.push(`${p.nom} — ${f.nom}`); continue }
+        if (s.prix !== parseFloat(f.prix)) {
+          changements.push({ type: 'format', id: f.id, produitId: p.id, nom: `${p.nom} — ${f.nom}`, ancien: parseFloat(f.prix) || 0, nouveau: s.prix })
+        }
+      }
+      continue
+    }
+    const s = p.morceau_id ? catalogue.prixSuggerePour(p.morceau_id) : null
+    if (!s?.donneesSuffisantes) { sansCalcul.push(p.nom); continue }
+    if (s.prix !== parseFloat(p.prix)) changements.push({ id: p.id, nom: p.nom, ancien: parseFloat(p.prix), nouveau: s.prix })
   }
+  return { changements, sansCalcul }
 }
 
 export function texteAlignements({ changements, sansCalcul }) {
@@ -218,7 +230,16 @@ export function texteAlignements({ changements, sansCalcul }) {
 }
 
 export async function appliquerAlignements(changements) {
-  const resultats = await Promise.all(changements.map(c => supabase.from('produits').update({ prix: c.nouveau }).eq('id', c.id)))
+  const resultats = await Promise.all(changements.map(c => (c.type === 'format'
+    ? supabase.from('produit_formats').update({ prix: c.nouveau }).eq('id', c.id)
+    : supabase.from('produits').update({ prix: c.nouveau }).eq('id', c.id))))
   const erreur = resultats.find(r => r.error)?.error
   if (erreur) throw erreur
+  // Produits à formats : le prix affiché « à partir de » = le format le moins cher
+  const produitsAFormats = [...new Set(changements.filter(c => c.type === 'format').map(c => c.produitId))]
+  for (const id of produitsAFormats) {
+    const { data } = await supabase.from('produit_formats').select('prix').eq('produit_id', id)
+    const min = Math.min(...(data || []).map(f => parseFloat(f.prix) || 0))
+    if (Number.isFinite(min)) await supabase.from('produits').update({ prix: min }).eq('id', id)
+  }
 }
