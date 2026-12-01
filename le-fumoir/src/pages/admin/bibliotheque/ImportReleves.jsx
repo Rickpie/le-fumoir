@@ -52,7 +52,7 @@ function ImportReleves({ pieces, onTermine }) {
 
   const majLigne = (id, champs) => setLignes(l => l.map(x => (x.id === id ? { ...x, ...champs } : x)))
 
-  // Lit une photo ; en cas de surcharge de Google, attend puis réessaie (3 fois maximum)
+  // Lit une photo ; en cas de surcharge de Google, une seule nouvelle tentative après 10 secondes
   async function lireUne(ligne) {
     majLigne(ligne.id, { statut: 'lecture', lu: '' })
     for (let essai = 0; essai < 4; essai++) {
@@ -61,7 +61,7 @@ function ImportReleves({ pieces, onTermine }) {
         const { data, error } = await supabase.functions.invoke('lire-etiquette', { body: { image: await versBase64(blob), type: 'image/jpeg' } })
         let message = data?.error
         if (error) { try { message = (await error.context.json()).error } catch { message = error.message } }
-        if (message && /patientez|surcharg|demand/i.test(message) && essai < 3) { setPause(true); await attendre(30000); setPause(false); continue }
+        if (message && /patientez|surcharg|demand/i.test(message) && essai < 1) { setPause(true); await attendre(10000); setPause(false); continue }
         if (message || !data) throw new Error(message || 'Lecture impossible')
         const c = completer(data)
         majLigne(ligne.id, {
