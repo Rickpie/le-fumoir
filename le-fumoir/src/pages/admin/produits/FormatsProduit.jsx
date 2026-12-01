@@ -22,31 +22,43 @@ function FormatsProduit({ formats, onChange, catalogue, morceauId }) {
         {!piece && formats.length > 0 && ' Reliez le produit à une pièce pour obtenir un prix conseillé.'}
       </p>
 
-      {formats.length > 0 && (
-        <div className="hidden sm:grid grid-cols-[1.4fr_0.8fr_1.4fr_0.6fr_0.8fr_auto] gap-2 text-[10px] uppercase tracking-wider" style={{ color: 'var(--f-muted)' }}>
-          <span>Nom affiché</span><span>Quantité ({unite})</span><span>Méthode (emballage)</span><span>Temps (min)</span><span>Prix (€)</span><span />
-        </div>
-      )}
       {formats.map((f, i) => {
         const s = piece ? catalogue.prixSuggerePourFormat(piece.id, f) : null
         return (
-          <div key={i} className="flex flex-col gap-1 rounded-lg p-2 sm:p-0" style={{ background: 'transparent' }}>
-            <div className="grid grid-cols-2 sm:grid-cols-[1.4fr_0.8fr_1.4fr_0.6fr_0.8fr_auto] gap-2 items-center">
-              <input value={f.nom} onChange={e => maj(i, 'nom', e.target.value)} placeholder={unite === 'ml' ? 'ex : 250 ml' : 'ex : Pot de 100 g'}
-                className={champ} style={champStyle} />
-              <input type="number" min="0" value={f.quantite} onChange={e => maj(i, 'quantite', e.target.value)} placeholder={unite === 'ml' ? '250' : '100'}
-                className={`${champ} text-right`} style={champStyle} />
-              <select value={f.profil_id || ''} onChange={e => maj(i, 'profil_id', e.target.value)} className={champ} style={champStyle}>
-                <option value="">Méthode de la pièce</option>
-                {(catalogue.methodes || []).map(m => <option key={m.id} value={m.id}>{m.nom}</option>)}
-              </select>
-              <input type="number" min="0" value={f.temps_min} onChange={e => maj(i, 'temps_min', e.target.value)} placeholder="0"
-                className={`${champ} text-right`} style={champStyle} />
-              <input type="number" step="0.01" min="0" value={f.prix} onChange={e => maj(i, 'prix', e.target.value)} onBlur={e => maj(i, 'prix', deuxDecimales(e.target.value))} placeholder="0.00"
-                className={`${champ} text-right`} style={champStyle} />
-              <button type="button" onClick={() => retirer(i)} title="Retirer ce format" className="justify-self-end p-1" style={{ color: 'var(--f-danger)' }}>
+          <div key={i} className="flex flex-col gap-2 rounded-lg border p-3" style={{ borderColor: 'var(--f-border)', background: 'var(--f-bg-subtle)' }}>
+            <div className="flex items-start gap-2">
+              <label className="flex-1 min-w-0 flex flex-col gap-1">
+                <span className="text-[10px] uppercase tracking-wider" style={{ color: 'var(--f-muted)' }}>Nom affiché</span>
+                <input value={f.nom} onChange={e => maj(i, 'nom', e.target.value)} placeholder={unite === 'ml' ? 'ex : 250 ml' : 'ex : Pot de 100 g'}
+                  className={champ} style={champStyle} />
+              </label>
+              <label className="w-24 flex flex-col gap-1">
+                <span className="text-[10px] uppercase tracking-wider" style={{ color: 'var(--f-muted)' }}>Quantité ({unite})</span>
+                <input type="number" min="0" value={f.quantite} onChange={e => maj(i, 'quantite', e.target.value)} placeholder={unite === 'ml' ? '250' : '100'}
+                  className={`${champ} text-right`} style={champStyle} />
+              </label>
+              <button type="button" onClick={() => retirer(i)} title="Retirer ce format" className="mt-5 p-1" style={{ color: 'var(--f-danger)' }}>
                 <Trash2 size={15} />
               </button>
+            </div>
+            <div className="flex items-start gap-2">
+              <label className="flex-1 min-w-0 flex flex-col gap-1">
+                <span className="text-[10px] uppercase tracking-wider" style={{ color: 'var(--f-muted)' }}>Méthode (emballage)</span>
+                <select value={f.profil_id || ''} onChange={e => maj(i, 'profil_id', e.target.value)} className={champ} style={champStyle}>
+                  <option value="">Méthode de la pièce</option>
+                  {(catalogue.methodes || []).map(m => <option key={m.id} value={m.id}>{m.nom}</option>)}
+                </select>
+              </label>
+              <label className="w-20 flex flex-col gap-1">
+                <span className="text-[10px] uppercase tracking-wider" style={{ color: 'var(--f-muted)' }}>Temps (min)</span>
+                <input type="number" min="0" value={f.temps_min} onChange={e => maj(i, 'temps_min', e.target.value)} placeholder="0"
+                  className={`${champ} text-right`} style={champStyle} />
+              </label>
+              <label className="w-24 flex flex-col gap-1">
+                <span className="text-[10px] uppercase tracking-wider" style={{ color: 'var(--f-muted)' }}>Prix (€)</span>
+                <input type="number" step="0.01" min="0" value={f.prix} onChange={e => maj(i, 'prix', e.target.value)} onBlur={e => maj(i, 'prix', deuxDecimales(e.target.value))} placeholder="0.00"
+                  className={`${champ} text-right`} style={champStyle} />
+              </label>
             </div>
             {s && (
               <div className="flex flex-wrap items-center gap-2 text-xs pl-1" style={{ color: 'var(--f-muted)' }}>
