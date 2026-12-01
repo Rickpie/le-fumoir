@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Trash2, Search } from 'lucide-react'
+import { Trash2, X } from 'lucide-react'
 import { supabase } from '../../supabase'
 import { useNotifications } from '../../context/NotificationContext'
 import ImportReleves from './bibliotheque/ImportReleves'
@@ -16,7 +16,9 @@ function AdminReleves() {
   const [pieces, setPieces] = useState([])
   const [releves, setReleves] = useState(null)
   const [filtrePiece, setFiltrePiece] = useState('')
-  const [recherche, setRecherche] = useState('')
+  const [filtreMagasin, setFiltreMagasin] = useState('')
+  const [du, setDu] = useState('')
+  const [au, setAu] = useState('')
   const [nb, setNb] = useState(PAR_PAGE)
 
   const charger = useCallback(async () => {
@@ -31,10 +33,29 @@ function AdminReleves() {
   useEffect(() => { charger() }, [charger])
 
   const pieceParId = useMemo(() => Object.fromEntries(pieces.map(p => [p.id, p])), [pieces])
-  const terme = recherche.trim().toLowerCase()
+  // Magasins déjà utilisés (« Auchan » et « auchan » regroupés)
+  const cleMagasin = m => (m || '').trim().toLowerCase()
+  const magasins = useMemo(() => {
+    const vus = new Map()
+    for (const o of releves || []) if (o.magasin?.trim() && !vus.has(cleMagasin(o.magasin))) vus.set(cleMagasin(o.magasin), o.magasin.trim())
+    return [...vus.entries()].sort((a, b) => a[1].localeCompare(b[1], 'fr'))
+  }, [releves])
+
+  // Filtres combinables : pièce + magasin + période
   const liste = (releves || []).filter(o =>
     (!filtrePiece || o.morceau_id === filtrePiece) &&
-    (!terme || (o.magasin || '').toLowerCase().includes(terme) || (pieceParId[o.morceau_id]?.nom || '').toLowerCase().includes(terme)))
+    (!filtreMagasin || cleMagasin(o.magasin) === filtreMagasin) &&
+    (!du || (o.date_observation || '') >= du) &&
+    (!au || (o.date_observation || '') <= au))
+  const filtreActif = filtrePiece || filtreMagasin || du || au
+  const effacer = () => { setFiltrePiece(''); setFiltreMagasin(''); setDu(''); setAu('') }
+
+  // Résumé de la sélection : moyennes (comme le calcul du prix conseillé)
+  const moyenne = valeurs => (valeurs.length ? valeurs.reduce((a, b) => a + b, 0) / valeurs.length : null)
+  const moyKg = moyenne(liste.filter(o => o.prix_kg).map(o => parseFloat(o.prix_kg)))
+  const moyPoids = moyenne(liste.filter(o => o.poids_g).map(o => parseInt(o.poids_g)))
+  const unitesSelection = new Set(liste.map(o => pieceParId[o.morceau_id]?.unite || 'kg'))
+  const enLitres = unitesSelection.size === 1 && unitesSelection.has('L')
 
   async function supprimer(o) {
     if (!(await confirmer(`Supprimer ce relevé (${pieceParId[o.morceau_id]?.nom || '?'}, ${o.magasin || 'sans magasin'}) ?`, { danger: true }))) return
@@ -60,15 +81,40 @@ function AdminReleves() {
           <h3 className="text-lg f-display flex-1" style={{ color: 'var(--f-accent)' }}>
             Historique <span className="text-sm" style={{ color: 'var(--f-muted)' }}>({liste.length})</span>
           </h3>
-          <div className="relative">
-            <Search size={14} className="absolute left-2 top-1/2 -translate-y-1/2" style={{ color: 'var(--f-muted)' }} />
-            <input value={recherche} onChange={e => setRecherche(e.target.value)} placeholder="Magasin ou pièce…" className={`${champ} pl-7 w-48`} style={champStyle} />
-          </div>
-          <select value={filtrePiece} onChange={e => setFiltrePiece(e.target.value)} className={champ} style={champStyle}>
-            <option value="">Toutes les pièces</option>
-            {pieces.map(p => <option key={p.id} value={p.id}>{p.nom}</option>)}
-          </select>
         </header>
+        <div className="flex flex-wrap items-end gap-2 px-4 py-3 border-b" style={{ borderColor: 'var(--f-border)' }}>
+          <label className="flex flex-col text-[11px] gap-1" style={{ color: 'var(--f-muted)' }}>Pièce
+            <select value={filtrePiece} onChange={e => setFiltrePiece(e.target.value)} className={champ} style={champStyle}>
+              <option value="">Toutes</option>
+              {pieces.map(p => <option key={p.id} value={p.id}>{p.nom}</option>)}
+            </select>
+          </label>
+          <label className="flex flex-col text-[11px] gap-1" style={{ color: 'var(--f-muted)' }}>Magasin
+            <select value={filtreMagasin} onChange={e => setFiltreMagasin(e.target.value)} className={champ} style={champStyle}>
+              <option value="">Tous</option>
+              {magasins.map(([cle, nom]) => <option key={cle} value={cle}>{nom}</option>)}
+            </select>
+          </label>
+          <label className="flex flex-col text-[11px] gap-1" style={{ color: 'var(--f-muted)' }}>Du
+            <input type="date" value={du} onChange={e => setDu(e.target.value)} className={champ} style={champStyle} />
+          </label>
+          <label className="flex flex-col text-[11px] gap-1" style={{ color: 'var(--f-muted)' }}>Au
+            <input type="date" value={au} onChange={e => setAu(e.target.value)} className={champ} style={champStyle} />
+          </label>
+          {filtreActif && (
+            <button onClick={effacer} className="flex items-center gap-1 text-xs px-2 py-2" style={{ color: 'var(--f-accent)' }}>
+              <X size={13} /> Effacer les filtres
+            </button>
+          )}
+        </div>
+        {liste.length > 0 && (
+          <p className="px-4 py-2 text-xs border-b" style={{ borderColor: 'var(--f-border)', background: 'var(--f-bg-subtle)', color: 'var(--f-text)' }}>
+            {liste.length} relevé(s)
+            {moyKg != null && unitesSelection.size === 1 && <> · moyenne <strong style={{ color: 'var(--f-heading)' }}>{moyKg.toFixed(2)} {enLitres ? '€/L' : '€/kg'}</strong></>}
+            {moyPoids != null && unitesSelection.size === 1 && <> · {enLitres ? 'volume' : 'poids'} moyen <strong style={{ color: 'var(--f-heading)' }}>{Math.round(moyPoids)} {enLitres ? 'ml' : 'g'}</strong></>}
+            {unitesSelection.size > 1 && <span style={{ color: 'var(--f-muted)' }}> · choisissez une pièce pour voir les moyennes</span>}
+          </p>
+        )}
 
         {releves === null && <p className="p-4 text-sm" style={{ color: 'var(--f-muted)' }}>Chargement…</p>}
         {releves && liste.length === 0 && <p className="p-4 text-sm" style={{ color: 'var(--f-muted)' }}>Aucun relevé.</p>}
