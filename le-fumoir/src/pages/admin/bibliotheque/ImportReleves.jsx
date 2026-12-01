@@ -140,7 +140,7 @@ function ImportReleves({ pieces, onTermine }) {
             style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)', opacity: enCours ? 0.6 : 1 }}>
             <Camera size={28} style={{ color: 'var(--f-accent)' }} />
             {enCours
-              ? (pause ? 'Pause d\'une minute (limite de l\'offre gratuite), la lecture reprend toute seule…' : 'Lecture des étiquettes en cours…')
+              ? (pause ? 'Google est saturé : nouvelle tentative dans 10 secondes…' : 'Lecture des étiquettes en cours…')
               : 'Glissez vos photos d\'étiquettes ici, ou cliquez pour les choisir (plusieurs à la fois)'}
             <input ref={input} type="file" accept="image/*" multiple className="hidden" onChange={e => { lire(e.target.files); e.target.value = '' }} />
           </button>
