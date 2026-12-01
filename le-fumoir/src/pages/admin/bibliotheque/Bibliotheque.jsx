@@ -756,6 +756,12 @@ function Bibliotheque({ onglet = 'pieces' }) {
     },
 
     vente(produit) {
+      // Produit à formats : chaque contenance doit avoir son prix → on ouvre la fiche pour les appliquer
+      const formatsSansPrix = (produit.formats || []).filter(f => !(parseFloat(f.prix) > 0))
+      if (!produit.visible && formatsSansPrix.length) {
+        notifier(`Format(s) sans prix : ${formatsSansPrix.map(f => f.nom).join(', ')}. Dans « Formats », cliquez « Appliquer » sous chacun (ou tapez un prix), enregistrez, puis rallumez l'interrupteur.`, 'info')
+        return setEdition(produit)
+      }
       if (!produit.visible && !(parseFloat(produit.prix) > 0)) return action(null, null, `« ${produit.nom} » n'a pas de prix : indiquez-le avant de le mettre en vente.`)
       action(() => supabase.from('produits').update({ visible: !produit.visible }).eq('id', produit.id),
         `« ${produit.nom} » ${produit.visible ? 'retiré de la boutique' : 'mis en vente'}`)
