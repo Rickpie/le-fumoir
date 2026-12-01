@@ -57,11 +57,13 @@ Deno.serve(async (req) => {
 
     // ── Données de référence : tout vient de la base, rien du navigateur ──
     const idsProduits = [...new Set(items.map((i: any) => String(i.produit_id)))]
-    const [{ data: produits }, { data: liensEpices }, { data: liensInserts }, { data: config }] = await Promise.all([
+    const [{ data: produits }, { data: liensEpices }, { data: liensInserts }, { data: config }, { data: formatsRef }] = await Promise.all([
       supabase.from('produits').select('id, nom, prix, photo_url, visible').in('id', idsProduits),
       supabase.from('produit_epices').select('produit_id, epices:epice_id (id, nom, visible)').in('produit_id', idsProduits),
       supabase.from('produit_inserts').select('produit_id, inserts:insert_id (id, nom, prix_supplement, visible)').in('produit_id', idsProduits),
       supabase.from('config_calculateur').select('type, cle, label, valeur').in('type', ['commande', 'remise']).order('ordre'),
+      // Contenances (ex : 250 ml / 1 L) : le prix vient du format choisi
+      supabase.from('produit_formats').select('id, produit_id, nom, prix').in('produit_id', idsProduits),
     ])
 
     const produitParId = new Map((produits || []).filter(p => p.visible).map(p => [p.id, p]))
@@ -95,15 +97,21 @@ Deno.serve(async (req) => {
         return { id: ref.id, nom: ref.nom, prix_supplement: parseFloat(ref.prix_supplement) || 0 }
       })
 
+      // Produit vendu en plusieurs contenances : le format choisi doit appartenir au produit
+      const formatsDuProduit = (formatsRef || []).filter(f => f.produit_id === produit.id)
+      const format = formatsDuProduit.length ? formatsDuProduit.find(f => f.id === item.format_id) : null
+      if (formatsDuProduit.length && !format) throw new ErreurPanier(`Choisissez une contenance pour « ${produit.nom} »`)
+
       const prixUnitaire = arrondi(
-        (parseFloat(produit.prix) || 0)
+        (parseFloat(format ? format.prix : produit.prix) || 0)
         + Math.max(0, epices.length - 1) * SUPPLEMENT_EPICE
         + inserts.reduce((s, i) => s + i.prix_supplement, 0)
       )
 
       return {
         produit_id: produit.id,
-        nom: produit.nom,
+        nom: format ? `${produit.nom} — ${format.nom}` : produit.nom,
+        ...(format ? { format: { id: format.id, nom: format.nom } } : {}),
         photo_url: produit.photo_url || null,
         prix_unitaire: prixUnitaire,
         quantite,

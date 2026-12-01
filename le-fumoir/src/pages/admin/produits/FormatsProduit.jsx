@@ -1,0 +1,78 @@
+import { Plus, Trash2, Sparkles } from 'lucide-react'
+
+const champ = 'px-2 py-1.5 rounded-lg border text-sm outline-none focus:border-[var(--f-accent)]'
+const champStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
+
+// Contenances d'un produit (ex : Huile 250 ml / 1 L, Sel 100 g / 1 kg).
+// Chaque format : nom, quantité (g ou ml selon la pièce), méthode (emballage), temps, prix — avec son prix conseillé.
+function FormatsProduit({ formats, onChange, catalogue, morceauId }) {
+  const piece = catalogue.morceaux.find(m => m.id === morceauId)
+  const unite = piece?.unite === 'L' ? 'ml' : 'g'
+
+  const maj = (i, cle, valeur) => onChange(formats.map((f, j) => (j === i ? { ...f, [cle]: valeur } : f)))
+  const ajouter = () => onChange([...formats, { nom: '', quantite: '', profil_id: '', temps_min: '', prix: '' }])
+  const retirer = i => onChange(formats.filter((_, j) => j !== i))
+
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="text-xs" style={{ color: 'var(--f-muted)' }}>
+        Vendu en plusieurs contenances (huile, sel…) ? Ajoutez un format par taille : le client choisira sur la fiche.
+        Sans format, le produit a un seul prix (vente à la pièce).
+        {!piece && formats.length > 0 && ' Reliez le produit à une pièce pour obtenir un prix conseillé.'}
+      </p>
+
+      {formats.length > 0 && (
+        <div className="hidden sm:grid grid-cols-[1.4fr_0.8fr_1.4fr_0.6fr_0.8fr_auto] gap-2 text-[10px] uppercase tracking-wider" style={{ color: 'var(--f-muted)' }}>
+          <span>Nom affiché</span><span>Quantité ({unite})</span><span>Méthode (emballage)</span><span>Temps (min)</span><span>Prix (€)</span><span />
+        </div>
+      )}
+      {formats.map((f, i) => {
+        const s = piece ? catalogue.prixSuggerePourFormat(piece.id, f) : null
+        return (
+          <div key={i} className="flex flex-col gap-1 rounded-lg p-2 sm:p-0" style={{ background: 'transparent' }}>
+            <div className="grid grid-cols-2 sm:grid-cols-[1.4fr_0.8fr_1.4fr_0.6fr_0.8fr_auto] gap-2 items-center">
+              <input value={f.nom} onChange={e => maj(i, 'nom', e.target.value)} placeholder={unite === 'ml' ? 'ex : 250 ml' : 'ex : Pot de 100 g'}
+                className={champ} style={champStyle} />
+              <input type="number" min="0" value={f.quantite} onChange={e => maj(i, 'quantite', e.target.value)} placeholder={unite === 'ml' ? '250' : '100'}
+                className={`${champ} text-right`} style={champStyle} />
+              <select value={f.profil_id || ''} onChange={e => maj(i, 'profil_id', e.target.value)} className={champ} style={champStyle}>
+                <option value="">Méthode de la pièce</option>
+                {(catalogue.methodes || []).map(m => <option key={m.id} value={m.id}>{m.nom}</option>)}
+              </select>
+              <input type="number" min="0" value={f.temps_min} onChange={e => maj(i, 'temps_min', e.target.value)} placeholder="0"
+                className={`${champ} text-right`} style={champStyle} />
+              <input type="number" step="0.01" min="0" value={f.prix} onChange={e => maj(i, 'prix', e.target.value)} placeholder="0"
+                className={`${champ} text-right`} style={champStyle} />
+              <button type="button" onClick={() => retirer(i)} title="Retirer ce format" className="justify-self-end p-1" style={{ color: 'var(--f-danger)' }}>
+                <Trash2 size={15} />
+              </button>
+            </div>
+            {s && (
+              <div className="flex flex-wrap items-center gap-2 text-xs pl-1" style={{ color: 'var(--f-muted)' }}>
+                {s.donneesSuffisantes ? (
+                  <>
+                    <span title={`Revient ${s.prixRevient.toFixed(2)} € (matière ${s.detail.coutMatiere.toFixed(2)} €, frais ${s.detail.fraisPreparation.toFixed(2)} €, tournée ${s.detail.fraisTournee.toFixed(2)} €, travail ${s.detail.mainOeuvre.toFixed(2)} €) + ${s.marge} %`}>
+                      Conseillé : <strong style={{ color: 'var(--f-accent)' }}>{s.prix} €</strong>
+                      {' '}(matière {s.detail.coutMatiere.toFixed(2)} € + frais et travail)
+                    </span>
+                    {String(f.prix) !== String(s.prix) && (
+                      <button type="button" onClick={() => maj(i, 'prix', s.prix)} className="flex items-center gap-1 font-semibold" style={{ color: 'var(--f-accent)' }}>
+                        <Sparkles size={12} /> Appliquer {s.prix} €
+                      </button>
+                    )}
+                  </>
+                ) : <span>Pas de prix conseillé : ajoutez un relevé de prix à la pièce.</span>}
+              </div>
+            )}
+          </div>
+        )
+      })}
+
+      <button type="button" onClick={ajouter} className="self-start flex items-center gap-1 text-xs font-semibold" style={{ color: 'var(--f-accent)' }}>
+        <Plus size={13} /> Ajouter un format
+      </button>
+    </div>
+  )
+}
+
+export default FormatsProduit

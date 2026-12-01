@@ -82,9 +82,11 @@ function ProduitDetail() {
   const [insertsChoisis, setInsertsChoisis] = useState([])
   const [quantite, setQuantite] = useState(1)
   const [ajoute, setAjoute] = useState(false)
+  const [formats, setFormats] = useState([])
+  const [formatId, setFormatId] = useState(null)
 
   async function chargerProduit() {
-    const [{ data: p }, { data: pe }, { data: pi }, { data: ph }] = await Promise.all([
+    const [{ data: p }, { data: pe }, { data: pi }, { data: ph }, { data: fo }] = await Promise.all([
       supabase.from('produits')
         .select('*, categories(nom, est_viande, illustration_url), modele_conservation:conservation_modele_id(texte)')
         .eq('id', id).single(),
@@ -95,9 +97,14 @@ function ProduitDetail() {
         .select('insert_id, inserts:insert_id (id, nom, prix_supplement, visible)')
         .eq('produit_id', id),
       supabase.from('produit_photos').select('photo_url, legende, ordre').eq('produit_id', id).order('ordre'),
+      supabase.from('produit_formats').select('id, nom, prix, ordre').eq('produit_id', id).order('ordre'),
     ])
 
     setProduit(p)
+    // Contenances (ex : 250 ml / 1 L) : la moins chère est choisie par défaut
+    const listeFormats = (fo || []).slice().sort((a, b) => (a.ordre - b.ordre) || (a.prix - b.prix))
+    setFormats(listeFormats)
+    setFormatId(listeFormats[0]?.id || null)
     setPhotosSupp((ph || []).map(x => ({ url: x.photo_url, legende: x.legende || '' })))
     setEpices((pe || []).map(x => x.epices).filter(e => e?.visible))
     setInserts((pi || []).map(x => x.inserts).filter(i => i?.visible))
@@ -144,7 +151,8 @@ function ProduitDetail() {
   const supplementEpices = Math.max(0, nbEpices - 1) * 0.20
   const supplementInserts = insertsChoisis.reduce((sum, x) => sum + (parseFloat(x.prix_supplement) || 0), 0)
 
-  const prixBase = produit ? parseFloat(produit.prix) : 0
+  const format = formats.find(f => f.id === formatId) || null
+  const prixBase = format ? parseFloat(format.prix) : produit ? parseFloat(produit.prix) : 0
   const prixUnitaire = prixBase + supplementEpices + supplementInserts
   const prixTotal = prixUnitaire * quantite
 
@@ -159,7 +167,8 @@ function ProduitDetail() {
     ajouterAuPanier({
       id: `${produit.id}_${Date.now()}`,
       produit_id: produit.id,
-      nom: produit.nom,
+      nom: format ? `${produit.nom} — ${format.nom}` : produit.nom,
+      format_id: format?.id || null,
       photo_url: produit.photo_url || imageProduit(produit).src,
       prix_unitaire: prixUnitaire,
       quantite,
@@ -227,7 +236,7 @@ function ProduitDetail() {
         )}
 
         <h1 className="text-2xl font-medium mb-2" style={{ color: 'var(--f-heading)' }}>{produit.nom}</h1>
-        {poidsTexte && (
+        {poidsTexte && !formats.length && (
           <p className="text-xs mb-3 flex items-center gap-1.5" style={{ color: 'var(--f-muted)' }}>
             <Scale size={13} strokeWidth={2} />
             <span>
@@ -268,6 +277,24 @@ function ProduitDetail() {
         )}
 
         <div className="border-t mb-6" style={{ borderColor: 'var(--f-border)' }} />
+
+        {/* Contenance (formats) */}
+        {formats.length > 0 && (
+          <div className="mb-6">
+            <label className="text-sm font-medium block mb-2" style={{ color: 'var(--f-heading)' }}>Contenance</label>
+            <div className="flex flex-wrap gap-2">
+              {formats.map(f => (
+                <button key={f.id} type="button" onClick={() => setFormatId(f.id)}
+                  className="px-4 py-2 rounded-lg border text-sm font-medium transition-colors"
+                  style={f.id === formatId
+                    ? { background: 'rgba(217,113,43,0.18)', borderColor: 'var(--f-accent)', color: 'var(--f-heading)' }
+                    : { background: 'var(--f-bg)', borderColor: 'var(--f-border)', color: 'var(--f-text)' }}>
+                  {f.nom} <span style={{ color: 'var(--f-accent)' }}>· {parseFloat(f.prix).toFixed(2)} €</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Épices */}
         {epices.length > 0 && (

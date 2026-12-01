@@ -49,6 +49,7 @@ function Panier() {
         body: {
           items: items.map(item => ({
             produit_id: item.produit_id,
+            format_id: item.format_id || null,
             quantite: item.quantite,
             epices: (item.epices || []).map(e => ({ id: e.id })),
             inserts: (item.inserts || []).map(i => ({ id: i.id })),

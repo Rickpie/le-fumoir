@@ -3,7 +3,7 @@ import { calculerPrixSuggere } from '../../../utils/prixSuggere'
 
 // Charge en une fois tout ce dont l'écran Produits a besoin.
 export async function chargerCatalogue() {
-  const [produits, liensEpices, liensInserts, photos, categories, epices, inserts, morceaux, observations, config, frais, modelesConservation] =
+  const [produits, liensEpices, liensInserts, photos, categories, epices, inserts, morceaux, observations, config, frais, modelesConservation, formats, methodes] =
     await Promise.all([
       supabase.from('produits').select('*').order('nom'),
       supabase.from('produit_epices').select('produit_id, epice_id'),
@@ -17,6 +17,8 @@ export async function chargerCatalogue() {
       supabase.from('config_calculateur').select('*'),
       supabase.from('frais_variables_profil').select('*'),
       supabase.from('modeles_conservation').select('id, nom, texte').order('ordre').order('nom'),
+      supabase.from('produit_formats').select('*').order('ordre'),
+      supabase.from('profils_preparation').select('id, nom').order('nom'),
     ])
 
   const grouper = (lignes, cle) => (lignes || []).reduce((acc, l) => {
@@ -28,6 +30,7 @@ export async function chargerCatalogue() {
   const photosParProduit = grouper(photos.data, 'produit_id')
   const obsParMorceau = grouper(observations.data, 'morceau_id')
   const fraisParProfil = grouper(frais.data, 'profil_id')
+  const formatsParProduit = grouper(formats.data, 'produit_id')
 
   const prixSuggerePour = morceauId => {
     const m = (morceaux.data || []).find(x => x.id === morceauId)
@@ -38,12 +41,26 @@ export async function chargerCatalogue() {
     })
   }
 
+  // Prix conseillé d'un format (ex : 250 ml) : prix au kg / au litre de la pièce × quantité,
+  // + les frais de la méthode du format (bouteille, pot…), + son temps de travail, + tournée, marge, charges
+  const prixSuggerePourFormat = (morceauId, format) => {
+    const m = (morceaux.data || []).find(x => x.id === morceauId)
+    if (!m || !(parseFloat(format.quantite) > 0)) return null
+    const profilId = format.profil_id || m.profil_id
+    return calculerPrixSuggere({ ...m, temps_prep_min: parseInt(format.temps_min) || 0 }, {
+      observations: obsParMorceau[morceauId] || [],
+      fraisProfil: fraisParProfil[profilId] || [],
+      config: config.data || [],
+    }, { poidsG: parseFloat(format.quantite) })
+  }
+
   return {
     produits: (produits.data || []).map(p => ({
       ...p,
       epices: (epicesParProduit[p.id] || []).map(l => l.epice_id),
       inserts: (insertsParProduit[p.id] || []).map(l => l.insert_id),
       photos: (photosParProduit[p.id] || []).map(l => ({ url: l.photo_url, legende: l.legende || '' })),
+      formats: (formatsParProduit[p.id] || []).map(f => ({ id: f.id, nom: f.nom, quantite: f.quantite, profil_id: f.profil_id || '', temps_min: f.temps_min, prix: f.prix })),
     })),
     categories: categories.data || [],
     epices: epices.data || [],
@@ -51,18 +68,23 @@ export async function chargerCatalogue() {
     morceaux: morceaux.data || [],
     modelesConservation: modelesConservation.data || [],
     config: config.data || [],
+    methodes: methodes.data || [],
     prixSuggerePour,
+    prixSuggerePourFormat,
   }
 }
 
-// Enregistre un produit complet (création si pas d'id) avec ses épices, inserts et photos.
+// Enregistre un produit complet (création si pas d'id) avec ses épices, inserts, photos et formats.
+// `p.formats` absent = formats inchangés ; tableau = remplace les formats (le prix du produit = le moins cher).
 export async function enregistrerProduit(p) {
   const donnees = {
     nom: p.nom.trim(),
     description: p.description || null,
     allergenes: p.allergenes || null,
     conservation_modele_id: p.conservation_modele_id || null, // modèle de conservation (Catalogue → Conservation)
-    prix: parseFloat(p.prix) || 0,
+    prix: Array.isArray(p.formats) && p.formats.length
+      ? Math.min(...p.formats.map(f => parseFloat(f.prix) || 0)) // « à partir de » en boutique
+      : parseFloat(p.prix) || 0,
     photo_url: p.photo_url || null,
     photo_legende: p.photo_legende || null,
     categorie_id: p.categorie_id || null,
@@ -78,6 +100,7 @@ export async function enregistrerProduit(p) {
       supabase.from('produit_epices').delete().eq('produit_id', id),
       supabase.from('produit_inserts').delete().eq('produit_id', id),
       supabase.from('produit_photos').delete().eq('produit_id', id),
+      Array.isArray(p.formats) && supabase.from('produit_formats').delete().eq('produit_id', id),
     ])
   } else {
     const { data, error } = await supabase.from('produits').insert(donnees).select('id').single()
@@ -90,6 +113,10 @@ export async function enregistrerProduit(p) {
     p.epices?.length && supabase.from('produit_epices').insert(p.epices.map(epice_id => ({ produit_id: id, epice_id }))),
     p.inserts?.length && supabase.from('produit_inserts').insert(p.inserts.map(insert_id => ({ produit_id: id, insert_id }))),
     photos.length && supabase.from('produit_photos').insert(photos.map((ph, ordre) => ({ produit_id: id, photo_url: ph.url, legende: ph.legende || null, ordre }))),
+    Array.isArray(p.formats) && p.formats.length && supabase.from('produit_formats').insert(p.formats.map((f, ordre) => ({
+      produit_id: id, nom: f.nom.trim(), quantite: parseFloat(f.quantite) || 0, profil_id: f.profil_id || null,
+      temps_min: parseInt(f.temps_min) || 0, prix: parseFloat(f.prix) || 0, ordre,
+    }))),
   ])
   const erreur = resultats.find(r => r?.error)?.error
   if (erreur) throw erreur
@@ -165,7 +192,8 @@ export async function appliquerCategoriesOption(table, optionId, categories, anc
 // Renvoie les produits dont le prix diffère du prix conseillé de leur pièce,
 // et ceux qu'on ne peut pas calculer (pas de pièce ou pas de relevé de prix).
 export function calculerAlignements(catalogue, ids = catalogue.produits.map(p => p.id)) {
-  const cibles = catalogue.produits.filter(p => ids.includes(p.id))
+  // Les produits vendus en formats ont un prix par format (fiche produit) : pas d'alignement global
+  const cibles = catalogue.produits.filter(p => ids.includes(p.id) && !p.formats?.length)
   const avecCalcul = cibles.map(p => ({ p, s: p.morceau_id ? catalogue.prixSuggerePour(p.morceau_id) : null }))
   return {
     changements: avecCalcul.filter(x => x.s?.donneesSuffisantes && x.s.prix !== parseFloat(x.p.prix))

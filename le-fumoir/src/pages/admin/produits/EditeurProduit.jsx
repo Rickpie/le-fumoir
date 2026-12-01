@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { X, Sparkles, Save, CopyPlus, Eye, EyeOff } from 'lucide-react'
 import ZonePhotos from './ZonePhotos'
 import OptionsProduit from './OptionsProduit'
+import FormatsProduit from './FormatsProduit'
 import { TEXTE_CONSERVATION_DEFAUT } from '../../../utils/conservation'
 import { enregistrerProduit, optionsParDefaut } from './donnees'
 import { supabase } from '../../../supabase'
@@ -39,6 +40,7 @@ function versFormulaire(p) {
   return {
     ...p,
     prix: p.prix ?? '',
+    formats: p.formats || [],
     photos: [
       ...(p.photo_url ? [{ url: p.photo_url, legende: p.photo_legende || '' }] : []),
       ...(p.photos || []),
@@ -153,7 +155,11 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
     const visible = brouillon ? false : form.visible
     if (!form.nom.trim()) return notifier('Donnez un nom au produit.', 'erreur')
     if (!form.categorie_id) return notifier('Choisissez une catégorie.', 'erreur')
-    if (visible && !(parseFloat(form.prix) > 0)) {
+    if (form.formats.some(f => !f.nom.trim())) return notifier('Donnez un nom à chaque format (ex : « 250 ml »).', 'erreur')
+    if (visible && form.formats.length && form.formats.some(f => !(parseFloat(f.prix) > 0))) {
+      return notifier('Chaque format doit avoir un prix pour être mis en vente (ou enregistrez en brouillon).', 'erreur')
+    }
+    if (visible && !form.formats.length && !(parseFloat(form.prix) > 0)) {
       return notifier('Indiquez un prix de vente, ou enregistrez en brouillon pour le compléter plus tard.', 'erreur')
     }
 
@@ -245,33 +251,39 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
                 placeholder="ex : Poitrine de porc fumée" className={champClasse} style={champStyle} />
             </Champ>
 
+            {form.formats.length ? (
+              <p className="text-sm" style={{ color: 'var(--f-text)' }}>
+                Prix : <strong style={{ color: 'var(--f-heading)' }}>selon le format</strong> (voir « Formats » ci-dessous) — affiché « à partir de {Math.min(...form.formats.map(f => parseFloat(f.prix) || 0)).toFixed(2)} € » en boutique.
+              </p>
+            ) : (
             <div className="grid sm:grid-cols-2 gap-3 items-start">
-              <Champ label="Prix de vente (€) *">
-                <input type="number" step="0.01" min="0" value={form.prix} onChange={e => maj('prix', e.target.value)}
-                  className={champClasse} style={champStyle} />
-              </Champ>
-              {suggestion && (
-                <div className="rounded-lg border p-3 text-xs flex flex-col gap-1.5" style={{ borderColor: 'var(--f-border)', background: 'var(--f-bg-subtle)' }}>
-                  {suggestion.donneesSuffisantes ? (
-                    <>
-                      <span style={{ color: 'var(--f-text)' }}>
-                        Conseillé : <strong style={{ color: 'var(--f-accent)' }}>{suggestion.prix} €</strong>
-                        {' '}(revient {suggestion.prixRevient.toFixed(2)} € + {suggestion.marge} %)
-                      </span>
-                      {fourchettePoids(suggestion.poidsG) && <span style={{ color: 'var(--f-muted)' }}>Poids moyen : {fourchettePoids(suggestion.poidsG)}</span>}
-                      {String(form.prix) !== String(suggestion.prix) && (
-                        <button type="button" onClick={() => maj('prix', suggestion.prix)}
-                          className="self-start flex items-center gap-1 font-semibold" style={{ color: 'var(--f-accent)' }}>
-                          <Sparkles size={13} /> Appliquer {suggestion.prix} €
-                        </button>
-                      )}
-                    </>
-                  ) : (
-                    <span style={{ color: 'var(--f-muted)' }}>Pas assez de relevés de prix/poids pour cette pièce dans la bibliothèque.</span>
-                  )}
-                </div>
-              )}
-            </div>
+                <Champ label="Prix de vente (€) *">
+                  <input type="number" step="0.01" min="0" value={form.prix} onChange={e => maj('prix', e.target.value)}
+                    className={champClasse} style={champStyle} />
+                </Champ>
+                {suggestion && (
+                  <div className="rounded-lg border p-3 text-xs flex flex-col gap-1.5" style={{ borderColor: 'var(--f-border)', background: 'var(--f-bg-subtle)' }}>
+                    {suggestion.donneesSuffisantes ? (
+                      <>
+                        <span style={{ color: 'var(--f-text)' }}>
+                          Conseillé : <strong style={{ color: 'var(--f-accent)' }}>{suggestion.prix} €</strong>
+                          {' '}(revient {suggestion.prixRevient.toFixed(2)} € + {suggestion.marge} %)
+                        </span>
+                        {fourchettePoids(suggestion.poidsG) && <span style={{ color: 'var(--f-muted)' }}>Poids moyen : {fourchettePoids(suggestion.poidsG)}</span>}
+                        {String(form.prix) !== String(suggestion.prix) && (
+                          <button type="button" onClick={() => maj('prix', suggestion.prix)}
+                            className="self-start flex items-center gap-1 font-semibold" style={{ color: 'var(--f-accent)' }}>
+                            <Sparkles size={13} /> Appliquer {suggestion.prix} €
+                          </button>
+                        )}
+                      </>
+                    ) : (
+                      <span style={{ color: 'var(--f-muted)' }}>Pas assez de relevés de prix/poids pour cette pièce dans la bibliothèque.</span>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
 
             <Champ label="Description">
               <textarea value={form.description || ''} onChange={e => maj('description', e.target.value)} rows={3}
@@ -286,6 +298,10 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
               {form.visible ? <Eye size={16} /> : <EyeOff size={16} />}
               {form.visible ? 'En vente sur la boutique' : 'Masqué (brouillon)'}
             </button>
+          </Bloc>
+
+          <Bloc titre="Formats (contenances)">
+            <FormatsProduit formats={form.formats} onChange={v => maj('formats', v)} catalogue={catalogue} morceauId={form.morceau_id} />
           </Bloc>
 
           <Bloc titre="Ce que le client pourra choisir à la commande">

@@ -24,6 +24,8 @@ const AUJOURDHUI = new Date().toISOString().slice(0, 10)
 const champ = 'px-2 py-1 rounded border text-sm outline-none focus:border-[var(--f-accent)]'
 const champStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
 const champDiscret = { borderColor: 'transparent', background: 'transparent', color: 'var(--f-heading)' }
+// Unité de la pièce : au kg (poids en g) ou au litre (volume en ml)
+const unites = piece => (piece?.unite === 'L' ? { prix: '€/L', qte: 'ml', qteLong: 'Volume (ml)' } : { prix: '€/kg', qte: 'g', qteLong: 'Poids (g)' })
 const euros = n => `${(parseFloat(n) || 0).toFixed(2)} €`
 const grouper = (lignes, cle) => (lignes || []).reduce((acc, l) => { (acc[l[cle]] ||= []).push(l); return acc }, {})
 
@@ -71,7 +73,7 @@ function Releves({ piece, releves, onAjoute, onSupprime }) {
       </p>
       <div className="flex flex-wrap items-end gap-2 rounded-lg p-2" style={{ background: 'var(--f-bg-subtle)' }}
         onKeyDown={e => e.key === 'Enter' && ajouter()}>
-        {[['prix_kg', '€/kg', 'w-20'], ['poids_g', 'Poids (g)', 'w-24'], ['prix_piece', 'Prix pièce €', 'w-24']].map(([k, label, w]) => (
+        {[['prix_kg', unites(piece).prix, 'w-20'], ['poids_g', unites(piece).qteLong, 'w-24'], ['prix_piece', 'Prix payé €', 'w-24']].map(([k, label, w]) => (
           <label key={k} className="flex flex-col text-[11px]" style={{ color: 'var(--f-muted)' }}>{label}
             <input type="number" step="0.01" min="0" value={f[k]} onChange={e => maj(k, e.target.value)} className={`${champ} ${w}`} style={champStyle} />
           </label>
@@ -89,8 +91,8 @@ function Releves({ piece, releves, onAjoute, onSupprime }) {
         <div key={o.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs px-2" style={{ color: 'var(--f-text)' }}>
           <span className="w-20" style={{ color: 'var(--f-muted)' }}>{o.date_observation ? new Date(o.date_observation).toLocaleDateString('fr-FR') : '—'}</span>
           <span className="w-28 truncate">{o.magasin || '—'}</span>
-          <span className="w-20">{o.prix_kg ? `${parseFloat(o.prix_kg).toFixed(2)} €/kg` : '—'}</span>
-          <span className="w-16">{o.poids_g ? `${o.poids_g} g` : '—'}</span>
+          <span className="w-20">{o.prix_kg ? `${parseFloat(o.prix_kg).toFixed(2)} ${unites(piece).prix}` : '—'}</span>
+          <span className="w-16">{o.poids_g ? `${o.poids_g} ${unites(piece).qte}` : '—'}</span>
           <span className="w-20">{o.prix_piece ? euros(o.prix_piece) : ''}</span>
           <button onClick={() => onSupprime(o)} title="Supprimer ce relevé" style={{ color: 'var(--f-danger)' }}><Trash2 size={13} /></button>
         </div>
@@ -162,7 +164,7 @@ function DetailCalcul({ piece, c, frais }) {
   return (
     <div className="flex flex-col gap-1 rounded-lg p-3" style={{ background: 'var(--f-bg-subtle)' }}>
       <p className="text-xs font-semibold mb-1" style={{ color: 'var(--f-accent)' }}>Détail du prix conseillé</p>
-      {ligne('Matière', `${c.prixKg.toFixed(2)} €/kg × ${c.poidsG} g`, euros(dt.coutMatiere))}
+      {ligne('Matière', `${c.prixKg.toFixed(2)} ${unites(piece).prix} × ${c.poidsG} ${unites(piece).qte}`, euros(dt.coutMatiere))}
       {frais.length === 0 && ligne('Frais de préparation', piece.profil_id ? 'aucun frais' : 'aucune méthode', euros(0))}
       {frais.map(f => ligne(f.label, `${euros(f.montant)}${(parseInt(f.quantite) || 1) > 1 ? ` × ${f.quantite}` : ''}${f.type_calcul === 'poids' ? ' au kg' : ''}`, euros(coutFrais(f, c.poidsG))))}
       {ligne('Part de tournée', `${euros(dt.totalTournee)} ÷ ${dt.nbPiecesTournee} pièces`, euros(dt.fraisTournee))}
@@ -385,7 +387,7 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                       {c.donneesSuffisantes ? (
                         <>
                           <span className="block text-sm font-medium" style={{ color: 'var(--f-heading)' }}>{euros(c.detail.coutMatiere)}<span className="text-xs font-normal" style={{ color: 'var(--f-muted)' }}> / pièce</span></span>
-                          <span className="block" style={{ color: 'var(--f-muted)' }}>{c.prixKg.toFixed(2)} €/kg × {c.poidsG} g</span>
+                          <span className="block" style={{ color: 'var(--f-muted)' }}>{c.prixKg.toFixed(2)} {unites(m).prix} × {c.poidsG} {unites(m).qte}</span>
                         </>
                       ) : <span style={{ color: 'var(--f-soft-danger)' }}>aucun relevé</span>}
                     </button>
@@ -396,7 +398,14 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                     <div className="w-[14.5rem] shrink-0 flex items-center gap-2">
                       {produit ? (
                         <>
-                          <div className="w-24 flex justify-end"><ChampPrix produit={produit} prixConseille={conseille} onValide={v => actions.prix(produit, v)} /></div>
+                          <div className="w-24 flex justify-end">
+                            {produit.formats?.length ? (
+                              <button onClick={() => actions.ouvrir(produit)} className="flex flex-col items-end leading-tight" title="Prix par format : ouvrir la fiche">
+                                <span className="text-base font-semibold" style={{ color: 'var(--f-heading)' }}>dès {Math.min(...produit.formats.map(f => parseFloat(f.prix) || 0)).toFixed(2).replace('.00', '')} €</span>
+                                <span className="text-[11px]" style={{ color: 'var(--f-muted)' }}>{produit.formats.length} format{produit.formats.length > 1 ? 's' : ''}</span>
+                              </button>
+                            ) : <ChampPrix produit={produit} prixConseille={conseille} onValide={v => actions.prix(produit, v)} />}
+                          </div>
                           <div className="w-32 flex items-center justify-center">
                             <Interrupteur actif={produit.visible} onClick={() => actions.vente(produit)} />
                           </div>
@@ -459,6 +468,15 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                             ]),
                               `« ${m.nom} » déplacée dans ${nomCategorie(d.categories.find(x => String(x.id) === e.target.value)?.id)}`)}>
                             {d.categories.map(x => <option key={x.id} value={x.id}>{x.nom}</option>)}
+                          </select>
+                        </label>
+                        <label className="flex items-center gap-2 text-xs" style={{ color: 'var(--f-muted)' }}
+                          title="Au litre pour les liquides (huile…) : relevés en €/L et volumes en ml">
+                          Vendue au :
+                          <select value={m.unite || 'kg'} className={champ} style={champStyle}
+                            onChange={e => action(() => supabase.from('morceaux').update({ unite: e.target.value }).eq('id', m.id), `« ${m.nom} » : prix au ${e.target.value === 'L' ? 'litre' : 'kilo'}`)}>
+                            <option value="kg">kilo (€/kg, poids en g)</option>
+                            <option value="L">litre (€/L, volume en ml)</option>
                           </select>
                         </label>
                         <DetailCalcul piece={m} c={c} frais={d.fraisParMethode[m.profil_id] || []} />
