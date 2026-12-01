@@ -36,7 +36,9 @@ export function calculerPrixSuggere(morceau, { observations = [], fraisProfil = 
 
   const prixKg = nombre(ajustements.prixKg) ?? prixKgMoyen(observations)
   const poidsG = nombre(ajustements.poidsG) ?? poidsMoyenG(observations)
-  const marge = nombre(ajustements.marge) ?? (valeur('marge_defaut') || 30)
+  // Marge : celle de la catégorie de la pièce si elle en a une, sinon la marge par défaut (Frais & marge)
+  const margeCategorie = nombre(morceau.marge_categorie)
+  const marge = nombre(ajustements.marge) ?? margeCategorie ?? (valeur('marge_defaut') || 30)
   const tauxHoraire = nombre(ajustements.tauxHoraire) ?? valeur('taux_horaire')
 
   const coutMatiere = (prixKg * poidsG) / 1000
@@ -58,6 +60,7 @@ export function calculerPrixSuggere(morceau, { observations = [], fraisProfil = 
     charges,
     prixRevient,
     marge,
+    margeSource: margeCategorie != null ? 'categorie' : 'defaut',
     prixKg,
     poidsG: Math.round(poidsG),
     detail: { coutMatiere, fraisPreparation, fraisTournee, totalTournee, nbPiecesTournee, mainOeuvre, tauxHoraire, emballage, fumeAvance: !!morceau.fume_avance, accompagnement: !!morceau.accompagnement },

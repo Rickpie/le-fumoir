@@ -43,9 +43,14 @@ function AdminCalculateurConfig() {
   const [editFraisCommande, setEditFraisCommande] = useState({})
   const [remise, setRemise] = useState('')
   const [remiseAuto, setRemiseAuto] = useState(true) // la remise suit la valeur conseillée
+  const [categories, setCategories] = useState([]) // marge propre à chaque catégorie (vide = marge par défaut)
 
   async function charger() {
-    const { data } = await supabase.from('config_calculateur').select('*').order('ordre')
+    const [{ data }, { data: cats }] = await Promise.all([
+      supabase.from('config_calculateur').select('*').order('ordre'),
+      supabase.from('categories').select('id, nom, marge').order('ordre', { nullsFirst: false }).order('nom'),
+    ])
+    setCategories(cats || [])
     const items = data || []
     setConfig(items)
     const remiseRow = items.find(c => c.cle === 'remise_piece_supplementaire')
@@ -267,9 +272,35 @@ function AdminCalculateurConfig() {
         {margeItem && (
           <div className="rounded-xl border p-4" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
             <h3 className="text-sm font-semibold mb-3" style={{ color: 'var(--f-accent)' }}>Marge</h3>
-            <Ligne onChange={modifierValeur} item={margeItem} onDelete={supprimerFrais} />
+            <Ligne onChange={modifierValeur} item={{ ...margeItem, label: 'Marge par défaut' }} onDelete={supprimerFrais} />
+            <p className="text-xs mt-2 mb-4" style={{ color: 'var(--f-muted)' }}>
+              Exemple : prix de revient 10 € + 30 % = 13 € (avant les charges). Utilisée par les catégories sans marge propre.
+            </p>
+            <p className="text-xs font-semibold mb-2" style={{ color: 'var(--f-heading)' }}>Marge par catégorie</p>
+            <div className="flex flex-col gap-1.5">
+              {categories.map(c => (
+                <div key={c.id} className="flex items-center gap-3">
+                  <span className="text-sm flex-1" style={{ color: 'var(--f-text)' }}>{c.nom}</span>
+                  <input type="number" min="0" step="1" defaultValue={c.marge ?? ''} key={`m${c.id}${c.marge}`}
+                    placeholder={String(parseFloat(margeItem.valeur) || 30)}
+                    onBlur={async e => {
+                      const v = e.target.value.trim() === '' ? null : parseFloat(e.target.value)
+                      if (v === (c.marge ?? null) || (v !== null && Number.isNaN(v))) return
+                      const { error } = await supabase.from('categories').update({ marge: v }).eq('id', c.id)
+                      if (error) return notifier('Marge non enregistrée : ' + error.message, 'erreur')
+                      notifier(v === null ? `« ${c.nom} » : marge par défaut` : `« ${c.nom} » : marge ${v} %`)
+                      setCategories(l => l.map(x => (x.id === c.id ? { ...x, marge: v } : x)))
+                    }}
+                    onKeyDown={e => e.key === 'Enter' && e.currentTarget.blur()}
+                    className="w-24 px-3 py-1.5 rounded-lg border text-sm outline-none text-right"
+                    style={{ ...INPUT_STYLE, color: c.marge != null ? 'var(--f-accent)' : 'var(--f-muted)' }} />
+                  <span className="text-xs w-16 shrink-0" style={{ color: 'var(--f-muted)' }}>{c.marge != null ? '%' : '% (défaut)'}</span>
+                </div>
+              ))}
+            </div>
             <p className="text-xs mt-3" style={{ color: 'var(--f-muted)' }}>
-              Modifiable à la volée dans la calculatrice. Exemple : prix de revient 10€ + 30% = prix conseillé 13€.
+              Laissez vide pour utiliser la marge par défaut. Aussi réglable en tête de chaque catégorie, dans la Bibliothèque.
+              Les prix en boutique ne changent pas tout seuls : « Aligner les prix » (Bibliothèque) ou le bouton ci-dessous.
             </p>
           </div>
         )}

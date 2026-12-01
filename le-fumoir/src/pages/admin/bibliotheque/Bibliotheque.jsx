@@ -176,7 +176,7 @@ function DetailCalcul({ piece, c, frais }) {
       {ligne("Main-d'œuvre", `${piece.temps_prep_min || 0} min × ${dt.tauxHoraire} €/h`, euros(dt.mainOeuvre))}
       <div className="border-t my-1" style={{ borderColor: 'var(--f-border)' }} />
       {ligne('Prix de revient', '', euros(c.prixRevient), true)}
-      {ligne('Marge', `${c.marge} %`, '')}
+      {ligne('Marge', `${c.marge} % · ${c.margeSource === 'categorie' ? 'propre à la catégorie' : 'par défaut'}`, '')}
       {ligne('Charges sur la vente', 'cotisations, paiement', euros(c.charges))}
       {ligne('Prix conseillé', "arrondi à l'euro", `${c.prix} €`, true)}
     </div>
@@ -217,8 +217,13 @@ function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
   const produitsParPiece = useMemo(() => grouper(d.produits, 'morceau_id'), [d.produits])
   const idsPieces = useMemo(() => new Set(d.pieces.map(m => m.id)), [d.pieces])
   const nomCategorie = id => d.categories.find(c => c.id === id)?.nom
-  const estAccompagnement = m => !!d.categories.find(c => c.id === m.categorie_id)?.accompagnement
-  const calcul = m => calculerPrixSuggere({ ...m, accompagnement: estAccompagnement(m) }, { observations: d.obsParPiece[m.id] || [], fraisProfil: d.fraisParMethode[m.profil_id] || [], config: d.config })
+  // La pièce porte les réglages de sa catégorie : accompagnement, marge propre
+  const avecCategorie = m => {
+    const cat = d.categories.find(c => c.id === m.categorie_id)
+    return { ...m, accompagnement: !!cat?.accompagnement, marge_categorie: cat?.marge ?? null }
+  }
+  const margeDefaut = parseFloat(d.config.find(c => c.cle === 'marge_defaut')?.valeur) || 30
+  const calcul = m => calculerPrixSuggere(avecCategorie(m), { observations: d.obsParPiece[m.id] || [], fraisProfil: d.fraisParMethode[m.profil_id] || [], config: d.config })
 
   // Filtre et recherche : sur la pièce et ses produits
   const terme = recherche.trim().toLowerCase()
@@ -322,6 +327,21 @@ function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
                 <input type="checkbox" checked={!!cat.est_viande} style={{ accentColor: 'var(--f-accent)' }}
                   onChange={e => action(() => supabase.from('categories').update({ est_viande: e.target.checked }).eq('id', cat.id))} />
                 Avertir : perte au séchage
+              </label>
+              <label className="flex items-center gap-1 text-xs" style={{ color: 'var(--f-text)' }}
+                title="Marge appliquée au prix conseillé des pièces de cette catégorie. Vide = marge par défaut (Catalogue → Frais & marge).">
+                Marge
+                <input type="number" min="0" step="1" defaultValue={cat.marge ?? ''} key={`marge${cat.id}${cat.marge}`} placeholder={String(margeDefaut)}
+                  onBlur={e => {
+                    const v = e.target.value.trim() === '' ? null : parseFloat(e.target.value)
+                    if (v === (cat.marge ?? null) || (v !== null && Number.isNaN(v))) return
+                    action(() => supabase.from('categories').update({ marge: v }).eq('id', cat.id),
+                      v === null ? `« ${cat.nom} » : marge par défaut (${margeDefaut} %)` : `« ${cat.nom} » : marge ${v} % — prix conseillés recalculés`)
+                  }}
+                  onKeyDown={e => e.key === 'Enter' && e.currentTarget.blur()}
+                  className="w-12 px-1.5 py-0.5 rounded border text-xs text-right outline-none focus:border-[var(--f-accent)]"
+                  style={{ ...champStyle, color: cat.marge != null ? 'var(--f-accent)' : 'var(--f-muted)', fontWeight: cat.marge != null ? 600 : 400 }} />
+                %{cat.marge == null && <span style={{ color: 'var(--f-muted)' }}>(défaut)</span>}
               </label>
               <label className="flex items-center gap-1.5 text-xs" style={{ color: 'var(--f-text)' }}
                 title="Huile, sel… fumés en même temps qu'une commande : pas de séance de fumoir dans le prix, pas de prix dégressif, ne se commande pas seul">
@@ -499,7 +519,7 @@ function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
                             <option value="L">litre (€/L, volume en ml)</option>
                           </select>
                         </label>
-                        <DetailCalcul piece={{ ...m, accompagnement: estAccompagnement(m) }} c={c} frais={d.fraisParMethode[m.profil_id] || []} />
+                        <DetailCalcul piece={avecCategorie(m)} c={c} frais={d.fraisParMethode[m.profil_id] || []} />
                       </div>
                       <div className="flex-1 min-w-0 flex flex-col gap-3">
                         <div className="rounded-lg p-2" style={{ background: 'var(--f-bg-subtle)' }}>

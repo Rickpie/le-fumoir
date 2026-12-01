@@ -33,10 +33,11 @@ export async function chargerCatalogue() {
   const formatsParProduit = grouper(formats.data, 'produit_id')
 
   // La pièce porte le réglage « accompagnement » de sa catégorie (pas de séance de fumoir dans le prix)
-  const categorieAccompagnement = new Set((categories.data || []).filter(c => c.accompagnement).map(c => c.id))
+  // … et sa marge propre (vide = marge par défaut)
   const piece = id => {
     const m = (morceaux.data || []).find(x => x.id === id)
-    return m && { ...m, accompagnement: categorieAccompagnement.has(m.categorie_id) }
+    const cat = m && (categories.data || []).find(c => c.id === m.categorie_id)
+    return m && { ...m, accompagnement: !!cat?.accompagnement, marge_categorie: cat?.marge ?? null }
   }
 
   const prixSuggerePour = morceauId => {
