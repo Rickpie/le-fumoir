@@ -39,7 +39,8 @@ Deno.serve(async (req) => {
     if (!cle) return reponse({ error: "Clé Gemini absente : lancez « npx supabase secrets set GEMINI_API_KEY=… »" }, 500)
     // Modèles essayés dans l'ordre (Google renomme régulièrement ses modèles) : le secret GEMINI_MODEL s'il existe,
     // puis l'alias « dernier modèle rapide », puis des noms connus
-    const modeles = [Deno.env.get('GEMINI_MODEL'), 'gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-2.5-flash'].filter(Boolean) as string[]
+    // Modèles « lite » stables d'abord : rapides, moins saturés, largement suffisants pour lire des chiffres
+    const modeles = [Deno.env.get('GEMINI_MODEL'), 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'].filter(Boolean) as string[]
 
     const { image, type } = await req.json() // image : contenu base64 (sans en-tête data:)
     if (typeof image !== 'string' || image.length < 100) return reponse({ error: 'Image manquante' }, 400)
