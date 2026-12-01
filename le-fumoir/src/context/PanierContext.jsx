@@ -39,9 +39,13 @@ export function PanierProvider({ children }) {
 
   const total = items.reduce((sum, item) => sum + item.prix_unitaire * item.quantite, 0)
   const nombreArticles = items.reduce((sum, item) => sum + item.quantite, 0)
+  // Prix dégressif : seuls les articles fumés à la commande comptent (pas l'huile, le sel… fumés d'avance)
+  const articlesRemise = items.filter(i => !i.hors_remise)
+  const nombrePiecesRemise = articlesRemise.reduce((sum, item) => sum + item.quantite, 0)
+  const totalRemise = articlesRemise.reduce((sum, item) => sum + item.prix_unitaire * item.quantite, 0)
 
   return (
-    <PanierContext.Provider value={{ items, ajouterAuPanier, retirerDuPanier, viderPanier, modifierQuantite, total, nombreArticles }}>
+    <PanierContext.Provider value={{ items, ajouterAuPanier, retirerDuPanier, viderPanier, modifierQuantite, total, nombreArticles, nombrePiecesRemise, totalRemise }}>
       {children}
     </PanierContext.Provider>
   )

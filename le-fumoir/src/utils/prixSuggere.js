@@ -42,7 +42,8 @@ export function calculerPrixSuggere(morceau, { observations = [], fraisProfil = 
   const fraisPreparation = fraisProfil.reduce((s, f) => s + coutFrais(f, poidsG), 0)
   const totalTournee = config.filter(c => c.type === 'tournee').reduce((s, c) => s + (parseFloat(c.valeur) || 0), 0)
   const nbPiecesTournee = valeur('nb_pieces_tournee') || 5
-  const fraisTournee = totalTournee / nbPiecesTournee
+  // Pièce fumée d'avance (huile, sel…) : pas de tournée entière par article, le fumage passe par un frais de sa méthode
+  const fraisTournee = morceau.fume_avance ? 0 : totalTournee / nbPiecesTournee
   const mainOeuvre = ((morceau.temps_prep_min || 0) / 60) * tauxHoraire
 
   const prixRevient = coutMatiere + fraisPreparation + fraisTournee + mainOeuvre

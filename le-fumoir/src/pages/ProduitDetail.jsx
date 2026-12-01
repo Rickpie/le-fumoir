@@ -120,6 +120,11 @@ function ProduitDetail() {
 
   // Prix dégressif : affiché comme argument sous le bouton
   const [remiseParPiece, setRemiseParPiece] = useState(0)
+  // Produit fumé d'avance (huile, sel…) : hors prix dégressif
+  const [horsRemise, setHorsRemise] = useState(false)
+  useEffect(() => {
+    supabase.rpc('produit_fume_avance', { p_id: id }).then(({ data }) => setHorsRemise(!!data))
+  }, [id])
   useEffect(() => {
     supabase.from('config_calculateur').select('valeur').eq('cle', 'remise_piece_supplementaire').maybeSingle()
       .then(({ data }) => setRemiseParPiece(parseFloat(data?.valeur) || 0))
@@ -169,6 +174,7 @@ function ProduitDetail() {
       produit_id: produit.id,
       nom: format ? `${produit.nom} — ${format.nom}` : produit.nom,
       format_id: format?.id || null,
+      hors_remise: horsRemise, // fumé d'avance : ne compte pas dans le prix dégressif (le serveur revérifie)
       photo_url: produit.photo_url || imageProduit(produit).src,
       prix_unitaire: prixUnitaire,
       quantite,
@@ -445,7 +451,7 @@ function ProduitDetail() {
             {ajoute ? 'Ajouté au panier' : 'Ajouter au panier'}
           </Button>
         </div>
-        {remiseParPiece > 0 && (
+        {remiseParPiece > 0 && !horsRemise && (
           <p className="text-xs mt-3 text-center" style={{ color: 'var(--f-success)' }}>
             Prix dégressif : − {remiseParPiece.toFixed(2)} € par pièce dès la 2<sup>e</sup> pièce de votre commande. <InfoBulle texte={EXPLICATION_REMISE} taille={12} />
           </p>

@@ -58,13 +58,20 @@ Deno.serve(async (req) => {
     // ── Données de référence : tout vient de la base, rien du navigateur ──
     const idsProduits = [...new Set(items.map((i: any) => String(i.produit_id)))]
     const [{ data: produits }, { data: liensEpices }, { data: liensInserts }, { data: config }, { data: formatsRef }] = await Promise.all([
-      supabase.from('produits').select('id, nom, prix, photo_url, visible').in('id', idsProduits),
+      supabase.from('produits').select('id, nom, prix, photo_url, visible, morceau_id').in('id', idsProduits),
       supabase.from('produit_epices').select('produit_id, epices:epice_id (id, nom, visible)').in('produit_id', idsProduits),
       supabase.from('produit_inserts').select('produit_id, inserts:insert_id (id, nom, prix_supplement, visible)').in('produit_id', idsProduits),
       supabase.from('config_calculateur').select('type, cle, label, valeur').in('type', ['commande', 'remise']).order('ordre'),
       // Contenances (ex : 250 ml / 1 L) : le prix vient du format choisi
       supabase.from('produit_formats').select('id, produit_id, nom, prix').in('produit_id', idsProduits),
     ])
+
+    // Pièces fumées d'avance (huile, sel…) : hors prix dégressif
+    const idsPieces = [...new Set((produits || []).map(p => p.morceau_id).filter(Boolean))]
+    const { data: piecesRef } = idsPieces.length
+      ? await supabase.from('morceaux').select('id, fume_avance').in('id', idsPieces)
+      : { data: [] }
+    const piecesAvance = new Set((piecesRef || []).filter(m => m.fume_avance).map(m => m.id))
 
     const produitParId = new Map((produits || []).filter(p => p.visible).map(p => [p.id, p]))
     const epicesAutorisees = (produitId: string) =>
@@ -117,6 +124,7 @@ Deno.serve(async (req) => {
         quantite,
         epices,
         inserts,
+        hors_remise: piecesAvance.has(produit.morceau_id),
       }
     })
 
@@ -130,10 +138,13 @@ Deno.serve(async (req) => {
 
     // ── Prix dégressif : remise par pièce supplémentaire (même règle que src/utils/remise.js) ──
     const totalProduits = arrondi(lignes.reduce((s, l) => s + l.prix_unitaire * l.quantite, 0))
-    const nbPieces = lignes.reduce((s, l) => s + l.quantite, 0)
+    // Seules les pièces fumées à la commande partagent une tournée : les produits fumés d'avance ne comptent pas
+    const lignesRemise = lignes.filter(l => !l.hors_remise)
+    const totalRemisable = arrondi(lignesRemise.reduce((s, l) => s + l.prix_unitaire * l.quantite, 0))
+    const nbPieces = lignesRemise.reduce((s, l) => s + l.quantite, 0)
     const remiseParPiece = parseFloat((config || []).find(c => c.cle === 'remise_piece_supplementaire')?.valeur) || 0
     const remise = nbPieces > 1 && remiseParPiece > 0
-      ? arrondi(Math.min((nbPieces - 1) * remiseParPiece, totalProduits))
+      ? arrondi(Math.min((nbPieces - 1) * remiseParPiece, totalRemisable))
       : 0
 
     const total = arrondi(totalProduits - remise + frais.reduce((s, f) => s + f.valeur, 0))

@@ -168,7 +168,9 @@ function DetailCalcul({ piece, c, frais }) {
       {ligne('Matière', `${c.prixKg.toFixed(2)} ${unites(piece).prix} × ${c.poidsG} ${unites(piece).qte}`, euros(dt.coutMatiere))}
       {frais.length === 0 && ligne('Frais de préparation', piece.profil_id ? 'aucun frais' : 'aucune méthode', euros(0))}
       {frais.map(f => ligne(f.label, `${euros(f.montant)}${(parseInt(f.quantite) || 1) > 1 ? ` × ${f.quantite}` : ''}${f.type_calcul === 'poids' ? ' au kg' : ''}`, euros(coutFrais(f, c.poidsG))))}
-      {ligne('Part de tournée', `${euros(dt.totalTournee)} ÷ ${dt.nbPiecesTournee} pièces`, euros(dt.fraisTournee))}
+      {piece.fume_avance
+        ? ligne('Part de tournée', "fumé d'avance : fumage compté dans la méthode", euros(0))
+        : ligne('Part de tournée', `${euros(dt.totalTournee)} ÷ ${dt.nbPiecesTournee} pièces`, euros(dt.fraisTournee))}
       {ligne("Main-d'œuvre", `${piece.temps_prep_min || 0} min × ${dt.tauxHoraire} €/h`, euros(dt.mainOeuvre))}
       <div className="border-t my-1" style={{ borderColor: 'var(--f-border)' }} />
       {ligne('Prix de revient', '', euros(c.prixRevient), true)}
@@ -479,6 +481,16 @@ function OngletPieces({ d, action, actions, filtreInitial }) {
                             <option value="kg">kilo (€/kg, poids en g)</option>
                             <option value="L">litre (€/L, volume en ml)</option>
                           </select>
+                        </label>
+                        <label className="flex items-start gap-2 text-xs" style={{ color: 'var(--f-text)' }}
+                          title="Pour ce que vous fumez à l'avance et en quantité (huile, sel…) : pas de tournée entière dans le prix, pas de prix dégressif">
+                          <input type="checkbox" checked={!!m.fume_avance} style={{ accentColor: 'var(--f-accent)' }} className="mt-0.5"
+                            onChange={e => action(() => supabase.from('morceaux').update({ fume_avance: e.target.checked }).eq('id', m.id),
+                              e.target.checked ? `« ${m.nom} » : fumé d'avance (sans tournée ni prix dégressif)` : `« ${m.nom} » : fumé à la commande`)} />
+                          <span>
+                            <strong>Fumé d'avance</strong> (en stock) : pas de tournée dans le prix, pas de prix dégressif.
+                            <span className="block" style={{ color: 'var(--f-muted)' }}>Ajoutez le coût du fumage comme un frais de sa méthode (ex : « Part de fumage » 0.30 €).</span>
+                          </span>
                         </label>
                         <DetailCalcul piece={m} c={c} frais={d.fraisParMethode[m.profil_id] || []} />
                       </div>
