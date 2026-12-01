@@ -99,7 +99,12 @@ export function LigneProduit({ produit, illustration, prixConseille, actions, et
         {!produit.visible && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-full" style={{ background: 'var(--f-bg)', color: 'var(--f-muted)' }}>brouillon</span>}
         {etiquette && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-full" style={{ background: 'rgba(217,113,43,0.15)', color: 'var(--f-accent)' }}>{etiquette}</span>}
       </button>
-      <ChampPrix produit={produit} prixConseille={prixConseille} onValide={v => actions.prix(produit, v)} />
+      {produit.formats?.length ? (
+        <button onClick={() => actions.ouvrir(produit)} className="flex flex-col items-end leading-tight" title="Prix par format : ouvrir la fiche">
+          <span className="text-base font-semibold" style={{ color: 'var(--f-heading)' }}>dès {Math.min(...produit.formats.map(f => parseFloat(f.prix) || 0)).toFixed(2)} €</span>
+          <span className="text-[11px]" style={{ color: 'var(--f-muted)' }}>{produit.formats.length} format{produit.formats.length > 1 ? 's' : ''}</span>
+        </button>
+      ) : <ChampPrix produit={produit} prixConseille={prixConseille} onValide={v => actions.prix(produit, v)} />}
       <Interrupteur actif={produit.visible} onClick={() => actions.vente(produit)} />
       <button onClick={() => actions.ouvrir(produit)} title="Fiche produit (photos, description, épices…)" style={{ color: 'var(--f-text)' }}><Pencil size={14} /></button>
       <button onClick={() => actions.dupliquer(produit)} title="Dupliquer (copie en brouillon)" style={{ color: 'var(--f-text)' }}><Copy size={14} /></button>
