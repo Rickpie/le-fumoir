@@ -60,7 +60,7 @@ export async function chargerCatalogue() {
       epices: (epicesParProduit[p.id] || []).map(l => l.epice_id),
       inserts: (insertsParProduit[p.id] || []).map(l => l.insert_id),
       photos: (photosParProduit[p.id] || []).map(l => ({ url: l.photo_url, legende: l.legende || '' })),
-      formats: (formatsParProduit[p.id] || []).map(f => ({ id: f.id, nom: f.nom, quantite: f.quantite, profil_id: f.profil_id || '', temps_min: f.temps_min, prix: f.prix })),
+      formats: (formatsParProduit[p.id] || []).slice().sort((a, b) => (parseFloat(a.quantite) || 0) - (parseFloat(b.quantite) || 0)).map(f => ({ id: f.id, nom: f.nom, quantite: f.quantite, profil_id: f.profil_id || '', temps_min: f.temps_min, prix: f.prix })),
     })),
     categories: categories.data || [],
     epices: epices.data || [],
@@ -113,7 +113,8 @@ export async function enregistrerProduit(p) {
     p.epices?.length && supabase.from('produit_epices').insert(p.epices.map(epice_id => ({ produit_id: id, epice_id }))),
     p.inserts?.length && supabase.from('produit_inserts').insert(p.inserts.map(insert_id => ({ produit_id: id, insert_id }))),
     photos.length && supabase.from('produit_photos').insert(photos.map((ph, ordre) => ({ produit_id: id, photo_url: ph.url, legende: ph.legende || null, ordre }))),
-    Array.isArray(p.formats) && p.formats.length && supabase.from('produit_formats').insert(p.formats.map((f, ordre) => ({
+    // Formats rangés par taille (du plus petit au plus grand), quel que soit l'ordre de saisie
+    Array.isArray(p.formats) && p.formats.length && supabase.from('produit_formats').insert([...p.formats].sort((a, b) => (parseFloat(a.quantite) || 0) - (parseFloat(b.quantite) || 0)).map((f, ordre) => ({
       produit_id: id, nom: f.nom.trim(), quantite: parseFloat(f.quantite) || 0, profil_id: f.profil_id || null,
       temps_min: parseInt(f.temps_min) || 0, prix: parseFloat(f.prix) || 0, ordre,
     }))),

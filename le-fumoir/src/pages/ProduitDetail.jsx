@@ -97,12 +97,12 @@ function ProduitDetail() {
         .select('insert_id, inserts:insert_id (id, nom, prix_supplement, visible)')
         .eq('produit_id', id),
       supabase.from('produit_photos').select('photo_url, legende, ordre').eq('produit_id', id).order('ordre'),
-      supabase.from('produit_formats').select('id, nom, prix, ordre').eq('produit_id', id).order('ordre'),
+      supabase.from('produit_formats').select('id, nom, prix, quantite').eq('produit_id', id),
     ])
 
     setProduit(p)
-    // Contenances (ex : 250 ml / 1 L) : la moins chère est choisie par défaut
-    const listeFormats = (fo || []).slice().sort((a, b) => (a.ordre - b.ordre) || (a.prix - b.prix))
+    // Contenances (ex : 250 ml / 1 L) : de la plus petite à la plus grande ; la plus petite est choisie par défaut
+    const listeFormats = (fo || []).slice().sort((a, b) => (parseFloat(a.quantite) - parseFloat(b.quantite)) || (a.prix - b.prix))
     setFormats(listeFormats)
     setFormatId(listeFormats[0]?.id || null)
     setPhotosSupp((ph || []).map(x => ({ url: x.photo_url, legende: x.legende || '' })))
