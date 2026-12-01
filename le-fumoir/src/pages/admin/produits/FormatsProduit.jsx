@@ -11,6 +11,23 @@ function FormatsProduit({ formats, onChange, catalogue, morceauId }) {
   const unite = piece?.unite === 'L' ? 'ml' : 'g'
 
   const maj = (i, cle, valeur) => onChange(formats.map((f, j) => (j === i ? { ...f, [cle]: valeur } : f)))
+
+  // Nom lisible d'une quantité : 250 → « 250 ml », 1000 → « 1 L » (ou g / kg)
+  const nomAuto = q => {
+    const n = parseFloat(q)
+    if (!(n > 0)) return ''
+    const grand = unite === 'ml' ? 'L' : 'kg'
+    return n >= 1000 ? `${String(+(n / 1000).toFixed(2)).replace('.', ',')} ${grand}` : `${String(n).replace('.', ',')} ${unite}`
+  }
+  // La quantité remplit le nom tant qu'il est vide ou qu'il suit la quantité ; un nom fait d'un seul nombre reçoit son unité
+  function majQuantite(i, q) {
+    onChange(formats.map((f, j) => {
+      if (j !== i) return f
+      const suitLaQuantite = !f.nom.trim() || f.nom === nomAuto(f.quantite) || /^\d+([.,]\d+)?$/.test(f.nom.trim())
+      return { ...f, quantite: q, ...(suitLaQuantite ? { nom: nomAuto(q) } : {}) }
+    }))
+  }
+  const completerNom = (i, nom) => (/^\d+([.,]\d+)?$/.test(nom.trim()) ? maj(i, 'nom', nomAuto(nom.trim().replace(',', '.'))) : null)
   const ajouter = () => onChange([...formats, { nom: '', quantite: '', profil_id: '', temps_min: '', prix: '' }])
   const retirer = i => onChange(formats.filter((_, j) => j !== i))
 
@@ -29,12 +46,12 @@ function FormatsProduit({ formats, onChange, catalogue, morceauId }) {
             <div className="flex items-start gap-2">
               <label className="flex-1 min-w-0 flex flex-col gap-1">
                 <span className="text-[10px] uppercase tracking-wider" style={{ color: 'var(--f-muted)' }}>Nom affiché</span>
-                <input value={f.nom} onChange={e => maj(i, 'nom', e.target.value)} placeholder={unite === 'ml' ? 'ex : 250 ml' : 'ex : Pot de 100 g'}
+                <input value={f.nom} onChange={e => maj(i, 'nom', e.target.value)} onBlur={e => completerNom(i, e.target.value)} placeholder={unite === 'ml' ? 'ex : 250 ml' : 'ex : Pot de 100 g'}
                   className={champ} style={champStyle} />
               </label>
               <label className="w-24 flex flex-col gap-1">
                 <span className="text-[10px] uppercase tracking-wider" style={{ color: 'var(--f-muted)' }}>Quantité ({unite})</span>
-                <input type="number" min="0" value={f.quantite} onChange={e => maj(i, 'quantite', e.target.value)} placeholder={unite === 'ml' ? '250' : '100'}
+                <input type="number" min="0" value={f.quantite} onChange={e => majQuantite(i, e.target.value)} placeholder={unite === 'ml' ? '250' : '100'}
                   className={`${champ} text-right`} style={champStyle} />
               </label>
               <button type="button" onClick={() => retirer(i)} title="Retirer ce format" className="mt-5 p-1" style={{ color: 'var(--f-danger)' }}>

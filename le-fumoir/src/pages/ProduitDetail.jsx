@@ -259,7 +259,7 @@ function ProduitDetail() {
             {/* Modèle de conservation choisi dans la fiche (Catalogue → Conservation), sinon le texte par défaut */}
             <dd style={{ color: 'var(--f-text)' }}>{produit.modele_conservation?.texte || TEXTE_CONSERVATION_DEFAUT}</dd>
           </div>
-          <p style={{ color: 'var(--f-muted)' }}>Les épices choisies peuvent contenir des allergènes (moutarde, céleri, sésame…).</p>
+          {epices.length > 0 && <p style={{ color: 'var(--f-muted)' }}>Les épices choisies peuvent contenir des allergènes (moutarde, céleri, sésame…).</p>}
         </dl>
         {estViande && (
           <div className="flex items-start gap-2 mb-6 p-3 rounded-lg" style={{ background: 'rgba(217,113,43,0.08)', border: '1px solid rgba(217,113,43,0.2)' }}>
