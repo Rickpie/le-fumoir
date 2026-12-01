@@ -565,7 +565,12 @@ function OngletMethodes({ d, action }) {
       </p>
       {d.methodes.map(p => {
         const frais = d.fraisParMethode[p.id] || []
-        const utilisateurs = d.pieces.filter(m => m.profil_id === p.id).length
+        const nbPieces = d.pieces.filter(m => m.profil_id === p.id).length
+        const nbFormats = d.produits.reduce((n, pr) => n + (pr.formats || []).filter(f => f.profil_id === p.id).length, 0)
+        const utilisateurs = nbPieces + nbFormats
+        const usage = [nbPieces && `${nbPieces} pièce(s)`, nbFormats && `${nbFormats} format(s)`].filter(Boolean).join(' et ') || '0 pièce'
+        const totalParPiece = frais.filter(f => f.type_calcul !== 'poids').reduce((s, f) => s + coutFrais(f, 0), 0)
+        const totalAuKg = frais.filter(f => f.type_calcul === 'poids').reduce((s, f) => s + coutFrais(f, 1000), 0)
         const nf = nouveauxFrais[p.id] || fraisVide
         const majNf = (k, v) => setNouveauxFrais(n => ({ ...n, [p.id]: { ...nf, [k]: v } }))
         return (
@@ -573,10 +578,10 @@ function OngletMethodes({ d, action }) {
             <header className="flex items-center gap-2 px-3 py-2 border-b" style={{ borderColor: 'var(--f-border)', background: 'var(--f-sidebar)' }}>
               <ChampSurPlace valeur={p.nom} className="text-lg f-display flex-1" style={{ ...champDiscret, color: 'var(--f-accent)' }}
                 onValide={v => v.trim() && action(() => supabase.from('profils_preparation').update({ nom: v.trim() }).eq('id', p.id))} />
-              <span className="text-xs" style={{ color: 'var(--f-muted)' }}>utilisée par {utilisateurs} pièce(s) · ex. pièce de 1 kg : {euros(frais.reduce((s, f) => s + coutFrais(f, 1000), 0))}</span>
+              <span className="text-xs" style={{ color: 'var(--f-muted)' }}>utilisée par {usage} · {euros(totalParPiece)} par unité{totalAuKg > 0 ? ` + ${euros(totalAuKg)} par kg` : ''}</span>
               <button title="Supprimer la méthode" style={{ color: 'var(--f-danger)', opacity: utilisateurs ? 0.3 : 1 }}
                 onClick={() => (utilisateurs
-                  ? action(null, null, `Utilisée par ${utilisateurs} pièce(s) : changez d'abord leur méthode.`)
+                  ? action(null, null, `Utilisée par ${usage} : changez d'abord leur méthode (pièces : Bibliothèque ; formats : fiche produit).`)
                   : action(async () => {
                     await supabase.from('frais_variables_profil').delete().eq('profil_id', p.id)
                     return supabase.from('profils_preparation').delete().eq('id', p.id)
