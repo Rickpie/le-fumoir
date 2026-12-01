@@ -37,21 +37,29 @@ Deno.serve(async (req) => {
 
     const cle = Deno.env.get('GEMINI_API_KEY')
     if (!cle) return reponse({ error: "Clé Gemini absente : lancez « npx supabase secrets set GEMINI_API_KEY=… »" }, 500)
-    const modele = Deno.env.get('GEMINI_MODEL') || 'gemini-2.5-flash'
+    // Modèles essayés dans l'ordre (Google renomme régulièrement ses modèles) : le secret GEMINI_MODEL s'il existe,
+    // puis l'alias « dernier modèle rapide », puis des noms connus
+    const modeles = [Deno.env.get('GEMINI_MODEL'), 'gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-2.5-flash'].filter(Boolean) as string[]
 
     const { image, type } = await req.json() // image : contenu base64 (sans en-tête data:)
     if (typeof image !== 'string' || image.length < 100) return reponse({ error: 'Image manquante' }, 400)
     if (image.length > 8_000_000) return reponse({ error: 'Image trop lourde' }, 413)
 
-    const appel = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent?key=${cle}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: CONSIGNE }, { inline_data: { mime_type: type || 'image/jpeg', data: image } }] }],
-        generationConfig: { responseMimeType: 'application/json', temperature: 0 },
-      }),
-    })
-    const resultat = await appel.json()
+    let appel: Response | null = null
+    let resultat: any = null
+    for (const modele of modeles) {
+      appel = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent?key=${cle}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: CONSIGNE }, { inline_data: { mime_type: type || 'image/jpeg', data: image } }] }],
+          generationConfig: { responseMimeType: 'application/json', temperature: 0 },
+        }),
+      })
+      resultat = await appel.json()
+      if (appel.status !== 404) break // modèle introuvable : on essaie le suivant
+    }
+    if (!appel) return reponse({ error: 'Aucun modèle Gemini disponible' }, 502)
     if (!appel.ok) {
       const message = resultat?.error?.message || `Erreur Gemini ${appel.status}`
       return reponse({ error: appel.status === 429 ? 'Trop de photos d\'un coup : patientez une minute puis réessayez.' : message }, 502)
