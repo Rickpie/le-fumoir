@@ -246,10 +246,10 @@ function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
     .filter(p => (!terme || p.nom.toLowerCase().includes(terme)) && produitCorrespond(p))
 
   async function alignerCategorie(cat) {
-    const ids = d.produits.filter(p => p.categorie_id === cat.id && p.morceau_id).map(p => p.id)
+    const ids = d.produits.filter(p => (!cat || p.categorie_id === cat.id) && p.morceau_id).map(p => p.id)
     const r = calculerAlignements(d.catalogue, ids)
-    if (!r.changements.length) return action(null, null, `Les prix « ${cat.nom} » sont déjà alignés sur les prix conseillés.`)
-    if (!(await confirmer(`Aligner ${r.changements.length} prix « ${cat.nom} » sur le prix conseillé ?\n\n${texteAlignements(r)}`))) return
+    if (!r.changements.length) return action(null, null, `${cat ? `Les prix « ${cat.nom} »` : 'Tous les prix'} sont déjà alignés sur les prix conseillés.`)
+    if (!(await confirmer(`Aligner ${r.changements.length} prix ${cat ? `« ${cat.nom} » ` : '(toutes catégories) '}sur le prix conseillé ?\n\n${texteAlignements(r)}`))) return
     action(async () => { try { await appliquerAlignements(r.changements); return {} } catch (e) { return { error: e } } },
       `${r.changements.length} prix mis à jour`)
   }
@@ -289,6 +289,10 @@ function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
             {f.label} <span style={{ color: 'var(--f-muted)' }}>{compte(f.id)}</span>
           </button>
         ))}
+        <button onClick={() => alignerCategorie(null)} className="flex items-center gap-1 text-sm px-3 py-1.5 rounded-lg border hover:bg-white/5"
+          style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }} title="Mettre tous les prix en boutique (et ceux de chaque format) au prix conseillé — la liste s'affiche avant de valider">
+          <Sparkles size={15} /> Aligner tous les prix
+        </button>
         <button onClick={nouvelleCategorie} className="flex items-center gap-1 text-sm px-3 py-1.5 rounded-lg font-semibold"
           style={{ background: 'var(--f-accent)', color: '#fff' }} title="Créer une catégorie (ex : Agneau)">
           <Plus size={15} /> Nouvelle catégorie
