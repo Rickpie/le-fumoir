@@ -173,7 +173,8 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
         const { error } = await supabase.from('morceaux').update({ categorie_id: form.categorie_id }).eq('id', piece.id)
         if (error) throw error
         // les autres produits de la même pièce (copies) suivent aussi
-        await supabase.from('produits').update({ categorie_id: form.categorie_id }).eq('morceau_id', piece.id)
+        const { error: errCopies } = await supabase.from('produits').update({ categorie_id: form.categorie_id }).eq('morceau_id', piece.id)
+        if (errCopies) throw errCopies
       }
       const id = await enregistrerProduit({
         ...form,

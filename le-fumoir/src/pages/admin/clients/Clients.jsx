@@ -18,7 +18,8 @@ function FicheClient({ client, messages, onFerme, onMaj, onSupprime }) {
 
   async function enregistrerNote() {
     if (note === (client.note_admin || '')) return
-    const { error } = await supabase.from('profils').update({ note_admin: note }).eq('id', client.id)
+    // Table à part, lisible par l'admin seulement (jamais par le client)
+    const { error } = await supabase.from('notes_clients').upsert({ profil_id: client.id, note, updated_at: new Date().toISOString() })
     if (error) return notifier('Note non enregistrée : ' + error.message, 'erreur')
     onMaj({ note_admin: note })
     notifier('Note enregistrée')
@@ -36,7 +37,11 @@ function FicheClient({ client, messages, onFerme, onMaj, onSupprime }) {
   async function supprimer() {
     if (!(await confirmer(`Supprimer définitivement le compte de ${nomComplet(client)} ?\nSes commandes restent dans l'historique.`, { danger: true, titre: 'Supprimer le compte' }))) return
     const { error } = await supabase.functions.invoke('admin-supprimer-utilisateur', { body: { userId: client.id } })
-    if (error) return notifier('Suppression impossible : ' + error.message, 'erreur')
+    if (error) {
+      let raison = error.message
+      try { raison = (await error.context.json()).error || raison } catch { /* message par défaut */ }
+      return notifier('Suppression impossible : ' + raison, 'erreur')
+    }
     notifier('Compte supprimé')
     onSupprime()
   }
@@ -125,15 +130,17 @@ function Clients() {
   const [ouvert, setOuvert] = useState(null)
 
   const charger = useCallback(async () => {
-    const [{ data: profils }, { data: commandes }, { data: msgs }] = await Promise.all([
+    const [{ data: profils }, { data: commandes }, { data: msgs }, { data: notes }] = await Promise.all([
       supabase.from('profils').select('*').neq('role', 'admin'),
       supabase.from('commandes').select('id, profil_id, statut, total, created_at').neq('statut', 'en_attente').order('created_at', { ascending: false }),
       supabase.from('messages_contact').select('*').order('created_at', { ascending: false }),
+      supabase.from('notes_clients').select('profil_id, note'),
     ])
+    const noteDe = Object.fromEntries((notes || []).map(n => [n.profil_id, n.note]))
     setMessages(msgs || [])
     setClients((profils || []).map(p => {
       const leurs = (commandes || []).filter(c => c.profil_id === p.id)
-      return { ...p, commandes: leurs, depense: leurs.filter(c => PAYEES.includes(c.statut)).reduce((s, c) => s + (parseFloat(c.total) || 0), 0) }
+      return { ...p, note_admin: noteDe[p.id] || '', commandes: leurs, depense: leurs.filter(c => PAYEES.includes(c.statut)).reduce((s, c) => s + (parseFloat(c.total) || 0), 0) }
     }).sort((a, b) => b.depense - a.depense || nomComplet(a).localeCompare(nomComplet(b), 'fr')))
   }, [])
 

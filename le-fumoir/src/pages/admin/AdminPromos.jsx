@@ -5,7 +5,7 @@ import { useNotifications } from '../../context/NotificationContext'
 const inputStyle = { background: 'var(--f-bg)', borderColor: 'var(--f-border)', color: 'var(--f-heading)' }
 
 function AdminPromos() {
-  const { confirmer } = useNotifications()
+  const { confirmer, notifier } = useNotifications()
   const [promos, setPromos] = useState([])
   const [chargement, setChargement] = useState(true)
   const [creation, setCreation] = useState(false)
@@ -39,7 +39,9 @@ function AdminPromos() {
       }
     })
     if (error || data?.error) {
-      setErreur(data?.error || 'Erreur lors de la création.')
+      let raison = data?.error
+      try { raison = raison || (await error.context.json()).error } catch { /* message par défaut */ }
+      setErreur(raison || 'Erreur lors de la création.')
     } else {
       setForm({ code: '', type: 'percent', valeur: '', description: '', max_utilisations: '' })
       await charger()
@@ -49,13 +51,18 @@ function AdminPromos() {
 
   async function desactiver(promoId) {
     if (!(await confirmer('Désactiver ce code promo ?', { danger: true, texteBouton: 'Désactiver' }))) return
-    await supabase.functions.invoke('gerer-promos', { body: { action: 'desactiver', promoId } })
+    const { error } = await supabase.functions.invoke('gerer-promos', { body: { action: 'desactiver', promoId } })
+    if (error) notifier('Désactivation impossible, réessayez.', 'erreur')
     await charger()
   }
 
   return (
     <div>
-      <h2 className="text-xl font-medium mb-6" style={{ color: 'var(--f-heading)' }}>Codes promo</h2>
+      <h2 className="text-xl font-medium mb-1" style={{ color: 'var(--f-heading)' }}>Codes promo</h2>
+      <p className="text-xs mb-6" style={{ color: 'var(--f-muted)' }}>
+        Le client saisit le code sur la page de paiement (lien « Ajouter un code promotionnel »).
+        Une seule réduction par commande : quand la remise multi-pièces s'applique déjà, le code promo n'est pas proposé.
+      </p>
 
       {/* Formulaire création */}
       <div className="rounded-xl border p-5 mb-8" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>

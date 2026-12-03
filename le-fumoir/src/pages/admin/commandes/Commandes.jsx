@@ -9,6 +9,10 @@ import { ETAPES, etape } from './statuts'
 const euros = n => `${(parseFloat(n) || 0).toFixed(2)} €`
 const date = d => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
 const surPlace = c => c.adresse_livraison === 'Récupération sur place'
+// Raison exacte renvoyée par une fonction serveur (ex. « Commande déjà encaissée ») plutôt qu'un message technique
+async function erreurFonction(error) {
+  try { return new Error((await error.context.json()).error || error.message) } catch { return error }
+}
 
 // Détail d'une commande : ce qu'il faut préparer, et pour qui
 function DetailCommande({ c }) {
@@ -116,7 +120,7 @@ function Commandes() {
     if (!(await confirmer(`Valider la commande de ${nomClient(c)} et encaisser ${euros(c.total)} ?`, { titre: 'Valider et encaisser', texteBouton: 'Encaisser' }))) return
     executer(c, async () => {
       const { error } = await supabase.functions.invoke('capturer-paiement', { body: { commandeId: c.id } })
-      if (error) throw error
+      if (error) throw await erreurFonction(error)
     }, `Commande encaissée (${euros(c.total)}) — elle passe dans « À préparer »`)
   }
 
@@ -130,7 +134,7 @@ function Commandes() {
     if (!ok) return
     executer(c, async () => {
       const { error } = await supabase.functions.invoke('rembourser-commande', { body: { commandeId: c.id } })
-      if (error) throw error
+      if (error) throw await erreurFonction(error)
     }, simpleAnnulation ? 'Commande refusée, rien n\'a été prélevé' : 'Client remboursé')
   }
 

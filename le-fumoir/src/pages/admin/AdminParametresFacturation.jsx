@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
+import { useNotifications } from '../../context/NotificationContext'
 
 const inputStyle = {
   border: '1px solid var(--f-border)',
@@ -37,6 +38,7 @@ function Champ({ label, value, onChange, placeholder, type = 'text', multiline =
 }
 
 function AdminParametresFacturation() {
+  const { notifier } = useNotifications()
   const [params, setParams] = useState(null)
   const [chargement, setChargement] = useState(true)
   const [enregistrement, setEnregistrement] = useState(false)
@@ -64,13 +66,19 @@ function AdminParametresFacturation() {
 
   async function enregistrer() {
     setEnregistrement(true)
+    let error
     if (params.id) {
-      await supabase.from('parametres_facturation')
+      ({ error } = await supabase.from('parametres_facturation')
         .update({ ...params, updated_at: new Date().toISOString() })
-        .eq('id', params.id)
+        .eq('id', params.id))
     } else {
-      const { data } = await supabase.from('parametres_facturation').insert(params).select().single()
-      if (data) setParams(data)
+      const res = await supabase.from('parametres_facturation').insert(params).select().single()
+      error = res.error
+      if (res.data) setParams(res.data)
+    }
+    if (error) {
+      setEnregistrement(false)
+      return notifier('Paramètres non enregistrés : ' + error.message, 'erreur')
     }
     setSucces(true)
     setTimeout(() => setSucces(false), 3000)

@@ -6,6 +6,8 @@ Disallow: /profil
 Disallow: /panier
 Disallow: /connexion
 Disallow: /inscription
+Disallow: /mot-de-passe-oublie
+Disallow: /reinitialiser-mot-de-passe
 Disallow: /paiement-succes
 Disallow: /paiement-annule
 

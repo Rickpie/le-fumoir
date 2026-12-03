@@ -11,6 +11,8 @@
 -- 5. Suppression d'une fonction orpheline (incrementer_clics_tutoriel : la table tutoriels n'existe plus).
 -- 6. Factures : numéro unique, une seule facture par commande, et plus aucune suppression possible
 --    (obligation légale de conservation 10 ans).
+-- 7. Notes privées sur les clients : déplacées dans une table que seul l'admin peut lire
+--    (avant, le client pouvait lire la note écrite sur lui dans son propre profil).
 -- ============================================================================
 
 -- 1. Messages de contact ------------------------------------------------------
@@ -94,8 +96,51 @@ create policy factures_admin_lecture on public.factures for select using (public
 create policy factures_admin_ajout on public.factures for insert with check (public.is_admin());
 create policy factures_admin_modif on public.factures for update using (public.is_admin()) with check (public.is_admin());
 
+-- 7. Notes privées clients ----------------------------------------------------------
+create table if not exists public.notes_clients (
+  profil_id uuid primary key references public.profils(id) on delete cascade,
+  note text not null default '',
+  updated_at timestamptz not null default now()
+);
+alter table public.notes_clients enable row level security;
+drop policy if exists notes_clients_admin on public.notes_clients;
+create policy notes_clients_admin on public.notes_clients for all using (public.is_admin()) with check (public.is_admin());
+
+do $$ begin
+  if exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'profils' and column_name = 'note_admin') then
+    insert into public.notes_clients (profil_id, note)
+      select id, note_admin from public.profils where coalesce(note_admin, '') <> ''
+      on conflict (profil_id) do nothing;
+  end if;
+end $$;
+
+-- Le garde-fou du profil ne parle plus de la note (colonne supprimée juste après)
+create or replace function public.proteger_champs_profil()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null or public.is_admin() then
+    return new;
+  end if;
+  if tg_op = 'INSERT' then
+    new.role := 'client';
+    new.banni := false;
+    new.email := (select email from auth.users where id = new.id);
+    new.created_at := now();
+  else
+    new.role := old.role;
+    new.banni := old.banni;
+    new.email := old.email;
+    new.created_at := old.created_at;
+  end if;
+  return new;
+end $$;
+
+alter table public.profils drop column if exists note_admin;
+
 -- Vérification : doit afficher les 2 déclencheurs et la limite de taille
 select 'déclencheur' as quoi, trigger_name as nom from information_schema.triggers
  where trigger_name in ('controler_message_contact', 'controler_visite')
 union all
-select 'photos', file_size_limit::text from storage.buckets where id = 'photos-produits';
+select 'photos', file_size_limit::text from storage.buckets where id = 'photos-produits'
+union all
+select 'notes clients', count(*)::text from public.notes_clients;

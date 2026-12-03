@@ -11,7 +11,7 @@ import InfoBulle from '../components/ui/InfoBulle'
 import Button from '../components/ui/Button'
 
 function Panier() {
-  const { items, retirerDuPanier, modifierQuantite, total, nombrePiecesRemise, totalRemise } = usePanier()
+  const { items, actualiserPrix, retirerDuPanier, modifierQuantite, total, nombrePiecesRemise, totalRemise } = usePanier()
   const { utilisateur } = useAuth()
   const navigate = useNavigate()
   const [chargementPaiement, setChargementPaiement] = useState(false)
@@ -21,6 +21,10 @@ function Panier() {
   const [modeRetrait, setModeRetrait] = useState('livraison')
   // Sans pages légales publiées, pas de case CGV à cocher
   const [cgvAcceptees, setCgvAcceptees] = useState(!PAGES_LEGALES_ACTIVES)
+
+  // Prix et disponibilités à jour à chaque ouverture du panier
+  useEffect(() => { actualiserPrix() }, [actualiserPrix])
+  const indisponibles = items.filter(i => i.indisponible)
 
   useEffect(() => {
     supabase.from('config_calculateur').select('label, valeur, unite').eq('type', 'commande').order('ordre')
@@ -38,7 +42,7 @@ function Panier() {
 
   async function passerCommande() {
     if (!utilisateur) {
-      navigate('/connexion')
+      navigate('/connexion', { state: { retour: '/panier' } })
       return
     }
 
@@ -115,6 +119,11 @@ function Panier() {
               )}
               <div className="flex-1">
                 <h3 className="font-medium text-sm" style={{ color: 'var(--f-heading)' }}>{item.nom}</h3>
+                {item.indisponible && (
+                  <p className="text-xs mt-1 font-semibold" style={{ color: 'var(--f-danger)' }}>
+                    N'est plus disponible : retirez-le du panier pour commander.
+                  </p>
+                )}
 
                 {(item.epices || []).length > 0 && (
                   <p className="text-xs mt-1" style={{ color: 'var(--f-text)' }}>
@@ -234,7 +243,7 @@ function Panier() {
           <span className="text-lg font-semibold" style={{ color: 'var(--f-heading)' }}>Total : {totalAvecFrais.toFixed(2)} €</span>
           <Button
             onClick={passerCommande}
-            disabled={chargementPaiement || !cgvAcceptees || seulementAccompagnements}
+            disabled={chargementPaiement || !cgvAcceptees || seulementAccompagnements || indisponibles.length > 0}
             icon={<CreditCard size={16} strokeWidth={2} />}
           >
             {chargementPaiement ? 'Redirection...' : 'Commander et payer'}
@@ -257,7 +266,7 @@ function Panier() {
         )}
         {!utilisateur && (
           <p className="text-xs" style={{ color: 'var(--f-text)' }}>
-            Vous devez être <button onClick={() => navigate('/connexion')} style={{ color: 'var(--f-accent)', textDecoration: 'underline', background: 'none', border: 'none', cursor: 'pointer' }}>connecté</button> pour passer commande.
+            Vous devez être <button onClick={() => navigate('/connexion', { state: { retour: '/panier' } })} style={{ color: 'var(--f-accent)', textDecoration: 'underline', background: 'none', border: 'none', cursor: 'pointer' }}>connecté</button> pour passer commande.
           </p>
         )}
       </div>

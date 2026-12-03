@@ -156,7 +156,8 @@ function ProduitDetail() {
     )
   }
 
-  const epicesSelectionnees = epicesSlots.filter(s => s !== '')
+  // Une même épice choisie deux fois ne compte qu'une fois (comme au paiement)
+  const epicesSelectionnees = [...new Set(epicesSlots.filter(s => s !== ''))]
   const nbEpices = epicesSelectionnees.length
   const supplementEpices = Math.max(0, nbEpices - 1) * 0.20
   const supplementInserts = insertsChoisis.reduce((sum, x) => sum + (parseFloat(x.prix_supplement) || 0), 0)
@@ -347,7 +348,8 @@ function ProduitDetail() {
                         style={{ background: 'var(--f-bg)', borderColor: 'var(--f-border)', color: 'var(--f-text)' }}
                       >
                         <option value="">— Choisir une épice —</option>
-                        {epices.map(ep => (
+                        {/* Une épice déjà choisie dans une autre liste n'est plus proposée */}
+                        {epices.filter(ep => ep.id === slotId || !epicesSlots.includes(ep.id)).map(ep => (
                           <option key={ep.id} value={ep.id}>{ep.nom}</option>
                         ))}
                       </select>
