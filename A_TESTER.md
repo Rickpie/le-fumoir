@@ -97,6 +97,17 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [x] Mot de passe oublié → email → nouveau mot de passe
 - [x] Guide : réservé aux membres (déconnecté → invitation à créer un compte)
 
+## 9. Après l'audit de sécurité du 03/12 (une fois le SQL lancé et les fonctions redéployées)
+
+- [ ] **Clients** : ouvrir le client qui avait une note privée → la note est toujours là ; en modifier une → « Note enregistrée »
+- [ ] **Contact** (en navigation privée) : envoyer un message → il arrive dans Messages ; en envoyer 4 de suite avec la même adresse → le 4e est refusé avec un message clair
+- [ ] **Inscription** : le mot de passe demande 8 caractères minimum
+- [ ] **Mon profil** (compte client) : recharger la page (F5) → les champs sont remplis ; modifier, enregistrer, changer de page puis revenir → la modification est là
+- [ ] **Fiche produit** : choisir une épice → elle n'est plus proposée dans la 2e liste
+- [ ] **Panier** : changer le prix d'un produit qui est dans le panier → en rouvrant le panier, le nouveau prix s'affiche
+- [ ] **Codes promo** (1re vraie commande avec un code) : sur la page Stripe, lien « Ajouter un code promotionnel » ; après paiement, la commande affiche la ligne « Code promo » et le bon total
+- [ ] **Guide de séchage / Accueil / FAQ** : le texte s'affiche comme avant (mise en forme, images, liens)
+
 ## Une fois tout validé
 
 - [x] Anciennes pages supprimées le 29/11 (produits, calculateur, bibliothèque, clients)
