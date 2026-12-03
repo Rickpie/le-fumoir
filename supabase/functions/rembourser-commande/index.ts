@@ -1,12 +1,10 @@
 import Stripe from 'https://esm.sh/stripe@14.21.0?target=deno&no-check'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { enTetesCors } from '../_shared/securite.ts'
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-}
 
 Deno.serve(async (req) => {
+  const corsHeaders = enTetesCors(req)
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
 
   try {
@@ -38,8 +36,16 @@ Deno.serve(async (req) => {
       .eq('id', commandeId)
       .single()
 
-    if (!commande?.stripe_payment_intent_id) {
-      // Pas de paiement Stripe → juste annuler la commande
+    if (!commande) {
+      return new Response(JSON.stringify({ error: 'Commande introuvable' }), { status: 404, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+    }
+    // Déjà annulée : ne jamais rembourser deux fois
+    if (commande.statut === 'annulee') {
+      return new Response(JSON.stringify({ error: 'Cette commande est déjà annulée' }), { status: 409, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+    }
+
+    if (!commande.stripe_payment_intent_id || commande.statut === 'en_attente') {
+      // Pas de paiement abouti → juste annuler la commande
       await supabase.from('commandes').update({ statut: 'annulee' }).eq('id', commandeId)
       return new Response(JSON.stringify({ success: true, mode: 'sans_paiement' }), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },

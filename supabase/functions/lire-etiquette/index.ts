@@ -2,14 +2,9 @@
 // aux relevés de prix d'achat de la Bibliothèque. Réservé à l'admin.
 // Secret nécessaire : GEMINI_API_KEY (clé gratuite sur aistudio.google.com). Facultatif : GEMINI_MODEL.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { enTetesCors } from '../_shared/securite.ts'
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-}
 
-const reponse = (corps: unknown, status = 200) =>
-  new Response(JSON.stringify(corps), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
 
 const CONSIGNE = `Tu lis une étiquette de prix photographiée dans un supermarché ou une boucherie en France.
 Réponds UNIQUEMENT avec un objet JSON, sans texte autour, de la forme :
@@ -23,6 +18,9 @@ Réponds UNIQUEMENT avec un objet JSON, sans texte autour, de la forme :
 - "lisible" : false si l'étiquette n'est pas exploitable.`
 
 Deno.serve(async (req) => {
+  const corsHeaders = enTetesCors(req)
+  const reponse = (corps: unknown, status = 200) =>
+    new Response(JSON.stringify(corps), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
 
   try {

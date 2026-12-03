@@ -1,10 +1,7 @@
 import Stripe from 'https://esm.sh/stripe@14.21.0?target=deno&no-check'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { enTetesCors } from '../_shared/securite.ts'
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-}
 
 // Règles de prix — doivent rester identiques à celles de la fiche produit (ProduitDetail.jsx)
 const SUPPLEMENT_EPICE = 0.2 // par épice au-delà de la première
@@ -17,16 +14,13 @@ const SITE_PAR_DEFAUT = 'https://www.pc-fumoir.fr'
 
 const arrondi = (n: number) => Math.round(n * 100) / 100
 
-function reponse(corps: unknown, status = 200) {
-  return new Response(JSON.stringify(corps), {
-    status,
-    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-  })
-}
 
 class ErreurPanier extends Error {}
 
 Deno.serve(async (req) => {
+  const corsHeaders = enTetesCors(req)
+  const reponse = (corps: unknown, status = 200) =>
+    new Response(JSON.stringify(corps), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders })
   }
@@ -46,6 +40,8 @@ Deno.serve(async (req) => {
     const token = req.headers.get('Authorization')?.replace('Bearer ', '')
     const { data: { user } } = token ? await supabase.auth.getUser(token) : { data: { user: null } }
     if (!user) return reponse({ error: 'Connexion requise' }, 401)
+    const { data: profilClient } = await supabase.from('profils').select('banni').eq('id', user.id).maybeSingle()
+    if (profilClient?.banni) return reponse({ error: 'Ce compte a été suspendu.' }, 403)
 
     const { items, modeRetrait: modeDemande, siteUrl: siteDemande } = await req.json()
     const modeRetrait = modeDemande === 'sur_place' ? 'sur_place' : 'livraison'

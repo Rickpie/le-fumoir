@@ -19,34 +19,6 @@ async function envoyerEmail(to: string, subject: string, html: string) {
   }
 }
 
-function htmlConfirmationCommande(lignes: any[], total: number, adresse: string | null): string {
-  const rows = (lignes || []).map((l: any) =>
-    `<tr><td style="padding:6px 12px;border-bottom:1px solid #eee">${l.nom}</td>
-     <td style="padding:6px 12px;border-bottom:1px solid #eee;text-align:center">×${l.quantite ?? 1}</td>
-     <td style="padding:6px 12px;border-bottom:1px solid #eee;text-align:right">${parseFloat(l.prix_unitaire ?? 0).toFixed(2)} €</td></tr>`
-  ).join('')
-
-  return `
-  <div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:32px 24px;background:#fff">
-    <h2 style="color:#4A3820;margin-bottom:4px">Votre commande est confirmée ✅</h2>
-    <p style="color:#666;margin-top:0">Merci pour votre achat sur Le Fumoir Artisan.</p>
-    <table style="width:100%;border-collapse:collapse;margin:20px 0">
-      <thead><tr style="background:#f5f0e8">
-        <th style="padding:8px 12px;text-align:left;color:#4A3820">Produit</th>
-        <th style="padding:8px 12px;text-align:center;color:#4A3820">Qté</th>
-        <th style="padding:8px 12px;text-align:right;color:#4A3820">Prix</th>
-      </tr></thead>
-      <tbody>${rows}</tbody>
-      <tfoot><tr>
-        <td colspan="2" style="padding:10px 12px;font-weight:bold;color:#4A3820">Total</td>
-        <td style="padding:10px 12px;font-weight:bold;text-align:right;color:#4A3820">${parseFloat(String(total)).toFixed(2)} €</td>
-      </tr></tfoot>
-    </table>
-    ${adresse ? `<p style="color:#666;font-size:0.9em">📦 Livraison : ${adresse}</p>` : ''}
-    <p style="color:#666;font-size:0.85em;margin-top:24px">Vous recevrez un email dès que votre commande est expédiée.<br>Pour toute question : <a href="mailto:pc.lefumoir@gmail.com" style="color:#4A3820">pc.lefumoir@gmail.com</a></p>
-  </div>`
-}
-
 Deno.serve(async (req) => {
   const signature = req.headers.get('stripe-signature')
   const body = await req.text()
@@ -81,17 +53,20 @@ Deno.serve(async (req) => {
         ? session.payment_intent
         : session.payment_intent?.id ?? null
 
-      await supabase.from('commandes')
+      const { data: misesAJour } = await supabase.from('commandes')
         .update({
           statut: 'autorisee',
           stripe_session_id: session.id,
           stripe_payment_intent_id: paymentIntentId,
         })
         .eq('id', commandeId)
+        .eq('statut', 'en_attente') // un événement renvoyé en double ne fait jamais reculer une commande
+        .select('id')
 
       console.log(`Commande ${commandeId} autorisée (paiement non encore encaissé)`)
 
-      if (email) {
+      // E-mail seulement si la commande vient vraiment de passer « payée » (pas pour un événement en double)
+      if (email && misesAJour?.length) {
         // Joindre le guide de séchage à toutes les commandes
         let guideHtml = ''
         const { data: guide } = await supabase
@@ -129,7 +104,7 @@ Deno.serve(async (req) => {
     const session = event.data.object as Stripe.Checkout.Session
     const commandeId = session.metadata?.commande_id
     if (commandeId) {
-      await supabase.from('commandes').update({ statut: 'annulee' }).eq('id', commandeId)
+      await supabase.from('commandes').update({ statut: 'annulee' }).eq('id', commandeId).eq('statut', 'en_attente')
     }
   }
 

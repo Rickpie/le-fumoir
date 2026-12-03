@@ -1,12 +1,10 @@
 import Stripe from 'https://esm.sh/stripe@14.21.0?target=deno&no-check'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { enTetesCors, echapper } from '../_shared/securite.ts'
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-}
 
 Deno.serve(async (req) => {
+  const corsHeaders = enTetesCors(req)
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
 
   try {
@@ -34,10 +32,16 @@ Deno.serve(async (req) => {
 
     const { data: commande } = await supabase
       .from('commandes')
-      .select('profil_id, stripe_payment_intent_id, lignes, total, adresse_livraison')
+      .select('profil_id, statut, stripe_payment_intent_id, lignes, total, adresse_livraison')
       .eq('id', commandeId)
       .single()
 
+    // On n'encaisse qu'une commande payée et en attente de validation (évite un double encaissement)
+    if (commande && commande.statut !== 'autorisee') {
+      return new Response(JSON.stringify({ error: "Cette commande n'est pas en attente de validation (déjà encaissée ou annulée)" }), {
+        status: 409, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
     if (!commande?.stripe_payment_intent_id) {
       return new Response(JSON.stringify({ error: 'Aucun paiement autorisé trouvé' }), {
         status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -45,7 +49,7 @@ Deno.serve(async (req) => {
     }
 
     await stripe.paymentIntents.capture(commande.stripe_payment_intent_id)
-    await supabase.from('commandes').update({ statut: 'confirmee' }).eq('id', commandeId)
+    await supabase.from('commandes').update({ statut: 'confirmee' }).eq('id', commandeId).eq('statut', 'autorisee')
 
     // Email de confirmation au client
     if (commande.profil_id) {
@@ -56,7 +60,7 @@ Deno.serve(async (req) => {
 
       if (email && resendKey) {
         const rows = (commande.lignes || []).map((l: any) =>
-          `<tr><td style="padding:6px 12px;border-bottom:1px solid #eee">${l.nom}</td>
+          `<tr><td style="padding:6px 12px;border-bottom:1px solid #eee">${echapper(l.nom)}</td>
            <td style="padding:6px 12px;border-bottom:1px solid #eee;text-align:center">×${l.quantite ?? 1}</td>
            <td style="padding:6px 12px;border-bottom:1px solid #eee;text-align:right">${parseFloat(l.prix_unitaire ?? 0).toFixed(2)} €</td></tr>`
         ).join('')
@@ -84,7 +88,7 @@ Deno.serve(async (req) => {
                     <td style="padding:10px 12px;font-weight:bold;text-align:right;color:#4A3820">${parseFloat(String(commande.total)).toFixed(2)} €</td>
                   </tr></tfoot>
                 </table>
-                ${commande.adresse_livraison ? `<p style="color:#666;font-size:0.9em">📦 Livraison : ${commande.adresse_livraison}</p>` : ''}
+                ${commande.adresse_livraison ? `<p style="color:#666;font-size:0.9em">📦 Livraison : ${echapper(commande.adresse_livraison)}</p>` : ''}
                 <p style="color:#666;font-size:0.85em;margin-top:24px">Vous recevrez un email dès que votre commande est expédiée.</p>
               </div>`,
           }),
