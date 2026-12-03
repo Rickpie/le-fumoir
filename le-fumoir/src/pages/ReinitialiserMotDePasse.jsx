@@ -40,6 +40,8 @@ function ReinitialiserMotDePasse() {
     }
     verifierLien()
     return () => { annule = true }
+    // une seule fois, à l'arrivée sur la page
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {
@@ -56,8 +58,8 @@ function ReinitialiserMotDePasse() {
       setErreur('Les mots de passe ne correspondent pas.')
       return
     }
-    if (motDePasse.length < 6) {
-      setErreur('Le mot de passe doit contenir au moins 6 caractères.')
+    if (motDePasse.length < 8) {
+      setErreur('Le mot de passe doit contenir au moins 8 caractères.')
       return
     }
 

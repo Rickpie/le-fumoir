@@ -5,27 +5,6 @@ import { supabase } from '../supabase'
 function Admin() {
   const navigate = useNavigate()
   const [stats, setStats] = useState(null)
-  const [showResetModal, setShowResetModal] = useState(false)
-  const [resetSaisie, setResetSaisie] = useState('')
-  const [resetEnCours, setResetEnCours] = useState(false)
-  const [resetFait, setResetFait] = useState(false)
-
-  async function remettreAZero() {
-    if (resetSaisie !== 'LANCER') return
-    setResetEnCours(true)
-    await supabase.from('factures').delete().neq('id', '00000000-0000-0000-0000-000000000000')
-    await supabase.from('commandes').delete().neq('id', '00000000-0000-0000-0000-000000000000')
-    await supabase.from('messages_contact').delete().neq('id', '00000000-0000-0000-0000-000000000000')
-    await supabase.from('visites').delete().neq('visiteur_id', '__impossible__')
-    const { data: { user } } = await supabase.auth.getUser()
-    if (user) await supabase.from('profils').delete().neq('id', user.id)
-    setResetEnCours(false)
-    setResetFait(true)
-    setShowResetModal(false)
-    setResetSaisie('')
-    await chargerStats()
-  }
-
   async function chargerStats() {
     const now = new Date()
     const debutJour = new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString()
@@ -63,7 +42,8 @@ function Admin() {
       supabase.from('visites').select('*', { count: 'exact', head: true }).gte('created_at', debutMois),
       supabase.from('visites').select('visiteur_id, created_at').gte('created_at', debutSemaine),
       supabase.from('produits').select('nom, nbr_clics').eq('visible', true).order('nbr_clics', { ascending: false }).limit(5),
-      supabase.from('commandes').select('total').eq('statut', 'confirmee'),
+      // Chiffre d'affaires : toutes les commandes encaissées, quelle que soit leur étape ensuite
+      supabase.from('commandes').select('total').in('statut', ['confirmee', 'en_preparation', 'expediee']),
     ])
 
     // Visiteurs uniques (semaine)
@@ -257,74 +237,6 @@ function Admin() {
                 </div>
               )
             })}
-          </div>
-        </div>
-      )}
-
-      {/* Zone lancement */}
-      <div className="rounded-xl border p-5" style={{ borderColor: 'var(--f-border)', background: 'var(--f-sidebar)' }}>
-        <p className="text-xs font-semibold uppercase tracking-widest mb-1" style={{ color: 'var(--f-muted)' }}>Préparation au lancement</p>
-        <p className="text-sm mb-4" style={{ color: 'var(--f-text)' }}>
-          Supprime toutes les données de test avant de rendre le site public : commandes, visites, messages et comptes clients.
-          Les produits et paramètres sont conservés.
-        </p>
-        {resetFait ? (
-          <div className="rounded-lg px-4 py-3 text-sm font-medium" style={{ background: 'rgba(107,142,78,0.15)', color: 'var(--f-success)', border: '1px solid rgba(107,142,78,0.3)' }}>
-            Remise à zéro effectuée — le site est prêt pour le lancement.
-          </div>
-        ) : (
-          <button onClick={() => setShowResetModal(true)}
-            className="px-4 py-2 rounded-lg text-sm font-semibold"
-            style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.35)' }}>
-            Remettre à zéro pour le lancement
-          </button>
-        )}
-      </div>
-
-      {/* Modale reset */}
-      {showResetModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          style={{ background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(4px)' }}>
-          <div className="rounded-2xl border p-6 max-w-md w-full flex flex-col gap-4"
-            style={{ background: 'var(--f-bg)', borderColor: 'var(--f-danger)' }}>
-            <div className="flex items-start gap-3">
-              <span className="text-3xl">🚨</span>
-              <div>
-                <p className="text-base font-bold" style={{ color: 'var(--f-danger)' }}>Action irréversible</p>
-                <p className="text-xs mt-1" style={{ color: 'var(--f-muted)' }}>
-                  Toutes les commandes, visites, messages et comptes clients seront supprimés définitivement.
-                </p>
-              </div>
-            </div>
-            <div className="rounded-xl p-4" style={{ background: 'rgba(176,58,46,0.08)', border: '1px solid rgba(176,58,46,0.25)' }}>
-              <p className="text-xs mb-1" style={{ color: 'var(--f-text)' }}>
-                Tape <strong style={{ color: 'var(--f-danger)' }}>LANCER</strong> pour confirmer
-              </p>
-              <input
-                value={resetSaisie}
-                onChange={e => setResetSaisie(e.target.value)}
-                placeholder="LANCER"
-                className="w-full px-3 py-2 rounded-lg border text-sm outline-none mt-2"
-                style={{ background: 'var(--f-bg)', borderColor: 'var(--f-border)', color: 'var(--f-heading)', letterSpacing: '0.05em' }}
-              />
-            </div>
-            <div className="flex gap-2">
-              <button onClick={() => { setShowResetModal(false); setResetSaisie('') }}
-                className="flex-1 py-2 rounded-lg text-sm font-medium"
-                style={{ background: 'var(--f-card)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
-                Annuler
-              </button>
-              <button onClick={remettreAZero} disabled={resetSaisie !== 'LANCER' || resetEnCours}
-                className="flex-1 py-2 rounded-lg text-sm font-semibold transition-opacity"
-                style={{
-                  background: resetSaisie === 'LANCER' ? 'var(--f-danger)' : 'var(--f-border)',
-                  color: '#fff',
-                  opacity: resetEnCours ? 0.6 : 1,
-                  cursor: resetSaisie === 'LANCER' && !resetEnCours ? 'pointer' : 'not-allowed',
-                }}>
-                {resetEnCours ? 'Suppression...' : 'Lancer'}
-              </button>
-            </div>
           </div>
         </div>
       )}

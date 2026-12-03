@@ -43,6 +43,12 @@ Deno.serve(async (req) => {
     const { data: profilClient } = await supabase.from('profils').select('banni').eq('id', user.id).maybeSingle()
     if (profilClient?.banni) return reponse({ error: 'Ce compte a été suspendu.' }, 403)
 
+    // Anti-abus : 5 tentatives de paiement par heure et par compte au maximum
+    const ilYaUneHeure = new Date(Date.now() - 3600_000).toISOString()
+    const { count: tentatives } = await supabase.from('commandes').select('id', { count: 'exact', head: true })
+      .eq('profil_id', user.id).eq('statut', 'en_attente').gte('created_at', ilYaUneHeure)
+    if ((tentatives || 0) >= 5) return reponse({ error: 'Trop de tentatives de paiement : réessayez dans une heure.' }, 429)
+
     const { items, modeRetrait: modeDemande, siteUrl: siteDemande } = await req.json()
     const modeRetrait = modeDemande === 'sur_place' ? 'sur_place' : 'livraison'
     const siteUrl = SITES_AUTORISES.includes(siteDemande) ? siteDemande : SITE_PAR_DEFAUT
@@ -86,8 +92,9 @@ Deno.serve(async (req) => {
       }
 
       const epicesOk = epicesAutorisees(produit.id)
-      const epices = (Array.isArray(item.epices) ? item.epices : []).map((e: any) => {
-        const ref = epicesOk.get(e?.id)
+      const idsEpices = [...new Set((Array.isArray(item.epices) ? item.epices : []).map((e: any) => e?.id))]
+      const epices = idsEpices.map(id => {
+        const ref = epicesOk.get(id)
         if (!ref) throw new ErreurPanier(`Une épice choisie pour « ${produit.nom} » n'est plus disponible`)
         return { id: ref.id, nom: ref.nom }
       })
@@ -186,14 +193,16 @@ Deno.serve(async (req) => {
       throw new Error('Impossible de créer la commande en base : ' + (commandeError?.message ?? 'données nulles'))
     }
 
-    // Stripe n'accepte pas de ligne négative : la remise passe par un coupon à usage unique
+    // Stripe n'accepte pas de ligne négative : la remise passe par un coupon à usage unique.
+    // Stripe n'accepte qu'une réduction par paiement : sans remise multi-pièces, le client peut saisir un code promo
+    // (créé dans Catalogue → Codes promo) ; le webhook l'enregistre ensuite dans la commande.
     const coupon = remise > 0
       ? await stripe.coupons.create({ amount_off: Math.round(remise * 100), currency: 'eur', duration: 'once', name: 'Remise multi-pièces', max_redemptions: 1 })
       : null
 
     // ── Session Stripe (capture manuelle : l'admin encaisse après validation) ──
     const session = await stripe.checkout.sessions.create({
-      ...(coupon ? { discounts: [{ coupon: coupon.id }] } : {}),
+      ...(coupon ? { discounts: [{ coupon: coupon.id }] } : { allow_promotion_codes: true }),
       payment_method_types: ['card'],
       line_items: [
         ...lignes.map(l => ({

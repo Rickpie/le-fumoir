@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../supabase'
 import { traduireErreurAuth } from '../utils/erreursAuth'
@@ -23,9 +23,9 @@ function badgeStatut(statut) {
   )
 }
 
-function Profil() {
+function ContenuProfil() {
   const { confirmer, notifier } = useNotifications()
-  const { profil, utilisateur, seDeconnecter } = useAuth()
+  const { profil, utilisateur, seDeconnecter, rechargerProfil } = useAuth()
   const navigate = useNavigate()
 
   // Infos profil
@@ -67,14 +67,18 @@ function Profil() {
 
   useEffect(() => {
     if (utilisateur?.id) chargerCommandes()
+    // rechargé seulement quand le compte change
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [utilisateur])
 
   async function enregistrer(e) {
     e.preventDefault()
     setEnregistrement(true)
     setSucces(false)
-    await supabase.from('profils').update({ prenom, nom, adresse, code_postal: codePostal, telephone }).eq('id', utilisateur.id)
+    const { error } = await supabase.from('profils').update({ prenom: prenom.trim(), nom: nom.trim(), adresse: adresse.trim(), code_postal: codePostal.trim(), telephone: telephone.trim() }).eq('id', utilisateur.id)
     setEnregistrement(false)
+    if (error) return notifier('Informations non enregistrées, réessayez.', 'erreur')
+    rechargerProfil()
     setSucces(true)
     setTimeout(() => setSucces(false), 3000)
   }
@@ -83,7 +87,7 @@ function Profil() {
     e.preventDefault()
     setMdpErreur('')
     setMdpSucces('')
-    if (mdpNouveau.length < 6) { setMdpErreur('Le mot de passe doit faire au moins 6 caractères.'); return }
+    if (mdpNouveau.length < 8) { setMdpErreur('Le mot de passe doit faire au moins 8 caractères.'); return }
     if (mdpNouveau !== mdpConfirm) { setMdpErreur('Les mots de passe ne correspondent pas.'); return }
     setMdpChargement(true)
     // Vérifier l'ancien mot de passe en se reconnectant
@@ -292,6 +296,16 @@ function Profil() {
       </div>
     </div>
   )
+}
+
+// Le formulaire n'est affiché qu'une fois le profil chargé : sinon, après un rechargement de la page,
+// les champs resteraient vides et « Enregistrer » effacerait le nom et l'adresse du client.
+function Profil() {
+  const { utilisateur, profil, chargement } = useAuth()
+  if (chargement) return <p className="text-sm" style={{ color: 'var(--f-muted)' }}>Chargement…</p>
+  if (!utilisateur) return <Navigate to="/connexion" replace state={{ retour: '/profil' }} />
+  if (!profil) return <p className="text-sm" style={{ color: 'var(--f-muted)' }}>Chargement du profil…</p>
+  return <ContenuProfil key={profil.id} />
 }
 
 export default Profil

@@ -44,6 +44,7 @@ function AdminFacture() {
   const [chargement, setChargement] = useState(true)
   const [enregistrement, setEnregistrement] = useState(false)
   const [succes, setSucces] = useState(false)
+  const [erreur, setErreur] = useState('')
 
   async function _initialiserFacture() {
     const { data: existante } = await supabase
@@ -56,7 +57,7 @@ function AdminFacture() {
     }
 
     const [{ data: commande }, { data: params }] = await Promise.all([
-      supabase.from('commandes').select('*, profils(prenom, nom)').eq('id', commandeId).single(),
+      supabase.from('commandes').select('*, profils(prenom, nom, email, adresse, code_postal)').eq('id', commandeId).single(),
       supabase.from('parametres_facturation').select('*').limit(1).maybeSingle(),
     ])
 
@@ -74,8 +75,8 @@ function AdminFacture() {
       vendeur_email: params?.vendeur_email || '',
       vendeur_telephone: params?.vendeur_telephone || '',
       client_nom: `${commande?.profils?.prenom || ''} ${commande?.profils?.nom || ''}`.trim(),
-      client_adresse: '',
-      client_email: '',
+      client_adresse: [commande?.profils?.adresse, commande?.profils?.code_postal].filter(Boolean).join(' ') || '',
+      client_email: commande?.profils?.email || '',
       lignes: (commande?.lignes || []).map(l => ({
         description: l.nom || '',
         quantite: l.quantite || 1,
@@ -90,7 +91,9 @@ function AdminFacture() {
     }
 
     const { data: created } = await supabase.from('factures').insert(nouvelleFacture).select().single()
-    setFacture(created || nouvelleFacture)
+    // Échec (ex. facture créée au même moment dans un autre onglet) : on reprend celle qui existe
+    const { data: enBase } = created ? { data: created } : await supabase.from('factures').select('*').eq('commande_id', commandeId).maybeSingle()
+    setFacture(enBase || nouvelleFacture)
     setChargement(false)
   }
 
@@ -100,6 +103,8 @@ function AdminFacture() {
 
   useEffect(() => {
     if (commandeId) initialiserFacture()
+    // rechargé seulement quand on change de commande
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [commandeId])
 
   function maj(champ, valeur) {
@@ -122,8 +127,14 @@ function AdminFacture() {
 
   async function enregistrer() {
     setEnregistrement(true)
-    if (facture.id) {
-      await supabase.from('factures').update({ ...facture, updated_at: new Date().toISOString() }).eq('id', facture.id)
+    setErreur('')
+    const { error } = facture.id
+      ? await supabase.from('factures').update({ ...facture, updated_at: new Date().toISOString() }).eq('id', facture.id)
+      : { error: { message: "la facture n'a pas pu être créée en base (rechargez la page)" } }
+    if (error) {
+      setErreur('Non enregistré : ' + error.message)
+      setEnregistrement(false)
+      return
     }
     setSucces(true)
     setTimeout(() => setSucces(false), 3000)
@@ -251,6 +262,7 @@ function AdminFacture() {
             Imprimer / PDF
           </button>
           {succes && <span className="text-xs" style={{ color: '#6B8E4E' }}>✓ Enregistré</span>}
+          {erreur && <span className="text-xs" style={{ color: '#B03A2E' }}>{erreur}</span>}
         </div>
 
         <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: '#2C1F0E' }}>Aperçu</p>

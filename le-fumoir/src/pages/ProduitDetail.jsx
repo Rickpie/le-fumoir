@@ -113,6 +113,8 @@ function ProduitDetail() {
 
   useEffect(() => {
     chargerProduit()
+    // rechargé seulement quand on change de produit
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id])
 
   // Poids indicatif (depuis les relevés d'achat de la bibliothèque)

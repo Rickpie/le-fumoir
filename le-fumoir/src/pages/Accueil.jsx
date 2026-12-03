@@ -6,6 +6,7 @@ import Card from '../components/ui/Card'
 import { supabase } from '../supabase'
 import SEO from '../components/SEO'
 import { imageProduit } from '../utils/illustration'
+import { htmlSur } from '../utils/htmlSur'
 
 const heroVariants = {
   hidden: {},
@@ -154,7 +155,7 @@ function Accueil() {
           <div className="accueil-section-barre" />
           <div
             className="prose prose-base max-w-none article-texte accueil-section-contenu"
-            dangerouslySetInnerHTML={{ __html: contenu }}
+            dangerouslySetInnerHTML={{ __html: htmlSur(contenu) }}
           />
         </motion.div>
       )}

@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext'
 import { useNavigate, useLocation, Link } from 'react-router-dom'
 import SEO from '../components/SEO'
 import { traduireErreurAuth } from '../utils/erreursAuth'
+import { useAntiRobot } from '../hooks/useAntiRobot'
 
 function Inscription() {
   const { sInscrire } = useAuth()
@@ -13,6 +14,7 @@ function Inscription() {
   const [chargement, setChargement] = useState(false)
   const [erreur, setErreur] = useState('')
   const [visible, setVisible] = useState(false)
+  const { piege, estRobot } = useAntiRobot()
   const [form, setForm] = useState({
     email: '',
     motDePasse: '',
@@ -29,14 +31,15 @@ function Inscription() {
 
   async function handleSubmit(e) {
     e.preventDefault()
-    setChargement(true)
     setErreur('')
-    const { error } = await sInscrire(form.email, form.motDePasse, {
-      prenom: form.prenom,
-      nom: form.nom,
-      adresse: form.adresse,
-      code_postal: form.code_postal,
-      telephone: form.telephone,
+    if (estRobot()) return setErreur('Merci de patienter quelques secondes avant de valider le formulaire.')
+    setChargement(true)
+    const { error } = await sInscrire(form.email.trim(), form.motDePasse, {
+      prenom: form.prenom.trim(),
+      nom: form.nom.trim(),
+      adresse: form.adresse.trim(),
+      code_postal: form.code_postal.trim(),
+      telephone: form.telephone.trim(),
     })
     if (error) {
       setErreur(traduireErreurAuth(error))
@@ -60,30 +63,31 @@ function Inscription() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4" style={{ position: 'relative' }}>
+        {piege}
         <div className="flex gap-3">
           <div className="flex-1">
             <label className="block text-sm mb-1 font-medium" style={labelStyle}>Prénom</label>
-            <input name="prenom" value={form.prenom} onChange={handleChange} required
+            <input name="prenom" value={form.prenom} onChange={handleChange} required maxLength={60}
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
           <div className="flex-1">
             <label className="block text-sm mb-1 font-medium" style={labelStyle}>Nom</label>
-            <input name="nom" value={form.nom} onChange={handleChange} required
+            <input name="nom" value={form.nom} onChange={handleChange} required maxLength={60}
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
         </div>
 
         <div>
           <label className="block text-sm mb-1 font-medium" style={labelStyle}>Email</label>
-          <input name="email" type="email" value={form.email} onChange={handleChange} required
+          <input name="email" type="email" value={form.email} onChange={handleChange} required maxLength={200}
             className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
         </div>
 
         <div>
           <label className="block text-sm mb-1 font-medium" style={labelStyle}>Mot de passe</label>
           <div className="relative">
-            <input name="motDePasse" type={visible ? 'text' : 'password'} value={form.motDePasse} onChange={handleChange} required
+            <input name="motDePasse" type={visible ? 'text' : 'password'} value={form.motDePasse} onChange={handleChange} required minLength={8} maxLength={72} placeholder="8 caractères minimum"
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none pr-10" style={inputStyle} />
             <button type="button" onClick={() => setVisible(v => !v)} tabIndex={-1}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-xs"
@@ -95,19 +99,19 @@ function Inscription() {
 
         <div>
           <label className="block text-sm mb-1 font-medium" style={labelStyle}>Adresse</label>
-          <input name="adresse" value={form.adresse} onChange={handleChange} required
+          <input name="adresse" value={form.adresse} onChange={handleChange} required maxLength={200}
             className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
         </div>
 
         <div className="flex gap-3">
           <div className="flex-1">
             <label className="block text-sm mb-1 font-medium" style={labelStyle}>Code postal</label>
-            <input name="code_postal" value={form.code_postal} onChange={handleChange} required
+            <input name="code_postal" inputMode="numeric" pattern="[0-9]{5}" title="5 chiffres" value={form.code_postal} onChange={handleChange} required maxLength={10}
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
           <div className="flex-1">
             <label className="block text-sm mb-1 font-medium" style={labelStyle}>Téléphone</label>
-            <input name="telephone" value={form.telephone} onChange={handleChange}
+            <input name="telephone" type="tel" value={form.telephone} onChange={handleChange} maxLength={20}
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
         </div>

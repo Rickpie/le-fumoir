@@ -6,7 +6,7 @@ const inputStyle = { background: 'var(--f-bg)', borderColor: 'var(--f-border)', 
 const FORM_VIDE = { question: '', reponse: '' }
 
 function AdminFAQ() {
-  const { confirmer } = useNotifications()
+  const { confirmer, notifier } = useNotifications()
   const [items, setItems] = useState([])
   const [chargement, setChargement] = useState(true)
   const [form, setForm] = useState(FORM_VIDE)
@@ -25,11 +25,13 @@ function AdminFAQ() {
     e.preventDefault()
     if (!form.question.trim() || !form.reponse.trim()) return
     setSauvegarde(true)
-    if (editId) {
-      await supabase.from('faq_items').update({ question: form.question, reponse: form.reponse }).eq('id', editId)
-    } else {
-      const maxOrdre = items.length > 0 ? Math.max(...items.map(i => i.ordre ?? 0)) : -1
-      await supabase.from('faq_items').insert({ question: form.question, reponse: form.reponse, ordre: maxOrdre + 1, actif: true })
+    const maxOrdre = items.length > 0 ? Math.max(...items.map(i => i.ordre ?? 0)) : -1
+    const { error } = editId
+      ? await supabase.from('faq_items').update({ question: form.question, reponse: form.reponse }).eq('id', editId)
+      : await supabase.from('faq_items').insert({ question: form.question, reponse: form.reponse, ordre: maxOrdre + 1, actif: true })
+    if (error) {
+      setSauvegarde(false)
+      return notifier('Question non enregistrée : ' + error.message, 'erreur')
     }
     setForm(FORM_VIDE)
     setEditId(null)
@@ -51,13 +53,15 @@ function AdminFAQ() {
   }
 
   async function toggleActif(item) {
-    await supabase.from('faq_items').update({ actif: !item.actif }).eq('id', item.id)
+    const { error } = await supabase.from('faq_items').update({ actif: !item.actif }).eq('id', item.id)
+    if (error) return notifier('Modification impossible : ' + error.message, 'erreur')
     setItems(prev => prev.map(i => i.id === item.id ? { ...i, actif: !i.actif } : i))
   }
 
   async function supprimer(id) {
     if (!(await confirmer('Supprimer cette question ?', { danger: true }))) return
-    await supabase.from('faq_items').delete().eq('id', id)
+    const { error } = await supabase.from('faq_items').delete().eq('id', id)
+    if (error) return notifier('Suppression impossible : ' + error.message, 'erreur')
     setItems(prev => prev.filter(i => i.id !== id))
     if (editId === id) { setEditId(null); setForm(FORM_VIDE) }
   }

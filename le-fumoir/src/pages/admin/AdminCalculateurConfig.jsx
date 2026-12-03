@@ -132,7 +132,8 @@ function AdminCalculateurConfig() {
   }
 
   async function supprimerFrais(id) {
-    await supabase.from('config_calculateur').delete().eq('id', id)
+    const { error } = await supabase.from('config_calculateur').delete().eq('id', id)
+    if (error) return notifier('Suppression impossible : ' + error.message, 'erreur')
     setConfig(prev => prev.filter(c => c.id !== id))
   }
 

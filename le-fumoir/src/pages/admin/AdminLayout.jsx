@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import {
   LayoutDashboard, Inbox, Package, Beef, History, Receipt, House, HelpCircle, Mail,
@@ -118,7 +118,7 @@ function AdminLayout() {
 
         <section className="flex-1 min-w-0 w-full rounded-2xl border p-4 md:p-6"
           style={{ background: 'var(--f-bg)', borderColor: 'var(--f-border)' }}>
-          <Outlet />
+          <Suspense fallback={<p className="text-sm" style={{ color: 'var(--f-muted)' }}>Chargement…</p>}><Outlet /></Suspense>
         </section>
       </div>
     </div>

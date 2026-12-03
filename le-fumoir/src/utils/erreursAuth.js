@@ -3,7 +3,7 @@
 
 const PAR_CODE = {
   same_password: "Le nouveau mot de passe doit être différent de l'ancien.",
-  weak_password: 'Mot de passe trop faible : utilisez au moins 6 caractères, en mélangeant lettres et chiffres.',
+  weak_password: 'Mot de passe trop faible : utilisez au moins 8 caractères, en mélangeant lettres et chiffres.',
   invalid_credentials: 'Email ou mot de passe incorrect.',
   email_not_confirmed: "Votre adresse email n'est pas encore confirmée. Vérifiez votre boîte mail.",
   user_already_exists: 'Un compte existe déjà avec cette adresse email.',
@@ -22,7 +22,7 @@ const PAR_CODE = {
 
 const PAR_TEXTE = [
   [/different from the old password/i, PAR_CODE.same_password],
-  [/password should be at least/i, 'Le mot de passe doit contenir au moins 6 caractères.'],
+  [/password should be at least/i, 'Le mot de passe doit contenir au moins 8 caractères.'],
   [/invalid login credentials/i, PAR_CODE.invalid_credentials],
   [/already registered|already exists/i, PAR_CODE.user_already_exists],
   [/email not confirmed/i, PAR_CODE.email_not_confirmed],

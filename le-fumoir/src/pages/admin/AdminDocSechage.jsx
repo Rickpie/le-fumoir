@@ -1,8 +1,11 @@
 import { useEffect, useState, useRef } from 'react'
 import { supabase } from '../../supabase'
 import EditeurTexte from '../../components/EditeurTexte'
+import { useNotifications } from '../../context/NotificationContext'
+import { htmlSur } from '../../utils/htmlSur'
 
 function AdminDocSechage() {
+  const { notifier } = useNotifications()
   const [contenu, setContenu] = useState('')
   const [pageId, setPageId] = useState(null)
   const [chargement, setChargement] = useState(true)
@@ -28,11 +31,17 @@ function AdminDocSechage() {
   async function enregistrer() {
     setEnregistrement(true)
     setSucces(false)
+    let error
     if (pageId) {
-      await supabase.from('doc_sechage').update({ contenu, updated_at: new Date().toISOString() }).eq('id', pageId)
+      ({ error } = await supabase.from('doc_sechage').update({ contenu, updated_at: new Date().toISOString() }).eq('id', pageId))
     } else {
-      const { data } = await supabase.from('doc_sechage').insert({ contenu }).select().single()
-      if (data) setPageId(data.id)
+      const res = await supabase.from('doc_sechage').insert({ contenu }).select().single()
+      error = res.error
+      if (res.data) setPageId(res.data.id)
+    }
+    if (error) {
+      setEnregistrement(false)
+      return notifier('Texte non enregistré : ' + error.message, 'erreur')
     }
     setSucces(true)
     setTimeout(() => setSucces(false), 3000)
@@ -106,7 +115,7 @@ function AdminDocSechage() {
               </div>
               <div
                 className="doc-sechage-contenu"
-                dangerouslySetInnerHTML={{ __html: contenu }}
+                dangerouslySetInnerHTML={{ __html: htmlSur(contenu) }}
               />
             </div>
           </div>

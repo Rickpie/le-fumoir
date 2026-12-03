@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../supabase'
 import SEO from '../components/SEO'
+import { useAntiRobot } from '../hooks/useAntiRobot'
 
 function Contact() {
   const [emailContact, setEmailContact] = useState('')
@@ -11,6 +12,8 @@ function Contact() {
   const [message, setMessage] = useState('')
   const [envoi, setEnvoi] = useState(false)
   const [envoye, setEnvoye] = useState(false)
+  const [erreur, setErreur] = useState('')
+  const { piege, estRobot } = useAntiRobot()
 
   async function chargerPage() {
     const { data } = await supabase.from('contact_page').select('email_contact').limit(1).single()
@@ -22,9 +25,18 @@ function Contact() {
 
   async function envoyerMessage(e) {
     e.preventDefault()
+    setErreur('')
+    // Robot détecté : on fait comme si tout allait bien, sans rien enregistrer
+    if (estRobot()) { setEnvoye(true); return }
     setEnvoi(true)
-    await supabase.from('messages_contact').insert({ nom, email, message })
+    const { error } = await supabase.from('messages_contact').insert({ nom: nom.trim(), email: email.trim(), message: message.trim() })
     setEnvoi(false)
+    if (error) {
+      setErreur(/trop de messages/i.test(error.message)
+        ? 'Trop de messages envoyés depuis cette adresse : réessayez dans une heure.'
+        : "Le message n'a pas pu être envoyé. Réessayez, ou écrivez-nous directement par e-mail.")
+      return
+    }
     setEnvoye(true)
     setNom('')
     setEmail('')
@@ -64,22 +76,24 @@ function Contact() {
         </div>
       ) : (
         <form onSubmit={envoyerMessage} className="rounded-xl border p-4 flex flex-col gap-3"
-          style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+          style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)', position: 'relative' }}>
+          {piege}
           <div>
             <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Votre nom</label>
-            <input value={nom} onChange={e => setNom(e.target.value)} required
+            <input value={nom} onChange={e => setNom(e.target.value)} required maxLength={100}
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
           <div>
             <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Votre email</label>
-            <input type="email" value={email} onChange={e => setEmail(e.target.value)} required
+            <input type="email" value={email} onChange={e => setEmail(e.target.value)} required maxLength={200}
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
           <div>
             <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Votre message</label>
-            <textarea value={message} onChange={e => setMessage(e.target.value)} required rows={5}
+            <textarea value={message} onChange={e => setMessage(e.target.value)} required rows={5} maxLength={5000}
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
+          {erreur && <p className="text-xs" style={{ color: 'var(--f-danger)' }}>{erreur}</p>}
           <button type="submit" disabled={envoi}
             className="px-4 py-2 rounded-lg text-sm font-semibold self-start transition-opacity"
             style={{ background: 'var(--f-accent)', color: '#FFFFFF', opacity: envoi ? 0.6 : 1 }}>

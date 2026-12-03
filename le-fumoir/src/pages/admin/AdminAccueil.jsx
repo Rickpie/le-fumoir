@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
 import EditeurTexte from '../../components/EditeurTexte'
+import { useNotifications } from '../../context/NotificationContext'
 
 function AdminAccueil() {
+  const { notifier } = useNotifications()
   const [contenu, setContenu] = useState('')
   const [pageId, setPageId] = useState(null)
   const [chargement, setChargement] = useState(true)
@@ -26,11 +28,17 @@ function AdminAccueil() {
   async function enregistrer() {
     setEnregistrement(true)
     setSucces(false)
+    let error
     if (pageId) {
-      await supabase.from('accueil_contenu').update({ contenu, updated_at: new Date().toISOString() }).eq('id', pageId)
+      ({ error } = await supabase.from('accueil_contenu').update({ contenu, updated_at: new Date().toISOString() }).eq('id', pageId))
     } else {
-      const { data } = await supabase.from('accueil_contenu').insert({ contenu }).select().single()
-      if (data) setPageId(data.id)
+      const res = await supabase.from('accueil_contenu').insert({ contenu }).select().single()
+      error = res.error
+      if (res.data) setPageId(res.data.id)
+    }
+    if (error) {
+      setEnregistrement(false)
+      return notifier('Texte non enregistré : ' + error.message, 'erreur')
     }
     setSucces(true)
     setTimeout(() => setSucces(false), 3000)

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../supabase'
 import SEO from '../components/SEO'
+import { htmlSur } from '../utils/htmlSur'
 
 function AccordionItem({ question, reponse }) {
   const [ouvert, setOuvert] = useState(false)
@@ -50,7 +51,7 @@ function FAQ() {
         {contenu && (
           <div className="rounded-2xl border p-6 sm:p-8 mb-8" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
             <div className="prose prose-base max-w-none article-texte" style={{ color: 'var(--f-heading)' }}
-              dangerouslySetInnerHTML={{ __html: contenu }} />
+              dangerouslySetInnerHTML={{ __html: htmlSur(contenu) }} />
           </div>
         )}
 

@@ -14,6 +14,8 @@ function PaiementSucces() {
       return
     }
     viderPanier()
+    // une seule fois, à l'arrivée sur la page
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return (

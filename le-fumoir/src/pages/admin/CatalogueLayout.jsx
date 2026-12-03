@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { ONGLETS_CATALOGUE } from './ongletsCatalogue'
 
@@ -16,7 +17,7 @@ function CatalogueLayout() {
           </NavLink>
         ))}
       </nav>
-      <Outlet />
+      <Suspense fallback={<p className="text-sm" style={{ color: 'var(--f-muted)' }}>Chargement…</p>}><Outlet /></Suspense>
     </div>
   )
 }

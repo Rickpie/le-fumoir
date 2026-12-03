@@ -65,6 +65,20 @@ Deno.serve(async (req) => {
 
       console.log(`Commande ${commandeId} autorisée (paiement non encore encaissé)`)
 
+      // Code promo saisi par le client sur la page Stripe : on l'ajoute à la commande pour que
+      // le total (factures, encaissement) corresponde exactement au montant autorisé
+      if (misesAJour?.length && typeof session.amount_total === 'number') {
+        const { data: cmd } = await supabase.from('commandes').select('lignes, total').eq('id', commandeId).single()
+        const totalPaye = Math.round(session.amount_total) / 100
+        const ecart = Math.round(((parseFloat(cmd?.total) || 0) - totalPaye) * 100) / 100
+        if (cmd && ecart > 0) {
+          await supabase.from('commandes').update({
+            total: totalPaye,
+            lignes: [...(cmd.lignes || []), { type: 'remise', nom: 'Code promo', prix_unitaire: -ecart, quantite: 1 }],
+          }).eq('id', commandeId)
+        }
+      }
+
       // E-mail seulement si la commande vient vraiment de passer « payée » (pas pour un événement en double)
       if (email && misesAJour?.length) {
         // Joindre le guide de séchage à toutes les commandes

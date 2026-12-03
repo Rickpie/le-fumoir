@@ -21,7 +21,7 @@ const cardVariants = {
 }
 
 function Boutique() {
-  const { confirmer } = useNotifications()
+  const { confirmer, notifier } = useNotifications()
   const [produits, setProduits] = useState([])
   const [categories, setCategories] = useState([])
   const [recherche, setRecherche] = useState('')
@@ -62,7 +62,8 @@ function Boutique() {
   async function supprimerProduit(e, produitId) {
     e.stopPropagation()
     if (!(await confirmer('Supprimer définitivement ce produit de la boutique ?', { danger: true }))) return
-    await supabase.from('produits').delete().eq('id', produitId)
+    const { error } = await supabase.from('produits').delete().eq('id', produitId)
+    if (error) return notifier('Suppression impossible : ' + error.message, 'erreur')
     chargerDonnees()
   }
 

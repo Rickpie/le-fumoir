@@ -43,18 +43,19 @@ export function AuthProvider({ children }) {
       setChargement(false)
     })
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
+    // Pas d'appel Supabase « attendu » directement dans ce rappel (risque de blocage, cf. doc Supabase) :
+    // le profil est chargé juste après, via setTimeout
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       // Lien "mot de passe oublié" : quelle que soit la page d'arrivée,
       // on envoie l'utilisateur vers le formulaire de nouveau mot de passe.
       if (event === 'PASSWORD_RECOVERY') {
         navigate('/reinitialiser-mot-de-passe', { replace: true })
       }
       setUtilisateur(session?.user ?? null)
-      if (session?.user) {
-        await chargerProfil(session.user.id)
-      } else {
-        setProfil(null)
-      }
+      if (!session?.user) { setProfil(null); return }
+      // Le simple renouvellement automatique de la session (toutes les heures) ne recharge pas le profil
+      if (event === 'TOKEN_REFRESHED') return
+      setTimeout(() => chargerProfil(session.user.id), 0)
     })
 
     return () => subscription.unsubscribe()
@@ -91,12 +92,17 @@ export function AuthProvider({ children }) {
     return { error }
   }
 
+  // Après une modification du profil (page Mon profil) : met à jour la copie gardée en mémoire
+  async function rechargerProfil() {
+    if (utilisateur?.id) await chargerProfil(utilisateur.id)
+  }
+
   async function seDeconnecter() {
     await supabase.auth.signOut()
   }
 
   return (
-    <AuthContext.Provider value={{ utilisateur, profil, chargement, seConnecter, sInscrire, seDeconnecter }}>
+    <AuthContext.Provider value={{ utilisateur, profil, chargement, seConnecter, sInscrire, seDeconnecter, rechargerProfil }}>
       {children}
     </AuthContext.Provider>
   )

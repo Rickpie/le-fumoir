@@ -9,26 +9,11 @@ import Contact from './pages/Contact'
 import FAQ from './pages/FAQ'
 import Connexion from './pages/Connexion'
 import Inscription from './pages/Inscription'
-import Admin from './pages/Admin'
-import Aujourdhui from './pages/admin/Aujourdhui'
-import Commandes from './pages/admin/commandes/Commandes'
-import AdminLayout from './pages/admin/AdminLayout'
-import AdminOptions from './pages/admin/AdminOptions'
-import AdminCommandesActives from './pages/admin/AdminCommandesActives'
-import AdminCommandesHistorique from './pages/admin/AdminCommandesHistorique'
 import ProduitDetail from './pages/ProduitDetail'
 import Panier from './pages/Panier'
-import AdminContact from './pages/admin/AdminContact'
 import MotDePasseOublie from './pages/MotDePasseOublie'
 import ReinitialiserMotDePasse from './pages/ReinitialiserMotDePasse'
 import Profil from './pages/Profil'
-import AdminMessages from './pages/admin/AdminMessages'
-import AdminAccueil from './pages/admin/AdminAccueil'
-import AdminDocSechage from './pages/admin/AdminDocSechage'
-import AdminFacture from './pages/admin/AdminFacture'
-import AdminFactures from './pages/admin/AdminFactures'
-import AdminParametresFacturation from './pages/admin/AdminParametresFacturation'
-import Clients from './pages/admin/clients/Clients'
 import PaiementSucces from './pages/PaiementSucces'
 import PaiementAnnule from './pages/PaiementAnnule'
 import Calculatrice from './pages/Calculatrice'
@@ -42,15 +27,33 @@ import { PAGES_LEGALES_ACTIVES } from './config/entreprise'
 const Guide = lazy(() => import('./guide/Guide'))
 import GuideReserve from './guide/GuideReserve'
 import APropos from './pages/APropos'
-import AdminPromos from './pages/admin/AdminPromos'
-import AdminFAQ from './pages/admin/AdminFAQ'
-import AdminCalculateurConfig from './pages/admin/AdminCalculateurConfig'
-import Bibliotheque from './pages/admin/bibliotheque/Bibliotheque'
-import CatalogueLayout from './pages/admin/CatalogueLayout'
-import VersBibliotheque from './pages/admin/VersBibliotheque'
-import AdminConservation from './pages/admin/AdminConservation'
-import AdminReleves from './pages/admin/AdminReleves'
 
+// Espace admin : chargé seulement quand l'admin l'ouvre (les visiteurs ne téléchargent pas ce code)
+const Admin = lazy(() => import('./pages/Admin'))
+const Aujourdhui = lazy(() => import('./pages/admin/Aujourdhui'))
+const Commandes = lazy(() => import('./pages/admin/commandes/Commandes'))
+const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'))
+const AdminOptions = lazy(() => import('./pages/admin/AdminOptions'))
+const AdminCommandesActives = lazy(() => import('./pages/admin/AdminCommandesActives'))
+const AdminCommandesHistorique = lazy(() => import('./pages/admin/AdminCommandesHistorique'))
+const AdminContact = lazy(() => import('./pages/admin/AdminContact'))
+const AdminMessages = lazy(() => import('./pages/admin/AdminMessages'))
+const AdminAccueil = lazy(() => import('./pages/admin/AdminAccueil'))
+const AdminDocSechage = lazy(() => import('./pages/admin/AdminDocSechage'))
+const AdminFacture = lazy(() => import('./pages/admin/AdminFacture'))
+const AdminFactures = lazy(() => import('./pages/admin/AdminFactures'))
+const AdminParametresFacturation = lazy(() => import('./pages/admin/AdminParametresFacturation'))
+const Clients = lazy(() => import('./pages/admin/clients/Clients'))
+const AdminPromos = lazy(() => import('./pages/admin/AdminPromos'))
+const AdminFAQ = lazy(() => import('./pages/admin/AdminFAQ'))
+const AdminCalculateurConfig = lazy(() => import('./pages/admin/AdminCalculateurConfig'))
+const Bibliotheque = lazy(() => import('./pages/admin/bibliotheque/Bibliotheque'))
+const CatalogueLayout = lazy(() => import('./pages/admin/CatalogueLayout'))
+const VersBibliotheque = lazy(() => import('./pages/admin/VersBibliotheque'))
+const AdminConservation = lazy(() => import('./pages/admin/AdminConservation'))
+const AdminReleves = lazy(() => import('./pages/admin/AdminReleves'))
+
+const chargementAdmin = <p className="p-6 text-sm" style={{ color: 'var(--f-muted)' }}>Chargement…</p>
 
 function App() {
   useVisiteur()
@@ -84,7 +87,9 @@ function App() {
           path="admin"
           element={
             <RouteProtegee>
-              <AdminLayout />
+              <Suspense fallback={chargementAdmin}>
+                <AdminLayout />
+              </Suspense>
             </RouteProtegee>
           }
         >
