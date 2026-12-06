@@ -3,28 +3,23 @@ famille: viande
 etape: 5
 titre: Faire sécher la viande
 duree: environ 3 semaines au réfrigérateur
-statut: v3 — vouvoiement, à relire
+statut: v4 — restructurée par méthode, à relire
 ---
 
 # Faire sécher la viande
 
 ## L'essentiel
-La viande sèche lentement **au réfrigérateur**, posée sur une grille (ou dans un torchon). Comptez **environ 3 semaines**.
+La viande sèche lentement, au frais, jusqu'à perdre **30 à 40 % de son poids**. Au réfrigérateur, comptez **environ 3 semaines**.
 C'est l'étape la plus longue… et **la plus sensible** : si une viande doit s'abîmer, c'est maintenant. D'où l'importance de la surveiller (étape suivante).
 
-## Ce qu'il vous faut
-- Un réfrigérateur
-- Une **grille propre et désinfectée** (méthode conseillée)
-- Ou des **torchons** propres, bouillis et parfaitement secs (méthode torchon)
-- De la ficelle de cuisine (méthode torchon)
-
 ## Quelle méthode choisir ?
-| Méthode | Pour qui ? |
-|---|---|
-| **Réfrigérateur, sur grille** ⭐ | La plus simple, celle que je conseille pour débuter |
-| **Réfrigérateur, dans un torchon** | Réfrigérateur familial très rempli, envie de protéger la viande |
-| **Cave** | Si vous avez une cave fraîche et ventilée |
-| **Cave à vin** | Si vous avez une cave à vin réglable |
+| Méthode | Difficulté | Pour qui ? |
+|---|---|---|
+| **Réfrigérateur, sur grille** ⭐ | Facile | Pour débuter : c'est la méthode que je conseille |
+| **Réfrigérateur, dans un torchon** | Facile | Réfrigérateur familial très rempli |
+| **Cave à vin** | Moyenne | Si vous avez déjà une cave à vin réglable |
+| **Séchoir maison** | Plus technique | Les passionnés, les grandes quantités |
+| **Cave naturelle** | Difficile à maîtriser | Si vous avez une cave fraîche et ventilée |
 
 ## Au réfrigérateur, sur grille (conseillé)
 1. **Posez une grille propre et désinfectée** sur une étagère du réfrigérateur.
@@ -42,20 +37,37 @@ C'est la méthode la plus simple : on voit la viande, on la contrôle facilement
 Le torchon protège la viande dans un réfrigérateur familial (un objet qui tombe, un contact…). En contrepartie, il retient un peu d'humidité : il faut le retourner et le changer régulièrement.
 > Beaucoup de puristes n'aiment pas le torchon. Je l'ai pourtant souvent utilisé, sans jamais le moindre problème : c'est une vraie solution quand le réfrigérateur est partagé.
 
-### Préparer les torchons
+**Préparer les torchons :**
 - Des torchons classiques, coupés en deux.
 - **Lavés sans produit** qui pourrait donner un goût, puis **bouillis plusieurs minutes** dans un grand volume d'eau.
 - **Parfaitement secs** avant utilisation : un torchon humide compromet le séchage.
 - Après usage, je les jette, pour ne prendre aucun risque.
 
-## En cave ou en cave à vin (résumé)
-| | Cave | Cave à vin |
-|---|---|---|
-| Température | 10 à 15 °C | 10 à 12 °C |
-| Humidité | 60 à 75 % | 50 à 65 % |
-| Ventilation | Indispensable (petit ventilateur ou courant d'air léger) | Une bonne circulation d'air |
+## En cave à vin
+Une cave à vin réglable offre une température stable, plus douce qu'un réfrigérateur.
+- **Température** : 10 à 12 °C.
+- **Humidité** : 50 à 65 %.
+- **Circulation de l'air** : indispensable. Suspendez la viande ou posez-la sur une grille, sans qu'elle touche les parois.
 
-Suspendez la viande pour que l'air circule tout autour. Sans ventilation, la moisissure guette.
+## Le séchoir maison
+Certains passionnés transforment un **ancien réfrigérateur** en séchoir, pour régler précisément la température et l'humidité.
+Le principe : un **régulateur** pilote le froid et l'humidité, et un **petit ventilateur** fait circuler l'air.
+
+Le matériel habituel :
+- Un réfrigérateur (souvent d'occasion)
+- Un régulateur de température et d'humidité
+- Un humidificateur et/ou un déshumidificateur
+- Un petit ventilateur
+
+C'est un vrai projet de bricolage : à réserver à ceux qui sèchent régulièrement de grandes quantités.
+
+## En cave naturelle
+C'est la méthode traditionnelle, mais **la plus difficile à maîtriser** : la température et l'humidité varient avec les saisons.
+- **Température** : 10 à 15 °C.
+- **Humidité** : 60 à 75 %.
+- **Ventilation** : indispensable (petit ventilateur ou courant d'air léger). Sans elle, la moisissure guette.
+
+Suspendez la viande pour que l'air circule tout autour.
 
 ## ⚠ Attention
 - **Grille et mains propres** : la contamination peut venir des ustensiles, du réfrigérateur, de l'air.
@@ -63,8 +75,5 @@ Suspendez la viande pour que l'air circule tout autour. Sans ventilation, la moi
 - **Ne soyez pas pressé** : un séchage insuffisant, c'est une conservation moins sûre.
 
 ## Questions fréquentes
-**Grille ou torchon ?**
-La grille, si votre réfrigérateur le permet : plus simple et plus facile à surveiller. Le torchon si vous devez protéger la viande dans un réfrigérateur très utilisé.
-
 **Combien de temps ça sèche ?**
 Comptez **environ 3 semaines** au réfrigérateur : cela dépend de l'épaisseur, de votre réfrigérateur et de la méthode. C'est la **perte de poids** qui dit quand c'est prêt (voir l'étape suivante).
