@@ -135,6 +135,8 @@ Une fois `supabase/migrations/20261206_factures_hors_site.sql` lancé :
 - [ ] Une vente qui a une facture ne peut plus être supprimée (message clair)
 - [ ] Factures → « + Nouvelle facture » : facture vierge avec le numéro suivant, qui apparaît dans « Factures hors site »
 - [ ] Client pro : SIREN, adresse de livraison, date de vente, échéance et « Opération : Livraison de biens » apparaissent sur l'aperçu
+- [ ] **Sur le téléphone** : Nouvelle facture → « Payée le … » → la vente apparaît dans le livre des recettes
+- [ ] **Sur le téléphone** : « Envoyer (PDF) » ouvre le menu Partager avec le PDF joint (si « PDF prêt : envoyer » s'affiche, appuyer dessus)
 
 ## Une fois tout validé
 
