@@ -128,12 +128,19 @@ function lireItems(texte) {
 }
 
 // Cartes de familles : au clic, une fenêtre s'ouvre par-dessus la page avec les aliments et leurs durées
-function FamillesDurees({ familles }) {
+function FamillesDurees({ familles, mode = 'durees' }) {
+  const melanges = mode === 'melanges'
   const [ouverte, setOuverte] = useState(null) // famille affichée dans la fenêtre
   const [visible, setVisible] = useState(false) // pour l'animation d'entrée / de sortie
   const liste = familles.map(f => {
     const [, emoji, nom] = f.titre.match(/^(\p{Extended_Pictographic}️?)\s*(.+)$/u) || [null, '', f.titre]
-    const items = lireItems(f.texte)
+    const items = lireItems(f.texte).map(x => {
+      if (!melanges) return x
+      // « - **Nom** : ingrédient, ingrédient — Résultat » → étiquettes d'ingrédients + résultat
+      const reste = [x.duree, x.detail].filter(Boolean).join(', ')
+      const [ingr, resultat = ''] = reste.split(' — ')
+      return { nom: x.nom, ingredients: ingr.split(/,\s*/).filter(Boolean), resultat: resultat.trim() }
+    })
     const notes = f.texte.split(/\r?\n/).filter(l => l.trim() && !/^\s*-\s+/.test(l)).join('\n')
     return { cle: f.titre, emoji, nom, items, notes }
   })
@@ -154,7 +161,7 @@ function FamillesDurees({ familles }) {
 
   return (
     <div className="flex flex-col">
-      <p className="text-sm mb-3" style={{ color: 'var(--f-muted)' }}>Choisissez une famille pour voir les durées.</p>
+      <p className="text-sm mb-3" style={{ color: 'var(--f-muted)' }}>{melanges ? 'Choisissez une pièce pour voir les mélanges.' : 'Choisissez une famille pour voir les durées.'}</p>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {liste.map(f => (
           <button key={f.cle} type="button" onClick={() => ouvrir(f.cle)}
@@ -163,7 +170,7 @@ function FamillesDurees({ familles }) {
             <span className="block text-3xl mb-3 transition-transform duration-300 group-hover:scale-110 origin-left">{f.emoji}</span>
             <span className="block font-semibold leading-tight" style={{ color: 'var(--f-heading)' }}>{f.nom}</span>
             <span className="block text-xs mt-1" style={{ color: 'var(--f-muted)' }}>
-              {f.items.length} aliment{f.items.length > 1 ? 's' : ''}
+              {f.items.length} {melanges ? 'mélange' : 'aliment'}{f.items.length > 1 ? 's' : ''}
             </span>
           </button>
         ))}
@@ -192,9 +199,24 @@ function FamillesDurees({ familles }) {
               <span className="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shrink-0" style={{ background: 'rgba(217,113,43,0.14)' }}>{active.emoji}</span>
               <div>
                 <h3 className="text-2xl font-semibold leading-tight" style={{ color: 'var(--f-heading)' }}>{active.nom}</h3>
-                <p className="text-sm" style={{ color: 'var(--f-muted)' }}>Durées de fumage à froid</p>
+                <p className="text-sm" style={{ color: 'var(--f-muted)' }}>{melanges ? "Idées de mélanges d'épices" : 'Durées de fumage à froid'}</p>
               </div>
             </div>
+            {melanges ? (
+              <ul className="flex flex-col gap-3">
+                {active.items.map(x => (
+                  <li key={x.nom} className="rounded-2xl p-4 border" style={{ background: 'rgba(255,255,255,0.02)', borderColor: 'var(--f-border)' }}>
+                    <p className="text-base font-semibold [&_p]:m-0 [&_p]:inline [&_strong]:font-semibold" style={{ color: 'var(--f-heading)' }}><Md texte={x.nom} /></p>
+                    <div className="flex flex-wrap gap-1.5 mt-2.5">
+                      {x.ingredients.map(i => (
+                        <span key={i} className="text-xs px-2.5 py-1 rounded-full" style={{ background: 'rgba(217,113,43,0.12)', color: '#f0c7a5', border: '1px solid rgba(217,113,43,0.25)' }}>{i}</span>
+                      ))}
+                    </div>
+                    {x.resultat && <p className="text-sm mt-2.5 italic" style={{ color: 'var(--f-muted)' }}>{x.resultat}</p>}
+                  </li>
+                ))}
+              </ul>
+            ) : (
             <ul className="flex flex-col">
               {active.items.map(x => (
                 <li key={x.nom} className="py-3.5 border-b last:border-b-0" style={{ borderColor: 'var(--f-border)' }}>
@@ -207,6 +229,7 @@ function FamillesDurees({ familles }) {
                 </li>
               ))}
             </ul>
+            )}
             {active.notes && <div className="text-sm mt-5 pt-4 border-t" style={{ color: 'var(--f-muted)', borderColor: 'var(--f-border)' }}><Md texte={active.notes} /></div>}
           </div>
         </div>
@@ -253,7 +276,7 @@ function Section({ s }) {
   }
   if (!s.titre) return <section id={s.id} className="scroll-mt-20"><Md texte={s.texte} /></section>
   // « Les durées de fumage » : chaque famille (### …) devient une carte, en grille
-  if (t.startsWith('les durées de fumage')) {
+  if (t.startsWith('les durées de fumage') || t === 'les mélanges') {
     const morceaux = s.texte.split(/\r?\n(?=###\s)/)
     const dernier = morceaux[morceaux.length - 1]
     const iNote = dernier.search(/\r?\n\r?\n>/)
@@ -266,7 +289,7 @@ function Section({ s }) {
     return (
       <section id={s.id} className="scroll-mt-20 flex flex-col gap-5">
         {titreBloc}
-        <FamillesDurees familles={familles} />
+        <FamillesDurees familles={familles} mode={t === 'les mélanges' ? 'melanges' : 'durees'} />
         {note && <Md texte={note} />}
       </section>
     )

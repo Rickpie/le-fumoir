@@ -1,96 +1,84 @@
 ---
 famille: transversal
 titre: Idées de mélanges d'épices
-statut: brouillon v2 — généré depuis les pages recettes de l'ancien site
+statut: v3 — cartes par pièce, sel et sucre retirés
 ---
 
 # Idées de mélanges d'épices
 
-Pour l'enrobage avant le séchage (ou le fumage). Dose au goût : ce sont des idées, pas des recettes figées.
+Pour l'enrobage avant le séchage (ou le fumage). Ce sont des idées, pas des recettes figées : dosez selon votre goût.
 
-## Magret de canard
+Le sel et le sucre n'y figurent pas : la pièce est déjà salée.
 
-| Mélange | Ingrédients | Le résultat |
-|---|---|---|
-| **Mélange d’épices à la méditerranéenne** | Thym, romarin, origan, sel de mer, poivre noir, zeste de citron | Frais et herbacé, pour une note estivale. |
-| **Épices douces et sucrées** | Cassonade, paprika doux, cannelle, clou de girofle, sel | Légèrement sucré et épicé, pour une touche originale. |
-| **Mélange de 5 épices chinoises** | Anis étoilé, cannelle, fenouil, clou de girofle, poivre de Sichuan | Aromatique et exotique, légèrement piquant. |
-| **Épices de la cuisine du Moyen-Orient** | Cumin, coriandre, paprika doux, curcuma, gingembre, cannelle | Riche et légèrement chaude, avec une touche de douceur. |
-| **Épices chili et fumées** | Paprika fumé, poivre de Cayenne, piment d’Espelette, sel, ail en poudre | Relevé avec des notes fumées et épicées. |
-| **Mélange de poivres** | Poivre noir, blanc, vert, rose, sel | Simple mais efficace, il apporte profondeur et complexité. |
-| **Épices à la provençale** | Herbes de Provence, sel, poivre | Pour une saveur estivale et florale. |
-| **Mélange pour un goût sucré-salé** | Sel, sucre, poivre noir, muscade, cardamome, ail en poudre | Un équilibre intéressant entre douceur et piquant. |
-| **Épices à l’ail et au poivre** | Ail en poudre, poivre noir, sel, paprika doux, herbes de Provence | Classique et parfumé, idéal pour rehausser le goût. |
-| **Mélange épicé à la Mexicaine** | Chili en poudre, cumin, coriandre, paprika doux, sel, poivre | Chaud et épicé, parfait pour un magret audacieux. |
+## Les mélanges
 
-## Filet mignon / porc
+### 🦆 Magret de canard
 
-| Mélange | Ingrédients | Le résultat |
-|---|---|---|
-| **Mélange d'épices à la moutarde** | Graines de moutarde, paprika, ail en poudre, sel, poivre noir, sucre brun | Un mélange piquant et légèrement sucré pour un goût subtil. |
-| **Épices à la bière** | Cumin, coriandre, sel, poivre noir, poudre de bière, ail en poudre | Un mélange original avec la richesse de la bière. |
-| **Mélange de saveurs sucrées-salées** | Sucre de canne, sel, poivre noir, cannelle, gingembre, piment doux | Sucré-épicé pour une caramélisation parfaite. |
-| **Épices au whisky** | Poivre noir, sel, paprika, ail en poudre, herbes de Provence, whisky en poudre ou sirop | Ajoute une touche boisée et riche. |
-| **Mélange méditerranéen aux agrumes** | Origan, basilic, thym, zeste de citron, sel, poivre, ail | Frais et herbacé, idéal pour un goût léger. |
-| **Épices épicées à l'orientale** | Cannelle, cardamome, poivre de Cayenne, coriandre, cumin, curcuma | Légèrement piquant et exotique, pour un goût complexe. |
-| **Mélange à l'ail et au romarin** | Ail en poudre, romarin, thym, sel, poivre, paprika | Un mélange parfumé et savoureux. |
-| **Mélange barbecue épicé** | Paprika fumé, piment d'Espelette, cumin, poivre noir, sel, ail, sucre roux | Léger goût caramélisé et épicé. |
-| **Mélange aux noix et épices** | Noix de muscade, poivre, paprika doux, fenouil, sel, sucre | Doux et légèrement sucré, pour un fumage élégant. |
-| **Mélange aux épices d'automne** | Cannelle, clou de girofle, gingembre, poivre noir, sel, muscade | Chaleureux et épicé, idéal pour l'automne. # Roti de Porc ## 10 idées de recettes pour le rôti de porc |
-| **Mélange d’épices à la moutarde et au miel** | Moutarde en poudre, miel, sel, poivre, paprika, ail en poudre | Sucré-salé pour une caramélisation et une profondeur de saveur. |
-| **Mélange à l’italienne** | Origan, basilic, romarin, thym, ail en poudre, sel, poivre | Herbacé et méditerranéen pour un rôti parfumé. |
-| **Mélange à l’érable et au gingembre** | Sirop d’érable, gingembre, cannelle, clou de girofle, sel, poivre noir | Sucré et épicé pour une belle croûte dorée. |
-| **Mélange à la provençale** | Herbes de Provence, ail, sel, poivre | Simple et savoureux, pour un goût ensoleillé. |
-| **Mélange épicé au chili** | Chili en poudre, cumin, paprika, poivre de Cayenne, sel, ail en poudre | Relevé et épicé pour une touche mexicaine. |
-| **Mélange aux épices d’automne** | Cannelle, clou de girofle, muscade, gingembre, sel, poivre | Chaleureux et doux, idéal pour l’automne. |
-| **Mélange à la bière et aux épices** | Cumin, coriandre, sel, poivre noir, moutarde en poudre, poudre de bière | Rustique et profond, avec des arômes de bière. |
-| **Mélange sucré-salé à la pomme et à la cannelle** | Cannelle, sucre brun, sel, poivre, zeste de pomme, thym | Doux et sucré, apportant complexité au goût. |
-| **Mélange au curry doux** | Curry, coriandre, cumin, curcuma, sel, poivre | Exotique et équilibré pour un goût parfumé. |
-| **Mélange au café et au cacao** | Café moulu, cacao, sucre brun, sel, poivre noir, paprika | Riche et légèrement sucré, pour des nuances profondes. |
+- **Méditerranéen** : thym, romarin, origan, poivre noir, zeste de citron — Frais et herbacé, une note estivale.
+- **Épices douces** : paprika doux, cannelle, clou de girofle — Doux et légèrement épicé.
+- **Cinq épices chinoises** : anis étoilé, cannelle, fenouil, clou de girofle, poivre de Sichuan — Aromatique et exotique, légèrement piquant.
+- **Moyen-Orient** : cumin, coriandre, paprika doux, curcuma, gingembre, cannelle — Chaud et rond, avec une touche de douceur.
+- **Chili fumé** : paprika fumé, poivre de Cayenne, piment d'Espelette, ail en poudre — Relevé, avec des notes fumées.
+- **Mélange de poivres** : poivre noir, poivre blanc, poivre vert, baies roses — Simple et efficace, il donne de la profondeur.
+- **Provençal** : herbes de Provence, poivre — Estival et floral.
+- **Muscade et cardamome** : muscade, cardamome, poivre noir, ail en poudre — Entre douceur et piquant.
+- **Ail et poivre** : ail en poudre, poivre noir, paprika doux, herbes de Provence — Classique et parfumé.
+- **Mexicain** : chili en poudre, cumin, coriandre, paprika doux, poivre — Chaud et épicé.
 
-## Rôti de bœuf
+### 🐖 Porc
 
-| Mélange | Ingrédients | Le résultat |
-|---|---|---|
-| **Mélange méditerranéen** | Thym, romarin, origan, ail en poudre, zeste de citron, sel, poivre | Ce mélange herbacé et frais ajoutera une touche méditerranéenne savoureuse au bœuf séché. |
-| **Mélange café et poivre** | Café moulu, poivre noir, paprika fumé, sel | Un mélange audacieux qui donnera au rôti une saveur riche et légèrement amère. |
-| **Mélange moutarde et miel** | Moutarde en poudre, miel, sel, poivre noir, paprika doux | Sucré et piquant, ce mélange ajoutera une caramélisation parfaite au rôti de bœuf. |
-| **Mélange chili épicé** | Chili en poudre, cumin, paprika, poivre de Cayenne, sel, ail | Un mélange relevé qui apportera chaleur et profondeur au bœuf séché. |
-| **Mélange bière et herbes** | Cumin, coriandre, graines de moutarde, ail, poudre de bière, sel | Ce mélange rustique ajoutera des arômes de bière et des épices terreuses au bœuf. |
-| **Mélange agrumes et herbes** | Zeste d'orange, zeste de citron, thym, romarin, sel, poivre | Parfait pour ajouter une touche de fraîcheur et de légèreté au rôti. |
-| **Mélange curry et coriandre** | Curry en poudre, coriandre, cumin, sel, poivre | Ce mélange épicé et parfumé donnera au bœuf une saveur exotique et chaleureuse. |
-| **Mélange ail et romarin** | Ail en poudre, romarin, thym, poivre noir, sel | Un mélange simple mais puissant, rehaussant le goût du bœuf avec des notes herbacées. |
-| **Mélange sucré-salé à la cannelle** | Sucre brun, cannelle, sel, poivre noir, gingembre | Ce mélange sucré-salé apportera une profondeur de saveurs chaleureuses au bœuf. |
-| **Mélange asiatique** | Gingembre, ail, soja en poudre, graines de sésame, poivre de Sichuan, sel | Un mélange umami qui ajoutera des notes épicées et savoureuses au rôti de bœuf. |
-| **Rôti de bœuf séché aux épices asiatiques** | Gingembre en poudre, ail en poudre, soja en poudre, graines de sésame, poivre de Sichuan, sel | Ce mélange inspiré de la cuisine asiatique ajoute des saveurs umami profondes avec une touche épicée. |
+- **Moutarde** : graines de moutarde, paprika, ail en poudre, poivre noir — Piquant et subtil.
+- **Bière** : cumin, coriandre, moutarde en poudre, ail en poudre, poivre noir, poudre de bière — Rustique, avec la rondeur de la bière.
+- **Cannelle et gingembre** : cannelle, gingembre, piment doux, poivre noir — Doux et épicé.
+- **Whisky** : poivre noir, paprika, ail en poudre, herbes de Provence, whisky en poudre — Boisé et riche.
+- **Méditerranéen aux agrumes** : origan, basilic, thym, zeste de citron, ail, poivre — Frais et herbacé.
+- **Oriental** : cannelle, cardamome, poivre de Cayenne, coriandre, cumin, curcuma — Exotique, légèrement piquant.
+- **Ail et romarin** : ail en poudre, romarin, thym, paprika, poivre — Parfumé et savoureux.
+- **Barbecue** : paprika fumé, piment d'Espelette, cumin, ail, poivre noir — Fumé et relevé.
+- **Muscade et fenouil** : muscade, paprika doux, fenouil, poivre — Doux et élégant.
+- **Épices d'automne** : cannelle, clou de girofle, muscade, gingembre, poivre noir — Chaleureux et épicé.
+- **Italien** : origan, basilic, romarin, thym, ail en poudre, poivre — Herbacé et méditerranéen.
+- **Provençal** : herbes de Provence, ail, poivre — Simple et ensoleillé.
+- **Chili** : chili en poudre, cumin, paprika, poivre de Cayenne, ail en poudre — Relevé, une touche mexicaine.
+- **Pomme et cannelle** : zeste de pomme, cannelle, thym, poivre — Doux et fruité.
+- **Curry doux** : curry, coriandre, cumin, curcuma, poivre — Exotique et équilibré.
+- **Café et cacao** : café moulu, cacao, paprika, poivre noir — Riche, aux notes profondes.
 
-## Saumon
+### 🐄 Bœuf
 
-| Mélange | Ingrédients | Le résultat |
-|---|---|---|
-| **Mélange de saveurs à la dill et citron** | Aneth, zeste de citron, sel, poivre blanc, graines de moutarde | Frais et citronné, idéal pour le saumon. |
-| **Mélange sucré-salé à la cassonade et poivre noir** | Cassonade, poivre noir, sel, graines de coriandre | Sucré-salé, parfait pour la caramélisation du saumon. |
-| **Mélange au gingembre et soja** | Gingembre en poudre, ail en poudre, graines de sésame, sel, sauce soja en poudre | Umami et légèrement épicé. |
-| **Mélange épicé au paprika fumé** | Paprika fumé, piment d'Espelette, sel, poivre noir, ail en poudre | Fumé et épicé, idéal pour un saumon relevé. |
-| **Mélange aux agrumes et herbes** | Zeste de citron, zeste d'orange, thym, romarin, sel | Frais et légèrement sucré, il accompagne bien le saumon. |
-| **Mélange à la moutarde et au miel** | Moutarde en poudre, miel, sel, poivre, graines de fenouil | Sucré et piquant, il met en valeur la richesse du saumon. |
-| **Mélange aux épices douces et à la cannelle** | Cannelle, cardamome, sucre brun, sel, poivre | Doux et épicé, idéal pour des saveurs sucrées-salées. |
-| **Mélange au cumin et coriandre** | Cumin en poudre, coriandre en poudre, zeste de lime, sel, poivre | Épicé et citronné, ajoute chaleur et légèreté. |
-| **Mélange au whisky et aux herbes** | Whisky en poudre, thym, romarin, poivre noir, sel | Boisé et herbacé, pour des nuances profondes. |
-| **Mélange épicé à la méditerranéenne** | Origan, basilic, fenouil, ail en poudre, sel, poivre | Aromatique et subtil, pour une touche méditerranéenne. |
+- **Méditerranéen** : thym, romarin, origan, ail en poudre, zeste de citron, poivre — Herbacé et frais.
+- **Café et poivre** : café moulu, poivre noir, paprika fumé — Audacieux, riche et légèrement amer.
+- **Moutarde et paprika** : moutarde en poudre, paprika doux, poivre noir — Piquant et rond.
+- **Chili** : chili en poudre, cumin, paprika, poivre de Cayenne, ail — Chaleur et profondeur.
+- **Bière et herbes** : cumin, coriandre, graines de moutarde, ail, poudre de bière — Rustique, aux notes de bière et d'épices terreuses.
+- **Agrumes et herbes** : zeste d'orange, zeste de citron, thym, romarin, poivre — Fraîcheur et légèreté.
+- **Curry et coriandre** : curry, coriandre, cumin, poivre — Exotique et chaleureux.
+- **Ail et romarin** : ail en poudre, romarin, thym, poivre noir — Simple mais puissant.
+- **Cannelle et gingembre** : cannelle, gingembre, poivre noir — Chaleureux et profond.
+- **Asiatique** : gingembre, ail, soja en poudre, graines de sésame, poivre de Sichuan — Umami, avec une pointe épicée.
 
-## Maquereau
+### 🐟 Saumon
 
-| Mélange | Ingrédients | Le résultat |
-|---|---|---|
-| **Mélange au curry et citron** | Curry en poudre, zeste de citron, graines de coriandre, sel, poivre | Aromatique et épicé, avec des notes de citron pour réveiller le maquereau. |
-| **Mélange à l'ail et au paprika fumé** | Paprika fumé, ail en poudre, sel, poivre noir, graines de fenouil | Puissant et parfumé, il met en valeur les arômes fumés du maquereau. |
-| **Mélange méditerranéen** | Origan, thym, romarin, sel, poivre, ail en poudre | Frais et herbacé, parfait pour un maquereau léger. |
-| **Mélange au sucre brun et épices** | Sucre brun, sel, poivre noir, paprika, clou de girofle en poudre | Sucré-salé, il crée une croûte caramélisée pour le maquereau. |
-| **Mélange aux agrumes et aneth** | Zeste de citron, zeste d'orange, aneth séché, sel, poivre | Frais et acidulé, il accompagne parfaitement le maquereau. |
-| **Mélange au gingembre et soja** | Gingembre en poudre, graines de sésame, sauce soja en poudre, ail en poudre, poivre blanc | Asiatique, il apporte une profondeur umami au maquereau. |
-| **Mélange épicé à la mexicaine** | Chili en poudre, cumin, paprika doux, sel, poivre de Cayenne | Audacieux et vivifiant, pour un maquereau épicé. |
-| **Mélange aux herbes de Provence** | Herbes de Provence (thym, romarin, sarriette, basilic), sel, poivre noir | Classique et parfumé, pour un maquereau méditerranéen. |
-| **Mélange sucré-salé au miel et à la moutarde** | Miel, moutarde en poudre, sel, poivre noir, thym | Doux et piquant, il équilibre le maquereau. |
-| **Mélange au cumin et curcuma** | Cumin, curcuma, sel, poivre, graines de coriandre | Légèrement terreux et épicé, il apporte des nuances exotiques au maquereau. |
+- **Aneth et citron** : aneth, zeste de citron, poivre blanc, graines de moutarde — Frais et citronné.
+- **Poivre et coriandre** : poivre noir, graines de coriandre — Simple, une pointe épicée.
+- **Gingembre et soja** : gingembre en poudre, ail en poudre, graines de sésame, sauce soja en poudre — Umami, légèrement épicé.
+- **Paprika fumé** : paprika fumé, piment d'Espelette, poivre noir, ail en poudre — Fumé et relevé.
+- **Agrumes et herbes** : zeste de citron, zeste d'orange, thym, romarin — Frais et légèrement sucré.
+- **Moutarde et fenouil** : moutarde en poudre, graines de fenouil, poivre — Piquant, il met en valeur le gras du saumon.
+- **Épices douces** : cannelle, cardamome, poivre — Doux et épicé.
+- **Cumin et coriandre** : cumin, coriandre, zeste de citron vert, poivre — Épicé et citronné.
+- **Whisky et herbes** : whisky en poudre, thym, romarin, poivre noir — Boisé et herbacé.
+- **Méditerranéen** : origan, basilic, fenouil, ail en poudre, poivre — Aromatique et subtil.
 
+### 🐠 Maquereau
+
+- **Curry et citron** : curry, zeste de citron, graines de coriandre, poivre — Aromatique, le citron réveille le maquereau.
+- **Ail et paprika fumé** : paprika fumé, ail en poudre, graines de fenouil, poivre noir — Puissant et parfumé.
+- **Méditerranéen** : origan, thym, romarin, ail en poudre, poivre — Frais et herbacé.
+- **Paprika et girofle** : paprika, clou de girofle en poudre, poivre noir — Chaud et épicé.
+- **Agrumes et aneth** : zeste de citron, zeste d'orange, aneth séché, poivre — Frais et acidulé.
+- **Gingembre et soja** : gingembre en poudre, graines de sésame, sauce soja en poudre, ail en poudre, poivre blanc — Asiatique, umami.
+- **Mexicain** : chili en poudre, cumin, paprika doux, poivre de Cayenne — Audacieux et vif.
+- **Herbes de Provence** : herbes de Provence, poivre noir — Classique et parfumé.
+- **Moutarde et thym** : moutarde en poudre, thym, poivre noir — Doux et piquant.
+- **Cumin et curcuma** : cumin, curcuma, graines de coriandre, poivre — Terreux, aux notes exotiques.
