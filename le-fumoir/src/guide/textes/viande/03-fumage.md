@@ -46,7 +46,7 @@ Visez une température **entre 10 et 20 °C** dans le fumoir. S'il fait trop cha
 | **20 à 25 °C** | Soyez vigilant, surtout si le fumage dure longtemps |
 | **Plus de 25 °C** | À éviter : danger microbiologique |
 
-> Le fumage à froid **ne cuit pas la viande et ne tue pas les bactéries**. C'est le salage, puis le séchage, qui rendent la viande sûre.
+> Le fumage à froid **parfume** la viande, lui donne sa **couleur** et **sèche légèrement sa surface**. En revanche, il ne la cuit pas : ce sont le salage, puis le séchage, qui la rendent sûre.
 
 ## Fumer avant ou après les épices ?
 Les deux se font, mais le résultat n'est pas du tout le même :

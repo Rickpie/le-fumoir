@@ -15,9 +15,19 @@ Le fromage se fume **à froid, sans salage ni séchage** : on le met au fumoir q
 3. **Fumez selon le type de fromage** : **1 à 3 h** pour une pâte molle (surveillez de près), **2 à 6 h** pour une pâte dure. Commencez court, goûtez, puis ajustez.
 4. **Laissez-le reposer 30 minutes** à température ambiante, puis **au réfrigérateur**.
 
+## Les températures
+Plus le fumoir est frais, mieux le fromage se tient :
+
+| Température du fumoir | Effet |
+|---|---|
+| **5 à 10 °C** | Idéal pour le fumage à froid |
+| **10 à 15 °C** | Très bonne plage de travail |
+| **15 à 20 °C** | Généralement possible, selon le fromage |
+| **20 à 25 °C** | Attention : le fromage ramollit et rend sa graisse |
+| **Plus de 25 °C** | Risque de fonte ou de déformation |
+
 ## ⚠ Attention
-- **Idéalement entre 15 et 25 °C, et jamais au-dessus de 30 °C** dans le fumoir : le fromage fond et perd sa texture.
-- **Surveillez régulièrement** qu'il ne se réchauffe pas.
+- **Surveillez régulièrement** la température : le fromage ne doit pas se réchauffer.
 
 ## Idées
 | Fromage | Bois | Durée | Petit plus |
