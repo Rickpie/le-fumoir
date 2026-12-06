@@ -202,7 +202,7 @@ function CalculatriceSaumon() {
       <IngCard rows={[
         { nom: 'Sel fin ou gros sel', valeur: sel.toFixed(1),      unite: 'g' },
         { nom: 'Sucre',               valeur: sucre.toFixed(1),    unite: 'g' },
-        { nom: 'Baie de genièvre',    valeur: genievre.toFixed(2), unite: 'g' },
+        { nom: 'Aromates (genièvre, aneth…)', valeur: genievre.toFixed(2), unite: 'g' },
       ]} />
     </>
   )
