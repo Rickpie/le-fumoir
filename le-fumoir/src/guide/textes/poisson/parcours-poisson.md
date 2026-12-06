@@ -35,24 +35,42 @@ Un poisson cru peut contenir des **parasites** (comme l'anisakis). Le fumage à 
 # 2. Saler le poisson sous vide
 
 ## L'essentiel
-Même principe que pour la viande : **sel + sucre + épices, massés côté chair**, puis sous vide au réfrigérateur.
-Mais c'est **bien plus court** : quelques heures à 3 jours, pas plus.
+On masse le filet **côté chair** avec un mélange de **sel, de sucre et d'aromates**, puis on le met sous vide au réfrigérateur.
+Le salage du poisson est **court** : de quelques heures à 3 jours, pas plus.
 
 ## Ce qu'il vous faut
-- Sel, sucre, baies de genièvre
+- Du sel, du sucre, et les aromates de votre choix (voir ci-dessous)
 - Une machine sous vide et des sachets
-- La **calculatrice « Saumon fumé »** du site pour les quantités
+- La [calculatrice « Saumon fumé »](/calculatrice?onglet=saumon) pour les quantités
 
 ## Le dosage
-La calculatrice saumon dose : **3,4 % de sel, 1,7 % de sucre, 0,1 % de genièvre** du poids du poisson.
-> Pour 1 kg : 34 g de sel, 17 g de sucre, 1 g de genièvre.
+La [calculatrice « Saumon fumé »](/calculatrice?onglet=saumon) dose : **3,4 % de sel, 1,7 % de sucre et 0,1 % d'aromates** du poids du poisson.
+> Pour 1 kg : 34 g de sel, 17 g de sucre, 1 g d'aromates.
 
 ## Pas à pas
-1. **Pesez le filet** et calculez votre mélange.
+1. **Pesez le filet** et entrez son poids dans la [calculatrice « Saumon fumé »](/calculatrice?onglet=saumon).
 2. **Massez le mélange côté chair uniquement**, sur toute la surface.
 3. **Mettez sous vide** et placez au réfrigérateur.
 4. **Respectez la durée** (tableau ci-dessous).
 5. **Rincez le filet** à l'eau froide en sortant du sachet, puis **séchez-le bien** avec du papier absorbant.
+
+## Quels aromates ?
+Moi, j'utilise des **baies de genièvre**. Mais c'est **totalement libre** : mettez-y ce que vous aimez !
+
+| Aromate | Ce qu'il apporte |
+|---|---|
+| Aneth séché | Très classique, frais |
+| Poivre noir | Corsé, traditionnel |
+| Baies roses | Floral, légèrement sucré |
+| Coriandre moulue | Agrumes, fraîcheur |
+| Fenouil | Anisé, délicat |
+| Zeste de citron séché | Frais, citronné |
+| Estragon séché | Herbacé, anisé |
+
+Vous pouvez aussi les associer :
+- **aneth + poivre noir** ;
+- **baies roses + coriandre** ;
+- **fenouil + zeste de citron**.
 
 ## Combien de temps ?
 | Goût recherché | Pour un filet d'environ 1 kg |
