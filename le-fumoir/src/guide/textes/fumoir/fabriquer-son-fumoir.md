@@ -9,7 +9,8 @@ statut: brouillon v2 — photos et plan à reprendre de l'ancien site au moment 
 ## L'essentiel
 Mon fumoir : une caisse en **OSB3** de **50 × 50 cm et 120 cm de haut**, montée sur roulettes. **Compacte, facile à déplacer et à nettoyer**, mais assez haute pour fumer des **filets de poisson entiers**.
 
-> **Je ne suis absolument pas menuisier à la base !** Ce fumoir est la preuve qu'on peut en construire un avec peu d'outils et un peu de patience.
+> **Je ne suis absolument pas menuisier à la base !** Tout ce que je présente ici a été pensé pour rester **bon marché**. Il existe évidemment bien mieux : des fumoirs plus efficaces, plus beaux, plus pratiques.
+> Le but n'est pas de vous imposer un modèle, mais de vous donner **une direction et des réponses**. À vous ensuite de les adapter à vos envies et à vos moyens.
 
 ## Pourquoi l'OSB3 ?
 Je voulais avant tout un fumoir **économique**. L'OSB3 n'est pas un matériau idéal : ce n'est **pas du bois brut non traité**, ses copeaux sont collés entre eux. Mais c'est **un bon compromis**, à deux conditions :
