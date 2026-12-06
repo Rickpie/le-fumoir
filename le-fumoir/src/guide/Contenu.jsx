@@ -50,8 +50,7 @@ const composantsPasAPas = {
 }
 
 function Md({ texte, pasAPas = false }) {
-  if (!pasAPas) return <div className="flex flex-col gap-3"><ReactMarkdown remarkPlugins={[remarkGfm]} components={composants}>{texte}</ReactMarkdown></div>
-  return <div className="flex flex-col gap-3"><ReactMarkdown remarkPlugins={[remarkGfm]} components={composantsPasAPas}>{texte}</ReactMarkdown></div>
+  return <div className="flex flex-col gap-3"><ReactMarkdown remarkPlugins={[remarkGfm]} components={pasAPas ? composantsPasAPas : composants}>{texte}</ReactMarkdown></div>
 }
 
 function QuestionsFrequentes({ texte }) {
@@ -101,7 +100,7 @@ function CalculateurPerte() {
         Poids de départ :
         <span className="flex items-center gap-2">
           <input type="number" inputMode="decimal" min="0" value={poids} onChange={e => setPoids(e.target.value)} placeholder="500"
-            className="w-28 rounded-lg px-3 py-2 border text-base" style={{ background: 'var(--f-bg, #1a1410)', borderColor: 'var(--f-border)', color: 'var(--f-heading)' }} />
+            className="w-28 rounded-lg px-3 py-2 border text-base" style={{ background: 'var(--f-bg)', borderColor: 'var(--f-border)', color: 'var(--f-heading)' }} />
           g
         </span>
       </label>

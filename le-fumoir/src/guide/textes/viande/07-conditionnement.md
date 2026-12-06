@@ -3,7 +3,7 @@ famille: viande
 etape: 7
 titre: Conserver et déguster
 duree: 5 minutes
-statut: v4 — vouvoiement, à relire
+statut: relu (décembre 2026)
 ---
 
 # Conserver et déguster

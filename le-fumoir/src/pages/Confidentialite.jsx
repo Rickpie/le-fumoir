@@ -50,6 +50,7 @@ function Confidentialite() {
         <p>Le site n'utilise ni publicité, ni réseaux sociaux, ni outil de suivi tiers. Il enregistre dans votre navigateur uniquement :</p>
         <ul className="list-disc pl-5 flex flex-col gap-1">
           <li>votre session de connexion et le contenu de votre panier (indispensables au fonctionnement du site) ;</li>
+          <li>votre choix d'affichage (thème sombre, clair ou confort visuel) et votre progression dans le tuto express du guide ;</li>
           <li>l'identifiant anonyme de mesure d'audience décrit ci-dessus.</li>
         </ul>
         <p>Conformément aux recommandations de la CNIL, ces éléments ne nécessitent pas votre consentement préalable.</p>

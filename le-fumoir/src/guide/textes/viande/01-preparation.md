@@ -3,7 +3,7 @@ famille: viande
 etape: 1
 titre: Préparer la viande
 duree: 10 à 20 minutes
-statut: v4 — vouvoiement
+statut: relu (décembre 2026)
 ---
 
 # Préparer la viande

@@ -23,13 +23,13 @@ function PaiementSucces() {
       <SEO titre="Commande confirmée — PC Le Fumoir" noindex />
       <div className="text-6xl mb-6">🎉</div>
       <h1 className="text-2xl font-semibold mb-3" style={{ color: 'var(--f-heading)' }}>
-        Paiement confirmé !
+        Commande reçue, merci !
       </h1>
       <p className="text-base mb-2" style={{ color: 'var(--f-text)' }}>
-        Merci pour votre commande. L'artisan vous contactera prochainement pour convenir des modalités.
+        Le montant est seulement réservé sur votre carte : il ne sera débité qu'à la validation de votre commande.
       </p>
-      <p className="text-sm mb-8" style={{ color: 'var(--f-text)', opacity: 0.7 }}>
-        Un guide de séchage vous sera envoyé par email si votre commande contient de la viande à affiner.
+      <p className="text-sm mb-8" style={{ color: 'var(--f-muted)' }}>
+        Un email de confirmation vient de vous être envoyé, avec le guide de séchage.
       </p>
 
       <div className="flex gap-3 justify-center">

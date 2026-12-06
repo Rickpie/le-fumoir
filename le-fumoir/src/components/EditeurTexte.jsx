@@ -7,7 +7,6 @@ import Link from '@tiptap/extension-link'
 import { envoyerPhoto } from '../utils/photos'
 import { useNotifications } from '../context/NotificationContext'
 
-
 const COULEURS = [
   { nom: 'Brun', valeur: '#5a2e0e' },
   { nom: 'Orange', valeur: '#c07020' },
@@ -43,7 +42,7 @@ function EditeurTexte({ contenu, onChange }) {
 
   const btnStyle = (actif) => ({
     background: actif ? 'var(--f-heading)' : 'var(--f-bg-subtle)',
-    color: actif ? '#FFFFFF' : 'var(--f-heading)',
+    color: actif ? 'var(--f-card)' : 'var(--f-heading)', // bouton actif : couleurs inversées, lisible dans tous les thèmes
   })
 
   return (

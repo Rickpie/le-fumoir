@@ -1,7 +1,7 @@
 ---
 famille: transversal
 titre: Idées de mélanges d'épices
-statut: v3 — cartes par pièce, sel et sucre retirés
+statut: relu (décembre 2026)
 ---
 
 # Idées de mélanges d'épices

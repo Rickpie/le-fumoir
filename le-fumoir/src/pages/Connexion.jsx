@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useNavigate, useLocation, Link } from 'react-router-dom'
 import SEO from '../components/SEO'
+import { traduireErreurAuth } from '../utils/erreursAuth'
 
 const MESSAGE_BANNI = 'Ce compte a été suspendu. Pour en savoir plus, écrivez-nous via la page « Nous contacter ».'
 
@@ -25,7 +26,7 @@ function Connexion() {
     setErreur('')
     const { error } = await seConnecter(email, motDePasse)
     if (error) {
-      setErreur(error.banni ? MESSAGE_BANNI : 'Email ou mot de passe incorrect')
+      setErreur(error.banni ? MESSAGE_BANNI : traduireErreurAuth(error))
     } else {
       navigate(retour || '/')
     }

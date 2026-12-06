@@ -76,6 +76,7 @@ function APropos() {
           <div className="flex flex-col gap-3">
             {[
               { titre: 'Charcuteries fumées artisanales', desc: 'Commandes personnalisées avec vos épices et vos goûts.', lien: '/boutique', label: 'Voir la boutique' },
+              { titre: 'Le guide du fumage', desc: 'Salage, fumage, séchage : ma méthode pas à pas, gratuite pour les membres.', lien: '/guide', label: 'Lire le guide' },
               { titre: 'Calculatrice de salaison', desc: 'Outil gratuit pour calculer vos quantités de sel et d\'épices.', lien: '/calculatrice', label: 'Utiliser la calculatrice' },
             ].map(item => (
               <div key={item.titre} className="flex items-center justify-between gap-4 rounded-xl p-4"

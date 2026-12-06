@@ -10,6 +10,7 @@ import Card from '../components/ui/Card'
 import Button from '../components/ui/Button'
 import { useNotifications } from '../context/NotificationContext'
 import { imageProduit } from '../utils/illustration'
+import { euros } from '../utils/montant'
 
 const gridVariants = {
   hidden: {},
@@ -199,7 +200,7 @@ function Boutique() {
                           className={`w-full h-full ${imageProduit(produit).estIllustration ? 'object-contain' : 'object-cover'}`}
                           style={imageProduit(produit).estIllustration ? { background: 'radial-gradient(circle at 50% 45%, #2E261C, #1A1612 75%)' } : undefined} />
                         <div className="absolute inset-0" style={{
-                          background: 'linear-gradient(to bottom, rgba(0,0,0,0.05) 30%, rgba(21,19,15,0.8) 100%)'
+                          background: 'linear-gradient(to bottom, transparent 30%, color-mix(in srgb, var(--f-card) 80%, transparent) 100%)'
                         }} />
                         {imageProduit(produit).estIllustration && <span className="absolute bottom-2 left-2 text-[10px] px-2 py-0.5 rounded-full" style={{ background: 'rgba(0,0,0,0.6)', color: '#E8D9C0' }}>Photo à venir</span>}
                       </div>
@@ -223,13 +224,13 @@ function Boutique() {
                         {produit.categories?.est_viande && (
                           <p className="text-xs mt-2 flex-1 flex items-start gap-1.5" style={{ color: 'var(--f-muted)' }}>
                             <Scale size={13} strokeWidth={2} className="shrink-0 mt-0.5" />
-                            La viande perd environ 30% de son poids en séchant — prévoyez en conséquence.
+                            La viande perd environ 30 à 35 % de son poids en séchant : prévoyez en conséquence.
                           </p>
                         )}
                         <div className="flex items-end justify-between mt-3 pt-3" style={{ borderTop: '1px solid var(--f-border)' }}>
                           <div>
                             <p className="text-xs mb-0.5" style={{ color: 'var(--f-text)' }}>à partir de</p>
-                            <p className="text-lg font-semibold leading-none" style={{ color: 'var(--f-accent)' }}>{produit.prix} €</p>
+                            <p className="text-lg font-semibold leading-none" style={{ color: 'var(--f-accent)' }}>{euros(produit.prix)}</p>
                           </div>
                           <Button size="sm" icon={<ShoppingBag size={14} strokeWidth={2} />}>
                             Commander

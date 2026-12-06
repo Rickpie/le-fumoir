@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Moon, Sun, Eye } from 'lucide-react'
 
 // Les trois thèmes d'affichage (les couleurs sont dans index.css, [data-theme="…"])
@@ -11,9 +11,11 @@ const THEMES = [
 function ChoixTheme() {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'sombre')
 
+  // Applique le thème à la page ; il n'est mémorisé que lorsqu'on le choisit (voir choisir)
+  useEffect(() => { document.documentElement.dataset.theme = theme }, [theme])
+
   function choisir(id) {
     setTheme(id)
-    document.documentElement.dataset.theme = id
     try { localStorage.setItem('fumoir-theme', id) } catch { /* navigation privée : tant pis */ }
   }
 

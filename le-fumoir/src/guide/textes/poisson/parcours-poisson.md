@@ -1,11 +1,11 @@
 ---
 famille: poisson
 titre: Le parcours poisson (préparation, salage, fumage, conservation)
-statut: v4 — vouvoiement, à relire
+statut: relu (décembre 2026)
 ---
 
-<!-- Le parcours poisson est plus court : pas d'enrobage d'épices ni de séchage longue durée.
-     Les pages sont regroupées ici le temps de la rédaction ; elles seront séparées sur le site. -->
+<!-- Les 4 étapes du parcours poisson, séparées par « --- » : le site en fait 4 pages.
+     Plus court que la viande : pas d'enrobage d'épices ni de séchage longue durée. -->
 
 # 1. Préparer le poisson
 

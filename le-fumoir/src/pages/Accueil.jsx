@@ -7,6 +7,8 @@ import { supabase } from '../supabase'
 import SEO from '../components/SEO'
 import { imageProduit } from '../utils/illustration'
 import { htmlSur } from '../utils/htmlSur'
+import { euros } from '../utils/montant'
+import { SITE } from '../config/entreprise'
 
 const heroVariants = {
   hidden: {},
@@ -57,9 +59,9 @@ function Accueil() {
           '@type': 'LocalBusiness',
           name: 'PC Le Fumoir',
           description: 'Charcuterie fumée artisanale sur commande',
-          url: 'https://www.pc-fumoir.fr',
-          image: 'https://www.pc-fumoir.fr/hero-bg.jpg',
-          '@id': 'https://www.pc-fumoir.fr',
+          url: SITE,
+          image: `${SITE}/hero-bg.jpg`,
+          '@id': SITE,
         }}
       />
 
@@ -121,7 +123,7 @@ function Accueil() {
                 initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5, delay: i * 0.08 }}>
                 <Card hover className="cursor-pointer h-full flex flex-col"
-                  onClick={() => navigate(`/produit/${p.id}`)}>
+                  onClick={() => { supabase.rpc('incrementer_clics_produit', { produit_id: p.id }); navigate(`/produit/${p.id}`) }}>
                   <div className="relative h-44 overflow-hidden" style={{ background: 'var(--f-bg-subtle)' }}>
                     <img src={imageProduit(p).src} alt={p.nom} loading="lazy"
                       className={`w-full h-full ${imageProduit(p).estIllustration ? 'object-contain' : 'object-cover'}`}
@@ -133,7 +135,7 @@ function Accueil() {
                     {p.description && <p className="text-xs line-clamp-2" style={{ color: 'var(--f-text)' }}>{p.description}</p>}
                     <p className="mt-auto pt-2 text-lg font-semibold" style={{ color: 'var(--f-accent)' }}>
                       <span className="text-xs font-normal mr-1" style={{ color: 'var(--f-muted)' }}>à partir de</span>
-                      {parseFloat(p.prix).toFixed(2)} €
+                      {euros(p.prix)}
                     </p>
                   </div>
                 </Card>

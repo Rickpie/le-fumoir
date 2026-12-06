@@ -9,6 +9,7 @@ import { PAGES_LEGALES_ACTIVES } from '../config/entreprise'
 import { calculerRemise, EXPLICATION_REMISE } from '../utils/remise'
 import InfoBulle from '../components/ui/InfoBulle'
 import Button from '../components/ui/Button'
+import { euros } from '../utils/montant'
 
 function Panier() {
   const { items, actualiserPrix, retirerDuPanier, modifierQuantite, total, nombrePiecesRemise, totalRemise } = usePanier()
@@ -152,7 +153,7 @@ function Panier() {
 
               <div className="flex flex-col items-end justify-between">
                 <span className="text-sm font-semibold" style={{ color: 'var(--f-accent)' }}>
-                  {(item.prix_unitaire * item.quantite).toFixed(2)} €
+                  {euros(item.prix_unitaire * item.quantite)}
                 </span>
                 <button onClick={() => retirerDuPanier(item.id)}
                   className="text-xs px-2 py-1 rounded-md flex items-center gap-1" style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>
@@ -205,19 +206,18 @@ function Panier() {
         {/* Sous-total produits */}
         <div className="flex justify-between text-sm" style={{ color: 'var(--f-text)' }}>
           <span>Sous-total</span>
-          <span>{total.toFixed(2)} €</span>
+          <span>{euros(total)}</span>
         </div>
-
 
         {/* Prix dégressif */}
         {remise > 0 ? (
           <div className="flex justify-between text-sm font-medium" style={{ color: 'var(--f-success)' }}>
-            <span className="flex items-center gap-1">Remise multi-pièces ({nombrePiecesRemise - 1} × {remiseParPiece.toFixed(2)} €) <InfoBulle texte={EXPLICATION_REMISE} /></span>
-            <span>− {remise.toFixed(2)} €</span>
+            <span className="flex items-center gap-1">Remise multi-pièces ({nombrePiecesRemise - 1} × {euros(remiseParPiece)}) <InfoBulle texte={EXPLICATION_REMISE} /></span>
+            <span>− {euros(remise)}</span>
           </div>
         ) : remiseParPiece > 0 && nombrePiecesRemise === 1 && (
           <p className="text-xs" style={{ color: 'var(--f-success)' }}>
-            Ajoutez une 2<sup>e</sup> pièce : − {remiseParPiece.toFixed(2)} € sur votre commande, et autant pour chaque pièce en plus. <InfoBulle texte={EXPLICATION_REMISE} taille={12} />
+            Ajoutez une 2<sup>e</sup> pièce : − {euros(remiseParPiece)} sur votre commande, et autant pour chaque pièce en plus. <InfoBulle texte={EXPLICATION_REMISE} taille={12} />
           </p>
         )}
 
@@ -227,7 +227,7 @@ function Panier() {
             <span className="flex items-center gap-1">
               {f.label}
             </span>
-            <span>{parseFloat(f.valeur).toFixed(2)} €</span>
+            <span>{euros(f.valeur)}</span>
           </div>
         ))}
 
@@ -240,7 +240,7 @@ function Panier() {
 
         {/* Séparateur + Total */}
         <div className="pt-3 border-t flex items-center justify-between flex-wrap gap-3" style={{ borderColor: 'var(--f-border)' }}>
-          <span className="text-lg font-semibold" style={{ color: 'var(--f-heading)' }}>Total : {totalAvecFrais.toFixed(2)} €</span>
+          <span className="text-lg font-semibold" style={{ color: 'var(--f-heading)' }}>Total : {euros(totalAvecFrais)}</span>
           <Button
             onClick={passerCommande}
             disabled={chargementPaiement || !cgvAcceptees || seulementAccompagnements || indisponibles.length > 0}

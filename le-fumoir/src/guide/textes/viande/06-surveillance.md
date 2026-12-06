@@ -3,7 +3,7 @@ famille: viande
 etape: 6
 titre: Surveiller le séchage et savoir quand c'est prêt
 duree: un coup d'œil régulier pendant tout le séchage
-statut: v3 — vouvoiement, à relire
+statut: relu (décembre 2026)
 ---
 
 # Surveiller le séchage

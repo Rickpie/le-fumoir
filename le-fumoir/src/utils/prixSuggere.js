@@ -1,6 +1,5 @@
 // Calcul du prix de revient et du prix conseillé d'une pièce (morceau) de la bibliothèque.
-// SOURCE UNIQUE : utilisée par la fiche produit, la création en lot, la bibliothèque des pièces
-// et le calculateur. Toute évolution de la formule se fait ici.
+// SOURCE UNIQUE : utilisée par la fiche produit et la Bibliothèque. Toute évolution de la formule se fait ici.
 //
 // prix de revient = coût matière (prix/kg moyen × poids moyen)
 //                 + frais de la méthode de préparation (montant × quantité, par pièce ou par kg)
@@ -12,11 +11,11 @@
 
 const moyenne = valeurs => (valeurs.length ? valeurs.reduce((s, v) => s + v, 0) / valeurs.length : 0)
 
-export function prixKgMoyen(observations = []) {
+function prixKgMoyen(observations = []) {
   return moyenne(observations.filter(o => o.prix_kg).map(o => parseFloat(o.prix_kg)))
 }
 
-export function poidsMoyenG(observations = []) {
+function poidsMoyenG(observations = []) {
   return moyenne(observations.filter(o => o.poids_g).map(o => parseInt(o.poids_g)))
 }
 
@@ -69,7 +68,7 @@ export function calculerPrixSuggere(morceau, { observations = [], fraisProfil = 
 }
 
 // Ajoute la marge, puis les charges prélevées sur le prix de vente (cotisations, frais de paiement)
-export function prixAvecCharges(prixRevient, marge, config = []) {
+function prixAvecCharges(prixRevient, marge, config = []) {
   const valeur = cle => parseFloat(config.find(c => c.cle === cle)?.valeur) || 0
   const pct = Math.min(90, valeur('charges_cotisations_pct') + valeur('charges_paiement_pct'))
   const fixe = valeur('charges_paiement_fixe')

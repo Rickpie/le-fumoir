@@ -3,7 +3,7 @@ famille: viande
 etape: 4
 titre: Enrober d'épices
 duree: 5 minutes
-statut: v3 — vouvoiement, à relire
+statut: relu (décembre 2026)
 ---
 
 # Enrober d'épices

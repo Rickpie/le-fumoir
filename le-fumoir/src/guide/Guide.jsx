@@ -8,11 +8,10 @@ import SEO from '../components/SEO'
 import Contenu from './Contenu'
 import { PARCOURS, RESSOURCES, EXPRESS, LIENS_EXPRESS } from './catalogue'
 
-// Tant que le guide est en maquette : pas d'indexation Google
-const EN_MAQUETTE = true
-
 const ICONES_PARCOURS = { viande: Beef, poisson: Fish, 'fromage-et-autres': Wheat }
 const ICONES_RESSOURCES = [Flame, Trees, Hammer, Wrench, Sparkles, BookOpen]
+// Nombre de cases à cocher du tuto express (lignes « ☐ »), affiché sur l'accueil du guide
+const NB_CASES_EXPRESS = EXPRESS.corps.split(/\r?\n/).filter(l => l.trim().startsWith('☐')).length
 
 function Fil({ elements }) {
   return (
@@ -43,12 +42,12 @@ function AccueilGuide() {
       {/* Porte d'entrée débutant */}
       <Link to="/guide/express">
         <motion.div whileHover={{ y: -3 }} className="relative overflow-hidden rounded-3xl p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-5"
-          style={{ background: 'linear-gradient(135deg, var(--f-accent), #8f3f12)', color: 'var(--f-on-accent)' }}>
+          style={{ background: 'linear-gradient(135deg, var(--f-accent), color-mix(in srgb, var(--f-accent) 65%, black))', color: 'var(--f-on-accent)' }}>
           <Rocket size={44} className="shrink-0" />
           <div className="flex-1">
             <p className="text-xs uppercase tracking-widest font-bold opacity-80">Débutant ? Commencez ici</p>
             <h2 className="text-2xl md:text-3xl">Votre première viande séchée</h2>
-            <p className="opacity-90 text-sm mt-1">14 étapes à cocher · 30 minutes de travail · le reste, c'est de l'attente.</p>
+            <p className="opacity-90 text-sm mt-1">{NB_CASES_EXPRESS} étapes à cocher · 30 minutes de travail · le reste, c'est de l'attente.</p>
           </div>
           <span className="self-start md:self-center flex items-center gap-2 font-semibold px-4 py-2 rounded-xl" style={{ background: 'rgba(0,0,0,0.2)' }}>
             C'est parti <ArrowRight size={18} />
@@ -127,7 +126,7 @@ function PageEtape({ parcours, index }) {
                 {/* Trait vers l'étape suivante */}
                 {!derniere && (
                   <span aria-hidden="true" className="absolute top-[17px] left-1/2 w-full h-[3px] rounded-full"
-                    style={{ background: i < index ? 'var(--f-success)' : '#4A3B2A' }} />
+                    style={{ background: i < index ? 'var(--f-success)' : 'var(--f-border)' }} />
                 )}
                 <Link to={lien(e)} aria-current={etat === 'actuel' ? 'step' : undefined} title={e.titre}
                   className="group relative flex flex-col items-center gap-1.5 text-center">
@@ -136,7 +135,7 @@ function PageEtape({ parcours, index }) {
                       ? { background: 'var(--f-accent)', borderColor: 'var(--f-accent)', color: 'var(--f-on-accent)', boxShadow: '0 0 0 4px rgba(217,113,43,0.25)' }
                       : etat === 'fait'
                         ? { background: 'var(--f-success)', borderColor: 'var(--f-success)', color: 'var(--f-on-accent)' }
-                        : { background: 'var(--f-bg)', borderColor: '#6B5638', color: 'var(--f-heading)' }}>
+                        : { background: 'var(--f-bg)', borderColor: 'var(--f-muted)', color: 'var(--f-heading)' }}>
                     {etat === 'fait' ? <Check size={16} strokeWidth={3} /> : i + 1}
                   </span>
                   <span className="hidden sm:block text-xs md:text-[13px] leading-tight px-0.5 truncate max-w-full"
@@ -323,7 +322,8 @@ export default function Guide() {
 
   return (
     <article className="max-w-3xl mx-auto pb-10">
-      <SEO titre={`${titre} | Guide PC Le Fumoir`} url={`/guide${chemin ? '/' + chemin : ''}`} noindex={EN_MAQUETTE} />
+      {/* Réservé aux membres : Google ne verrait que l'invitation à s'inscrire, inutile d'indexer */}
+      <SEO titre={`${titre} | Guide PC Le Fumoir`} url={`/guide${chemin ? '/' + chemin : ''}`} noindex />
       {vue}
     </article>
   )

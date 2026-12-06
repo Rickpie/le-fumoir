@@ -3,7 +3,7 @@ famille: viande
 etape: 5
 titre: Faire sécher la viande
 duree: environ 3 semaines pour un magret au réfrigérateur
-statut: v4 — restructurée par méthode, à relire
+statut: relu (décembre 2026)
 ---
 
 # Faire sécher la viande

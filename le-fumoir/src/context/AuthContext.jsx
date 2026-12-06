@@ -89,7 +89,8 @@ export function AuthProvider({ children }) {
     if (!error && data.session) {
       await supabase.from('profils').update(infos).eq('id', data.user.id)
     }
-    return { error }
+    // `aConfirmer` : compte créé mais pas encore connecté (email de confirmation à valider)
+    return { error, aConfirmer: !error && !data.session }
   }
 
   // Après une modification du profil (page Mon profil) : met à jour la copie gardée en mémoire

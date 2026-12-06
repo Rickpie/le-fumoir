@@ -3,7 +3,7 @@ famille: viande
 etape: 3
 titre: Fumer la viande (facultatif)
 duree: 6 à 12 heures de fumage, ou en deux fois pour un goût plus intense
-statut: v4 — vouvoiement, à valider
+statut: relu (décembre 2026)
 ---
 
 # Fumer la viande

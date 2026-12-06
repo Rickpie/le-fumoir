@@ -4,9 +4,11 @@ import { useAuth } from '../context/AuthContext'
 import { supabase } from '../supabase'
 import { traduireErreurAuth } from '../utils/erreursAuth'
 import { useNotifications } from '../context/NotificationContext'
+import { euros } from '../utils/montant'
 
+// Les commandes « en_attente » (paiement jamais terminé) ne sont pas affichées au client
 const STATUTS = {
-  en_attente:    { label: 'En attente de traitement', couleur: 'var(--f-amber)', info: 'Votre commande a bien été reçue et sera traitée prochainement.' },
+  autorisee:     { label: 'Reçue',                    couleur: 'var(--f-amber)', info: "Votre commande a bien été reçue. Le montant est réservé sur votre carte : il ne sera débité qu'à la validation de la commande." },
   confirmee:     { label: 'Confirmée',                couleur: 'var(--f-accent)', info: 'Votre commande est confirmée et va être préparée.' },
   en_preparation:{ label: 'En préparation',           couleur: 'var(--f-success)', info: 'Votre commande est en cours de préparation.' },
   expediee:      { label: 'Expédiée',                 couleur: 'var(--f-blue)', info: 'Votre commande est en route !' },
@@ -14,10 +16,10 @@ const STATUTS = {
 }
 
 function badgeStatut(statut) {
-  const s = STATUTS[statut] || { label: statut, couleur: '#FFFFFF' }
+  const s = STATUTS[statut] || { label: statut, couleur: 'var(--f-muted)' }
   return (
     <span className="text-xs px-2 py-0.5 rounded-full font-medium"
-      style={{ background: s.couleur + '22', color: s.couleur, border: `1px solid ${s.couleur}44` }}>
+      style={{ background: `color-mix(in srgb, ${s.couleur} 13%, transparent)`, color: s.couleur, border: `1px solid color-mix(in srgb, ${s.couleur} 27%, transparent)` }}>
       {s.label}
     </span>
   )
@@ -213,7 +215,7 @@ function ContenuProfil() {
         ) : (
           <div className="flex flex-col gap-2">
             {commandes.map(c => {
-              const s = STATUTS[c.statut] || { label: c.statut, couleur: '#FFFFFF', info: '' }
+              const s = STATUTS[c.statut] || { label: c.statut, couleur: 'var(--f-muted)', info: '' }
               const ouvert = commandeOuverte === c.id
               return (
                 <div key={c.id} className="rounded-xl border overflow-hidden"
@@ -229,14 +231,14 @@ function ContenuProfil() {
                     </div>
                     <div className="flex items-center gap-3">
                       <span className="text-sm font-semibold" style={{ color: 'var(--f-accent)' }}>
-                        {c.total != null ? `${parseFloat(c.total).toFixed(2)} €` : '—'}
+                        {c.total != null ? euros(c.total) : '—'}
                       </span>
                       <span style={{ color: 'var(--f-text)', fontSize: '0.7rem' }}>{ouvert ? '▲' : '▼'}</span>
                     </div>
                   </button>
                   {ouvert && (
                     <div className="border-t px-4 py-4 flex flex-col gap-3" style={{ borderColor: 'var(--f-border)' }}>
-                      <p className="text-xs rounded-lg px-3 py-2" style={{ background: s.couleur + '15', color: s.couleur, border: `1px solid ${s.couleur}33` }}>
+                      <p className="text-xs rounded-lg px-3 py-2" style={{ background: `color-mix(in srgb, ${s.couleur} 8%, transparent)`, color: s.couleur, border: `1px solid color-mix(in srgb, ${s.couleur} 20%, transparent)` }}>
                         {s.info}
                       </p>
                       {c.lignes && c.lignes.length > 0 && (
@@ -259,7 +261,7 @@ function ContenuProfil() {
                                 <div className="flex items-center gap-3 flex-shrink-0">
                                   <span style={{ color: 'var(--f-text)' }}>× {l.quantite ?? 1}</span>
                                   <span style={{ color: 'var(--f-accent)' }}>
-                                    {l.prix_unitaire != null ? `${parseFloat(l.prix_unitaire).toFixed(2)} €` : ''}
+                                    {l.prix_unitaire != null ? euros(l.prix_unitaire) : ''}
                                   </span>
                                 </div>
                               </div>
@@ -280,6 +282,7 @@ function ContenuProfil() {
           </div>
         )}
       </div>
+
       {/* Zone danger — Suppression du compte */}
       <div>
         <h2 className="text-lg font-medium mb-4" style={{ color: 'var(--f-danger)' }}>Zone danger</h2>

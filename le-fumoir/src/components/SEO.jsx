@@ -1,6 +1,5 @@
 import { Helmet } from 'react-helmet-async'
-
-const BASE_URL = 'https://www.pc-fumoir.fr'
+import { SITE as BASE_URL } from '../config/entreprise'
 const DESC_DEFAUT = 'Charcuterie fumée artisanale sur commande et calculatrice de salaison. PC Le Fumoir.'
 const TITRE_DEFAUT = 'PC Le Fumoir — Charcuterie artisanale'
 

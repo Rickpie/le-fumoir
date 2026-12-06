@@ -13,6 +13,7 @@ function Inscription() {
   const retour = location.state?.retour
   const [chargement, setChargement] = useState(false)
   const [erreur, setErreur] = useState('')
+  const [aConfirmer, setAConfirmer] = useState(false)
   const [visible, setVisible] = useState(false)
   const { piege, estRobot } = useAntiRobot()
   const [form, setForm] = useState({
@@ -34,7 +35,7 @@ function Inscription() {
     setErreur('')
     if (estRobot()) return setErreur('Merci de patienter quelques secondes avant de valider le formulaire.')
     setChargement(true)
-    const { error } = await sInscrire(form.email.trim(), form.motDePasse, {
+    const { error, aConfirmer: confirmationEmail } = await sInscrire(form.email.trim(), form.motDePasse, {
       prenom: form.prenom.trim(),
       nom: form.nom.trim(),
       adresse: form.adresse.trim(),
@@ -43,6 +44,8 @@ function Inscription() {
     })
     if (error) {
       setErreur(traduireErreurAuth(error))
+    } else if (confirmationEmail) {
+      setAConfirmer(true)
     } else {
       navigate(retour || '/')
     }
@@ -51,6 +54,17 @@ function Inscription() {
 
   const inputStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
   const labelStyle = { color: 'var(--f-text)' }
+
+  if (aConfirmer) return (
+    <div className="max-w-md mx-auto mt-10 text-center rounded-xl border p-6" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+      <SEO titre="Créer un compte — PC Le Fumoir" noindex />
+      <p className="text-3xl mb-3">✉️</p>
+      <h1 className="text-xl font-medium mb-2" style={{ color: 'var(--f-heading)' }}>Plus qu'une étape</h1>
+      <p className="text-sm" style={{ color: 'var(--f-text)' }}>
+        Un email de confirmation vient d'être envoyé à <strong>{form.email.trim()}</strong>. Cliquez sur le lien qu'il contient, puis connectez-vous.
+      </p>
+    </div>
+  )
 
   return (
     <div className="max-w-md mx-auto mt-10">

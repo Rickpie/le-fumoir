@@ -2,7 +2,6 @@ import { Suspense } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { ONGLETS_CATALOGUE } from './ongletsCatalogue'
 
-
 function CatalogueLayout() {
   return (
     <div className="flex flex-col gap-5">

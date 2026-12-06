@@ -1,7 +1,7 @@
 ---
 famille: transversal
 titre: Utiliser son fumoir
-statut: brouillon v3
+statut: relu (décembre 2026)
 ---
 
 # Utiliser son fumoir

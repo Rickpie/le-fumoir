@@ -12,6 +12,9 @@ import SEO from '../components/SEO'
 import Button from '../components/ui/Button'
 import { imageProduit } from '../utils/illustration'
 import { TEXTE_CONSERVATION_DEFAUT } from '../utils/conservation'
+import { euros } from '../utils/montant'
+
+const QUANTITE_MAX = 50 // même limite que le panier et le serveur de paiement
 
 function Carousel({ photos }) {
   const [idx, setIdx] = useState(0)
@@ -42,19 +45,19 @@ function Carousel({ photos }) {
             style={{ display: 'block' }}
           />
         </AnimatePresence>
-        <button onClick={() => setIdx(i => (i - 1 + photos.length) % photos.length)}
+        <button onClick={() => setIdx(i => (i - 1 + photos.length) % photos.length)} aria-label="Photo précédente"
           className="flex items-center justify-center"
           style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.55)', border: 'none', borderRadius: 8, color: '#fff', width: 34, height: 34, cursor: 'pointer' }}>
           <ChevronLeft size={18} strokeWidth={2.5} />
         </button>
-        <button onClick={() => setIdx(i => (i + 1) % photos.length)}
+        <button onClick={() => setIdx(i => (i + 1) % photos.length)} aria-label="Photo suivante"
           className="flex items-center justify-center"
           style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.55)', border: 'none', borderRadius: 8, color: '#fff', width: 34, height: 34, cursor: 'pointer' }}>
           <ChevronRight size={18} strokeWidth={2.5} />
         </button>
         <div style={{ position: 'absolute', bottom: 10, left: '50%', transform: 'translateX(-50%)', display: 'flex', gap: 5 }}>
           {photos.map((_, i) => (
-            <button key={i} onClick={() => setIdx(i)} style={{ width: i === idx ? 18 : 6, height: 6, borderRadius: 3, background: i === idx ? '#fff' : 'rgba(255,255,255,0.4)', border: 'none', cursor: 'pointer', transition: 'width 0.2s', padding: 0 }} />
+            <button key={i} onClick={() => setIdx(i)} aria-label={`Photo ${i + 1}`} style={{ width: i === idx ? 18 : 6, height: 6, borderRadius: 3, background: i === idx ? '#fff' : 'rgba(255,255,255,0.4)', border: 'none', cursor: 'pointer', transition: 'width 0.2s', padding: 0 }} />
           ))}
         </div>
       </div>
@@ -169,7 +172,6 @@ function ProduitDetail() {
 
   const estViande = produit?.categories?.est_viande
   const poidsTexte = formaterPoids(poidsIndicatifs[id])
-
 
   function handleAjouterPanier() {
     const epicesChoisies = epicesSelectionnees
@@ -310,7 +312,7 @@ function ProduitDetail() {
                   style={f.id === formatId
                     ? { background: 'rgba(217,113,43,0.18)', borderColor: 'var(--f-accent)', color: 'var(--f-heading)' }
                     : { background: 'var(--f-bg)', borderColor: 'var(--f-border)', color: 'var(--f-text)' }}>
-                  {f.nom} <span style={{ color: 'var(--f-accent)' }}>· {parseFloat(f.prix).toFixed(2)} €</span>
+                  {f.nom} <span style={{ color: 'var(--f-accent)' }}>· {euros(f.prix)}</span>
                 </button>
               ))}
             </div>
@@ -323,7 +325,7 @@ function ProduitDetail() {
             <div className="flex items-center justify-between mb-2">
               <label className="text-sm font-medium" style={{ color: 'var(--f-heading)' }}>Épices</label>
               <span className="text-xs" style={{ color: 'var(--f-text)' }}>
-                1ère gratuite · +0,20€ par épice supplémentaire
+                1re gratuite · +0,20 € par épice supplémentaire
               </span>
             </div>
 
@@ -381,7 +383,7 @@ function ProduitDetail() {
                 opacity: epicesSlots.some(s => s === '') ? 0.5 : 1,
               }}>
               <Plus size={13} strokeWidth={2} />
-              Ajouter une épice (+0,20€)
+              Ajouter une épice (+0,20 €)
             </button>
           </div>
         )}
@@ -401,7 +403,7 @@ function ProduitDetail() {
                       ? { background: 'var(--f-accent)', color: 'var(--f-on-accent)' }
                       : { background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
                     {actif && <Check size={12} strokeWidth={2.5} />}
-                    {ins.nom} (+{ins.prix_supplement}€)
+                    {ins.nom} (+{euros(ins.prix_supplement)})
                   </motion.button>
                 )
               })}
@@ -419,7 +421,7 @@ function ProduitDetail() {
               <Minus size={14} strokeWidth={2.5} />
             </button>
             <span className="text-sm font-medium" style={{ color: 'var(--f-heading)' }}>{quantite}</span>
-            <button onClick={() => setQuantite(q => q + 1)}
+            <button onClick={() => setQuantite(q => Math.min(QUANTITE_MAX, q + 1))}
               className="w-8 h-8 rounded-lg font-medium flex items-center justify-center"
               style={{ background: 'var(--f-bg)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>
               <Plus size={14} strokeWidth={2.5} />
@@ -434,18 +436,18 @@ function ProduitDetail() {
           <div className="mb-4 flex flex-col gap-1">
             <div className="flex justify-between text-xs" style={{ color: 'var(--f-text)' }}>
               <span>Prix de base</span>
-              <span>{prixBase.toFixed(2)} €</span>
+              <span>{euros(prixBase)}</span>
             </div>
             {nbEpices > 1 && (
               <div className="flex justify-between text-xs" style={{ color: 'var(--f-text)' }}>
                 <span>{nbEpices - 1} épice{nbEpices > 2 ? 's' : ''} supplémentaire{nbEpices > 2 ? 's' : ''}</span>
-                <span>+{supplementEpices.toFixed(2)} €</span>
+                <span>+{euros(supplementEpices)}</span>
               </div>
             )}
             {supplementInserts > 0 && (
               <div className="flex justify-between text-xs" style={{ color: 'var(--f-text)' }}>
                 <span>Inserts</span>
-                <span>+{supplementInserts.toFixed(2)} €</span>
+                <span>+{euros(supplementInserts)}</span>
               </div>
             )}
           </div>
@@ -454,9 +456,9 @@ function ProduitDetail() {
         <div className="flex items-center justify-between p-4 rounded-xl" style={{ background: 'var(--f-bg)', border: '1px solid var(--f-border)' }}>
           <div>
             <p className="text-xs mb-0.5" style={{ color: 'var(--f-text)' }}>
-              {quantite > 1 ? `${quantite} × ${prixUnitaire.toFixed(2)} €` : 'Total'}
+              {quantite > 1 ? `${quantite} × ${euros(prixUnitaire)}` : 'Total'}
             </p>
-            <span className="text-lg font-semibold" style={{ color: 'var(--f-accent)' }}>{prixTotal.toFixed(2)} €</span>
+            <span className="text-lg font-semibold" style={{ color: 'var(--f-accent)' }}>{euros(prixTotal)}</span>
           </div>
           <Button
             onClick={handleAjouterPanier}
@@ -469,7 +471,7 @@ function ProduitDetail() {
         </div>
         {remiseParPiece > 0 && !horsRemise && (
           <p className="text-xs mt-3 text-center" style={{ color: 'var(--f-success)' }}>
-            Prix dégressif : − {remiseParPiece.toFixed(2)} € par pièce dès la 2<sup>e</sup> pièce de votre commande. <InfoBulle texte={EXPLICATION_REMISE} taille={12} />
+            Prix dégressif : − {euros(remiseParPiece)} par pièce dès la 2<sup>e</sup> pièce de votre commande. <InfoBulle texte={EXPLICATION_REMISE} taille={12} />
           </p>
         )}
       </div>

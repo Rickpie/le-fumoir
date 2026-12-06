@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../supabase'
 import { traduireErreurAuth } from '../utils/erreursAuth'
+import SEO from '../components/SEO'
 
 function MotDePasseOublie() {
   const [email, setEmail] = useState('')
@@ -33,6 +34,7 @@ function MotDePasseOublie() {
 
   return (
     <div className="max-w-md mx-auto">
+      <SEO titre="Mot de passe oublié — PC Le Fumoir" noindex />
       <h1 className="text-2xl font-medium mb-6" style={{ color: 'var(--f-heading)' }}>Mot de passe oublié</h1>
 
       {envoye ? (

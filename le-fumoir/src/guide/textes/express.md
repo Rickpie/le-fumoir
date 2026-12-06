@@ -1,7 +1,7 @@
 ---
 famille: viande
 titre: Votre première viande séchée (le tuto express)
-statut: v3 — vouvoiement
+statut: relu (décembre 2026)
 ---
 
 # Votre première viande séchée

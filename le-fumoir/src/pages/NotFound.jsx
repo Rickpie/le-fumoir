@@ -1,9 +1,11 @@
 import { useNavigate } from 'react-router-dom'
+import SEO from '../components/SEO'
 
 function NotFound() {
   const navigate = useNavigate()
   return (
     <div className="max-w-lg mx-auto text-center py-24">
+      <SEO titre="Page introuvable — PC Le Fumoir" noindex />
       <p className="text-8xl font-bold mb-4" style={{ color: 'var(--f-border)' }}>404</p>
       <h1 className="text-2xl font-medium mb-3" style={{ color: 'var(--f-heading)' }}>Page introuvable</h1>
       <p className="text-sm mb-8" style={{ color: 'var(--f-text)' }}>

@@ -1,7 +1,7 @@
 ---
 famille: transversal
 titre: Fabriquer son fumoir
-statut: brouillon v2 — photos et plan à reprendre de l'ancien site au moment de la mise en ligne
+statut: relu (décembre 2026)
 ---
 
 # Fabriquer son fumoir

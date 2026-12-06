@@ -110,7 +110,7 @@ function IngCard({ rows }) {
                 color: i === 0 ? 'var(--f-accent)' : 'var(--f-heading)',
                 fontVariantNumeric: 'tabular-nums',
               }}>
-                {r.valeur}
+                {String(r.valeur).replace('.', ',')}
               </span>
               <span style={{ fontSize: '.65rem', fontWeight: 400, color: 'var(--f-muted)', fontFamily: 'system-ui,sans-serif' }}>
                 {r.unite}
@@ -236,9 +236,10 @@ function CalculatriceSaumure() {
   const geni     = volume * 10
   const poivre   = volume * 5
   const sauge    = volume * 2
-  const thym     = volume * 1
-  const girofle  = volume * 1
-  const laurier  = volume * 2
+  // Thym, clous, feuilles : des unités entières (au moins 1)
+  const thym     = Math.max(1, Math.round(volume))
+  const girofle  = Math.max(1, Math.round(volume))
+  const laurier  = Math.max(1, Math.round(volume * 2))
   return (
     <>
       <SliderInput label="Volume d'eau" value={volume} onChange={setVolume} min={0.5} max={15} step={0.5} unit="L" />
@@ -248,9 +249,9 @@ function CalculatriceSaumure() {
         { nom: 'Baie de genièvre', valeur: geni.toFixed(1),    unite: 'g' },
         { nom: 'Poivre en grain',  valeur: poivre.toFixed(1),  unite: 'g' },
         { nom: 'Sauge',            valeur: sauge.toFixed(1),   unite: 'g' },
-        { nom: 'Thym',             valeur: thym.toFixed(1),    unite: 'branche(s)' },
-        { nom: 'Clou de girofle',  valeur: girofle.toFixed(1), unite: 'clou(s)' },
-        { nom: 'Laurier',          valeur: laurier.toFixed(1), unite: 'feuille(s)' },
+        { nom: 'Thym',             valeur: thym,               unite: thym > 1 ? 'branches' : 'branche' },
+        { nom: 'Clou de girofle',  valeur: girofle,            unite: girofle > 1 ? 'clous' : 'clou' },
+        { nom: 'Laurier',          valeur: laurier,            unite: laurier > 1 ? 'feuilles' : 'feuille' },
       ]} />
     </>
   )

@@ -1,7 +1,7 @@
 ---
 famille: transversal
 titre: Choisir sa sciure
-statut: brouillon v2
+statut: relu (décembre 2026)
 ---
 
 # Choisir sa sciure

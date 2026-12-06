@@ -1,7 +1,7 @@
 ---
 famille: transversal
 titre: Mon matériel
-statut: v4 — liens Amazon simples ; à remplacer par les liens affiliés + afficher la mention « liens affiliés » (voir A_FAIRE.md)
+statut: relu (décembre 2026) ; liens Amazon pas encore affiliés (voir A_FAIRE.md)
 ---
 
 # Mon matériel

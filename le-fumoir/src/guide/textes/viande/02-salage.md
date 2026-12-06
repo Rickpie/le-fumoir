@@ -3,7 +3,7 @@ famille: viande
 etape: 2
 titre: Saler la viande sous vide
 duree: 15 minutes de travail, puis quelques jours au réfrigérateur (selon l'épaisseur)
-statut: v2 — vouvoiement, à valider
+statut: relu (décembre 2026)
 ---
 
 # Saler la viande sous vide

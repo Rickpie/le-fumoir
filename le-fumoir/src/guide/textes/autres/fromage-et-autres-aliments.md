@@ -1,7 +1,7 @@
 ---
 famille: fromage, divers
 titre: Fumer le fromage et les autres aliments
-statut: v4 — vouvoiement, à relire
+statut: relu (décembre 2026)
 ---
 
 # Fumer le fromage

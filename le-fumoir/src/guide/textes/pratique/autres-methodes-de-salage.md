@@ -1,7 +1,7 @@
 ---
 famille: transversal
 titre: Les autres méthodes de salage
-statut: v3 — mise en forme comme les autres pages, à valider
+statut: relu (décembre 2026)
 ---
 
 # Les autres méthodes de salage

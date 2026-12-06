@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../supabase'
 import { traduireErreurAuth } from '../utils/erreursAuth'
+import SEO from '../components/SEO'
 
 function ReinitialiserMotDePasse() {
   const [motDePasse, setMotDePasse] = useState('')
@@ -87,6 +88,7 @@ function ReinitialiserMotDePasse() {
 
   return (
     <div className="max-w-md mx-auto">
+      <SEO titre="Nouveau mot de passe — PC Le Fumoir" noindex />
       <h1 className="text-2xl font-medium mb-6" style={{ color: 'var(--f-heading)' }}>Nouveau mot de passe</h1>
 
       {lien === 'verification' && !succes ? (
