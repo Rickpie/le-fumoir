@@ -59,7 +59,7 @@ Un doute ? L'onglet [Temps SSV de la calculatrice](/calculatrice?onglet=ssv) fai
 Dans le sachet, la quantité de sel est **dosée une fois pour toutes** d'après le poids de la viande. Elle ne peut pas en absorber plus que ce qu'il y a dans le sachet.
 Si vous dépassez la durée prévue, la viande **ne devient donc pas immangeable** : le goût du sel sera simplement un peu plus marqué.
 
-Une pièce prévue pour 4 jours reste bonne même après 7 jours.
+Laisser quelques jours de plus, ce n'est donc pas dramatique.
 
 C'est tout l'inverse du salage par enfouissement, où la viande baigne dans le sel : là, chaque heure de trop la rend plus salée.
 
