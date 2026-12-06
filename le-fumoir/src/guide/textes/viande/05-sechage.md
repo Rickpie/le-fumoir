@@ -62,8 +62,8 @@ C'est un vrai projet de bricolage : à réserver à ceux qui sèchent régulièr
 
 ## En cave naturelle
 C'est la méthode traditionnelle, mais **la plus difficile à maîtriser** : la température et l'humidité varient avec les saisons.
-- **Température** : 10 à 15 °C.
-- **Humidité** : 60 à 75 %.
+- **Température** : entre **10 et 13 °C**, jamais au-delà de **15 °C**.
+- **Humidité** : entre **70 et 80 %**, ni sous 65 %, ni au-dessus de 85 % (voir « Pourquoi surveiller l'humidité ? » plus haut).
 - **Ventilation** : indispensable (petit ventilateur ou courant d'air léger). Sans elle, la moisissure guette.
 
 Suspendez la viande pour que l'air circule tout autour.
