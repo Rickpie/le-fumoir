@@ -25,7 +25,7 @@ La durée dépend de son épaisseur : **épaisseur (en cm) ÷ 2 + 1 = nombre de 
 1. **Pesez la viande parée** et entrez ce poids dans la [calculatrice](/calculatrice) : elle vous donne les quantités de sel, de sucre et d'épices.
 2. **Préparez le mélange.** Broyez finement les épices (le sel et le sucre restent tels quels) : elles se répartiront mieux.
 3. **Massez toute la surface** de la viande avec le mélange, sans oublier les côtés.
-4. **Mettez sous vide** la viande avec tout le mélange.
+4. **Mettez sous vide** la viande avec tout le mélange : **une seule pièce par sachet**, jamais 2 ou 3 ensemble.
 5. **Calculez la durée** : mesurez l'épaisseur à l'endroit **le plus épais**, divisez par 2, ajoutez 1. C'est le nombre de jours.
 6. **Placez le sachet au réfrigérateur** et **retournez-le une fois par jour.**
 7. **À la fin**, sortez la viande, **rincez-la à l'eau froide** et **séchez-la** soigneusement.
@@ -77,7 +77,7 @@ Pour que le sel et le jus se **répartissent uniformément** autour de la viande
 - **N'utilisez pas de sel nitrité** à la place du sel de mer, et ne mélangez pas les deux : les dosages ne sont pas du tout les mêmes.
 
 ## Sachet percé ou mal scellé ?
-Pas de panique : le vide sert surtout à maintenir le mélange au contact de la viande. Si le sachet est resté au réfrigérateur, le risque reste très faible.
+**Pas de panique : la pièce n'est pas perdue** si la fuite est récente et que la viande est bien restée au réfrigérateur. Le vide sert surtout à maintenir le mélange au contact de la viande.
 1. **Nettoyez** tout de suite le jus qui a coulé : il est perdu, ne le récupérez pas.
 2. **Changez de sachet** au plus vite : remettez la viande avec le jus **resté dans l'ancien sachet**, puis scellez bien.
-3. **Surveillez cette pièce de plus près** pendant le séchage.
+3. **Gardez un œil sur ce morceau** pendant le séchage : son odeur, sa couleur et la tournure qu'il prend.
