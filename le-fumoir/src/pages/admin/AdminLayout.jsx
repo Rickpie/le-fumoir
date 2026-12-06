@@ -2,7 +2,7 @@ import { Suspense, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import {
   LayoutDashboard, Inbox, Package, Beef, History, Receipt, House, HelpCircle, Mail,
-  Users, Thermometer, FileText, Menu, X,
+  Users, Thermometer, FileText, Landmark, Menu, X,
 } from 'lucide-react'
 import { useCompteursAdmin } from '../../hooks/useCompteursAdmin'
 import { ONGLETS_CATALOGUE } from './ongletsCatalogue'
@@ -32,6 +32,7 @@ const ADMIN_NAV = [
     groupe: 'Réglages',
     items: [
       { path: '/admin/factures', label: 'Factures', Icon: Receipt },
+      { path: '/admin/comptabilite', label: 'Comptabilité', Icon: Landmark },
       { path: '/admin/parametres-facturation', label: 'Modèle de facture', Icon: FileText },
       { path: '/admin/statistiques', label: 'Statistiques', Icon: History },
     ],

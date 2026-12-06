@@ -120,6 +120,16 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [ ] Messages : « Répondre » ouvre la messagerie
 - [ ] Frais & marge : supprimer un frais demande confirmation
 
+## 11. Comptabilité (une fois `supabase/migrations/20261206_comptabilite.sql` lancé)
+
+- [ ] Admin → Réglages → **Comptabilité** s'ouvre sans le message « pas encore installée »
+- [ ] **Registre des achats** : ajouter un achat avec une photo de ticket → il apparaît, le trombone ouvre la photo
+- [ ] Modifier puis supprimer cet achat (confirmation demandée)
+- [ ] **Livre des recettes** : ajouter une vente hors site (ex. espèces) → elle apparaît, avec le total du trimestre
+- [ ] « Télécharger pour Excel » : le fichier s'ouvre dans Excel avec les accents et les montants corrects
+- [ ] Après la 1re vraie commande encaissée : elle apparaît seule dans le livre des recettes, avec son n° de facture
+- [ ] **Synthèse** : les totaux par mois et par trimestre correspondent aux registres
+
 ## Une fois tout validé
 
 - [x] Anciennes pages supprimées le 29/11 (produits, calculateur, bibliothèque, clients)
