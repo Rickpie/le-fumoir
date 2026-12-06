@@ -176,19 +176,19 @@ function Boutique() {
                       hover
                       onClick={() => { incrementerClics(produit.id); navigate(`/produit/${produit.id}`) }}
                       className="cursor-pointer flex flex-col h-full relative"
-                      style={{ borderTop: '2px solid rgba(217,113,43,0.5)' }}
+                      style={{ borderTop: '2px solid color-mix(in srgb, var(--f-accent) 50%, transparent)' }}
                     >
                       {/* Boutons admin */}
                       {estAdmin && (
                         <div className="absolute top-2 right-2 z-10 flex gap-1" onClick={e => e.stopPropagation()}>
                           <button onClick={e => modifierProduit(e, produit.id)}
                             className="p-1.5 rounded-md"
-                            style={{ background: 'rgba(217,113,43,0.9)', color: 'var(--f-on-accent)' }}>
+                            style={{ background: 'color-mix(in srgb, var(--f-accent) 90%, transparent)', color: 'var(--f-on-accent)' }}>
                             <Pencil size={13} strokeWidth={2} />
                           </button>
                           <button onClick={e => supprimerProduit(e, produit.id)}
                             className="p-1.5 rounded-md"
-                            style={{ background: 'rgba(176,58,46,0.9)', color: 'var(--f-on-accent)' }}>
+                            style={{ background: 'color-mix(in srgb, var(--f-danger) 90%, transparent)', color: 'var(--f-on-accent)' }}>
                             <Trash2 size={13} strokeWidth={2} />
                           </button>
                         </div>

@@ -91,7 +91,7 @@ function IngCard({ rows }) {
           <div style={{
             display: 'flex', justifyContent: 'space-between', alignItems: 'center',
             padding: i === 0 ? '14px 16px' : '11px 16px',
-            background: i === 0 ? 'rgba(217,113,43,0.1)' : 'var(--f-card)',
+            background: i === 0 ? 'color-mix(in srgb, var(--f-accent) 10%, transparent)' : 'var(--f-card)',
             borderBottom: i < rows.length - 1 && i !== 0 ? '1px solid var(--f-border)' : 'none',
             transition: 'background 0.15s',
           }}>

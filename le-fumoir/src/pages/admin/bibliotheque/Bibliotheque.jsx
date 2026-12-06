@@ -5,7 +5,7 @@ import { ChevronDown, ChevronUp, ChevronRight, Trash2, Eye, EyeOff, Plus, Pencil
 import { supabase } from '../../../supabase'
 import Interrupteur from '../../../components/admin/Interrupteur'
 import {
-  chargerCatalogue, enregistrerProduit, optionsParDefaut, estProposee, appliquerCategoriesOption, produitVide,
+  chargerCatalogue, enregistrerProduit, optionsParDefaut, estProposee, appliquerCategoriesOption,
   calculerAlignements, texteAlignements, appliquerAlignements,
 } from '../produits/donnees'
 import EditeurProduit from '../produits/EditeurProduit'
@@ -15,6 +15,7 @@ import { calculerPrixSuggere, coutFrais } from '../../../utils/prixSuggere'
 import { illustrationPour } from '../../../utils/illustration'
 import { envoyerPhoto } from '../../../utils/photos'
 import { deuxDecimales, euros } from '../../../utils/montant'
+import { nb } from '../../../utils/texte'
 
 // Bibliothèque : la page centrale du catalogue. Une ligne = une pièce achetée + le(s) produit(s) vendu(s) avec.
 //  - Pièces (table morceaux), rangées par catégorie, avec leurs relevés de prix d'achat (observations_marche)
@@ -27,6 +28,7 @@ const champStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', 
 const champDiscret = { borderColor: 'transparent', background: 'transparent', color: 'var(--f-heading)' }
 // Unité de la pièce : au kg (poids en g) ou au litre (volume en ml)
 const unites = piece => (piece?.unite === 'L' ? { prix: '€/L', qte: 'ml', qteLong: 'Volume (ml)' } : { prix: '€/kg', qte: 'g', qteLong: 'Poids (g)' })
+const virgule = (n, dec = 2) => (parseFloat(n) || 0).toFixed(dec).replace('.', ',')
 const grouper = (lignes, cle) => (lignes || []).reduce((acc, l) => { (acc[l[cle]] ||= []).push(l); return acc }, {})
 
 // Champ texte/nombre enregistré quand on quitte le champ (ou Entrée)
@@ -93,7 +95,7 @@ function Releves({ piece, releves, onAjoute, onSupprime }) {
         <div key={o.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs px-2" style={{ color: 'var(--f-text)' }}>
           <span className="w-20" style={{ color: 'var(--f-muted)' }}>{o.date_observation ? new Date(o.date_observation).toLocaleDateString('fr-FR') : '—'}</span>
           <span className="w-28 truncate">{o.magasin || '—'}</span>
-          <span className="w-20">{o.prix_kg ? `${parseFloat(o.prix_kg).toFixed(2)} ${unites(piece).prix}` : '—'}</span>
+          <span className="w-20">{o.prix_kg ? `${virgule(o.prix_kg)} ${unites(piece).prix}` : '—'}</span>
           <span className="w-16">{o.poids_g ? `${o.poids_g} ${unites(piece).qte}` : '—'}</span>
           <span className="w-20">{o.prix_piece ? euros(o.prix_piece) : ''}</span>
           <button onClick={() => onSupprime(o)} title="Supprimer ce relevé" style={{ color: 'var(--f-danger)' }}><Trash2 size={13} /></button>
@@ -119,7 +121,7 @@ function OptionsCategorie({ cat, d, action }) {
     action(async () => {
       try {
         const { ajoutes, retires } = await appliquerCategoriesOption(table, o.id, valeur)
-        action(null, null, `« ${o.nom} » ${actuelles.includes(cat.id) ? `retirée des ${cat.nom.toLowerCase()} (${retires} produit(s))` : `proposée pour ${cat.nom.toLowerCase()} (${ajoutes} produit(s))`}`)
+        action(null, null, `« ${o.nom} » ${actuelles.includes(cat.id) ? `retirée des ${cat.nom.toLowerCase()} (${nb(retires, 'produit')})` : `proposée pour ${cat.nom.toLowerCase()} (${nb(ajoutes, 'produit')})`}`)
         return {}
       } catch (e) { return { error: e } }
     })
@@ -140,7 +142,7 @@ function OptionsCategorie({ cat, d, action }) {
                   className="text-xs px-2 py-0.5 rounded-full border transition-colors"
                   title={on ? 'Proposée — cliquer pour la retirer de cette catégorie' : 'Non proposée — cliquer pour la proposer'}
                   style={on
-                    ? { background: 'rgba(217,113,43,0.18)', borderColor: 'var(--f-accent)', color: 'var(--f-heading)' }
+                    ? { background: 'color-mix(in srgb, var(--f-accent) 18%, transparent)', borderColor: 'var(--f-accent)', color: 'var(--f-heading)' }
                     : { background: 'transparent', borderColor: 'var(--f-border)', color: 'var(--f-muted)' }}>
                   {o.nom}
                 </button>
@@ -171,7 +173,7 @@ function DetailCalcul({ piece, c, frais }) {
   return (
     <div className="flex flex-col gap-1 rounded-lg p-3" style={{ background: 'var(--f-bg-subtle)' }}>
       <p className="text-xs font-semibold mb-1" style={{ color: 'var(--f-accent)' }}>Détail du prix conseillé</p>
-      {ligne('Matière', `${c.prixKg.toFixed(2)} ${unites(piece).prix} × ${c.poidsG} ${unites(piece).qte}`, euros(dt.coutMatiere))}
+      {ligne('Matière', `${virgule(c.prixKg)} ${unites(piece).prix} × ${c.poidsG} ${unites(piece).qte}`, euros(dt.coutMatiere))}
       {frais.length === 0 && ligne('Frais de préparation', piece.profil_id ? 'aucun frais' : 'aucune méthode', euros(0))}
       {frais.map(f => ligne(f.label, `${euros(f.montant)}${(parseInt(f.quantite) || 1) > 1 ? ` × ${f.quantite}` : ''}${f.type_calcul === 'poids' ? ' au kg' : ''}`, euros(coutFrais(f, c.poidsG))))}
       {piece.accompagnement
@@ -184,7 +186,7 @@ function DetailCalcul({ piece, c, frais }) {
       {ligne('Prix de revient', '', euros(c.prixRevient), true)}
       {ligne('Marge', `${c.marge} % · ${c.margeSource === 'categorie' ? 'propre à la catégorie' : 'par défaut'}`, '')}
       {ligne('Charges sur la vente', 'cotisations, paiement', euros(c.charges))}
-      {ligne('Prix conseillé', "arrondi à l'euro", `${c.prix} €`, true)}
+      {ligne('Prix conseillé', "arrondi à l'euro", euros(c.prix), true)}
     </div>
   )
 }
@@ -291,7 +293,7 @@ function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
         </div>
         {FILTRES.map(f => (
           <button key={f.id} onClick={() => setFiltre(f.id)} className="text-xs px-2.5 py-1.5 rounded-full border"
-            style={filtre === f.id ? { borderColor: 'var(--f-accent)', background: 'rgba(217,113,43,0.15)', color: 'var(--f-heading)' } : { borderColor: 'var(--f-border)', color: 'var(--f-text)' }}>
+            style={filtre === f.id ? { borderColor: 'var(--f-accent)', background: 'color-mix(in srgb, var(--f-accent) 15%, transparent)', color: 'var(--f-heading)' } : { borderColor: 'var(--f-border)', color: 'var(--f-text)' }}>
             {f.label} <span style={{ color: 'var(--f-muted)' }}>{compte(f.id)}</span>
           </button>
         ))}
@@ -304,7 +306,6 @@ function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
           <Plus size={15} /> Nouvelle catégorie
         </button>
       </div>
-
 
       {d.categories.map((cat, i) => {
         const toutes = d.pieces.filter(m => m.categorie_id === cat.id)
@@ -371,13 +372,13 @@ function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
                 title="Mettre le prix de vente de chaque produit de la catégorie au prix conseillé (vous verrez la liste avant)">
                 <Sparkles size={13} /> Aligner les prix
               </button>
-              <span className="text-xs" style={{ color: 'var(--f-muted)' }}>{toutes.length} pièce(s)</span>
+              <span className="text-xs" style={{ color: 'var(--f-muted)' }}>{nb(toutes.length, 'pièce')}</span>
               <button title="Supprimer la catégorie" style={{ color: 'var(--f-danger)', opacity: toutes.length ? 0.3 : 1 }}
                 onClick={() => {
                   const produitsCat = d.produits.filter(p => p.categorie_id === cat.id)
-                  if (toutes.length) return action(null, null, `Videz d'abord la catégorie (${toutes.length} pièce(s)).`)
+                  if (toutes.length) return action(null, null, `Videz d'abord la catégorie (${nb(toutes.length, 'pièce')}).`)
                   if (produitsCat.length) {
-                    return action(null, null, `Impossible : ${produitsCat.length} produit(s) sont rangés dans « ${cat.nom} » (${produitsCat.map(p => p.nom).join(', ')})${produitsCat.some(p => !p.morceau_id || !idsPieces.has(p.morceau_id)) ? ', visibles dans « Produits à relier » en bas de la page' : ''}. Supprimez-les ou changez leur catégorie d'abord.`)
+                    return action(null, null, `Impossible : ${nb(produitsCat.length, 'produit')} ${produitsCat.length > 1 ? 'sont rangés' : 'est rangé'} dans « ${cat.nom} » (${produitsCat.map(p => p.nom).join(', ')})${produitsCat.some(p => !p.morceau_id || !idsPieces.has(p.morceau_id)) ? ', visibles dans « Produits à relier » en bas de la page' : ''}. Supprimez-les ou changez leur catégorie d'abord.`)
                   }
                   action(() => supabase.from('categories').delete().eq('id', cat.id), 'Catégorie supprimée',
                     `Impossible : des produits utilisent encore « ${cat.nom} ».`, `Supprimer la catégorie « ${cat.nom} » ?`)
@@ -404,7 +405,7 @@ function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
               const conseille = c.donneesSuffisantes ? c.prix : null
               return (
                 <div key={m.id} id={`piece-${m.id}`} className="border-b last:border-b-0"
-                  style={{ borderColor: 'var(--f-border)', opacity: m.actif === false ? 0.5 : 1, ...(pieceInitiale === m.id ? { boxShadow: 'inset 3px 0 0 var(--f-accent)', background: 'rgba(217,113,43,0.06)' } : {}) }}>
+                  style={{ borderColor: 'var(--f-border)', opacity: m.actif === false ? 0.5 : 1, ...(pieceInitiale === m.id ? { boxShadow: 'inset 3px 0 0 var(--f-accent)', background: 'color-mix(in srgb, var(--f-accent) 6%, transparent)' } : {}) }}>
                   <div className="flex items-center gap-2 px-3 py-1.5">
                     <button onClick={() => setOuverte(ouverte === m.id ? null : m.id)} title="Détail : produits, calcul, relevés de prix" className="w-4 shrink-0" style={{ color: 'var(--f-muted)' }}>
                       <ChevronRight size={16} style={{ transform: ouverte === m.id ? 'rotate(90deg)' : 'none' }} />
@@ -433,17 +434,17 @@ function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
                     <ChampSurPlace type="number" min="0" valeur={m.temps_prep_min || 0} className="w-14 shrink-0 text-right" style={champStyle}
                       onValide={v => action(() => supabase.from('morceaux').update({ temps_prep_min: parseInt(v) || 0 }).eq('id', m.id))} />
                     <button onClick={() => setOuverte(ouverte === m.id ? null : m.id)} className="w-28 shrink-0 text-right text-xs whitespace-nowrap" style={{ color: 'var(--f-text)' }}
-                      title={nbReleves ? `Moyenne de ${nbReleves} relevé(s) de prix` : ''}>
+                      title={nbReleves ? `Moyenne de ${nb(nbReleves, 'relevé')} de prix` : ''}>
                       {c.donneesSuffisantes ? (
                         <>
                           <span className="block text-sm font-medium" style={{ color: 'var(--f-heading)' }}>{euros(c.detail.coutMatiere)}<span className="text-xs font-normal" style={{ color: 'var(--f-muted)' }}> / pièce</span></span>
-                          <span className="block" style={{ color: 'var(--f-muted)' }}>{c.prixKg.toFixed(2)} {unites(m).prix} × {c.poidsG} {unites(m).qte}</span>
+                          <span className="block" style={{ color: 'var(--f-muted)' }}>{virgule(c.prixKg)} {unites(m).prix} × {c.poidsG} {unites(m).qte}</span>
                         </>
                       ) : <span style={{ color: 'var(--f-soft-danger)' }}>aucun relevé</span>}
                     </button>
                     <button onClick={() => setOuverte(ouverte === m.id ? null : m.id)} className="w-20 shrink-0 text-right font-semibold"
                       style={{ color: 'var(--f-accent)' }} title="Voir le détail du calcul">
-                      {c.donneesSuffisantes ? `${c.prix} €` : '—'}
+                      {c.donneesSuffisantes ? euros(c.prix) : '—'}
                     </button>
                     <div className="w-[14.5rem] shrink-0 flex items-center gap-2">
                       {produit ? (
@@ -516,7 +517,7 @@ function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
                               // ses produits suivent la pièce
                               supabase.from('produits').update({ categorie_id: e.target.value }).eq('morceau_id', m.id),
                             ]),
-                              `« ${m.nom} » déplacée dans ${nomCategorie(d.categories.find(x => String(x.id) === e.target.value)?.id)}`)}>
+                              `« ${m.nom} » déplacée dans ${d.categories.find(x => String(x.id) === e.target.value)?.nom}`)}>
                             {d.categories.map(x => <option key={x.id} value={x.id}>{x.nom}</option>)}
                           </select>
                         </label>
@@ -658,7 +659,7 @@ function OngletMethodes({ d, action }) {
         const frais = d.fraisParMethode[p.id] || []
         const piecesUtilisatrices = d.pieces.filter(m => m.profil_id === p.id)
         const utilisateurs = piecesUtilisatrices.length
-        const usage = utilisateurs ? `${utilisateurs} pièce(s)` : 'aucune pièce'
+        const usage = utilisateurs ? nb(utilisateurs, 'pièce') : 'aucune pièce'
         const totalParPiece = frais.filter(f => f.type_calcul !== 'poids').reduce((s, f) => s + coutFrais(f, 0), 0)
         const totalAuKg = frais.filter(f => f.type_calcul === 'poids').reduce((s, f) => s + coutFrais(f, 1000), 0)
         const nf = nouveauxFrais[p.id] || fraisVide
@@ -790,7 +791,7 @@ function Bibliotheque({ onglet = 'pieces' }) {
           ...optionsParDefaut(d.catalogue, m.categorie_id),
           nom: m.nom, prix: c.prix, morceau_id: m.id, categorie_id: m.categorie_id, visible: true, photos: [],
         })
-        notifier(`« ${m.nom} » mis en vente à ${c.prix} € (illustration en attendant une photo)`)
+        notifier(`« ${m.nom} » mis en vente à ${euros(c.prix)} (illustration en attendant une photo)`)
         charger()
       } catch (e) { notifier('Mise en vente impossible : ' + e.message, 'erreur') }
     },
@@ -847,7 +848,7 @@ function Bibliotheque({ onglet = 'pieces' }) {
       // Produit à formats : chaque contenance doit avoir son prix → on ouvre la fiche pour les appliquer
       const formatsSansPrix = (produit.formats || []).filter(f => !(parseFloat(f.prix) > 0))
       if (!produit.visible && formatsSansPrix.length) {
-        notifier(`Format(s) sans prix : ${formatsSansPrix.map(f => f.nom).join(', ')}. Dans « Formats », cliquez « Appliquer » sous chacun (ou tapez un prix), enregistrez, puis rallumez l'interrupteur.`, 'info')
+        notifier(`${formatsSansPrix.length > 1 ? 'Formats' : 'Format'} sans prix : ${formatsSansPrix.map(f => f.nom).join(', ')}. Dans « Formats », cliquez « Appliquer » sous chacun (ou tapez un prix), enregistrez, puis rallumez l'interrupteur.`, 'info')
         return setEdition(produit)
       }
       if (!produit.visible && !(parseFloat(produit.prix) > 0)) return action(null, null, `« ${produit.nom} » n'a pas de prix : indiquez-le avant de le mettre en vente.`)
@@ -897,16 +898,12 @@ function Bibliotheque({ onglet = 'pieces' }) {
       <AnimatePresence>
         {edition && (
           <EditeurProduit
-            key={edition.id || edition._cle || 'nouveau'}
+            key={edition.id}
             produit={edition}
             catalogue={d.catalogue}
             onFerme={() => { setEdition(null); charger() }}
             onOptionCreee={ajouterOption}
-            onEnregistre={async (_id, enchainement) => {
-              await charger()
-              // « Enregistrer et créer le suivant » : nouveau formulaire qui garde catégorie, options et infos
-              setEdition(enchainement ? { ...produitVide(enchainement), _cle: Date.now() } : null)
-            }}
+            onEnregistre={async () => { await charger(); setEdition(null) }}
           />
         )}
       </AnimatePresence>

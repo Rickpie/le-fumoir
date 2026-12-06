@@ -6,6 +6,7 @@ import { appliquerCategoriesOption, TABLES_OPTIONS } from './produits/donnees'
 import Button from '../../components/ui/Button'
 import { supplementConseille } from '../../utils/prixSuggere'
 import { deuxDecimales, euros } from '../../utils/montant'
+import { nb } from '../../utils/texte'
 
 const champStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
 
@@ -18,7 +19,7 @@ const TEXTES = {
 function ChoixCategories({ valeur, categories, onChange, compact = false }) {
   const toutes = valeur == null
   const pastille = actif => (actif
-    ? { background: 'rgba(217,113,43,0.18)', borderColor: 'var(--f-accent)', color: 'var(--f-heading)' }
+    ? { background: 'color-mix(in srgb, var(--f-accent) 18%, transparent)', borderColor: 'var(--f-accent)', color: 'var(--f-heading)' }
     : { background: 'transparent', borderColor: 'var(--f-border)', color: 'var(--f-muted)' })
   const classe = `${compact ? 'text-[11px] px-2 py-0.5' : 'text-xs px-2.5 py-1'} rounded-full border`
 
@@ -40,8 +41,6 @@ function ChoixCategories({ valeur, categories, onChange, compact = false }) {
   )
 }
 
-// Une liste d'options (épices ou inserts) : ajout rapide (plusieurs à la fois), catégories où
-// l'option est proposée au client, modification sur place, masquage et suppression.
 // Coût d'un insert (achat + temps de travail) et supplément conseillé, comme pour les pièces de la Bibliothèque
 function CoutInsert({ o, config, modifier }) {
   const s = supplementConseille(o, config)
@@ -75,6 +74,8 @@ function CoutInsert({ o, config, modifier }) {
   )
 }
 
+// Une liste d'options (épices ou inserts) : ajout rapide (plusieurs à la fois), catégories où
+// l'option est proposée au client, modification sur place, masquage et suppression.
 function ListeOptions({ config, table, options, usages, categories, recharger }) {
   const { notifier, confirmer } = useNotifications()
   const { titre, exemple } = TEXTES[table]
@@ -109,7 +110,7 @@ function ListeOptions({ config, table, options, usages, categories, recharger })
   async function changerCategories(o, valeur) {
     try {
       const { ajoutes, retires } = await appliquerCategoriesOption(table, o.id, valeur)
-      const details = [ajoutes && `ajoutée à ${ajoutes} produit(s)`, retires && `retirée de ${retires} produit(s)`].filter(Boolean).join(', ')
+      const details = [ajoutes && `ajoutée à ${nb(ajoutes, 'produit')}`, retires && `retirée de ${nb(retires, 'produit')}`].filter(Boolean).join(', ')
       notifier(`« ${o.nom} » : ${details || 'à jour'}`)
     } catch (e) { notifier('Modification impossible : ' + e.message, 'erreur') }
     recharger()
@@ -124,7 +125,7 @@ function ListeOptions({ config, table, options, usages, categories, recharger })
   async function supprimer(o) {
     const n = usages[o.id] || 0
     const ok = await confirmer(
-      `Supprimer « ${o.nom} » ?${n ? `\nElle ne sera plus proposée sur les ${n} produit(s) concernés.` : ''}\nAstuce : l'œil (masquer) la retire de la boutique sans la perdre.`,
+      `Supprimer « ${o.nom} » ?${n ? `\nElle ne sera plus proposée sur ${n > 1 ? `les ${n} produits concernés` : 'le produit concerné'}.` : ''}\nAstuce : l'œil (masquer) la retire de la boutique sans la perdre.`,
       { danger: true })
     if (!ok) return
     await supabase.from(lien).delete().eq(cle, o.id)
@@ -177,7 +178,7 @@ function ListeOptions({ config, table, options, usages, categories, recharger })
               <span className="text-[11px] whitespace-nowrap" style={{ color: 'var(--f-muted)' }} title="Nombre de produits qui la proposent">
                 {usages[o.id] || 0} produit{(usages[o.id] || 0) > 1 ? 's' : ''}
               </span>
-{table !== 'epices' && (<>
+              {table !== 'epices' && (<>
               <input type="number" step="0.01" min="0" defaultValue={deuxDecimales(o.prix_supplement || 0)} key={`p${o.id}${o.prix_supplement}`}
                 aria-label="Supplément" title="Supplément de prix pour le client"
                 onBlur={e => { const v = parseFloat(e.target.value) || 0; if (v !== (parseFloat(o.prix_supplement) || 0)) modifier(o, { prix_supplement: v }) }}
@@ -189,7 +190,7 @@ function ListeOptions({ config, table, options, usages, categories, recharger })
                 className="p-1.5 rounded hover:bg-[var(--f-hover)]" style={{ color: 'var(--f-text)' }}>
                 {o.visible === false ? <EyeOff size={15} /> : <Eye size={15} />}
               </button>
-              <button onClick={() => supprimer(o)} title="Supprimer" className="p-1.5 rounded hover:bg-[var(--f-hover)]" style={{ color: 'var(--f-danger)' }}>
+              <button onClick={() => supprimer(o)} title="Supprimer" aria-label={`Supprimer ${o.nom}`} className="p-1.5 rounded hover:bg-[var(--f-hover)]" style={{ color: 'var(--f-danger)' }}>
                 <Trash2 size={15} />
               </button>
             </div>

@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { Routes, Route } from 'react-router-dom'
 import { useVisiteur } from './hooks/useVisiteur'
 import Layout from './components/layout/Layout'
 import RouteProtegee from './components/RouteProtegee'
@@ -50,7 +50,6 @@ const AdminFAQ = lazy(() => import('./pages/admin/AdminFAQ'))
 const AdminCalculateurConfig = lazy(() => import('./pages/admin/AdminCalculateurConfig'))
 const Bibliotheque = lazy(() => import('./pages/admin/bibliotheque/Bibliotheque'))
 const CatalogueLayout = lazy(() => import('./pages/admin/CatalogueLayout'))
-const VersBibliotheque = lazy(() => import('./pages/admin/VersBibliotheque'))
 const AdminConservation = lazy(() => import('./pages/admin/AdminConservation'))
 const AdminReleves = lazy(() => import('./pages/admin/AdminReleves'))
 
@@ -106,13 +105,7 @@ function App() {
             <Route path="calculateur-config" element={<AdminCalculateurConfig />} />
             <Route path="promos" element={<AdminPromos />} />
           </Route>
-          {/* Produits : tout se gère dans la Bibliothèque (anciens liens ?edit= et ?filtre= conservés) */}
-          <Route path="produits" element={<VersBibliotheque />} />
-          {/* « Calculer un prix » : remplacé par le détail du calcul dans la Bibliothèque */}
-          <Route path="calculateur" element={<Navigate to="/admin/referentiel" replace />} />
-          <Route path="mise-en-vente" element={<Navigate to="/admin/produits" replace />} />
           <Route path="commandes" element={<Commandes />} />
-          <Route path="historique-commandes" element={<Navigate to="/admin/commandes?onglet=expediee" replace />} />
           {/* Anciennes pages commandes, gardées le temps de valider la nouvelle */}
           <Route path="commandes-ancien" element={<AdminCommandesActives />} />
           <Route path="historique-ancien" element={<AdminCommandesHistorique />} />

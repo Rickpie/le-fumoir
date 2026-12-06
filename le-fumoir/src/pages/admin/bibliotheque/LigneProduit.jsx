@@ -92,7 +92,7 @@ export function LigneProduit({ produit, illustration, prixConseille, actions, et
         title="Ouvrir la fiche produit">
         {produit.nom}
         {!produit.visible && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-full" style={{ background: 'var(--f-bg)', color: 'var(--f-muted)' }}>brouillon</span>}
-        {etiquette && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-full" style={{ background: 'rgba(217,113,43,0.15)', color: 'var(--f-accent)' }}>{etiquette}</span>}
+        {etiquette && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-full" style={{ background: 'color-mix(in srgb, var(--f-accent) 15%, transparent)', color: 'var(--f-accent)' }}>{etiquette}</span>}
       </button>
       {produit.formats?.length ? (
         <button onClick={() => actions.ouvrir(produit)} className="flex flex-col items-end leading-tight" title="Prix par format : ouvrir la fiche">

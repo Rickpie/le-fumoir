@@ -36,7 +36,7 @@ export default class FiletErreur extends Component {
     }
     return (
       <div className="max-w-lg mx-auto mt-10 rounded-2xl border p-6 flex flex-col gap-3"
-        style={{ background: 'var(--f-card)', borderColor: 'rgba(212,74,58,0.5)' }}>
+        style={{ background: 'var(--f-card)', borderColor: 'color-mix(in srgb, var(--f-danger) 50%, transparent)' }}>
         <h1 className="text-xl font-medium" style={{ color: 'var(--f-heading)' }}>Oups, cette page n'a pas pu s'afficher</h1>
         <p className="text-sm" style={{ color: 'var(--f-text)' }}>Rechargez la page. Si le problème continue, envoyez-nous une capture de ce message.</p>
         <pre className="text-xs whitespace-pre-wrap rounded-lg p-3 overflow-auto max-h-60" style={{ background: 'var(--f-bg)', color: 'var(--f-muted)' }}>

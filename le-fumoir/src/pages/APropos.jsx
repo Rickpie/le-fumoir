@@ -86,7 +86,7 @@ function APropos() {
                   <p className="text-xs mt-0.5" style={{ color: 'var(--f-text)' }}>{item.desc}</p>
                 </div>
                 <Link to={item.lien} className="shrink-0 text-xs px-3 py-1.5 rounded-lg font-semibold"
-                  style={{ background: 'rgba(217,113,43,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(217,113,43,0.3)', textDecoration: 'none' }}>
+                  style={{ background: 'color-mix(in srgb, var(--f-accent) 15%, transparent)', color: 'var(--f-accent)', border: '1px solid color-mix(in srgb, var(--f-accent) 30%, transparent)', textDecoration: 'none' }}>
                   {item.label} →
                 </Link>
               </div>

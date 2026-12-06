@@ -3,6 +3,7 @@ import { Camera, Loader2, Trash2, AlertTriangle, Check } from 'lucide-react'
 import { supabase } from '../../../supabase'
 import { compresser } from '../../../utils/photos'
 import { useNotifications } from '../../../context/NotificationContext'
+import { nb, s } from '../../../utils/texte'
 
 const champ = 'px-2 py-1 rounded border text-sm outline-none focus:border-[var(--f-accent)]'
 const champStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
@@ -55,7 +56,7 @@ function ImportReleves({ pieces, onTermine }) {
   // Lit une photo ; en cas de surcharge de Google, une seule nouvelle tentative après 10 secondes
   async function lireUne(ligne) {
     majLigne(ligne.id, { statut: 'lecture', lu: '' })
-    for (let essai = 0; essai < 4; essai++) {
+    for (let essai = 0; essai < 2; essai++) {
       try {
         const blob = await compresser(ligne.fichier)
         const { data, error } = await supabase.functions.invoke('lire-etiquette', { body: { image: await versBase64(blob), type: 'image/jpeg' } })
@@ -108,7 +109,8 @@ function ImportReleves({ pieces, onTermine }) {
       date_observation: date || AUJOURDHUI,
     })))
     if (error) return notifier('Relevés non ajoutés : ' + error.message, 'erreur')
-    notifier(`${pretes.length} relevé(s) ajouté(s)${lignes.length > pretes.length ? ` — ${lignes.length - pretes.length} ligne(s) ignorée(s) (sans pièce ou sans prix)` : ''}`)
+    notifier(`${nb(pretes.length, 'relevé')} ajouté${s(pretes.length)}${lignes.length > pretes.length ? ` — ${nb(lignes.length - pretes.length, 'ligne')} ignorée${s(lignes.length - pretes.length)} (sans pièce ou sans prix)` : ''}`)
+    lignes.forEach(l => URL.revokeObjectURL(l.apercu)) // libère les aperçus en mémoire
     setLignes([])
     onTermine()
   }
@@ -178,7 +180,7 @@ function ImportReleves({ pieces, onTermine }) {
                     <button onClick={() => relire(l)} disabled={enCours} className="text-xs px-2 py-1 rounded border"
                       style={{ borderColor: 'var(--f-accent)', color: 'var(--f-accent)', opacity: enCours ? 0.5 : 1 }}>Réessayer</button>
                   )}
-                  <button onClick={() => setLignes(x => x.filter(y => y.id !== l.id))} title="Retirer cette ligne" style={{ color: 'var(--f-danger)' }}>
+                  <button onClick={() => { URL.revokeObjectURL(l.apercu); setLignes(x => x.filter(y => y.id !== l.id)) }} title="Retirer cette ligne" aria-label="Retirer cette ligne" style={{ color: 'var(--f-danger)' }}>
                     <Trash2 size={15} />
                   </button>
                 </div>
@@ -189,11 +191,11 @@ function ImportReleves({ pieces, onTermine }) {
 
         <footer className="flex flex-wrap items-center justify-end gap-3 px-5 py-3 border-t" style={{ borderColor: 'var(--f-border)', background: 'var(--f-sidebar)' }}>
           <span className="text-xs mr-auto" style={{ color: 'var(--f-muted)' }}>
-            {pretes.length} relevé(s) prêt(s) sur {lignes.length} photo(s)
+            {nb(pretes.length, 'relevé')} prêt{s(pretes.length)} sur {nb(lignes.length, 'photo')}
           </span>
           <button onClick={ajouter} disabled={enCours || !pretes.length} className="px-4 py-2 rounded-lg text-sm font-semibold"
             style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)', opacity: enCours || !pretes.length ? 0.5 : 1 }}>
-            Ajouter {pretes.length || ''} relevé(s)
+            Ajouter {pretes.length > 1 ? `${pretes.length} relevés` : 'le relevé'}
           </button>
         </footer>
     </section>

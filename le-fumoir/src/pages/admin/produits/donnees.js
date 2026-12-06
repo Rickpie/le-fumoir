@@ -1,6 +1,7 @@
 import { supabase } from '../../../supabase'
 import { calculerPrixSuggere } from '../../../utils/prixSuggere'
 import { euros } from '../../../utils/montant'
+import { nb } from '../../../utils/texte'
 
 // Charge en une fois tout ce dont l'écran Produits a besoin.
 export async function chargerCatalogue() {
@@ -132,15 +133,6 @@ export async function enregistrerProduit(p) {
   return id
 }
 
-// Formulaire vide pour un nouveau produit (`modele` = valeurs à reprendre, ex. « créer le suivant »)
-export function produitVide(modele = {}) {
-  return {
-    nom: '', description: '', prix: '', categorie_id: '', morceau_id: '', visible: true,
-    allergenes: '', conservation_modele_id: '', photos: [], epices: [], inserts: [],
-    ...modele,
-  }
-}
-
 // ── Options proposées selon la catégorie ───────────────────────────────────
 // option.categories : null = toutes les catégories, [] = aucune, [ids] = celles-ci.
 export const TABLES_OPTIONS = {
@@ -225,8 +217,8 @@ export function calculerAlignements(catalogue, ids = catalogue.produits.map(p =>
 
 export function texteAlignements({ changements, sansCalcul }) {
   const lignes = changements.slice(0, 15).map(c => `${c.nom} : ${euros(c.ancien)} → ${c.nouveau} €`)
-  if (changements.length > 15) lignes.push(`… et ${changements.length - 15} autre(s)`)
-  if (sansCalcul.length) lignes.push('', `${sansCalcul.length} produit(s) ignoré(s) : pas de pièce ou pas de relevé de prix.`)
+  if (changements.length > 15) lignes.push(`… et ${nb(changements.length - 15, 'autre')}`)
+  if (sansCalcul.length) lignes.push('', `${nb(sansCalcul.length, 'produit')} ignoré${sansCalcul.length > 1 ? 's' : ''} : pas de pièce ou pas de relevé de prix.`)
   return lignes.join('\n')
 }
 

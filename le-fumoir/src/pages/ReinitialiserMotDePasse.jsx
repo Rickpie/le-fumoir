@@ -103,7 +103,7 @@ function ReinitialiserMotDePasse() {
           </Link>
         </div>
       ) : succes ? (
-        <div className="text-center py-10 rounded-xl" style={{ background: 'rgba(107,142,78,0.15)', border: '1px solid rgba(107,142,78,0.3)' }}>
+        <div className="text-center py-10 rounded-xl" style={{ background: 'color-mix(in srgb, var(--f-success) 15%, transparent)', border: '1px solid color-mix(in srgb, var(--f-success) 30%, transparent)' }}>
           <p className="text-3xl mb-3">✓</p>
           <p className="text-sm" style={{ color: 'var(--f-success)' }}>Mot de passe mis à jour ! Redirection…</p>
         </div>

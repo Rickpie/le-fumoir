@@ -6,7 +6,7 @@ import { euros } from '../../utils/montant'
 
 const STATUTS = [
   { valeur: 'en_attente',     label: 'Paiement non finalisé',     couleur: 'var(--f-amber)', bg: '#8B6F2018' },
-  { valeur: 'autorisee',      label: 'Autorisée',      couleur: 'var(--f-purple)', bg: 'rgba(167,139,250,0.09)' },
+  { valeur: 'autorisee',      label: 'Autorisée',      couleur: 'var(--f-purple)', bg: 'color-mix(in srgb, var(--f-purple) 9%, transparent)' },
   { valeur: 'confirmee',      label: 'Confirmée',      couleur: 'var(--f-accent)', bg: '#5C6E3F18' },
   { valeur: 'en_preparation', label: 'En préparation', couleur: 'var(--f-success)', bg: '#6B8E4E18' },
 ]
@@ -15,7 +15,7 @@ const ETAPES = ['confirmee', 'en_preparation', 'expediee']
 const STATUTS_ACTIFS = ['en_attente', 'autorisee', 'confirmee', 'en_preparation']
 
 function getStatut(valeur) {
-  const tous = [...STATUTS, { valeur: 'expediee', label: 'Expédiée', couleur: 'var(--f-blue)', bg: 'rgba(74,144,217,0.09)' }]
+  const tous = [...STATUTS, { valeur: 'expediee', label: 'Expédiée', couleur: 'var(--f-blue)', bg: 'color-mix(in srgb, var(--f-blue) 9%, transparent)' }]
   return tous.find(s => s.valeur === valeur) || { label: valeur, couleur: '#FFFFFF', bg: '#FFFFFF10' }
 }
 
@@ -75,7 +75,7 @@ function ModalConfirmRemboursement({ commande, onConfirmer, onAnnuler, enCours }
             <p className="text-xs" style={{ color: 'var(--f-muted)' }}>Cette action ne peut pas être annulée</p>
           </div>
         </div>
-        <div className="rounded-xl p-4" style={{ background: 'rgba(176,58,46,0.1)', border: '1px solid rgba(176,58,46,0.3)' }}>
+        <div className="rounded-xl p-4" style={{ background: 'color-mix(in srgb, var(--f-danger) 10%, transparent)', border: '1px solid color-mix(in srgb, var(--f-danger) 30%, transparent)' }}>
           {estRemboursement ? (
             <p className="text-sm" style={{ color: 'var(--f-text)' }}>
               Tu vas rembourser <strong style={{ color: 'var(--f-accent)' }}>{euros(commande.total || 0)}</strong> sur la carte du client.
@@ -217,7 +217,7 @@ function AdminCommandesActives() {
       {/* Notification nouvelle commande */}
       {nouvelleCommande && (
         <div className="rounded-xl border px-4 py-3 flex items-center gap-3 animate-pulse"
-          style={{ background: 'rgba(107,142,78,0.12)', borderColor: 'rgba(107,142,78,0.4)' }}>
+          style={{ background: 'color-mix(in srgb, var(--f-success) 12%, transparent)', borderColor: 'color-mix(in srgb, var(--f-success) 40%, transparent)' }}>
           <span style={{ fontSize: '1.25rem' }}>🔔</span>
           <p className="text-sm font-semibold flex-1" style={{ color: 'var(--f-success)' }}>
             Nouvelle commande reçue ! La liste vient d'être mise à jour.
@@ -361,14 +361,14 @@ function AdminCommandesActives() {
 
                     {c.statut === 'autorisee' && (
                       <div className="rounded-xl p-4 flex flex-col gap-3"
-                        style={{ background: 'rgba(167,139,250,0.08)', border: '1px solid rgba(167,139,250,0.3)' }}>
+                        style={{ background: 'color-mix(in srgb, var(--f-purple) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--f-purple) 30%, transparent)' }}>
                         <p className="text-sm font-semibold" style={{ color: '#A78BFA' }}>⏳ Paiement pré-autorisé — carte non encore débitée</p>
                         <p className="text-xs" style={{ color: 'var(--f-text)' }}>Valide pour encaisser, ou annule si tu ne peux pas honorer la commande (aucun débit).</p>
                         <div className="flex gap-2 flex-wrap">
                           <button onClick={() => encaisser(c.id)} className="text-sm px-4 py-2 rounded-lg font-semibold"
                             style={{ background: 'var(--f-success)', color: 'var(--f-on-accent)' }}>Valider & Encaisser</button>
                           <button onClick={() => setModalRemboursement(c)} className="text-sm px-4 py-2 rounded-lg font-semibold"
-                            style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>✗ Annuler sans frais</button>
+                            style={{ background: 'color-mix(in srgb, var(--f-danger) 15%, transparent)', color: 'var(--f-danger)', border: '1px solid color-mix(in srgb, var(--f-danger) 30%, transparent)' }}>✗ Annuler sans frais</button>
                         </div>
                       </div>
                     )}
@@ -393,11 +393,11 @@ function AdminCommandesActives() {
                         style={{ background: 'var(--f-bg)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>Facture</button>
                       {['confirmee', 'en_preparation'].includes(c.statut) && (
                         <button onClick={() => setModalRemboursement(c)} className="text-sm px-3 py-1.5 rounded-lg font-medium"
-                          style={{ background: 'rgba(176,58,46,0.1)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>Rembourser</button>
+                          style={{ background: 'color-mix(in srgb, var(--f-danger) 10%, transparent)', color: 'var(--f-danger)', border: '1px solid color-mix(in srgb, var(--f-danger) 30%, transparent)' }}>Rembourser</button>
                       )}
                       {c.statut === 'en_attente' && (
                         <button onClick={() => supprimer(c.id)} className="text-sm px-3 py-1.5 rounded-lg font-medium"
-                          style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.5)' }}>Supprimer</button>
+                          style={{ background: 'color-mix(in srgb, var(--f-danger) 15%, transparent)', color: 'var(--f-danger)', border: '1px solid color-mix(in srgb, var(--f-danger) 50%, transparent)' }}>Supprimer</button>
                       )}
                       <span className="text-xs ml-auto" style={{ color: 'var(--f-muted)' }}>#{c.id.slice(0, 8).toUpperCase()}</span>
                     </div>

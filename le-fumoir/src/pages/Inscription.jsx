@@ -72,7 +72,7 @@ function Inscription() {
       <h1 className="text-2xl font-medium mb-6" style={{ color: 'var(--f-heading)' }}>Créer un compte</h1>
 
       {erreur && (
-        <div className="mb-4 p-3 rounded-lg text-sm" style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>
+        <div className="mb-4 p-3 rounded-lg text-sm" style={{ background: 'color-mix(in srgb, var(--f-danger) 15%, transparent)', color: 'var(--f-danger)', border: '1px solid color-mix(in srgb, var(--f-danger) 30%, transparent)' }}>
           {erreur}
         </div>
       )}

@@ -132,7 +132,7 @@ function PageEtape({ parcours, index }) {
                   className="group relative flex flex-col items-center gap-1.5 text-center">
                   <span className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold border-2 transition-transform group-hover:scale-110"
                     style={etat === 'actuel'
-                      ? { background: 'var(--f-accent)', borderColor: 'var(--f-accent)', color: 'var(--f-on-accent)', boxShadow: '0 0 0 4px rgba(217,113,43,0.25)' }
+                      ? { background: 'var(--f-accent)', borderColor: 'var(--f-accent)', color: 'var(--f-on-accent)', boxShadow: '0 0 0 4px color-mix(in srgb, var(--f-accent) 25%, transparent)' }
                       : etat === 'fait'
                         ? { background: 'var(--f-success)', borderColor: 'var(--f-success)', color: 'var(--f-on-accent)' }
                         : { background: 'var(--f-bg)', borderColor: 'var(--f-muted)', color: 'var(--f-heading)' }}>
@@ -235,7 +235,7 @@ function TutoExpress() {
               return (
                 <button key={j} onClick={() => setCoches(c => ({ ...c, [ligne]: !fait }))}
                   className="flex items-start gap-3 text-left rounded-xl border px-4 py-3 transition-colors"
-                  style={{ borderColor: fait ? 'rgba(130,186,94,0.4)' : 'var(--f-border)', background: fait ? 'rgba(130,186,94,0.08)' : 'var(--f-card)' }}>
+                  style={{ borderColor: fait ? 'color-mix(in srgb, var(--f-success) 40%, transparent)' : 'var(--f-border)', background: fait ? 'color-mix(in srgb, var(--f-success) 8%, transparent)' : 'var(--f-card)' }}>
                   <span className="shrink-0 mt-0.5 w-5 h-5 rounded-md border-2 flex items-center justify-center"
                     style={{ borderColor: fait ? 'var(--f-success)' : 'var(--f-muted)', background: fait ? 'var(--f-success)' : 'transparent' }}>
                     {fait && <Check size={13} color="var(--f-on-accent)" strokeWidth={3} />}

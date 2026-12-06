@@ -141,8 +141,8 @@ function AdminFAQ() {
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-xs px-2 py-0.5 rounded-full"
                       style={item.actif
-                        ? { background: 'rgba(107,142,78,0.2)', color: 'var(--f-success)', border: '1px solid rgba(107,142,78,0.3)' }
-                        : { background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>
+                        ? { background: 'color-mix(in srgb, var(--f-success) 20%, transparent)', color: 'var(--f-success)', border: '1px solid color-mix(in srgb, var(--f-success) 30%, transparent)' }
+                        : { background: 'color-mix(in srgb, var(--f-danger) 15%, transparent)', color: 'var(--f-danger)', border: '1px solid color-mix(in srgb, var(--f-danger) 30%, transparent)' }}>
                       {item.actif ? 'Visible' : 'Masqué'}
                     </span>
                     <button onClick={() => toggleActif(item)}
@@ -152,12 +152,12 @@ function AdminFAQ() {
                     </button>
                     <button onClick={() => commencerEdition(item)}
                       className="text-xs px-2 py-1 rounded-md"
-                      style={{ background: 'rgba(217,113,43,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(217,113,43,0.3)' }}>
+                      style={{ background: 'color-mix(in srgb, var(--f-accent) 15%, transparent)', color: 'var(--f-accent)', border: '1px solid color-mix(in srgb, var(--f-accent) 30%, transparent)' }}>
                       Modifier
                     </button>
                     <button onClick={() => supprimer(item.id)}
                       className="text-xs px-2 py-1 rounded-md"
-                      style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>
+                      style={{ background: 'color-mix(in srgb, var(--f-danger) 15%, transparent)', color: 'var(--f-danger)', border: '1px solid color-mix(in srgb, var(--f-danger) 30%, transparent)' }}>
                       Supprimer
                     </button>
                   </div>

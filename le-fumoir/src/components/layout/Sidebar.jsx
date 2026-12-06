@@ -1,10 +1,9 @@
-import { useEffect, useState } from 'react'
-import { NavLink, useNavigate, useLocation, Link } from 'react-router-dom'
+import { NavLink, useNavigate, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ShoppingBag, BookOpen, Calculator, Flame, HelpCircle, Mail, Settings, ShoppingCart, User, LogOut, LogIn } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { usePanier } from '../../context/PanierContext'
-import { supabase } from '../../supabase'
+import { useCompteursAdmin } from '../../hooks/useCompteursAdmin'
 import Logo from './Logo'
 import ChoixTheme from './ChoixTheme'
 
@@ -20,7 +19,7 @@ const navItems = [
 function navLinkStyle(isActive) {
   return {
     color: isActive ? 'var(--f-accent)' : 'var(--f-heading)',
-    background: isActive ? 'rgba(217,113,43,0.1)' : 'transparent',
+    background: isActive ? 'color-mix(in srgb, var(--f-accent) 10%, transparent)' : 'transparent',
     borderColor: isActive ? 'var(--f-accent)' : 'transparent',
   }
 }
@@ -30,26 +29,9 @@ function Sidebar({ ouvert = false }) {
   const { utilisateur, profil, seDeconnecter } = useAuth()
   const { nombreArticles } = usePanier()
   const navigate = useNavigate()
-  const { pathname } = useLocation()
-  const [notifAdmin, setNotifAdmin] = useState(0)
   const estAdmin = profil?.role === 'admin'
-
-  async function chargerNotifs() {
-    const [{ count: msgs }, { count: cmds }] = await Promise.all([
-      supabase.from('messages_contact').select('*', { count: 'exact', head: true }).eq('lu', false),
-      // Seules les commandes payées (« autorisee ») attendent une action ; « en_attente » = paiement non finalisé
-      supabase.from('commandes').select('*', { count: 'exact', head: true }).eq('statut', 'autorisee'),
-    ])
-    setNotifAdmin((msgs || 0) + (cmds || 0))
-  }
-
-  useEffect(() => {
-    if (!estAdmin) return
-    chargerNotifs()
-    // Rafraîchie quand l'admin lit un message ou traite une commande
-    window.addEventListener('fumoir:compteurs', chargerNotifs)
-    return () => window.removeEventListener('fumoir:compteurs', chargerNotifs)
-  }, [estAdmin, pathname]) // recalculée aussi à chaque changement de page
+  const compteurs = useCompteursAdmin(estAdmin)
+  const notifAdmin = compteurs.messages + compteurs.commandes
 
   async function handleDeconnexion() {
     try {

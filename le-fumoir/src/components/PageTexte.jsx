@@ -29,7 +29,7 @@ export function Info({ champ, libelle }) {
   const valeur = ENTREPRISE[champ]
   if (valeur) return <>{valeur}</>
   return (
-    <mark className="px-1 rounded" style={{ background: 'rgba(232,148,74,0.2)', color: 'var(--f-amber)' }}>
+    <mark className="px-1 rounded" style={{ background: 'color-mix(in srgb, var(--f-amber) 20%, transparent)', color: 'var(--f-amber)' }}>
       [à compléter : {libelle || champ}]
     </mark>
   )

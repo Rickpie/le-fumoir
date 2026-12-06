@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { X, Sparkles, Save, CopyPlus, Eye, EyeOff } from 'lucide-react'
+import { X, Sparkles, Save, Eye, EyeOff } from 'lucide-react'
 import ZonePhotos from './ZonePhotos'
 import OptionsProduit from './OptionsProduit'
 import FormatsProduit from './FormatsProduit'
@@ -51,11 +51,8 @@ function versFormulaire(p) {
 
 function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCreee }) {
   const { notifier, confirmer, demanderTexte } = useNotifications()
-  const [form, setForm] = useState(() => {
-    const f = versFormulaire(produit)
-    // Nouveau produit : options proposées réglées d'après la catégorie
-    return produit.id ? f : { ...f, ...optionsParDefaut(catalogue, f.categorie_id) }
-  })
+  // La fiche existe toujours (créée depuis sa ligne de la Bibliothèque avant d'être ouverte)
+  const [form, setForm] = useState(() => versFormulaire(produit))
   const [enregistrement, setEnregistrement] = useState(false)
 
   // Fiche telle qu'à l'ouverture : sert à savoir s'il y a des modifications à ne pas perdre
@@ -84,9 +81,9 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
   }
   const maj = (champ, valeur) => setForm(f => ({ ...f, [champ]: valeur }))
 
-  // Pièces de la catégorie choisie (+ la pièce actuelle du produit : elle suivra la catégorie à l'enregistrement)
   // Pièce à laquelle la fiche était reliée à l'ouverture (fiche ouverte depuis sa ligne de la Bibliothèque)
   const [pieceInitiale] = useState(() => catalogue.morceaux.find(m => m.id === produit.morceau_id) || null)
+  // Pièces de la catégorie choisie (+ la pièce actuelle du produit : elle suivra la catégorie à l'enregistrement)
   const piecesDeLaCategorie = catalogue.morceaux.filter(m => !form.categorie_id || m.categorie_id === form.categorie_id || m.id === form.morceau_id)
   const suggestion = useMemo(
     () => (form.morceau_id ? catalogue.prixSuggerePour(form.morceau_id) : null),
@@ -120,7 +117,6 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
     setForm(f => avecCategorie(f, categorieId))
   }
 
-  // Crée la pièce dans la bibliothèque sans quitter la fiche (prix et poids à relever plus tard)
   // Nouvelle catégorie (ex : Agneau) créée sans quitter la fiche ; elle apparaît aussi dans la Bibliothèque
   async function creerCategorie() {
     const nom = (await demanderTexte('Nom de la nouvelle catégorie (ex : Agneau, Volaille…) :', {
@@ -135,6 +131,7 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
     notifier(`Catégorie « ${nom} » créée. Réglez ses épices et inserts depuis la Bibliothèque (bouton « Épices & inserts »).`)
   }
 
+  // Crée la pièce dans la bibliothèque sans quitter la fiche (prix et poids à relever plus tard)
   async function creerPiece() {
     const nom = (await demanderTexte(`Nom de la nouvelle pièce (catégorie « ${nomCategorie} ») :`, {
       titre: 'Nouvelle pièce', valeur: form.nom.trim(), texteBouton: 'Créer la pièce',
@@ -152,7 +149,7 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
   const nomCategorie = catalogue.categories.find(c => c.id === form.categorie_id)?.nom
 
   // brouillon = enregistré mais masqué de la boutique : prix et photos peuvent attendre
-  async function enregistrer(enchainer = false, brouillon = false) {
+  async function enregistrer(brouillon = false) {
     const visible = brouillon ? false : form.visible
     if (!form.nom.trim()) return notifier('Donnez un nom au produit.', 'erreur')
     if (!form.categorie_id) return notifier('Choisissez une catégorie.', 'erreur')
@@ -184,11 +181,8 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
         photo_legende: principale?.legende || null,
         photos: autres,
       })
-      notifier(`« ${form.nom.trim()} » ${produit.id ? 'mis à jour' : 'créé'}${visible ? '' : ' en brouillon (masqué de la boutique)'}`)
-      onEnregistre(id, enchainer ? {
-        categorie_id: form.categorie_id,
-        allergenes: form.allergenes, conservation_modele_id: form.conservation_modele_id, visible,
-      } : null)
+      notifier(`« ${form.nom.trim()} » mis à jour${visible ? '' : ' en brouillon (masqué de la boutique)'}`)
+      onEnregistre(id)
     } catch (e) {
       notifier('Enregistrement impossible : ' + e.message, 'erreur')
     }
@@ -199,7 +193,7 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
   useEffect(() => {
     const surTouche = e => {
       if (e.key === 'Escape' && !confirmationOuverte.current) fermer()
-      if ((e.ctrlKey || e.metaKey) && (e.key === 'Enter' || e.key === 's')) { e.preventDefault(); enregistrer(false) }
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'Enter' || e.key === 's')) { e.preventDefault(); enregistrer() }
     }
     window.addEventListener('keydown', surTouche)
     return () => window.removeEventListener('keydown', surTouche)
@@ -215,7 +209,7 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
         initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'spring', damping: 30, stiffness: 300 }}
       >
         <header className="flex items-center justify-between gap-3 px-5 py-4 border-b" style={{ borderColor: 'var(--f-border)' }}>
-          <h2 className="text-xl truncate" style={{ color: 'var(--f-heading)' }}>{produit.id ? form.nom || 'Produit' : 'Nouveau produit'}</h2>
+          <h2 className="text-xl truncate" style={{ color: 'var(--f-heading)' }}>{form.nom || 'Produit'}</h2>
           <button onClick={fermer} aria-label="Fermer" style={{ color: 'var(--f-muted)' }}><X size={22} /></button>
         </header>
 
@@ -249,7 +243,7 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
             </div>
 
             <Champ label="Nom du produit *">
-              <input value={form.nom} onChange={e => maj('nom', e.target.value)} autoFocus={!produit.id}
+              <input value={form.nom} onChange={e => maj('nom', e.target.value)}
                 placeholder="ex : Poitrine de porc fumée" className={champClasse} style={champStyle} />
             </Champ>
 
@@ -268,14 +262,14 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
                     {suggestion.donneesSuffisantes ? (
                       <>
                         <span style={{ color: 'var(--f-text)' }}>
-                          Conseillé : <strong style={{ color: 'var(--f-accent)' }}>{suggestion.prix} €</strong>
+                          Conseillé : <strong style={{ color: 'var(--f-accent)' }}>{euros(suggestion.prix)}</strong>
                           {' '}(revient {euros(suggestion.prixRevient)} + {suggestion.marge} %)
                         </span>
                         {fourchettePoids(suggestion.poidsG) && <span style={{ color: 'var(--f-muted)' }}>Poids moyen : {fourchettePoids(suggestion.poidsG)}</span>}
                         {parseFloat(form.prix) !== suggestion.prix && (
                           <button type="button" onClick={() => maj('prix', deuxDecimales(suggestion.prix))}
                             className="self-start flex items-center gap-1 font-semibold" style={{ color: 'var(--f-accent)' }}>
-                            <Sparkles size={13} /> Appliquer {suggestion.prix} €
+                            <Sparkles size={13} /> Appliquer {euros(suggestion.prix)}
                           </button>
                         )}
                       </>
@@ -295,7 +289,7 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
             <button type="button" onClick={() => maj('visible', !form.visible)}
               className="self-start flex items-center gap-2 text-sm px-3 py-2 rounded-lg border"
               style={form.visible
-                ? { borderColor: 'var(--f-success)', color: 'var(--f-success)', background: 'rgba(130,186,94,0.1)' }
+                ? { borderColor: 'var(--f-success)', color: 'var(--f-success)', background: 'color-mix(in srgb, var(--f-success) 10%, transparent)' }
                 : { borderColor: 'var(--f-border)', color: 'var(--f-muted)' }}>
               {form.visible ? <Eye size={16} /> : <EyeOff size={16} />}
               {form.visible ? 'En vente sur la boutique' : 'Masqué (brouillon)'}
@@ -333,16 +327,11 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
         <footer className="flex flex-wrap items-center justify-end gap-2 px-5 py-3 border-t" style={{ borderColor: 'var(--f-border)', background: 'var(--f-sidebar)' }}>
           <span className="text-[11px] mr-auto hidden sm:block" style={{ color: 'var(--f-muted)' }}>Ctrl + Entrée pour enregistrer · Échap pour fermer</span>
           {form.visible && (
-            <Button variant="ghost" size="sm" disabled={enregistrement} onClick={() => enregistrer(false, true)} icon={<EyeOff size={15} />}>
+            <Button variant="ghost" size="sm" disabled={enregistrement} onClick={() => enregistrer(true)} icon={<EyeOff size={15} />}>
               Enregistrer en brouillon
             </Button>
           )}
-          {!produit.id && (
-            <Button variant="secondary" size="sm" disabled={enregistrement} onClick={() => enregistrer(true)} icon={<CopyPlus size={15} />}>
-              Enregistrer et créer le suivant
-            </Button>
-          )}
-          <Button size="sm" disabled={enregistrement} onClick={() => enregistrer(false)} icon={<Save size={15} />}>
+          <Button size="sm" disabled={enregistrement} onClick={() => enregistrer()} icon={<Save size={15} />}>
             {enregistrement ? 'Enregistrement…' : 'Enregistrer'}
           </Button>
         </footer>

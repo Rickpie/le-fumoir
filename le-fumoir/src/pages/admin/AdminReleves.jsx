@@ -5,6 +5,7 @@ import { supabase } from '../../supabase'
 import { useNotifications } from '../../context/NotificationContext'
 import ImportReleves from './bibliotheque/ImportReleves'
 import { euros } from '../../utils/montant'
+import { s } from '../../utils/texte'
 
 const champ = 'px-2 py-1.5 rounded-lg border text-sm outline-none focus:border-[var(--f-accent)]'
 const champStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
@@ -109,7 +110,7 @@ function AdminReleves() {
         </div>
         {liste.length > 0 && (
           <p className="px-4 py-2 text-xs border-b" style={{ borderColor: 'var(--f-border)', background: 'var(--f-bg-subtle)', color: 'var(--f-text)' }}>
-            {liste.length} relevé(s)
+            {liste.length} relevé{s(liste.length)}
             {moyKg != null && filtrePiece && <> · moyenne <strong style={{ color: 'var(--f-heading)' }}>{moyKg.toFixed(2).replace('.', ',')} {enLitres ? '€/L' : '€/kg'}</strong></>}
             {moyPoids != null && filtrePiece && <> · {enLitres ? 'volume' : 'poids'} moyen <strong style={{ color: 'var(--f-heading)' }}>{Math.round(moyPoids)} {enLitres ? 'ml' : 'g'}</strong></>}
             {!filtrePiece && <span style={{ color: 'var(--f-muted)' }}> · choisissez une pièce pour voir ses moyennes</span>}
@@ -138,7 +139,7 @@ function AdminReleves() {
         </div>
         {liste.length > nb && (
           <button onClick={() => setNb(n => n + PAR_PAGE)} className="w-full py-2 text-sm" style={{ color: 'var(--f-accent)' }}>
-            Afficher {Math.min(PAR_PAGE, liste.length - nb)} relevés de plus
+            Afficher {Math.min(PAR_PAGE, liste.length - nb)} relevé{s(Math.min(PAR_PAGE, liste.length - nb))} de plus
           </button>
         )}
       </section>

@@ -3,6 +3,7 @@ import { supabase } from '../../supabase'
 import { useNotifications } from '../../context/NotificationContext'
 import { chargerCatalogue, calculerAlignements, texteAlignements, appliquerAlignements } from './produits/donnees'
 import { euros } from '../../utils/montant'
+import { nb } from '../../utils/texte'
 
 const INPUT_STYLE = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
 
@@ -11,10 +12,10 @@ const INPUT_STYLE = { borderColor: 'var(--f-border)', background: 'var(--f-bg)',
 function Ligne({ item, onChange, onDelete, deletable = false }) {
   return (
     <div className="flex items-center gap-3">
-      <label className="text-sm flex-1" style={{ color: 'var(--f-text)' }}>{item.label}</label>
+      <span className="text-sm flex-1" style={{ color: 'var(--f-text)' }}>{item.label}</span>
       <div className="flex items-center gap-2">
         <input
-          type="number" step="0.01" min="0"
+          type="number" step="0.01" min="0" aria-label={item.label}
           value={item.valeur}
           onChange={e => onChange(item.id, e.target.value)}
           className="w-24 px-3 py-1.5 rounded-lg border text-sm outline-none text-right"
@@ -22,7 +23,7 @@ function Ligne({ item, onChange, onDelete, deletable = false }) {
         />
         <span className="text-xs w-16 shrink-0" style={{ color: 'var(--f-muted)' }}>{item.unite}</span>
         {deletable && (
-          <button onClick={() => onDelete(item.id)}
+          <button onClick={() => onDelete(item)} aria-label={`Supprimer ${item.label}`}
             className="text-xs px-1.5 py-1 rounded"
             style={{ color: 'var(--f-danger)', background: 'var(--f-bg-subtle)' }}>
             ✕
@@ -69,7 +70,7 @@ function AdminCalculateurConfig() {
 
   async function sauvegarder() {
     setSauvegarde(true)
-    const remiseFinale = remiseAuto ? remiseConseillee : (parseFloat(remise) || 0)
+    const remiseFinale = remiseAppliquee
     const saves = config.filter(item => !['remise_piece_supplementaire', 'remise_auto'].includes(item.cle)).map(item =>
       supabase.from('config_calculateur')
         .update({ valeur: parseFloat(item.valeur) || 0 })
@@ -101,10 +102,10 @@ function AdminCalculateurConfig() {
     const resultat = calculerAlignements(await chargerCatalogue())
     if (!resultat.changements.length) return
     const ok = await confirmer(texteAlignements(resultat), {
-      titre: `Mettre à jour le prix de ${resultat.changements.length} produit(s) ?`,
+      titre: `Mettre à jour le prix de ${nb(resultat.changements.length, 'produit')} ?`,
       texteBouton: 'Appliquer les nouveaux prix',
     })
-    if (!ok) return notifier('Prix inchangés. Vous pourrez les aligner plus tard depuis Produits.', 'info')
+    if (!ok) return notifier('Prix inchangés. Vous pourrez les aligner plus tard dans la Bibliothèque (« Aligner les prix »).', 'info')
     try {
       await appliquerAlignements(resultat.changements)
       notifier(`${resultat.changements.length} prix mis à jour`)
@@ -115,7 +116,7 @@ function AdminCalculateurConfig() {
     if (!nouveauFrais.label.trim() || !nouveauFrais.montant) return
     const cle = `custom_${Date.now()}`
     const maxOrdre = config.filter(c => c.type === 'tournee').reduce((m, c) => Math.max(m, c.ordre || 0), 0)
-    const { data } = await supabase.from('config_calculateur')
+    const { data, error } = await supabase.from('config_calculateur')
       .insert({
         cle,
         label: nouveauFrais.label.trim(),
@@ -126,24 +127,25 @@ function AdminCalculateurConfig() {
         ordre: maxOrdre + 1,
       })
       .select().single()
-    if (data) {
-      setConfig(prev => [...prev, data])
-      setNouveauFrais({ label: '', montant: '' })
-    }
+    if (error) return notifier('Frais non ajouté : ' + error.message, 'erreur')
+    setConfig(prev => [...prev, data])
+    setNouveauFrais({ label: '', montant: '' })
   }
 
-  async function supprimerFrais(id) {
-    const { error } = await supabase.from('config_calculateur').delete().eq('id', id)
+  async function supprimerFrais(item) {
+    if (!(await confirmer(`Supprimer « ${item.label} » ?`, { danger: true }))) return
+    const { error } = await supabase.from('config_calculateur').delete().eq('id', item.id)
     if (error) return notifier('Suppression impossible : ' + error.message, 'erreur')
-    setConfig(prev => prev.filter(c => c.id !== id))
+    setConfig(prev => prev.filter(c => c.id !== item.id))
   }
 
   async function sauvegarderFraisCommande(id) {
     const f = editFraisCommande[id]
     if (!f) return
-    await supabase.from('config_calculateur')
+    const { error } = await supabase.from('config_calculateur')
       .update({ label: f.label, valeur: parseFloat(f.valeur) || 0 })
       .eq('id', id)
+    if (error) return notifier('Frais non modifié : ' + error.message, 'erreur')
     setConfig(prev => prev.map(c => c.id === id ? { ...c, label: f.label, valeur: parseFloat(f.valeur) || 0 } : c))
     setEditFraisCommande(prev => { const n = { ...prev }; delete n[id]; return n })
   }
@@ -152,7 +154,7 @@ function AdminCalculateurConfig() {
     if (!nouveauFraisCommande.label.trim() || !nouveauFraisCommande.montant) return
     const cle = `commande_${Date.now()}`
     const maxOrdre = config.filter(c => c.type === 'commande').reduce((m, c) => Math.max(m, c.ordre || 0), 0)
-    const { data } = await supabase.from('config_calculateur')
+    const { data, error } = await supabase.from('config_calculateur')
       .insert({
         cle,
         label: nouveauFraisCommande.label.trim(),
@@ -163,15 +165,12 @@ function AdminCalculateurConfig() {
         ordre: maxOrdre + 1,
       })
       .select().single()
-    if (data) {
-      setConfig(prev => [...prev, data])
-      setNouveauFraisCommande({ label: '', montant: '' })
-    }
+    if (error) return notifier('Frais non ajouté : ' + error.message, 'erreur')
+    setConfig(prev => [...prev, data])
+    setNouveauFraisCommande({ label: '', montant: '' })
   }
 
   if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement…</p>
-
-  const inputStyle = INPUT_STYLE
 
   const fraisTournee = config.filter(c => c.type === 'tournee').sort((a, b) => a.label.localeCompare(b.label, 'fr'))
   const mainOeuvre = config.filter(c => c.type === 'main_oeuvre')
@@ -183,7 +182,7 @@ function AdminCalculateurConfig() {
   const chargesPct = chargesItems.filter(c => c.unite === '%').reduce((s, c) => s + (parseFloat(c.valeur) || 0), 0)
   // Part de tournée dans le prix = tournée × (1 + marge) ÷ (1 − charges %)
   const remiseConseillee = Math.round(totalTournee * (1 + margePct / 100) / (1 - Math.min(90, chargesPct) / 100) * 100) / 100
-
+  const remiseAppliquee = remiseAuto ? remiseConseillee : Math.max(0, parseFloat(remise) || 0)
 
   return (
     <div>
@@ -193,7 +192,7 @@ function AdminCalculateurConfig() {
       </p>
 
       {succes && (
-        <div className="mb-4 p-3 rounded-lg text-sm" style={{ background: 'rgba(107,142,78,0.15)', color: 'var(--f-success)', border: '1px solid rgba(107,142,78,0.3)' }}>
+        <div className="mb-4 p-3 rounded-lg text-sm" style={{ background: 'color-mix(in srgb, var(--f-success) 15%, transparent)', color: 'var(--f-success)', border: '1px solid color-mix(in srgb, var(--f-success) 30%, transparent)' }}>
           ✓ Configuration enregistrée avec succès.
         </div>
       )}
@@ -204,7 +203,7 @@ function AdminCalculateurConfig() {
         <div className="rounded-xl border p-4" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
           <h3 className="text-sm font-semibold mb-1" style={{ color: 'var(--f-accent)' }}>Frais fixes par tournée</h3>
           <p className="text-xs mb-4" style={{ color: 'var(--f-muted)' }}>
-            Tout ce que tu dépenses quand tu prépares une fournée : sel, épices, sachets, électricité… Ces coûts sont répartis sur chaque pièce produite.
+            Ce que coûte une séance de fumoir, quelle que soit la quantité : électricité, bois, trajet… Ils sont comptés en entier dans chaque pièce (voir « Remise multi-pièces »). Les consommables propres à une préparation (sel, sachet…) se règlent dans « Méthodes ».
           </p>
           <div className="flex flex-col gap-3">
             {fraisTournee.map(item => (
@@ -227,7 +226,7 @@ function AdminCalculateurConfig() {
                 onChange={e => setNouveauFrais(p => ({ ...p, label: e.target.value }))}
                 onKeyDown={e => e.key === 'Enter' && ajouterFraisTournee()}
                 className="flex-1 px-3 py-1.5 rounded-lg border text-sm outline-none"
-                style={inputStyle}
+                style={INPUT_STYLE}
               />
               <input
                 type="number" step="0.01" min="0" placeholder="€"
@@ -235,7 +234,7 @@ function AdminCalculateurConfig() {
                 onChange={e => setNouveauFrais(p => ({ ...p, montant: e.target.value }))}
                 onKeyDown={e => e.key === 'Enter' && ajouterFraisTournee()}
                 className="w-20 px-3 py-1.5 rounded-lg border text-sm outline-none text-right"
-                style={inputStyle}
+                style={INPUT_STYLE}
               />
               <button
                 onClick={ajouterFraisTournee}
@@ -311,7 +310,7 @@ function AdminCalculateurConfig() {
         <div className="rounded-xl border p-4" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
           <h3 className="text-sm font-semibold mb-1" style={{ color: 'var(--f-accent)' }}>Frais à la commande</h3>
           <p className="text-xs mb-4" style={{ color: 'var(--f-muted)' }}>
-            Ce que tu ajoutes sur chaque commande : frais de port, emballage… Le client voit ces frais dans son panier avant de payer.
+            Ce que vous ajoutez à chaque commande : frais de port, emballage… Le client voit ces frais dans son panier avant de payer.
           </p>
           <div className="flex flex-col gap-3">
             {fraisCommande.length === 0 && (
@@ -325,30 +324,30 @@ function AdminCalculateurConfig() {
                       value={editFraisCommande[item.id].label}
                       onChange={e => setEditFraisCommande(prev => ({ ...prev, [item.id]: { ...prev[item.id], label: e.target.value } }))}
                       className="flex-1 px-2 py-1.5 rounded-lg border text-sm outline-none"
-                      style={inputStyle}
+                      style={INPUT_STYLE}
                     />
                     <input
                       type="number" step="0.01" min="0"
                       value={editFraisCommande[item.id].valeur}
                       onChange={e => setEditFraisCommande(prev => ({ ...prev, [item.id]: { ...prev[item.id], valeur: e.target.value } }))}
                       className="w-24 px-2 py-1.5 rounded-lg border text-sm outline-none text-right"
-                      style={inputStyle}
+                      style={INPUT_STYLE}
                     />
                     <span className="text-xs w-20 shrink-0" style={{ color: 'var(--f-muted)' }}>€/commande</span>
                     <button onClick={() => sauvegarderFraisCommande(item.id)}
-                      className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-success)', color: 'var(--f-on-accent)' }}>✓</button>
+                      aria-label="Valider" className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-success)', color: 'var(--f-on-accent)' }}>✓</button>
                     <button onClick={() => setEditFraisCommande(prev => { const n = { ...prev }; delete n[item.id]; return n })}
-                      className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-bg-subtle)', color: 'var(--f-muted)' }}>✕</button>
+                      aria-label="Annuler" className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-bg-subtle)', color: 'var(--f-muted)' }}>✕</button>
                   </>
                 ) : (
                   <>
-                    <label className="text-sm flex-1" style={{ color: 'var(--f-text)' }}>{item.label}</label>
-                    <span className="text-sm font-semibold" style={{ color: 'var(--f-heading)' }}>{parseFloat(item.valeur).toFixed(2)}</span>
+                    <span className="text-sm flex-1" style={{ color: 'var(--f-text)' }}>{item.label}</span>
+                    <span className="text-sm font-semibold" style={{ color: 'var(--f-heading)' }}>{(parseFloat(item.valeur) || 0).toFixed(2).replace('.', ',')}</span>
                     <span className="text-xs w-20 shrink-0" style={{ color: 'var(--f-muted)' }}>€/commande</span>
                     <button
                       onClick={() => setEditFraisCommande(prev => ({ ...prev, [item.id]: { label: item.label, valeur: item.valeur } }))}
-                      className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-bg-subtle)', color: 'var(--f-heading)' }}>✏️</button>
-                    <button onClick={() => supprimerFrais(item.id)}
+                      aria-label={`Modifier ${item.label}`} className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-bg-subtle)', color: 'var(--f-heading)' }}>✏️</button>
+                    <button onClick={() => supprimerFrais(item)} aria-label={`Supprimer ${item.label}`}
                       className="text-xs px-1.5 py-1 rounded" style={{ color: 'var(--f-danger)', background: 'var(--f-bg-subtle)' }}>✕</button>
                   </>
                 )}
@@ -362,7 +361,7 @@ function AdminCalculateurConfig() {
                 onChange={e => setNouveauFraisCommande(p => ({ ...p, label: e.target.value }))}
                 onKeyDown={e => e.key === 'Enter' && ajouterFraisCommande()}
                 className="flex-1 px-3 py-1.5 rounded-lg border text-sm outline-none"
-                style={inputStyle}
+                style={INPUT_STYLE}
               />
               <input
                 type="number" step="0.01" min="0" placeholder="€"
@@ -370,7 +369,7 @@ function AdminCalculateurConfig() {
                 onChange={e => setNouveauFraisCommande(p => ({ ...p, montant: e.target.value }))}
                 onKeyDown={e => e.key === 'Enter' && ajouterFraisCommande()}
                 className="w-20 px-3 py-1.5 rounded-lg border text-sm outline-none text-right"
-                style={inputStyle}
+                style={INPUT_STYLE}
               />
               <button
                 onClick={ajouterFraisCommande}
@@ -392,9 +391,9 @@ function AdminCalculateurConfig() {
             réduction, et vous ne payez la tournée qu'une fois.
           </p>
           <div className="flex items-center gap-3 flex-wrap">
-            <input type="number" min="0" step="0.01" disabled={remiseAuto}
+            <input type="number" min="0" step="0.01" disabled={remiseAuto} aria-label="Remise par pièce supplémentaire"
               value={remiseAuto ? remiseConseillee.toFixed(2) : remise} onChange={e => setRemise(e.target.value)}
-              className="w-24 px-3 py-1.5 rounded-lg border text-sm outline-none text-right disabled:opacity-70" style={inputStyle} />
+              className="w-24 px-3 py-1.5 rounded-lg border text-sm outline-none text-right disabled:opacity-70" style={INPUT_STYLE} />
             <span className="text-xs" style={{ color: 'var(--f-muted)' }}>€ par pièce supplémentaire</span>
             <label className="flex items-center gap-1.5 text-xs" style={{ color: 'var(--f-text)' }}>
               <input type="checkbox" checked={remiseAuto} style={{ accentColor: 'var(--f-accent)' }}
@@ -403,7 +402,7 @@ function AdminCalculateurConfig() {
             </label>
           </div>
           <p className="text-xs mt-3" style={{ color: 'var(--f-muted)' }}>
-            Valeur conseillée = frais de tournée ({euros(totalTournee)}) + marge ({margePct} %) + charges ({chargesPct.toFixed(1)} %). Exemple : 3 pièces → {euros(Math.max(0, parseFloat(remise) || 0) * 2)} de remise.
+            Valeur conseillée = frais de tournée ({euros(totalTournee)}) + marge ({margePct} %) + charges ({chargesPct.toFixed(1).replace('.', ',')} %). Exemple : 3 pièces → {euros(remiseAppliquee * 2)} de remise.
           </p>
         </div>
 

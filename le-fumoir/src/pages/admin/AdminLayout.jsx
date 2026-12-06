@@ -1,10 +1,10 @@
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import {
   LayoutDashboard, Inbox, Package, Beef, History, Receipt, House, HelpCircle, Mail,
   Users, Thermometer, FileText, Menu, X,
 } from 'lucide-react'
-import { supabase } from '../../supabase'
+import { useCompteursAdmin } from '../../hooks/useCompteursAdmin'
 import { ONGLETS_CATALOGUE } from './ongletsCatalogue'
 
 // `compteur` : nom du compteur affiché en pastille à côté du lien
@@ -41,32 +41,15 @@ const ADMIN_NAV = [
 function lienStyle(isActive) {
   return {
     color: isActive ? 'var(--f-accent)' : 'var(--f-text)',
-    background: isActive ? 'rgba(217,113,43,0.12)' : 'transparent',
+    background: isActive ? 'color-mix(in srgb, var(--f-accent) 12%, transparent)' : 'transparent',
     borderColor: isActive ? 'var(--f-accent)' : 'transparent',
   }
 }
 
 function AdminLayout() {
-  const [compteurs, setCompteurs] = useState({ messages: 0, commandes: 0 })
+  const compteurs = useCompteursAdmin()
   const [menuOuvert, setMenuOuvert] = useState(false)
   const { pathname } = useLocation()
-
-  async function chargerCompteurs() {
-    const [{ count: messages }, { count: commandes }] = await Promise.all([
-      supabase.from('messages_contact').select('*', { count: 'exact', head: true }).eq('lu', false),
-      // Commandes payées qui attendent la validation de l'artisan
-      supabase.from('commandes').select('*', { count: 'exact', head: true }).eq('statut', 'autorisee'),
-    ])
-    setCompteurs({ messages: messages || 0, commandes: commandes || 0 })
-  }
-
-  // Rafraîchit les pastilles à chaque changement de page de l'admin
-  useEffect(() => { chargerCompteurs() }, [pathname])
-  // … et dès qu'une page signale un changement (message lu, commande traitée…)
-  useEffect(() => {
-    window.addEventListener('fumoir:compteurs', chargerCompteurs)
-    return () => window.removeEventListener('fumoir:compteurs', chargerCompteurs)
-  }, [])
 
   return (
     <div className="flex flex-col gap-4">

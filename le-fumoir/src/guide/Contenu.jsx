@@ -23,7 +23,7 @@ const composants = {
     </span>
   ),
   blockquote: ({ children }) => (
-    <div className="flex gap-3 rounded-xl px-4 py-3 my-1" style={{ background: 'rgba(232,148,74,0.1)', border: '1px solid rgba(232,148,74,0.3)' }}>
+    <div className="flex gap-3 rounded-xl px-4 py-3 my-1" style={{ background: 'color-mix(in srgb, var(--f-amber) 10%, transparent)', border: '1px solid color-mix(in srgb, var(--f-amber) 30%, transparent)' }}>
       <Lightbulb size={18} className="shrink-0 mt-0.5" style={{ color: 'var(--f-amber)' }} />
       <div className="flex flex-col gap-1 [&_p]:m-0">{children}</div>
     </div>
@@ -95,7 +95,7 @@ function CalculateurPerte() {
   const ok = p > 0
   const g = x => `${Math.round(x)} g`
   return (
-    <div className="rounded-xl p-4 my-3 flex flex-col gap-3" style={{ background: 'rgba(217,113,43,0.08)', border: '1px solid rgba(217,113,43,0.35)' }}>
+    <div className="rounded-xl p-4 my-3 flex flex-col gap-3" style={{ background: 'color-mix(in srgb, var(--f-accent) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--f-accent) 35%, transparent)' }}>
       <label className="flex flex-wrap items-center gap-3 font-medium" style={{ color: 'var(--f-heading)' }}>
         Poids de départ :
         <span className="flex items-center gap-2">
@@ -164,7 +164,7 @@ function FamillesDurees({ familles, mode = 'durees' }) {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {liste.map(f => (
           <button key={f.cle} type="button" onClick={() => ouvrir(f.cle)}
-            className="group text-left rounded-2xl p-4 border transition-all duration-300 hover:-translate-y-0.5 hover:border-[rgba(217,113,43,0.6)] hover:shadow-[0_10px_30px_-12px_rgba(217,113,43,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--f-accent)]"
+            className="group text-left rounded-2xl p-4 border transition-all duration-300 hover:-translate-y-0.5 hover:border-[color-mix(in srgb, var(--f-accent) 60%, transparent)] hover:shadow-[0_10px_30px_-12px_color-mix(in srgb, var(--f-accent) 50%, transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--f-accent)]"
             style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
             <span className="block text-3xl mb-3 transition-transform duration-300 group-hover:scale-110 origin-left">{f.emoji}</span>
             <span className="block font-semibold leading-tight" style={{ color: 'var(--f-heading)' }}>{f.nom}</span>
@@ -184,8 +184,8 @@ function FamillesDurees({ familles, mode = 'durees' }) {
             className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl border p-6 md:p-8 transition-all duration-300 ease-out"
             style={{
               background: 'linear-gradient(180deg, var(--f-fenetre) 0%, var(--f-card) 45%)',
-              borderColor: 'rgba(217,113,43,0.45)',
-              boxShadow: '0 30px 80px -20px rgba(0,0,0,0.8), 0 0 0 1px rgba(217,113,43,0.08)',
+              borderColor: 'color-mix(in srgb, var(--f-accent) 45%, transparent)',
+              boxShadow: '0 30px 80px -20px rgba(0,0,0,0.8), 0 0 0 1px color-mix(in srgb, var(--f-accent) 8%, transparent)',
               opacity: visible ? 1 : 0,
               transform: visible ? 'scale(1) translateY(0)' : 'scale(0.94) translateY(12px)',
             }}>
@@ -195,7 +195,7 @@ function FamillesDurees({ familles, mode = 'durees' }) {
               <X size={20} />
             </button>
             <div className="flex items-center gap-4 mb-6 pr-10">
-              <span className="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shrink-0" style={{ background: 'rgba(217,113,43,0.14)' }}>{active.emoji}</span>
+              <span className="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shrink-0" style={{ background: 'color-mix(in srgb, var(--f-accent) 14%, transparent)' }}>{active.emoji}</span>
               <div>
                 <h3 className="text-2xl font-semibold leading-tight" style={{ color: 'var(--f-heading)' }}>{active.nom}</h3>
                 <p className="text-sm" style={{ color: 'var(--f-muted)' }}>{melanges ? "Idées de mélanges d'épices" : 'Durées de fumage à froid'}</p>
@@ -208,7 +208,7 @@ function FamillesDurees({ familles, mode = 'durees' }) {
                     <p className="text-base font-semibold [&_p]:m-0 [&_p]:inline [&_strong]:font-semibold" style={{ color: 'var(--f-heading)' }}><Md texte={x.nom} /></p>
                     <div className="flex flex-wrap gap-1.5 mt-2.5">
                       {x.ingredients.map(i => (
-                        <span key={i} className="text-xs px-2.5 py-1 rounded-full" style={{ background: 'rgba(217,113,43,0.12)', color: 'var(--f-etiquette)', border: '1px solid rgba(217,113,43,0.25)' }}>{i}</span>
+                        <span key={i} className="text-xs px-2.5 py-1 rounded-full" style={{ background: 'color-mix(in srgb, var(--f-accent) 12%, transparent)', color: 'var(--f-etiquette)', border: '1px solid color-mix(in srgb, var(--f-accent) 25%, transparent)' }}>{i}</span>
                       ))}
                     </div>
                     {x.resultat && <p className="text-sm mt-2.5 italic" style={{ color: 'var(--f-muted)' }}>{x.resultat}</p>}
@@ -248,7 +248,7 @@ function Section({ s }) {
 
   if (t === "l'essentiel") {
     return (
-      <section id={s.id} className="rounded-2xl p-5 scroll-mt-20" style={{ background: 'linear-gradient(135deg, rgba(217,113,43,0.16), rgba(217,113,43,0.04))', border: '1px solid rgba(217,113,43,0.35)' }}>
+      <section id={s.id} className="rounded-2xl p-5 scroll-mt-20" style={{ background: 'linear-gradient(135deg, color-mix(in srgb, var(--f-accent) 16%, transparent), color-mix(in srgb, var(--f-accent) 4%, transparent))', border: '1px solid color-mix(in srgb, var(--f-accent) 35%, transparent)' }}>
         <p className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold mb-2" style={{ color: 'var(--f-accent)' }}><Sparkles size={14} /> L'essentiel</p>
         <div className="text-base" style={{ color: 'var(--f-heading)' }}><Md texte={s.texte} /></div>
       </section>
@@ -256,7 +256,7 @@ function Section({ s }) {
   }
   if (t.startsWith('⚠') || t === 'attention') {
     return (
-      <section id={s.id} className="rounded-2xl p-5 scroll-mt-20" style={{ background: 'rgba(212,74,58,0.08)', border: '1px solid rgba(212,74,58,0.35)' }}>
+      <section id={s.id} className="rounded-2xl p-5 scroll-mt-20" style={{ background: 'color-mix(in srgb, var(--f-danger) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--f-danger) 35%, transparent)' }}>
         <h2 className="flex items-center gap-2 text-xl mb-3" style={{ color: 'var(--f-soft-danger)' }}><AlertTriangle size={20} /> {s.titre.replace(/^⚠\s*/, '')}</h2>
         <Md texte={s.texte} />
       </section>

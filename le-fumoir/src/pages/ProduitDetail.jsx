@@ -229,7 +229,7 @@ function ProduitDetail() {
         {estAdmin && (
           <Button variant="secondary" size="sm" icon={<Pencil size={13} strokeWidth={2} />}
             onClick={() => navigate(`/admin/referentiel?edit=${produit.id}`)}
-            style={{ background: 'rgba(217,113,43,0.2)', color: 'var(--f-accent)', border: '1px solid rgba(217,113,43,0.4)' }}>
+            style={{ background: 'color-mix(in srgb, var(--f-accent) 20%, transparent)', color: 'var(--f-accent)', border: '1px solid color-mix(in srgb, var(--f-accent) 40%, transparent)' }}>
             Modifier
           </Button>
         )}
@@ -245,7 +245,7 @@ function ProduitDetail() {
 
         {produit.categories?.nom && (
           <span className="inline-block text-xs mb-3 px-2 py-0.5 rounded-full font-medium"
-            style={{ background: 'rgba(217,113,43,0.15)', color: 'var(--f-accent)', border: '1px solid rgba(217,113,43,0.3)' }}>
+            style={{ background: 'color-mix(in srgb, var(--f-accent) 15%, transparent)', color: 'var(--f-accent)', border: '1px solid color-mix(in srgb, var(--f-accent) 30%, transparent)' }}>
             {produit.categories.nom}
           </span>
         )}
@@ -277,7 +277,7 @@ function ProduitDetail() {
           {epices.length > 0 && <p style={{ color: 'var(--f-muted)' }}>Les épices choisies peuvent contenir des allergènes (moutarde, céleri, sésame…).</p>}
         </dl>
         {accompagnement && (
-          <div className="flex items-start gap-2 mb-6 p-3 rounded-lg" style={{ background: 'rgba(217,113,43,0.08)', border: '1px solid rgba(217,113,43,0.2)' }}>
+          <div className="flex items-start gap-2 mb-6 p-3 rounded-lg" style={{ background: 'color-mix(in srgb, var(--f-accent) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--f-accent) 20%, transparent)' }}>
             <span>🔥</span>
             <p className="text-xs" style={{ color: 'var(--f-heading)', lineHeight: '1.5' }}>
               Fumé en même temps que vos pièces de viande ou de poisson : à ajouter à une commande qui en contient au moins une.
@@ -285,7 +285,7 @@ function ProduitDetail() {
           </div>
         )}
         {estViande && (
-          <div className="flex items-start gap-2 mb-6 p-3 rounded-lg" style={{ background: 'rgba(217,113,43,0.08)', border: '1px solid rgba(217,113,43,0.2)' }}>
+          <div className="flex items-start gap-2 mb-6 p-3 rounded-lg" style={{ background: 'color-mix(in srgb, var(--f-accent) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--f-accent) 20%, transparent)' }}>
             <Scale size={16} strokeWidth={2} className="shrink-0 mt-0.5" style={{ color: 'var(--f-accent)' }} />
             <div>
               <p className="text-xs" style={{ color: 'var(--f-heading)', lineHeight: '1.5' }}>
@@ -310,7 +310,7 @@ function ProduitDetail() {
                 <button key={f.id} type="button" onClick={() => setFormatId(f.id)}
                   className="px-4 py-2 rounded-lg border text-sm font-medium transition-colors"
                   style={f.id === formatId
-                    ? { background: 'rgba(217,113,43,0.18)', borderColor: 'var(--f-accent)', color: 'var(--f-heading)' }
+                    ? { background: 'color-mix(in srgb, var(--f-accent) 18%, transparent)', borderColor: 'var(--f-accent)', color: 'var(--f-heading)' }
                     : { background: 'var(--f-bg)', borderColor: 'var(--f-border)', color: 'var(--f-text)' }}>
                   {f.nom} <span style={{ color: 'var(--f-accent)' }}>· {euros(f.prix)}</span>
                 </button>
@@ -378,7 +378,7 @@ function ProduitDetail() {
               style={{
                 background: 'var(--f-bg)',
                 color: epicesSlots.some(s => s === '') ? 'var(--f-muted)' : 'var(--f-accent)',
-                border: '1px solid rgba(217,113,43,0.3)',
+                border: '1px solid color-mix(in srgb, var(--f-accent) 30%, transparent)',
                 cursor: epicesSlots.some(s => s === '') ? 'not-allowed' : 'pointer',
                 opacity: epicesSlots.some(s => s === '') ? 0.5 : 1,
               }}>

@@ -5,10 +5,11 @@ import { optionsParDefaut } from './donnees'
 import { useNotifications } from '../../../context/NotificationContext'
 import { supplementConseille } from '../../../utils/prixSuggere'
 import { euros } from '../../../utils/montant'
+import { nb } from '../../../utils/texte'
 
 const TABLES = [['epices', 'épice', 'Épices'], ['inserts', 'insert', 'Inserts']]
 const pastille = actif => (actif
-  ? { background: 'rgba(217,113,43,0.18)', borderColor: 'var(--f-accent)', color: 'var(--f-heading)' }
+  ? { background: 'color-mix(in srgb, var(--f-accent) 18%, transparent)', borderColor: 'var(--f-accent)', color: 'var(--f-heading)' }
   : { background: 'transparent', borderColor: 'var(--f-border)', color: 'var(--f-muted)' })
 
 // « Ce que le client pourra choisir » : les épices et inserts de la catégorie, résumés en une ligne,
@@ -66,7 +67,7 @@ function OptionsProduit({ catalogue, categorieId, nomCategorie, selection, onCha
       {/* Résumé : la catégorie */}
       <div className="flex flex-wrap items-center gap-2">
         <span>Ceux de la catégorie <strong style={{ color: 'var(--f-heading)' }}>« {nomCategorie} »</strong> :</span>
-        <span style={{ color: 'var(--f-heading)' }}>{defaut.epices.length} épice(s) · {defaut.inserts.length} insert(s)</span>
+        <span style={{ color: 'var(--f-heading)' }}>{nb(defaut.epices.length, 'épice')} · {nb(defaut.inserts.length, 'insert')}</span>
         <button type="button" onClick={() => setVoirListe(v => !v)} className="flex items-center gap-1 text-xs" style={{ color: 'var(--f-accent)' }}>
           {voirListe ? 'masquer' : 'voir / en retirer'} <ChevronDown size={12} style={{ transform: voirListe ? 'rotate(180deg)' : 'none' }} />
         </button>

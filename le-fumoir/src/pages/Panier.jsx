@@ -156,7 +156,7 @@ function Panier() {
                   {euros(item.prix_unitaire * item.quantite)}
                 </span>
                 <button onClick={() => retirerDuPanier(item.id)}
-                  className="text-xs px-2 py-1 rounded-md flex items-center gap-1" style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>
+                  className="text-xs px-2 py-1 rounded-md flex items-center gap-1" style={{ background: 'color-mix(in srgb, var(--f-danger) 15%, transparent)', color: 'var(--f-danger)', border: '1px solid color-mix(in srgb, var(--f-danger) 30%, transparent)' }}>
                   <Trash2 size={12} strokeWidth={2} />
                   Retirer
                 </button>
@@ -232,7 +232,7 @@ function Panier() {
         ))}
 
         {seulementAccompagnements && (
-          <p className="text-sm rounded-lg px-3 py-2" style={{ background: 'rgba(217,113,43,0.1)', color: 'var(--f-accent)' }}>
+          <p className="text-sm rounded-lg px-3 py-2" style={{ background: 'color-mix(in srgb, var(--f-accent) 10%, transparent)', color: 'var(--f-accent)' }}>
             🔥 Les huiles et sels fumés sont fumés en même temps qu'une pièce de viande ou de poisson :
             ajoutez au moins une pièce à votre panier pour pouvoir commander.
           </p>

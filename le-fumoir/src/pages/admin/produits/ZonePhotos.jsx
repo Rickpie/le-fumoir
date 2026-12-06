@@ -36,7 +36,7 @@ function ZonePhotos({ photos, onChange }) {
         onDragLeave={() => setSurvol(false)}
         onDrop={e => { e.preventDefault(); setSurvol(false); ajouterFichiers(e.dataTransfer.files) }}
         className="flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed p-4 cursor-pointer text-center transition-colors"
-        style={{ borderColor: survol ? 'var(--f-accent)' : 'var(--f-border)', background: survol ? 'rgba(217,113,43,0.08)' : 'var(--f-bg)' }}>
+        style={{ borderColor: survol ? 'var(--f-accent)' : 'var(--f-border)', background: survol ? 'color-mix(in srgb, var(--f-accent) 8%, transparent)' : 'var(--f-bg)' }}>
         {envois > 0
           ? <Loader2 size={22} className="animate-spin" style={{ color: 'var(--f-accent)' }} />
           : <ImagePlus size={22} style={{ color: 'var(--f-accent)' }} />}
@@ -64,7 +64,7 @@ function ZonePhotos({ photos, onChange }) {
                       className="p-1 rounded" style={{ background: 'rgba(0,0,0,0.65)', color: '#fff' }}><Star size={12} /></button>
                   )}
                   <button type="button" onClick={() => retirer(i)} title="Retirer"
-                    className="p-1 rounded" style={{ background: 'rgba(176,58,46,0.9)', color: 'var(--f-on-accent)' }}><Trash2 size={12} /></button>
+                    className="p-1 rounded" style={{ background: 'color-mix(in srgb, var(--f-danger) 90%, transparent)', color: 'var(--f-on-accent)' }}><Trash2 size={12} /></button>
                 </div>
               </div>
               <input value={p.legende} onChange={e => majLegende(i, e.target.value)} placeholder="Légende"

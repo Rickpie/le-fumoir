@@ -5,7 +5,7 @@ import { useNotifications } from '../../context/NotificationContext'
 import { euros } from '../../utils/montant'
 
 const STATUTS = [
-  { valeur: 'expediee', label: 'Expédiée',  couleur: 'var(--f-blue)', bg: 'rgba(74,144,217,0.09)' },
+  { valeur: 'expediee', label: 'Expédiée',  couleur: 'var(--f-blue)', bg: 'color-mix(in srgb, var(--f-blue) 9%, transparent)' },
   { valeur: 'annulee',  label: 'Annulée',   couleur: 'var(--f-danger)', bg: '#B03A2E18' },
 ]
 
@@ -193,7 +193,7 @@ function AdminCommandesHistorique() {
                           <button onClick={() => reactiver(c.id)} className="text-sm px-3 py-1.5 rounded-lg font-medium"
                             style={{ background: 'var(--f-bg)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>↺ Réactiver</button>
                           <button onClick={() => supprimer(c.id)} className="text-sm px-3 py-1.5 rounded-lg font-medium"
-                            style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.5)' }}>Supprimer</button>
+                            style={{ background: 'color-mix(in srgb, var(--f-danger) 15%, transparent)', color: 'var(--f-danger)', border: '1px solid color-mix(in srgb, var(--f-danger) 50%, transparent)' }}>Supprimer</button>
                         </>
                       )}
                     </div>

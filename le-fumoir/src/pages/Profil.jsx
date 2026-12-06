@@ -286,13 +286,13 @@ function ContenuProfil() {
       {/* Zone danger — Suppression du compte */}
       <div>
         <h2 className="text-lg font-medium mb-4" style={{ color: 'var(--f-danger)' }}>Zone danger</h2>
-        <div className="rounded-xl border p-4" style={{ background: 'rgba(176,58,46,0.08)', borderColor: 'rgba(176,58,46,0.3)' }}>
+        <div className="rounded-xl border p-4" style={{ background: 'color-mix(in srgb, var(--f-danger) 8%, transparent)', borderColor: 'color-mix(in srgb, var(--f-danger) 30%, transparent)' }}>
           <p className="text-sm mb-3" style={{ color: 'var(--f-text)' }}>
             La suppression de votre compte est <strong>irréversible</strong>. Toutes vos données (profil, historique de commandes) seront définitivement effacées.
           </p>
           <button onClick={supprimerCompte} disabled={suppressionEnCours}
             className="px-4 py-2 rounded-lg text-sm font-semibold transition-opacity"
-            style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.4)', opacity: suppressionEnCours ? 0.6 : 1 }}>
+            style={{ background: 'color-mix(in srgb, var(--f-danger) 15%, transparent)', color: 'var(--f-danger)', border: '1px solid color-mix(in srgb, var(--f-danger) 40%, transparent)', opacity: suppressionEnCours ? 0.6 : 1 }}>
             {suppressionEnCours ? 'Suppression…' : 'Supprimer mon compte'}
           </button>
         </div>

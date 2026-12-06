@@ -38,7 +38,7 @@ function MotDePasseOublie() {
       <h1 className="text-2xl font-medium mb-6" style={{ color: 'var(--f-heading)' }}>Mot de passe oublié</h1>
 
       {envoye ? (
-        <div className="text-center py-10 rounded-xl" style={{ background: 'rgba(107,142,78,0.15)', border: '1px solid rgba(107,142,78,0.3)' }}>
+        <div className="text-center py-10 rounded-xl" style={{ background: 'color-mix(in srgb, var(--f-success) 15%, transparent)', border: '1px solid color-mix(in srgb, var(--f-success) 30%, transparent)' }}>
           <p className="text-3xl mb-3">✓</p>
           <p className="text-sm" style={{ color: 'var(--f-success)' }}>
             Un email avec un lien de réinitialisation a été envoyé à {email}.

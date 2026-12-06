@@ -10,7 +10,7 @@ function CatalogueLayout() {
           <NavLink key={path} to={path}
             className="flex items-center gap-1.5 text-sm px-2.5 py-1.5 rounded-lg border transition-colors hover:bg-[var(--f-hover)] whitespace-nowrap shrink-0"
             style={({ isActive }) => (isActive
-              ? { borderColor: 'var(--f-accent)', background: 'rgba(217,113,43,0.12)', color: 'var(--f-heading)' }
+              ? { borderColor: 'var(--f-accent)', background: 'color-mix(in srgb, var(--f-accent) 12%, transparent)', color: 'var(--f-heading)' }
               : { borderColor: 'transparent', color: 'var(--f-text)' })}>
             <Icon size={15} strokeWidth={2} /> {label}
           </NavLink>
