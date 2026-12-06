@@ -61,7 +61,7 @@ function Sidebar({ ouvert = false }) {
 
   return (
     <aside
-      className={`fixed md:sticky top-0 left-0 z-40 w-60 md:w-48 h-screen shrink-0 flex flex-col border-r overflow-y-auto transition-transform duration-300 md:translate-x-0 ${ouvert ? 'translate-x-0' : '-translate-x-full'}`}
+      className={`fixed md:sticky top-0 left-0 z-40 w-60 md:w-48 h-dvh shrink-0 flex flex-col border-r overflow-y-auto transition-transform duration-300 md:translate-x-0 ${ouvert ? 'translate-x-0' : '-translate-x-full'}`}
       style={{ background: 'var(--f-sidebar)', borderColor: 'var(--f-border)' }}>
 
       {/* Logo */}
