@@ -64,7 +64,7 @@ Après le salage, laissez le poisson reposer **2 à 4 heures au réfrigérateur*
 
 ## ⚠ Attention
 - **Ne mélangez jamais poisson et viande** dans la même tournée.
-- Température dans le fumoir : **15 à 25 °C**.
+- Température dans le fumoir : **idéalement 10 à 20 °C, jamais au-delà de 25 °C**.
 
 ---
 

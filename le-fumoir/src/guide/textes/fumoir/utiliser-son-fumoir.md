@@ -8,7 +8,7 @@ statut: brouillon v3
 
 ## L'essentiel
 Remplissez le serpentin de sciure **bien sèche**, tassez légèrement, allumez avec un chalumeau… et laissez faire.
-Gardez un œil sur la température : **entre 15 et 25 °C.**
+Gardez un œil sur la température : **idéalement entre 10 et 20 °C, jamais au-delà de 25 °C.**
 
 ## Ce qu'il vous faut
 - Un serpentin (générateur de fumée froide)
@@ -30,7 +30,7 @@ Gardez un œil sur la température : **entre 15 et 25 °C.**
 | **Qui ne suit pas la spirale** | Mal tassée, trop abondante… ou trop fine |
 
 ## Pendant le fumage
-- **Température idéale : 15 à 25 °C.** Trop chaud ? Ouvrez l'aération.
+- **Température idéale : 10 à 20 °C.** Au-delà de 25 °C, c'est dangereux. Trop chaud ? Ouvrez l'aération.
 - Inutile d'ouvrir la porte sans arrêt : un contrôle de temps en temps suffit.
 
 ## Combien de temps dure un serpentin ?

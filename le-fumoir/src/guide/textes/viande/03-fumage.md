@@ -37,18 +37,27 @@ En deux fois, la fumée pénètre progressivement et la surface sèche un peu en
 La première fois, commencez par un fumage léger, puis ajustez à votre goût.
 
 ## Les températures
-Le fumage à froid se fait **entre 15 et 25 °C** dans le fumoir. S'il fait trop chaud, ouvrez l'aération.
+Visez une température **entre 10 et 20 °C** dans le fumoir. S'il fait trop chaud, ouvrez l'aération.
+
+| Température du fumoir | Repère |
+|---|---|
+| **10 à 15 °C** | Idéal |
+| **15 à 20 °C** | Très bien, c'est la plage la plus courante |
+| **20 à 25 °C** | Soyez vigilant, surtout si le fumage dure longtemps |
+| **Plus de 25 °C** | À éviter : danger microbiologique |
+
+> Le fumage à froid **ne cuit pas la viande et ne tue pas les bactéries**. C'est le salage, puis le séchage, qui rendent la viande sûre.
 
 ## Fumer avant ou après les épices ?
-Les deux se font. C'est une question de goût :
+Les deux se font, mais le résultat n'est pas du tout le même :
 
 | Ordre | Résultat |
 |---|---|
-| **Salage → Fumage → Épices → Séchage** | Goût de fumée **plus marqué**, épices **en surface**, plus franches |
-| **Salage → Épices → Séchage → Fumage** | Fumée et épices **plus fondues**, plus équilibrées |
+| **Salage → Fumage → Épices → Séchage** ⭐ | Le goût de fumée **s'affine avec la viande** pendant le séchage : le résultat est **plus homogène** |
+| **Salage → Épices → Séchage → Fumage** | Goût de fumée **très prononcé, brut et fort** |
 
-Ce guide suit le premier ordre : on fume, puis on enrobe d'épices avant le séchage.
+Je vous recommande le premier ordre : c'est celui que suit ce guide.
 
 ## ⚠ Attention
 - **Ne mélangez pas viande et poisson** dans la même tournée.
-- **Au-delà de 25 °C**, ce n'est plus un fumage à froid : aérez, ou attendez qu'il fasse plus frais.
+- **Au-delà de 25 °C**, cela pose de **sérieux problèmes microbiologiques** et devient **dangereux** : aérez, ou attendez qu'il fasse plus frais.
