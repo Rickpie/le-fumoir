@@ -9,6 +9,7 @@ const STATUTS = ETAPES.filter(e => e.id !== 'en_attente')
 
 function AdminFactures() {
   const [commandes, setCommandes] = useState([])
+  const [autres, setAutres] = useState([]) // factures hors site (ventes du livre des recettes, factures libres)
   const [profils, setProfils] = useState({})
   const [chargement, setChargement] = useState(true)
   const [filtreStatut, setFiltreStatut] = useState('tous')
@@ -21,6 +22,10 @@ function AdminFactures() {
         .neq('statut', 'en_attente').order('created_at', { ascending: false })
       const coms = cmds || []
       setCommandes(coms)
+      const { data: horsSite } = await supabase.from('factures')
+        .select('id, numero, date_emission, client_nom, lignes, mouvement_id')
+        .is('commande_id', null).order('numero', { ascending: false })
+      setAutres(horsSite || [])
       const profilIds = [...new Set(coms.map(c => c.profil_id).filter(Boolean))]
       if (profilIds.length > 0) {
         const { data: profs } = await supabase.from('profils').select('id, prenom, nom').in('id', profilIds)
@@ -48,10 +53,17 @@ function AdminFactures() {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <h2 className="text-lg font-medium" style={{ color: 'var(--f-heading)' }}>Factures</h2>
-        <button onClick={() => navigate('/admin/facture/exemple')} className="text-sm px-3 py-1.5 rounded-lg border hover:bg-[var(--f-hover)]"
-          style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }}>
-          Voir un exemple de facture
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button onClick={() => navigate('/admin/facture/libre/nouvelle')} className="text-sm px-3 py-1.5 rounded-lg border hover:bg-[var(--f-hover)]"
+            style={{ borderColor: 'var(--f-accent)', color: 'var(--f-accent)' }}
+            title="Facture faite à la main, ex. pour un professionnel qui paiera plus tard">
+            + Nouvelle facture
+          </button>
+          <button onClick={() => navigate('/admin/facture/exemple')} className="text-sm px-3 py-1.5 rounded-lg border hover:bg-[var(--f-hover)]"
+            style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }}>
+            Voir un exemple de facture
+          </button>
+        </div>
       </div>
 
       <div className="flex flex-wrap gap-2 mb-4">
@@ -127,6 +139,38 @@ function AdminFactures() {
               })}
             </tbody>
           </table>
+        </div>
+      )}
+
+      {autres.length > 0 && (
+        <div className="mt-6">
+          <h3 className="text-sm font-semibold mb-2" style={{ color: 'var(--f-heading)' }}>Factures hors site</h3>
+          <div className="rounded-xl overflow-x-auto border" style={{ borderColor: 'var(--f-border)' }}>
+            <table className="w-full text-sm" style={{ borderCollapse: 'collapse' }}>
+              <tbody>
+                {autres.map((f, i) => (
+                  <tr key={f.id} style={{ borderBottom: '1px solid var(--f-border)', background: i % 2 === 0 ? 'var(--f-bg)' : 'var(--f-card)' }}>
+                    <td className="px-3 py-2.5 whitespace-nowrap" style={{ color: 'var(--f-heading)' }}>
+                      {f.date_emission ? new Date(f.date_emission + 'T12:00:00').toLocaleDateString('fr-FR') : '—'}
+                    </td>
+                    <td className="px-3 py-2.5 whitespace-nowrap" style={{ color: 'var(--f-muted)' }}>{f.numero}</td>
+                    <td className="px-3 py-2.5" style={{ color: 'var(--f-text)' }}>{f.client_nom || '—'}</td>
+                    <td className="px-3 py-2.5 font-semibold whitespace-nowrap" style={{ color: 'var(--f-accent)' }}>
+                      {euros((f.lignes || []).reduce((s, l) => s + (parseFloat(l.prix_ht) || 0) * (parseInt(l.quantite) || 1), 0))}
+                    </td>
+                    <td className="px-3 py-2.5">
+                      <button
+                        onClick={() => navigate(f.mouvement_id ? `/admin/facture/vente/${f.mouvement_id}` : `/admin/facture/libre/${f.id}`)}
+                        className="text-xs px-2 py-1 rounded-md font-medium"
+                        style={{ background: 'color-mix(in srgb, var(--f-accent) 15%, transparent)', color: 'var(--f-accent)' }}>
+                        Voir →
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </div>

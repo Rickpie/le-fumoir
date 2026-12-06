@@ -130,6 +130,12 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [ ] Après la 1re vraie commande encaissée : elle apparaît seule dans le livre des recettes, avec son n° de facture
 - [ ] **Synthèse** : les totaux par mois et par trimestre correspondent aux registres
 
+Une fois `supabase/migrations/20261206_factures_hors_site.sql` lancé :
+- [ ] Livre des recettes → vente hors site → « Faire une facture » : client, montant et « Réglée en espèces le … » sont préremplis ; le n° de facture apparaît ensuite dans le livre
+- [ ] Une vente qui a une facture ne peut plus être supprimée (message clair)
+- [ ] Factures → « + Nouvelle facture » : facture vierge avec le numéro suivant, qui apparaît dans « Factures hors site »
+- [ ] Client pro : SIREN, adresse de livraison, date de vente, échéance et « Opération : Livraison de biens » apparaissent sur l'aperçu
+
 ## Une fois tout validé
 
 - [x] Anciennes pages supprimées le 29/11 (produits, calculateur, bibliothèque, clients)

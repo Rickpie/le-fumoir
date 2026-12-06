@@ -38,6 +38,10 @@ function Registre({ type, annee, lignes, onChange }) {
   async function supprimer(ligne) {
     if (!confirm(`Supprimer « ${ligne.libelle} » (${euros(ligne.montant)}) du ${t.titre.toLowerCase()} ?`)) return
     const { error } = await supabase.from('compta_mouvements').delete().eq('id', ligne.id)
+    if (error?.code === '23503') {
+      alert("Cette vente a une facture : elle ne peut plus être supprimée (une facture émise se garde 10 ans). Pour l'annuler, ajoutez une ligne avec le montant en négatif.")
+      return
+    }
     if (error) { alert('Non supprimé : ' + error.message); return }
     if (ligne.justificatif) await supprimerJustificatif(ligne.justificatif)
     onChange()
@@ -113,7 +117,12 @@ function Registre({ type, annee, lignes, onChange }) {
                       </Link>
                     ) : (
                       <span className="inline-flex items-center gap-1.5" style={{ color: 'var(--f-text)' }}>
-                        {l.reference}
+                        {type === 'recette' ? (
+                          <Link to={`/admin/facture/vente/${l.id}`} className="text-xs underline" style={{ color: 'var(--f-accent)' }}
+                            title={l.reference ? 'Ouvrir la facture' : 'Faire une facture pour cette vente'}>
+                            {l.reference || 'Faire une facture'}
+                          </Link>
+                        ) : l.reference}
                         {l.justificatif ? (
                           <button onClick={() => ouvrirJustificatif(l.justificatif)} title="Voir le justificatif" aria-label="Voir le justificatif"
                             style={{ color: 'var(--f-accent)' }}><Paperclip size={15} /></button>

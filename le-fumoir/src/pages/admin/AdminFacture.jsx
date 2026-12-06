@@ -1,12 +1,19 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { supabase } from '../../supabase'
 import ChampFacture from './ChampFacture'
 import { CONDITIONS_PAR_DEFAUT, MENTIONS_PAR_DEFAUT, styleChamp, styleLibelle } from './facturation'
 import { euros } from '../../utils/montant'
+import { libelleMode, dateFr } from './compta/donnees'
 
 function AdminFacture() {
-  const { commandeId } = useParams()
+  // /admin/facture/:commandeId      : facture d'une commande du site
+  // /admin/facture/vente/:mouvementId : facture d'une vente du livre des recettes (espèces, Wero…)
+  // /admin/facture/libre/:factureId   : facture faite à la main (« nouvelle » pour en créer une)
+  const { commandeId, mouvementId, factureId } = useParams()
+  const lien = mouvementId ? { mouvement_id: mouvementId } : commandeId ? { commande_id: commandeId } : null
+  const [colonne, valeurLien] = lien ? Object.entries(lien)[0] : []
+  const creationLancee = useRef(false) // évite de créer deux factures libres si la page se charge deux fois
   const navigate = useNavigate()
   const [facture, setFacture] = useState(null)
   const [chargement, setChargement] = useState(true)
@@ -30,6 +37,7 @@ function AdminFacture() {
         client_nom: 'Jeanne Exemple',
         client_adresse: '12 rue des Lilas\n44000 Nantes',
         client_email: 'jeanne.exemple@exemple.fr',
+        nature_operation: 'Livraison de biens',
         lignes: [
           { description: 'Magret de canard fumé', quantite: 1, prix_ht: 27 },
           { description: 'Filet mignon fumé', quantite: 2, prix_ht: 22 },
@@ -43,8 +51,19 @@ function AdminFacture() {
       setChargement(false)
       return
     }
-    const { data: existante } = await supabase
-      .from('factures').select('*').eq('commande_id', commandeId).maybeSingle()
+    if (factureId && factureId !== 'nouvelle') {
+      const { data } = await supabase.from('factures').select('*').eq('id', factureId).maybeSingle()
+      setFacture(data)
+      setChargement(false)
+      return
+    }
+    if (factureId === 'nouvelle') {
+      if (creationLancee.current) return
+      creationLancee.current = true
+    }
+    const { data: existante } = lien
+      ? await supabase.from('factures').select('*').eq(colonne, valeurLien).maybeSingle()
+      : { data: null }
 
     if (existante) {
       setFacture(existante)
@@ -52,10 +71,12 @@ function AdminFacture() {
       return
     }
 
-    const [{ data: commande }, { data: params }] = await Promise.all([
-      supabase.from('commandes').select('*, profils(prenom, nom, email, adresse, code_postal)').eq('id', commandeId).single(),
+    const [{ data: commande }, { data: vente }, { data: params }] = await Promise.all([
+      !commandeId ? { data: null } : supabase.from('commandes').select('*, profils(prenom, nom, email, adresse, code_postal)').eq('id', commandeId).single(),
+      mouvementId ? supabase.from('compta_mouvements').select('*').eq('id', mouvementId).single() : { data: null },
       supabase.from('parametres_facturation').select('*').limit(1).maybeSingle(),
     ])
+    if (lien && !commande && !vente) { setChargement(false); return }
 
     const annee = new Date().getFullYear()
     const { data: numeros } = await supabase.from('factures').select('numero').like('numero', `FAC-${annee}-%`)
@@ -63,33 +84,50 @@ function AdminFacture() {
     const numero = `FAC-${annee}-${String(dernier + 1).padStart(3, '0')}`
 
     const nouvelleFacture = {
-      commande_id: commandeId,
+      ...lien,
       numero,
+      date_livraison: vente?.date || null,
       date_emission: new Date().toISOString().split('T')[0],
       vendeur_nom: params?.vendeur_nom || 'Le Fumoir',
       vendeur_adresse: params?.vendeur_adresse || '',
       vendeur_siret: params?.vendeur_siret || '',
       vendeur_email: params?.vendeur_email || '',
       vendeur_telephone: params?.vendeur_telephone || '',
-      client_nom: `${commande?.profils?.prenom || ''} ${commande?.profils?.nom || ''}`.trim(),
-      client_adresse: [commande?.profils?.adresse, commande?.profils?.code_postal].filter(Boolean).join(' ') || '',
-      client_email: commande?.profils?.email || '',
-      lignes: (commande?.lignes || []).map(l => ({
-        description: l.nom || '',
-        quantite: l.quantite || 1,
-        prix_ht: parseFloat(l.prix_unitaire) || 0,
-      })),
+      client_nom: vente ? vente.tiers : `${commande?.profils?.prenom || ''} ${commande?.profils?.nom || ''}`.trim(),
+      client_adresse: vente ? '' : [commande?.profils?.adresse, commande?.profils?.code_postal].filter(Boolean).join(' ') || '',
+      client_email: vente ? '' : commande?.profils?.email || '',
+      // Vente hors site : une seule ligne au montant encaissé, à détailler si besoin
+      lignes: !lien
+        ? [{ description: '', quantite: 1, prix_ht: 0 }]
+        : vente
+        ? [{ description: vente.libelle, quantite: 1, prix_ht: parseFloat(vente.montant) || 0 }]
+        : (commande?.lignes || []).map(l => ({
+          description: l.nom || '',
+          quantite: l.quantite || 1,
+          prix_ht: parseFloat(l.prix_unitaire) || 0,
+        })),
       tva_applicable: false,
       tva_taux: 5.5,
       notes: commande?.notes || '',
-      conditions_paiement: params?.conditions_paiement || CONDITIONS_PAR_DEFAUT,
+      conditions_paiement: vente
+        ? `Réglée ${vente.mode_paiement === 'especes' ? 'en espèces' : `par ${libelleMode(vente.mode_paiement).toLowerCase()}`} le ${dateFr(vente.date)}.`
+        : params?.conditions_paiement || CONDITIONS_PAR_DEFAUT,
       mentions_legales: params?.mentions_legales || MENTIONS_PAR_DEFAUT,
       statut: 'brouillon',
     }
 
     const { data: created } = await supabase.from('factures').insert(nouvelleFacture).select().single()
+    // Le livre des recettes renvoie vers cette facture
+    if (created && vente && !vente.reference) {
+      await supabase.from('compta_mouvements').update({ reference: created.numero }).eq('id', vente.id)
+    }
+    if (factureId === 'nouvelle') {
+      if (created) navigate(`/admin/facture/libre/${created.id}`, { replace: true })
+      else { setErreur("La facture n'a pas pu être créée (rechargez la page)."); setChargement(false) }
+      return
+    }
     // Échec (ex. facture créée au même moment dans un autre onglet) : on reprend celle qui existe
-    const { data: enBase } = created ? { data: created } : await supabase.from('factures').select('*').eq('commande_id', commandeId).maybeSingle()
+    const { data: enBase } = created ? { data: created } : await supabase.from('factures').select('*').eq(colonne, valeurLien).maybeSingle()
     setFacture(enBase || nouvelleFacture)
     setChargement(false)
   }
@@ -98,11 +136,14 @@ function AdminFacture() {
     try { await _initialiserFacture() } catch { setChargement(false) }
   }
 
+  const cle = factureId || valeurLien
   useEffect(() => {
-    if (commandeId) initialiserFacture()
-    // rechargé seulement quand on change de commande
+    if (!cle) return
+    setChargement(true)
+    initialiserFacture()
+    // rechargé seulement quand on change de facture, de commande ou de vente
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [commandeId])
+  }, [cle])
 
   function maj(champ, valeur) {
     setFacture(prev => ({ ...prev, [champ]: valeur }))
@@ -139,16 +180,17 @@ function AdminFacture() {
   }
 
   if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement…</p>
-  if (!facture) return <p style={{ color: 'var(--f-text)' }}>Commande introuvable.</p>
+  if (!facture) return <p style={{ color: 'var(--f-text)' }}>{erreur || (mouvementId ? 'Vente introuvable.' : commandeId ? 'Commande introuvable.' : 'Facture introuvable.')}</p>
 
   const totalHT = (facture.lignes || []).reduce((sum, l) =>
     sum + ((parseFloat(l.prix_ht) || 0) * (parseInt(l.quantite) || 1)), 0)
   const montantTVA = facture.tva_applicable ? totalHT * (parseFloat(facture.tva_taux) || 0) / 100 : 0
   const totalTTC = totalHT + montantTVA
 
-  const dateFormatee = facture.date_emission
-    ? new Date(facture.date_emission + 'T12:00:00').toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' })
-    : ''
+  const dateLongue = jour => (jour
+    ? new Date(jour + 'T12:00:00').toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' })
+    : '')
+  const dateFormatee = dateLongue(facture.date_emission)
 
   return (
     <div>
@@ -180,11 +222,16 @@ function AdminFacture() {
 
           <div className="rounded-xl border p-4 flex flex-col gap-3" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
             <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--f-accent)' }}>Client &amp; Référence</p>
-            <ChampFacture label="Nom complet" value={facture.client_nom} onChange={v => maj('client_nom', v)} />
+            <ChampFacture label="Nom complet ou raison sociale" value={facture.client_nom} onChange={v => maj('client_nom', v)} />
             <ChampFacture label="Adresse de facturation" value={facture.client_adresse} onChange={v => maj('client_adresse', v)} multiline placeholder="Adresse complète du client" />
+            <ChampFacture label="SIREN du client (professionnel)" value={facture.client_siren || ''} onChange={v => maj('client_siren', v)} placeholder="Vide pour un particulier" />
+            <ChampFacture label="Adresse de livraison (si différente)" value={facture.adresse_livraison || ''} onChange={v => maj('adresse_livraison', v)} multiline />
             <ChampFacture label="Email" value={facture.client_email} onChange={v => maj('client_email', v)} type="email" />
             <ChampFacture label="N° de facture" value={facture.numero || ''} onChange={v => maj('numero', v)} />
             <ChampFacture label="Date d'émission" value={facture.date_emission || ''} onChange={v => maj('date_emission', v)} type="date" />
+            <ChampFacture label="Date de la vente / livraison" value={facture.date_livraison || ''} onChange={v => maj('date_livraison', v || null)} type="date" />
+            <ChampFacture label="À payer au plus tard le (professionnel)" value={facture.date_echeance || ''} onChange={v => maj('date_echeance', v || null)} type="date" />
+            <ChampFacture label="Nature de l'opération" value={facture.nature_operation || ''} onChange={v => maj('nature_operation', v)} placeholder="Livraison de biens" />
           </div>
         </div>
 
@@ -293,6 +340,12 @@ function AdminFacture() {
             <p style={{ fontSize: '10px', letterSpacing: '0.15em', textTransform: 'uppercase', color: '#c8922a', margin: '0 0 4px', fontWeight: '700' }}>Facture</p>
             <p style={{ fontSize: '22px', fontWeight: '700', color: '#1a1a1a', margin: '0 0 6px' }}>{facture.numero}</p>
             <p style={{ color: '#666', margin: '0', fontSize: '13px' }}>Émise le {dateFormatee}</p>
+            {facture.date_livraison && facture.date_livraison !== facture.date_emission && (
+              <p style={{ color: '#666', margin: '0', fontSize: '13px' }}>Vente du {dateLongue(facture.date_livraison)}</p>
+            )}
+            {facture.date_echeance && (
+              <p style={{ color: '#1a1a1a', margin: '0', fontSize: '13px', fontWeight: '600' }}>À payer avant le {dateLongue(facture.date_echeance)}</p>
+            )}
           </div>
         </div>
 
@@ -304,7 +357,18 @@ function AdminFacture() {
           <p style={{ fontSize: '10px', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#aaa', margin: '0 0 8px' }}>Facturer à</p>
           <p style={{ fontWeight: '600', fontSize: '15px', margin: '0 0 4px', color: '#1a1a1a' }}>{facture.client_nom}</p>
           {facture.client_adresse && <p style={{ margin: '0 0 3px', color: '#555', whiteSpace: 'pre-line' }}>{facture.client_adresse}</p>}
+          {facture.client_siren && <p style={{ margin: '0 0 3px', color: '#555' }}>SIREN : {facture.client_siren}</p>}
           {facture.client_email && <p style={{ margin: '0', color: '#555' }}>{facture.client_email}</p>}
+          {facture.adresse_livraison && (
+            <p style={{ margin: '10px 0 0', color: '#555', whiteSpace: 'pre-line' }}>
+              <strong style={{ color: '#1a1a1a' }}>Livraison : </strong>{facture.adresse_livraison}
+            </p>
+          )}
+          {facture.nature_operation && (
+            <p style={{ margin: '10px 0 0', color: '#555' }}>
+              <strong style={{ color: '#1a1a1a' }}>Opération : </strong>{facture.nature_operation}
+            </p>
+          )}
         </div>
 
         {/* Tableau des lignes */}

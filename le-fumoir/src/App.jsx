@@ -114,6 +114,8 @@ function App() {
           <Route path="doc-sechage" element={<AdminDocSechage />} />
           <Route path="factures" element={<AdminFactures />} />
           <Route path="facture/:commandeId" element={<AdminFacture />} />
+          <Route path="facture/vente/:mouvementId" element={<AdminFacture />} />
+          <Route path="facture/libre/:factureId" element={<AdminFacture />} />
           <Route path="parametres-facturation" element={<AdminParametresFacturation />} />
           <Route path="comptabilite" element={<Comptabilite />} />
           <Route path="clients" element={<Clients />} />
