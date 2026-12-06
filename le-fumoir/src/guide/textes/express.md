@@ -19,26 +19,26 @@ Suivez les étapes dans l'ordre et cochez-les au fur et à mesure. Chaque étape
 
 ## Jour 1 : saler (20 minutes)
 ☐ **1. Parez la viande** : retirez les nerfs, l'excès de gras et tout ce qui dépasse, pour obtenir un morceau lisse. → *Préparer la viande*
-☐ **2. Pesez-la**, puis entrez ce poids dans la calculatrice : elle vous donne les quantités de sel, de sucre et d'épices.
+☐ **2. Pesez-la**, puis entrez ce poids dans la calculatrice : elle vous donne les quantités de sel, de sucre et d'épices. → *Calculatrice*
 ☐ **3. Massez la viande avec ce mélange**, sur toutes ses faces.
 ☐ **4. Mettez-la sous vide** et placez-la au réfrigérateur.
 ☐ **5. Calculez la durée du salage** : épaisseur en cm ÷ 2, plus 1 = nombre de jours. Exemple : 4 cm → 3 jours. → *Saler sous vide*
 ☐ **6. Retournez le sachet une fois par jour.**
 
-## Fin du salage : rincer (10 minutes)
+## Fin du salage : rincer et peser
 ☐ **7. Rincez la viande à l'eau froide**, puis séchez-la soigneusement.
-☐ **8. Laissez-la reposer 24 h sur une grille, à l'air libre.** Si vous êtes pressé, vous pouvez passer cette étape.
+☐ **8. Vous allez la fumer ? Laissez-la reposer 24 h au réfrigérateur.** Vous ne la fumez pas ? Passez directement à l'étape 9.
+☐ **9. Pesez-la et notez ce poids de départ** sur une étiquette attachée à la ficelle : c'est lui qui vous dira quand elle est prête.
 
-## Le lendemain : fumer et épicer
-☐ **9. Fumez-la, si vous avez un fumoir** : 12 h de fumée. Pour un goût plus marqué : 12 h de fumée, 12 h de repos, puis encore 12 h de fumée. Sans fumoir, passez directement à l'étape 10. → *Fumer*
-☐ **10. Roulez la viande dans vos épices d'enrobage**, sur toutes les faces. → *Enrober d'épices*
-☐ **11. Pesez-la et notez ce poids de départ** sur une étiquette attachée à la ficelle : c'est lui qui vous dira quand elle est prête.
-☐ **12. Posez-la sur une grille au réfrigérateur.** → *Faire sécher*
+## Fumer (facultatif) et épicer
+☐ **10. Fumez-la, si vous avez un fumoir.** Pour un fumage léger : 6 à 12 h de fumée. Pour un fumage plus intense (qui peut être trop fort pour certains) : 6 à 12 h de fumée, 12 h de repos, puis encore 6 à 12 h de fumée. Tout dépend du résultat recherché. Sans fumoir, passez à l'étape 11. → *Fumer*
+☐ **11. Roulez la viande dans vos épices d'enrobage**, sur toutes les faces. → *Enrober d'épices*
+☐ **12. Posez-la sur une grille au réfrigérateur** : le séchage commence. → *Faire sécher*
 
 ## Pendant le séchage
-☐ **13. Regardez-la et pesez-la régulièrement.** Une fine couche blanche sans odeur est normale : essuyez-la au vinaigre. Une moisissure verte ou noire, une mauvaise odeur, une surface collante : jetez la pièce. → *Surveiller*
+☐ **13. Pesez-la régulièrement** et comparez au poids de départ noté sur l'étiquette. → *Surveiller*
 
 ## Quand est-ce prêt ?
-☐ **14. Elle est prête quand elle a perdu 40 % de son poids de départ.** Exemple : 500 g au départ, prête à 300 g. Vous la préférez plus moelleuse ? Arrêtez-vous à 30 % de perte (350 g).
+☐ **14. Elle est prête quand elle a perdu 30 à 40 % de son poids de départ** : 30 % pour une viande moelleuse, 40 % pour une viande très sèche. Exemple pour 500 g au départ : moelleuse à 350 g, très sèche à 300 g.
 
 **Bonne dégustation !** 🎉

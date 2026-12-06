@@ -80,4 +80,5 @@ export const LIENS_EXPRESS = {
   "Enrober d'épices": '/guide/viande/' + PARCOURS[0].etapes[3].slug,
   'Faire sécher': '/guide/viande/' + PARCOURS[0].etapes[4].slug,
   'Surveiller': '/guide/viande/' + PARCOURS[0].etapes[5].slug,
+  'Calculatrice': '/calculatrice',
 }
