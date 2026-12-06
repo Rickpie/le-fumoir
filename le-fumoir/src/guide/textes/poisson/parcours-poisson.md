@@ -112,6 +112,8 @@ La première fois, commencez par un fumage léger, puis ajustez à votre goût.
 ## L'essentiel
 Le poisson fumé est fragile : **mettez-le sous vide rapidement**, et gardez-le au réfrigérateur.
 
+Pour la dégustation, tranchez-le **finement**, en biais : un [couteau à jambon](https://www.amazon.fr/dp/B010DL3FZW), long et fin, est idéal pour ça (attention, ce modèle est pour droitiers).
+
 ## Combien de temps ça se garde ?
 Si toutes les étapes ont été bien respectées (congélation, salage, fumage à la bonne température), on parle d'environ **21 jours sous vide, au réfrigérateur**.
 Pas de machine sous vide ? Un film alimentaire bien serré fait l'affaire, mais la conservation sera beaucoup plus courte.

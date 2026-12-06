@@ -19,7 +19,7 @@ Avant de la manger, sortez-la du sachet **quelques heures à l'avance** pour qu'
 1. **Mettez la viande sous vide.** Pour une grosse pièce, coupez-la d'abord en portions : vous n'ouvrirez que ce que vous mangez.
 2. **Rangez-la** au réfrigérateur ou au congélateur.
 3. **Avant de la déguster**, sortez-la du sachet quelques heures à l'avance : elle libère ses arômes.
-4. **Tranchez finement.**
+4. **Tranchez finement.** Un [couteau à jambon](https://www.amazon.fr/dp/B010DL3FZW), long et fin, aide beaucoup à faire de belles tranches (attention, ce modèle est pour droitiers).
 
 > Laissée **plusieurs jours** hors du sachet, la viande continue de sécher et devient plus dure. Remettez-la sous vide si vous ne la finissez pas.
 
