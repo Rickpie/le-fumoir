@@ -13,7 +13,7 @@ Le fromage se fume **à froid, sans salage ni séchage** : on le met au fumoir q
 1. **Choisissez votre fromage** : **tous les fromages se fument**, à condition de bien surveiller la température pour qu'ils ne fondent pas. Il doit être **bien froid** au départ.
 2. **Mettez-le au fumoir**, avec un bois doux et fruité : pommier, cerisier ou hêtre.
 3. **Fumez selon le type de fromage** : **1 à 3 h** pour une pâte molle (surveillez de près), **2 à 6 h** pour une pâte dure. Commencez court, goûtez, puis ajustez.
-4. **Emballez-le dans un film alimentaire** et **laissez-le reposer quelques jours au réfrigérateur** avant de le déguster : les saveurs s'affinent.
+4. **Emballez-le dans un film alimentaire** et **laissez-le reposer 24 à 48 h au réfrigérateur** avant de le déguster : les saveurs s'affinent.
 
 ## Les températures
 Plus le fumoir est frais, mieux le fromage se tient :
