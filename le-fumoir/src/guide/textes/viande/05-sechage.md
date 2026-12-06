@@ -55,32 +55,17 @@ Une cave à vin réglable offre une température et une humidité stables, plus 
 - **Trop humide (au-dessus de 85 %) : la viande sèche mal.** Elle reste humide en surface, sèche beaucoup trop lentement, et les **moisissures** et les **bactéries** ont le temps de se développer.
 
 ## Le séchoir maison
-Le principe : transformer un **réfrigérateur** (souvent d'occasion) en séchoir, en lui ajoutant de quoi **régler précisément la température et l'humidité**. C'est l'équivalent d'une cave à vin, mais en plus grand et entièrement réglable.
+Certains passionnés transforment un réfrigérateur, ancien (ou pas), en séchoir, pour régler précisément la température et l'humidité.
+Le principe : un **régulateur** pilote le froid et l'humidité, et un **petit ventilateur** fait circuler l'air.
 
-### Le matériel
-| Matériel | À quoi ça sert |
-|---|---|
-| **Un réfrigérateur** | L'enceinte du séchoir. Sans congélateur intégré, c'est plus simple. |
-| **Un régulateur de température** | Le réfrigérateur se branche dessus : il l'allume et l'éteint pour tenir la température choisie. |
-| **Un régulateur d'humidité** | Il pilote l'humidificateur et le déshumidificateur pour tenir l'humidité choisie. |
-| **Un humidificateur** | Remonte l'humidité quand l'air devient trop sec. |
-| **Un déshumidificateur** | Fait baisser l'humidité quand elle monte trop. |
-| **Un ou plusieurs petits ventilateurs** | Font circuler l'air (voir les modèles proposés dans « En cave à vin »). |
-| **Des barres ou des grilles** | Pour suspendre ou poser la viande. |
+Le matériel :
+- **Un régulateur de température** ([Inkbird](https://www.amazon.fr/s?k=inkbird+ITC-308)) : le réfrigérateur se branche dessus. Il **coupe le réfrigérateur quand il fait trop froid** et le **rallume quand il fait trop chaud**.
+- **Un régulateur d'humidité** ([Inkbird](https://www.amazon.fr/s?k=inkbird+IHC-200)) : il fonctionne de la même façon, mais pour l'humidité. Il allume ou coupe l'appareil branché dessus pour rester dans la bonne plage.
+- **Un contrôleur de température et d'humidité** ([exemple](https://www.amazon.fr/s?k=inkbird+thermometre+hygrometre)) : il affiche la température et l'humidité à l'intérieur, pour vérifier que tout est bien réglé. Certains modèles **enregistrent même les mesures**, pour suivre leur évolution jour après jour.
+- **Un déshumidificateur** : il fait baisser l'humidité quand elle monte trop.
+- **Un ou plusieurs petits ventilateurs** : les mêmes que pour la cave à vin (voir « Le petit matériel qui aide »).
 
-### Le montage, en bref
-1. **Nettoyez et désinfectez** le réfrigérateur.
-2. **Branchez le réfrigérateur sur le régulateur de température**, et placez sa sonde à l'intérieur, à hauteur de la viande.
-3. **Branchez l'humidificateur et le déshumidificateur sur le régulateur d'humidité**, sonde à l'intérieur elle aussi.
-4. **Installez le ou les ventilateurs** pour que l'air circule doucement, sans souffler directement sur la viande.
-5. **Faites tourner le séchoir à vide** un ou deux jours pour vérifier qu'il tient bien les réglages.
-
-### Les réglages
-Les mêmes que pour la cave à vin :
-- **Température** : entre **10 et 13 °C**, autour de **12 °C**, jamais au-delà de **15 °C**.
-- **Humidité** : entre **70 et 80 %**, ni sous 65 %, ni au-dessus de 85 % (voir « Pourquoi surveiller l'humidité ? »).
-
-C'est un vrai projet de bricolage : il vaut le coup si vous séchez régulièrement, ou de grandes quantités.
+Les réglages sont les mêmes que pour la cave à vin : **10 à 13 °C** et **70 à 80 % d'humidité**.
 
 ## En cave naturelle
 C'est la méthode traditionnelle, mais **la plus difficile à maîtriser** : la température et l'humidité varient avec les saisons.
