@@ -12,7 +12,7 @@ statut: v3 — vouvoiement, à relire
 C'est le « coup de peps » : on roule la viande dans les épices de son choix, juste avant de la mettre à sécher.
 
 ## Ce qu'il vous faut
-- Les épices de votre choix (voir le catalogue des mélanges)
+- Les épices de votre choix (voir le [catalogue des mélanges](/guide/ressources/idees-de-melanges-d-epices))
 
 ## Pas à pas
 1. **Choisissez vos épices** : une seule (thym, paprika, poivre…) ou un mélange.
@@ -32,7 +32,7 @@ Libre à vous : c'est l'étape la plus personnelle. Quelques idées :
 | Gingembre, anis étoilé, cannelle | Pour des mélanges exotiques ou sucrés-salés |
 | Piment de Cayenne, d'Espelette | Pour les amateurs de piquant |
 
-👉 Vous manquez d'idées ? Le **catalogue des mélanges** en propose des dizaines, par pièce.
+👉 Vous manquez d'idées ? Le **[catalogue des mélanges](/guide/ressources/idees-de-melanges-d-epices)** en propose des dizaines, par pièce.
 
 ## Épices du salage ou de l'enrobage ?
 - Les épices de cette étape restent **en surface** : elles donnent des saveurs nettes dès la première bouchée.
