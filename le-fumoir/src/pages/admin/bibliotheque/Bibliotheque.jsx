@@ -34,7 +34,7 @@ const grouper = (lignes, cle) => (lignes || []).reduce((acc, l) => { (acc[l[cle]
 // Champ texte/nombre enregistré quand on quitte le champ (ou Entrée)
 function ChampSurPlace({ valeur, onValide, type = 'text', className = '', style = champDiscret, ...props }) {
   return (
-    <input type={type} defaultValue={valeur ?? ''} key={String(valeur)}
+    <input type={type} defaultValue={valeur ?? ''} key={String(valeur)} title={type === 'text' ? String(valeur ?? '') : undefined}
       onBlur={e => { if (String(e.target.value) !== String(valeur ?? '')) onValide(e.target.value) }}
       onKeyDown={e => e.key === 'Enter' && e.currentTarget.blur()}
       className={`${champ} ${className}`} style={style} {...props} />
