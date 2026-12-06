@@ -26,7 +26,7 @@ function page(chemin, court) {
 // Un fichier qui regroupe plusieurs étapes, séparées par « --- » et titrées « # 1. … »
 function etapesDepuis(chemin, courts) {
   const { corps } = lire(chemin)
-  return corps.split(/\r?\n---\r?\n/).map((bloc, i) => {
+  return corps.split(/\r?\n---\r?\n/).map(b => b.trim()).map((bloc, i) => {
     const titre = (bloc.match(/^#\s+(?:\d+\.\s*)?(.+)$/m)?.[1] || `Étape ${i + 1}`).trim()
     return { slug: slugifier(titre), titre, court: courts?.[i] || titre, corps: bloc.replace(/^#\s+.+\r?\n/, '').trim() }
   })

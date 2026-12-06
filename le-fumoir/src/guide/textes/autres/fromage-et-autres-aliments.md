@@ -48,29 +48,45 @@ Au réfrigérateur. Emballez-le dans du **papier ciré ou du film alimentaire** 
 ## L'essentiel
 Le fumoir ne se limite pas à la viande et au poisson. Même principe : **à froid, quelques heures**, puis dégustation ou conservation.
 
-| Aliment | Durée de fumage |
-|---|---|
-| **Huile d'olive** et autres huiles | 1 à 2 h — dans **le plus grand plat possible**, pour un maximum de surface au contact de la fumée |
-| **Beurre** | 1 à 2 h (à basse température, pour qu'il ne fonde pas) |
-| **Sel, poivre, paprika, piment** | ~1 h |
-| **Herbes** (thym, romarin, origan) | 1 à 2 h |
-| **Oignons** | 3 à 4 h |
-| **Tomates, piments** | 2 à 3 h |
-| **Poivrons** | 2 à 4 h |
-| **Aubergines** | 4 à 6 h |
-| **Champignons** | 2 à 3 h |
-| **Noix, amandes, noisettes, noix de cajou** | 2 à 3 h |
-| **Graines** (tournesol, courge) | 1 à 2 h |
-| **Œufs durs** | 1 à 2 h avec coquille, 1 h écalés |
-| **Fruits** (pommes, poires, figues, prunes) | 2 à 3 h |
-| **Fruits secs** (dattes, abricots) | 2 à 3 h |
-| **Chocolat** | 1 à 2 h |
-| **Café en grains, thé** | 30 min à 1 h |
-| **Spiritueux** | 10 à 20 min |
-| **Riz, quinoa, couscous** | 2 à 3 h |
-| **Farine** | 1 à 2 h |
-| **Olives, cornichons** | 1 à 2 h |
-| **Saucisses** | 2 à 4 h selon l'épaisseur |
-| **Pain** | 2 à 3 h |
+## Les durées de fumage
+### 🧈 Matières grasses
+- **Huile d'olive** et autres huiles : 1 à 2 h
+- **Beurre** : 1 à 2 h, à basse température pour qu'il ne fonde pas
+
+Pour l'huile, utilisez **le plus grand plat possible** : plus il y a de surface, plus la fumée accroche.
+
+### 🧂 Assaisonnements
+- **Sel, poivre, paprika, piment** : environ 1 h
+- **Herbes** (thym, romarin, origan) : 1 à 2 h
+
+### 🧅 Légumes
+- **Oignons** : 3 à 4 h
+- **Tomates, piments** : 2 à 3 h
+- **Poivrons** : 2 à 4 h
+- **Aubergines** : 4 à 6 h
+- **Champignons** : 2 à 3 h
+- **Olives, cornichons** : 1 à 2 h
+
+### 🍎 Fruits
+- **Pommes, poires, figues, prunes** : 2 à 3 h
+- **Dattes, abricots secs** : 2 à 3 h
+
+### 🌰 Fruits secs et graines
+- **Noix, amandes, noisettes, noix de cajou** : 2 à 3 h
+- **Graines** (tournesol, courge) : 1 à 2 h
+
+### 🍞 Épicerie
+- **Riz, quinoa, couscous** : 2 à 3 h
+- **Farine** : 1 à 2 h
+- **Pain** : 2 à 3 h
+- **Chocolat** : 1 à 2 h
+
+### ☕ Boissons
+- **Café en grains, thé** : 30 min à 1 h
+- **Spiritueux** : 10 à 20 min
+
+### 🥚 Et aussi
+- **Œufs durs** : 1 à 2 h avec la coquille, 1 h écalés
+- **Saucisses** : 2 à 4 h selon l'épaisseur
 
 > **Ces durées sont indicatives**, pas une vérité absolue. La seule vraie durée de fumage, c'est **celle que vous aimez** !

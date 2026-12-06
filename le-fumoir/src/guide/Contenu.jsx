@@ -148,6 +148,32 @@ function Section({ s }) {
     return <section id={s.id} className="scroll-mt-20">{titre}<QuestionsFrequentes texte={s.texte} /></section>
   }
   if (!s.titre) return <section id={s.id} className="scroll-mt-20"><Md texte={s.texte} /></section>
+  // « Les durées de fumage » : chaque famille (### …) devient une carte, en grille
+  if (t.startsWith('les durées de fumage')) {
+    const morceaux = s.texte.split(/\r?\n(?=###\s)/)
+    const dernier = morceaux[morceaux.length - 1]
+    const iNote = dernier.search(/\r?\n\r?\n>/)
+    const note = iNote >= 0 ? dernier.slice(iNote).trim() : ''
+    if (iNote >= 0) morceaux[morceaux.length - 1] = dernier.slice(0, iNote)
+    const familles = morceaux.filter(m => m.trim().startsWith('###')).map(m => ({
+      titre: m.match(/^###\s+(.+)$/m)[1].trim(),
+      texte: m.replace(/^###\s+.+\r?\n?/, '').trim(),
+    }))
+    return (
+      <section id={s.id} className="scroll-mt-20 flex flex-col gap-4">
+        {titreBloc}
+        <div className="grid sm:grid-cols-2 gap-3">
+          {familles.map(f => (
+            <div key={f.titre} className="rounded-xl border p-4 flex flex-col gap-2 text-sm" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+              <h3 className="text-base font-semibold" style={{ color: 'var(--f-heading)' }}>{f.titre}</h3>
+              <Md texte={f.texte} />
+            </div>
+          ))}
+        </div>
+        {note && <Md texte={note} />}
+      </section>
+    )
+  }
   // {{calculateur-perte}} dans le texte : insère le petit calculateur de poids cible à cet endroit
   const [avant, apres] = s.texte.split('{{calculateur-perte}}')
   return (
