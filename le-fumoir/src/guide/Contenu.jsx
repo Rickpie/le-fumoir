@@ -162,7 +162,7 @@ function Section({ s }) {
     return (
       <section id={s.id} className="scroll-mt-20 flex flex-col gap-4">
         {titreBloc}
-        <div className="grid sm:grid-cols-2 gap-3 items-start">
+        <div className="columns-1 sm:columns-2 gap-3">
           {familles.map(f => {
             // « - **Nom** précision : durée, détail » → une ligne : nom à gauche, durée en pastille à droite
             const lignes = f.texte.split(/\r?\n/)
@@ -176,7 +176,7 @@ function Section({ s }) {
             })
             const notes = lignes.filter(l => l.trim() && !/^\s*-\s+/.test(l)).join('\n')
             return (
-              <div key={f.titre} className="rounded-xl border overflow-hidden" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+              <div key={f.titre} className="rounded-xl border overflow-hidden break-inside-avoid mb-3" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
                 <h3 className="text-base font-semibold px-4 py-2.5 border-b" style={{ color: 'var(--f-heading)', borderColor: 'var(--f-border)', background: 'var(--f-sidebar)' }}>{f.titre}</h3>
                 <ul className="divide-y" style={{ borderColor: 'var(--f-border)' }}>
                   {items.map(x => (
@@ -185,7 +185,7 @@ function Section({ s }) {
                         <Md texte={x.nom} />
                         {x.detail && <p className="text-xs mt-0.5" style={{ color: 'var(--f-muted)' }}>{x.detail}</p>}
                       </div>
-                      {x.duree && <span className="shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold" style={{ background: 'rgba(217,113,43,0.15)', color: 'var(--f-accent)' }}>{x.duree}</span>}
+                      {x.duree && <span className="shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[13px] font-semibold tracking-normal" style={{ background: 'rgba(217,113,43,0.15)', color: 'var(--f-accent)', fontFamily: 'var(--f-font-body)', letterSpacing: 0 }}>{x.duree}</span>}
                     </li>
                   ))}
                 </ul>
