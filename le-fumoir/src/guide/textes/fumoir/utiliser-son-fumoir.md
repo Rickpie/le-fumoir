@@ -21,7 +21,7 @@ Gardez un œil sur la température : **idéalement entre 10 et 20 °C, jamais au
 3. **Tassez légèrement** en tapotant le serpentin, pour chasser l'air.
 4. **Posez le serpentin** sur sa plaque en métal (voir ci-dessous).
 5. **Allumez avec le chalumeau**, jusqu'à ce que la sciure se consume.
-6. **Surveillez de temps en temps** : la sciure se consume-t-elle bien ? Les aliments sont-ils toujours en place ?
+6. **Surveillez de l'extérieur** : de la fumée sort-elle bien ? La température est-elle bonne ? **N'ouvrez la porte qu'en cas de besoin** : chaque ouverture vide le fumoir de sa fumée.
 
 > **Et le micro-ondes pour sécher la sciure ?** Ça fonctionne, mais **attention : de la sciure très sèche peut prendre feu**. Si vous l'utilisez, faites-le par **courtes séances** (30 secondes), sans jamais la quitter des yeux. Le four reste plus sûr : à basse température, il chauffe doucement et partout pareil, alors que le micro-ondes crée des points très chauds au cœur de la sciure.
 
@@ -42,7 +42,7 @@ Sur une **plaque en métal légèrement surélevée**, jamais directement sur le
 
 ## Pendant le fumage
 - **Température idéale : 10 à 20 °C.** Au-delà de 25 °C, c'est dangereux. Trop chaud ? Ouvrez l'aération.
-- Inutile d'ouvrir la porte sans arrêt : un contrôle de temps en temps suffit.
+- **Ouvrez la porte le moins possible** : chaque ouverture vide le fumoir de sa fumée. Pour contrôler, regardez de l'extérieur (fumée qui sort, thermomètre) et n'ouvrez que si c'est vraiment nécessaire.
 
 ## Combien de temps dure un serpentin ?
 Tout dépend de sa taille :
