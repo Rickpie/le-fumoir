@@ -10,10 +10,10 @@ statut: v4 — vouvoiement, à relire
 Le fromage se fume **à froid, sans salage ni séchage** : on le met au fumoir quelques heures, en veillant à ce qu'il **ne chauffe pas**.
 
 ## Pas à pas
-1. **Choisissez un fromage à pâte dure ou mi-dure** : comté, cheddar, gouda… Il doit être **bien froid**.
+1. **Choisissez votre fromage** : **tous les fromages se fument**, à condition de bien surveiller la température pour qu'ils ne fondent pas. Il doit être **bien froid** au départ.
 2. **Mettez-le au fumoir**, avec un bois doux et fruité : pommier, cerisier ou hêtre.
 3. **Fumez selon le type de fromage** : **1 à 3 h** pour une pâte molle (surveillez de près), **2 à 6 h** pour une pâte dure. Commencez court, goûtez, puis ajustez.
-4. **Laissez-le reposer 30 minutes** à température ambiante, puis **au réfrigérateur**.
+4. **Emballez-le dans un film alimentaire** et **laissez-le reposer quelques jours au réfrigérateur** avant de le déguster : les saveurs s'affinent.
 
 ## Les températures
 Plus le fumoir est frais, mieux le fromage se tient :
@@ -39,7 +39,7 @@ Plus le fumoir est frais, mieux le fromage se tient :
 > **Ces durées sont indicatives**, pas une vérité absolue. La seule vraie durée de fumage, c'est **celle que vous aimez** !
 
 ## Conserver
-Au réfrigérateur. Emballez-le dans du **papier ciré ou du film alimentaire** plutôt que sous vide, qui rendrait la croûte trop humide.
+Au réfrigérateur, **emballé dans un film alimentaire**.
 
 ---
 
@@ -87,6 +87,6 @@ Pour l'huile, utilisez **le plus grand plat possible** : plus il y a de surface,
 
 ### 🥚 Et aussi
 - **Œufs durs** : 1 à 2 h, avec la coquille (1 h s'ils sont écalés)
-- **Saucisses** : 2 à 4 h, selon l'épaisseur
+- **Saucisses** : 2 à 4 h, selon l'épaisseur. Si elles sont crues, **cuisez-les ensuite** : le fumage à froid ne les cuit pas
 
 > **Ces durées sont indicatives**, pas une vérité absolue. La seule vraie durée de fumage, c'est **celle que vous aimez** !

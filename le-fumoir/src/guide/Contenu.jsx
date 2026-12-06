@@ -115,7 +115,7 @@ function CalculateurPerte() {
 function lireItems(texte) {
   return texte.split(/\r?\n/).filter(l => /^\s*-\s+/.test(l)).map(l => {
     const brut = l.replace(/^\s*-\s+/, '')
-    const i = brut.lastIndexOf(' : ')
+    const i = brut.indexOf(' : ')
     const [duree, ...detail] = (i >= 0 ? brut.slice(i + 3) : '').split(/,\s*/)
     return { nom: i >= 0 ? brut.slice(0, i) : brut, duree, detail: detail.join(', ') }
   })
