@@ -25,24 +25,18 @@ Une viande fraîche et ordinaire, débarrassée de ses nerfs et des **morceaux q
 
 ## Pourquoi un morceau lisse ?
 Un bout de viande qui pend ou qui se replie pose **deux problèmes à la fois** :
-- **Lui sale trop vite** : il sera trop salé.
-- **Dessous, c'est l'inverse.** Il forme une poche où le sel pénètre mal. La viande en dessous reste **peu ou pas salée**, tout en étant **au contact de l'air**. Au séchage, c'est exactement là qu'elle **pourrit**.
+- **Ce bout sale trop vite** : il sera trop salé, et en séchant il deviendra très sec, donc très dur.
+- **Entre ce bout et le reste de la pièce, c'est l'inverse.** Il se forme une poche où le sel pénètre mal. À cet endroit, la viande reste **peu ou pas salée**, tout en étant **au contact de l'air**. Au séchage, c'est exactement là qu'elle **pourrit**.
 
 C'est l'erreur la plus fréquente, et la plus facile à éviter : un coup de couteau suffit.
 
 ## L'épaisseur : régulière, pas parfaite
 La durée du salage se calcule d'après l'épaisseur : plus elle est régulière, plus le salage est homogène.
-Inutile pour autant de jeter de la bonne viande pour 1 cm d'écart : **retirez seulement ce qui dépasse vraiment**, comme une pointe très fine ou une bosse isolée.
+Inutile pour autant de jeter de la bonne viande pour 1 cm d'écart : **retirez seulement ce qui dépasse vraiment**, comme une pointe très fine.
 
 ## Le gras
 - **Porc, bœuf…** : le gras **durcit** pendant le séchage et devient désagréable en bouche. Retirez l'excédent.
-- **Magret** : la couche de gras devient **fondante comme du beurre**, certains la gardent. C'est une question de goût. Si vous la gardez, vérifiez qu'elle **colle parfaitement à la chair** : une poche d'air dessous pose le même problème qu'un morceau qui pend.
-  Personnellement, je la retire autour de la chair : c'est plus joli, et je suis sûr de ne rien laisser dessous.
-
-## Bon à savoir
-- **Inutile d'acheter une viande hors de prix.** J'ai fait l'essai : une fois séchée, personne n'a reconnu la pièce « haut de gamme ». Achetez là où le prix est bon.
-- **Viande déjà parée par le boucher ?** Il ne vous reste presque rien à faire.
-- **Côté hygiène**, les règles habituelles de la cuisine suffisent : planche et couteau propres.
+- **Magret** : la couche de gras est **généralement gardée**. C'est plus joli et elle apporte un côté **fondant**. Pas d'inquiétude : elle se retire facilement au moment de la dégustation. Veillez simplement à bien parer, pour que le gras **colle parfaitement à la chair**, sans poche d'air entre les deux.
 
 ## ⚠ Attention
 - **Les morceaux qui pendent et les replis** sont la première cause de viande qui pourrit au séchage. Ne les laissez jamais.
