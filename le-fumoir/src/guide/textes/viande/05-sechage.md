@@ -45,7 +45,9 @@ Une cave à vin réglable offre une température et une humidité stables, plus 
 - **Circulation de l'air** : indispensable. Suspendez la viande ou posez-la sur une grille, sans qu'elle touche les parois.
 
 **Le petit matériel qui aide :**
-- Un **petit ventilateur** : il fait circuler l'air autour de la viande, pour un séchage plus homogène.
+- Un **petit ventilateur** : il fait circuler l'air autour de la viande, pour un séchage plus homogène. Deux solutions :
+  - Un [ventilateur avec prise et régulateur intégrés](https://www.amazon.fr/dp/B0DDXJKKY2) : le plus simple, il se branche directement.
+  - Un [ventilateur d'ordinateur classique](https://www.amazon.fr/dp/B0DJDC74BP) avec un [adaptateur USB](https://www.amazon.fr/dp/B0FKMQJ4BR), qui se branche sur une prise classique avec un embout USB : pratique si vous voulez **plusieurs ventilateurs**.
 - Un **déshumidificateur** : si l'humidité de votre cave à vin monte trop, il la fait redescendre.
 
 **Pourquoi surveiller l'humidité ?**
