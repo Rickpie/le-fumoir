@@ -52,6 +52,7 @@ La calculatrice saumon dose : **3,4 % de sel, 1,7 % de sucre, 0,1 % de genièvre
 2. **Massez le mélange côté chair uniquement**, sur toute la surface.
 3. **Mettez sous vide** et placez au réfrigérateur.
 4. **Respectez la durée** (tableau ci-dessous).
+5. **Rincez le filet** à l'eau froide en sortant du sachet, puis **séchez-le bien** avec du papier absorbant.
 
 ## Combien de temps ?
 | Goût recherché | Pour un filet d'environ 1 kg |
@@ -67,18 +68,19 @@ La calculatrice saumon dose : **3,4 % de sel, 1,7 % de sucre, 0,1 % de genièvre
 # 3. Fumer le poisson
 
 ## L'essentiel
-Après le salage, laissez le poisson reposer **2 à 4 heures au réfrigérateur** pour que sa surface sèche, puis fumez-le à froid.
+Après le salage et le rinçage, laissez le poisson reposer **au moins une nuit au réfrigérateur**, sur une grille : sa chair sèche un peu en surface, et la fumée **accroche bien**. Puis fumez-le à froid, suspendu par la peau.
 
-## Durées indicatives
-| Poisson | Durée de fumage |
-|---|---|
-| Saumon | 12 à 24 h (selon épaisseur et intensité voulue) |
-| Truite | 8 à 12 h |
-| Maquereau | 6 à 8 h (poisson gras : il absorbe bien la fumée) |
-| Thon | 8 à 12 h |
+## Combien de temps ?
+Tout dépend de votre goût :
 
-## En plusieurs fois
-> Exemple pour le saumon : 4 h de fumage, 2 h de repos, à répéter 2 ou 3 fois pour un goût plus marqué.
+| Poisson | Fumage léger | Fumage prononcé |
+|---|---|---|
+| Saumon | 4 à 6 h | 8 à 12 h |
+| Truite | 4 à 6 h | 8 à 10 h |
+| Thon | 3 à 5 h | 6 à 8 h |
+| Maquereau | 3 à 5 h | 6 à 8 h |
+
+La première fois, commencez par un fumage léger, puis ajustez à votre goût.
 
 ## ⚠ Attention
 - **Ne mélangez jamais poisson et viande** dans la même tournée.
