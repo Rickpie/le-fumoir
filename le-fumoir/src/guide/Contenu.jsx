@@ -16,6 +16,12 @@ const composants = {
   a: ({ href, children }) => href?.startsWith('/')
     ? <Link to={href} style={{ color: 'var(--f-accent)' }} className="underline underline-offset-2">{children}</Link>
     : <a href={href} target="_blank" rel="noreferrer" style={{ color: 'var(--f-accent)' }} className="underline underline-offset-2">{children}</a>,
+  img: ({ src, alt }) => (
+    <span className="my-2 flex flex-col gap-2">
+      <img src={src} alt={alt} loading="lazy" className="max-w-full max-h-[560px] mx-auto rounded-xl border" style={{ borderColor: 'var(--f-border)' }} />
+      {alt && <span className="text-xs text-center" style={{ color: 'var(--f-muted)' }}>{alt}</span>}
+    </span>
+  ),
   blockquote: ({ children }) => (
     <div className="flex gap-3 rounded-xl px-4 py-3 my-1" style={{ background: 'rgba(232,148,74,0.1)', border: '1px solid rgba(232,148,74,0.3)' }}>
       <Lightbulb size={18} className="shrink-0 mt-0.5" style={{ color: 'var(--f-amber)' }} />

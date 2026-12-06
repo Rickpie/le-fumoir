@@ -9,24 +9,31 @@ statut: brouillon v2 — photos et plan à reprendre de l'ancien site au moment 
 ## L'essentiel
 Mon fumoir : une caisse en **OSB3** de **50 × 50 cm et 120 cm de haut**, montée sur roulettes. **Compacte, facile à déplacer et à nettoyer**, mais assez haute pour fumer des **filets de poisson entiers**.
 
+## Le plan
+![Rendu 3D du fumoir terminé, porte ouverte](/guide/fumoir/rendu-3d.webp)
+
+Chaque pièce porte un numéro sur la vue éclatée : vous le retrouvez dans les tableaux ci-dessous.
+
+![Vue éclatée du fumoir, pièces numérotées](/guide/fumoir/vue-eclatee.webp)
+
 ## Les matériaux
 ### Le caisson (OSB3)
-| Pièce | Dimensions | Quantité |
-|---|---|---|
-| Côtés droit et gauche | 50 × 120 cm | 2 |
-| Arrière | 51,8 × 120 cm | 1 |
-| Montant de porte | 3,3 × 120 cm | 1 |
-| Porte | 48,5 × 120 cm | 1 |
-| Dessus et dessous | 51,8 × 51,8 cm | 2 |
-| Plaque de séparation (encoches de 2,4 cm aux 4 angles) | 50 × 50 cm | 1 |
+| N° | Pièce | Dimensions | Quantité |
+|---|---|---|---|
+| 1 | Porte | 48,5 × 120 cm | 1 |
+| 2 | Montant de porte | 3,3 × 120 cm | 1 |
+| 3 et 4 | Côtés droit et gauche | 50 × 120 cm | 2 |
+| 5 | Arrière | 51,8 × 120 cm | 1 |
+| 6 et 7 | Dessus et dessous | 51,8 × 51,8 cm | 2 |
+| 8 | Plaque de séparation (encoches de 2,4 cm aux 4 angles) | 50 × 50 cm | 1 |
 
 ### L'armature (tasseaux de pin **non traité**, section 2,4 cm)
-| Pièce | Longueur | Quantité |
-|---|---|---|
-| Montants | 120 cm | 8 |
-| Traverses | 45,2 cm | 11 (+2 pour l'accroche) |
-| Barres pour les crochets | — | 4 ou plus |
-| Supports de la plaque du serpentin | 25 cm | 2 |
+| N° | Pièce | Longueur | Quantité |
+|---|---|---|---|
+| 10 | Montants | 120 cm | 8 |
+| 9 | Traverses | 45,2 cm | 11 (+2 pour l'accroche) |
+| 12 | Barres pour les crochets | — | 4 ou plus |
+| 11 | Supports de la plaque du serpentin | 25 cm | 2 |
 
 ### Les accessoires
 - 2 fermoirs à ressort à 90°
@@ -37,5 +44,14 @@ Mon fumoir : une caisse en **OSB3** de **50 × 50 cm et 120 cm de haut**, monté
 ## Astuce
 Pas beaucoup d'outils ? Beaucoup de magasins de bricolage **découpent les planches aux bonnes dimensions** pour quelques euros : coupes droites et mesures exactes garanties.
 
+## Le résultat
+![Le fumoir terminé, vue de face](/guide/fumoir/face.webp)
+
+![Vue de côté, avec la grille d'aération en bas](/guide/fumoir/cote.webp)
+
+![L'intérieur : armature en tasseaux et grilles](/guide/fumoir/interieur.webp)
+
 ## Mes améliorations
 À l'intérieur, j'ai remplacé une partie des barres par **deux grandes grilles**, en gardant les barres en haut : de la place pour les grands filets de poisson, et des grilles pour fumer le sel, l'ail, etc.
+
+![Intérieur du fumoir : les grilles, le serpentin sur sa plaque en métal, et les accessoires](/guide/fumoir/interieur-accessoires.webp)
