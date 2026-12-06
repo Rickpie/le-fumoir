@@ -45,7 +45,7 @@ function AdminAccueil() {
     setEnregistrement(false)
   }
 
-  if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement...</p>
+  if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement…</p>
 
   return (
     <div>
@@ -62,7 +62,7 @@ function AdminAccueil() {
         <button onClick={enregistrer} disabled={enregistrement}
           className="px-4 py-2 rounded-lg text-sm font-semibold self-start transition-opacity"
           style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)', opacity: enregistrement ? 0.6 : 1 }}>
-          {enregistrement ? 'Enregistrement...' : 'Enregistrer'}
+          {enregistrement ? 'Enregistrement…' : 'Enregistrer'}
         </button>
       </div>
     </div>

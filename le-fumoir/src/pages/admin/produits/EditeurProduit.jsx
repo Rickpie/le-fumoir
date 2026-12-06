@@ -10,7 +10,7 @@ import { supabase } from '../../../supabase'
 import { fourchettePoids } from '../../../utils/prixSuggere'
 import Button from '../../../components/ui/Button'
 import { useNotifications } from '../../../context/NotificationContext'
-import { deuxDecimales } from '../../../utils/montant'
+import { deuxDecimales, euros } from '../../../utils/montant'
 
 const NOUVELLE_PIECE = '__nouvelle__'
 const NOUVELLE_CATEGORIE = '__nouvelle_categorie__'
@@ -255,7 +255,7 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
 
             {form.formats.length ? (
               <p className="text-sm" style={{ color: 'var(--f-text)' }}>
-                Prix : <strong style={{ color: 'var(--f-heading)' }}>selon le format</strong> (voir « Formats » ci-dessous) — affiché « à partir de {Math.min(...form.formats.map(f => parseFloat(f.prix) || 0)).toFixed(2)} € » en boutique.
+                Prix : <strong style={{ color: 'var(--f-heading)' }}>selon le format</strong> (voir « Formats » ci-dessous) — affiché « à partir de {euros(Math.min(...form.formats.map(f => parseFloat(f.prix) || 0)))} » en boutique.
               </p>
             ) : (
             <div className="grid sm:grid-cols-2 gap-3 items-start">
@@ -269,7 +269,7 @@ function EditeurProduit({ produit, catalogue, onFerme, onEnregistre, onOptionCre
                       <>
                         <span style={{ color: 'var(--f-text)' }}>
                           Conseillé : <strong style={{ color: 'var(--f-accent)' }}>{suggestion.prix} €</strong>
-                          {' '}(revient {suggestion.prixRevient.toFixed(2)} € + {suggestion.marge} %)
+                          {' '}(revient {euros(suggestion.prixRevient)} + {suggestion.marge} %)
                         </span>
                         {fourchettePoids(suggestion.poidsG) && <span style={{ color: 'var(--f-muted)' }}>Poids moyen : {fourchettePoids(suggestion.poidsG)}</span>}
                         {parseFloat(form.prix) !== suggestion.prix && (

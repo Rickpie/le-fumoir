@@ -31,19 +31,19 @@ function SliderInput({ label, value, onChange, min, max, step, unit }) {
 
   return (
     <div style={{ marginBottom: 20 }}>
-      <label style={{ fontSize: '.65rem', fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--f-muted)', display: 'block', marginBottom: 10 }}>
+      <p style={{ fontSize: '.65rem', fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--f-muted)', marginBottom: 10 }}>
         {label}
-      </label>
+      </p>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 86px', gap: 12, alignItems: 'center' }}>
         <input
-          type="range" min={min} max={max} step={step} value={value}
+          type="range" min={min} max={max} step={step} value={value} aria-label={label}
           className="calc-slider"
           style={{ background: `linear-gradient(to right, var(--f-accent) ${fillPct}%, var(--f-border) ${fillPct}%)` }}
           onChange={e => onChange(+e.target.value)}
         />
         <div style={{ display: 'flex', alignItems: 'center', gap: 4, background: 'var(--f-bg)', border: '1px solid var(--f-border)', borderRadius: 8, padding: '7px 10px' }}>
           <input
-            type="number" min={min} max={max} step={step} value={draft}
+            type="number" min={min} max={max} step={step} value={draft} aria-label={`${label} (${unit})`}
             className="calc-num"
             onChange={e => setDraft(e.target.value)}
             onBlur={applyDraft}
@@ -60,9 +60,9 @@ function SliderInput({ label, value, onChange, min, max, step, unit }) {
 function PctButtons({ value, onChange }) {
   return (
     <div style={{ marginBottom: 20 }}>
-      <label style={{ fontSize: '.65rem', fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--f-muted)', display: 'block', marginBottom: 10 }}>
+      <p style={{ fontSize: '.65rem', fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--f-muted)', marginBottom: 10 }}>
         Teneur en sel
-      </label>
+      </p>
       <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
         {POURCENTAGES_SEL.map(p => (
           <button key={p} onClick={() => onChange(p)} style={{

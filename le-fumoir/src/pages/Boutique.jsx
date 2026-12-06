@@ -88,7 +88,7 @@ function Boutique() {
 
   if (chargement) return (
     <div className="flex items-center justify-center h-40">
-      <p style={{ color: 'var(--f-text)' }}>Chargement...</p>
+      <p style={{ color: 'var(--f-text)' }}>Chargement…</p>
     </div>
   )
 
@@ -107,7 +107,7 @@ function Boutique() {
           <div className="relative sm:ml-auto">
             <input
               type="text"
-              placeholder="Rechercher un produit..."
+              placeholder="Rechercher un produit…"
               value={recherche}
               onChange={e => setRecherche(e.target.value)}
               className="w-full sm:w-64 px-3 py-2 pl-9 rounded-lg border text-sm outline-none"

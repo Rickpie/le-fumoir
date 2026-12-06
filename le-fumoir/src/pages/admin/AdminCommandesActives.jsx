@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../supabase'
 import { useNotifications } from '../../context/NotificationContext'
+import { euros } from '../../utils/montant'
 
 const STATUTS = [
   { valeur: 'en_attente',     label: 'Paiement non finalisé',     couleur: 'var(--f-amber)', bg: '#8B6F2018' },
@@ -77,12 +78,12 @@ function ModalConfirmRemboursement({ commande, onConfirmer, onAnnuler, enCours }
         <div className="rounded-xl p-4" style={{ background: 'rgba(176,58,46,0.1)', border: '1px solid rgba(176,58,46,0.3)' }}>
           {estRemboursement ? (
             <p className="text-sm" style={{ color: 'var(--f-text)' }}>
-              Tu vas rembourser <strong style={{ color: 'var(--f-accent)' }}>{parseFloat(commande.total || 0).toFixed(2)} €</strong> sur la carte du client.
+              Tu vas rembourser <strong style={{ color: 'var(--f-accent)' }}>{euros(commande.total || 0)}</strong> sur la carte du client.
               Le montant apparaîtra sous <strong>5 à 10 jours ouvrés</strong>.
             </p>
           ) : (
             <p className="text-sm" style={{ color: 'var(--f-text)' }}>
-              Tu vas annuler l'autorisation de <strong style={{ color: 'var(--f-accent)' }}>{parseFloat(commande.total || 0).toFixed(2)} €</strong>.
+              Tu vas annuler l'autorisation de <strong style={{ color: 'var(--f-accent)' }}>{euros(commande.total || 0)}</strong>.
               La carte du client <strong>ne sera pas débitée</strong>.
             </p>
           )}
@@ -100,7 +101,7 @@ function ModalConfirmRemboursement({ commande, onConfirmer, onAnnuler, enCours }
           <button onClick={onConfirmer} disabled={!valide || enCours}
             className="flex-1 py-2 rounded-lg text-sm font-semibold transition-opacity"
             style={{ background: valide ? 'var(--f-danger)' : 'var(--f-border)', color: 'var(--f-on-accent)', opacity: enCours ? 0.6 : 1, cursor: valide && !enCours ? 'pointer' : 'not-allowed' }}>
-            {enCours ? 'Traitement...' : estRemboursement ? 'Rembourser' : '✗ Annuler sans frais'}
+            {enCours ? 'Traitement…' : estRemboursement ? 'Rembourser' : '✗ Annuler sans frais'}
           </button>
         </div>
       </div>
@@ -228,7 +229,7 @@ function AdminCommandesActives() {
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3">
         {[
-          { label: 'CA potentiel', valeur: `${caPotentiel.toFixed(2)} €`, sous: `${commandesPayees.length} commande${commandesPayees.length > 1 ? 's' : ''} payée${commandesPayees.length > 1 ? 's' : ''}`, couleur: 'var(--f-accent)' },
+          { label: 'CA potentiel', valeur: euros(caPotentiel), sous: `${commandesPayees.length} commande${commandesPayees.length > 1 ? 's' : ''} payée${commandesPayees.length > 1 ? 's' : ''}`, couleur: 'var(--f-accent)' },
           { label: 'À préparer', valeur: commandes.filter(c => c.statut === 'en_preparation').length, sous: 'en cours de préparation', couleur: 'var(--f-success)' },
         ].map(({ label, valeur, sous, couleur }) => (
           <div key={label} className="rounded-xl p-4 border relative overflow-hidden" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
@@ -312,7 +313,7 @@ function AdminCommandesActives() {
                     </div>
                   </div>
                   <div className="flex-shrink-0 text-right">
-                    <p className="text-base font-bold" style={{ color: 'var(--f-accent)' }}>{c.total != null ? `${parseFloat(c.total).toFixed(2)} €` : '—'}</p>
+                    <p className="text-base font-bold" style={{ color: 'var(--f-accent)' }}>{c.total != null ? euros(c.total) : '—'}</p>
                     <p className="text-xs" style={{ color: 'var(--f-muted)' }}>{new Date(c.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</p>
                   </div>
                   <span style={{ color: 'var(--f-muted)', fontSize: '0.65rem', marginLeft: 4 }}>{ouvert ? '▲' : '▼'}</span>
@@ -333,12 +334,12 @@ function AdminCommandesActives() {
                               </span>
                               <span className="text-xs font-medium px-2" style={{ color: 'var(--f-text)' }}>× {l.quantite || 1}</span>
                               <span className="text-sm font-semibold" style={{ color: 'var(--f-accent)', minWidth: 60, textAlign: 'right' }}>
-                                {l.prix_unitaire != null ? `${parseFloat(l.prix_unitaire).toFixed(2)} €` : ''}
+                                {l.prix_unitaire != null ? euros(l.prix_unitaire) : ''}
                               </span>
                             </div>
                           ))}
                           <div className="flex justify-end px-3 py-2.5" style={{ background: 'var(--f-sidebar)', borderTop: '1px solid var(--f-border)' }}>
-                            <span className="text-sm font-bold" style={{ color: 'var(--f-accent)' }}>Total : {parseFloat(c.total || 0).toFixed(2)} €</span>
+                            <span className="text-sm font-bold" style={{ color: 'var(--f-accent)' }}>Total : {euros(c.total || 0)}</span>
                           </div>
                         </div>
                       </div>

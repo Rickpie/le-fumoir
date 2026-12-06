@@ -51,53 +51,57 @@ function AdminDocSechage() {
   async function telechargerPdf() {
     if (!apercuRef.current) return
     setGenerationPdf(true)
-    const html2pdf = (await import('html2pdf.js')).default
-    await html2pdf()
-      .set({
-        margin: [15, 20, 15, 20],
-        filename: 'guide-sechage-le-fumoir.pdf',
-        html2canvas: { scale: 2, useCORS: true },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-      })
-      .from(apercuRef.current)
-      .save()
+    try {
+      const html2pdf = (await import('html2pdf.js')).default
+      await html2pdf()
+        .set({
+          margin: [15, 20, 15, 20],
+          filename: 'guide-sechage-le-fumoir.pdf',
+          html2canvas: { scale: 2, useCORS: true },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        })
+        .from(apercuRef.current)
+        .save()
+    } catch (e) {
+      notifier('PDF non généré : ' + (e.message || e), 'erreur')
+    }
     setGenerationPdf(false)
   }
 
-  if (chargement) return <p style={{ color: '#2C1F0E' }}>Chargement...</p>
+  if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement…</p>
 
   return (
     <div>
-      <h2 className="text-lg font-medium mb-1" style={{ color: '#3D2B1A' }}>Guide de séchage</h2>
-      <p className="text-sm mb-4" style={{ color: '#2C1F0E' }}>
+      <h2 className="text-lg font-medium mb-1" style={{ color: 'var(--f-heading)' }}>Guide de séchage</h2>
+      <p className="text-sm mb-4" style={{ color: 'var(--f-text)' }}>
         Ce document sera automatiquement joint à l'email de confirmation envoyé au client à chaque commande.
       </p>
 
       <div className="flex flex-col gap-6 max-w-4xl">
         {/* Éditeur */}
-        <div className="rounded-xl border p-4 flex flex-col gap-3" style={{ background: '#FDFAF5', borderColor: '#C4B0A0' }}>
-          <p className="text-xs font-medium" style={{ color: '#2C1F0E' }}>Contenu du document</p>
+        <div className="rounded-xl border p-4 flex flex-col gap-3" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+          <p className="text-xs font-medium" style={{ color: 'var(--f-text)' }}>Contenu du document</p>
           <EditeurTexte contenu={contenu} onChange={setContenu} />
 
           <div className="flex items-center gap-3 flex-wrap">
             <button onClick={enregistrer} disabled={enregistrement}
               className="px-4 py-2 rounded-lg text-sm font-semibold transition-opacity"
-              style={{ background: '#5C6E3F', color: '#FFFFFF', opacity: enregistrement ? 0.6 : 1 }}>
-              {enregistrement ? 'Enregistrement...' : 'Enregistrer'}
+              style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)', opacity: enregistrement ? 0.6 : 1 }}>
+              {enregistrement ? 'Enregistrement…' : 'Enregistrer'}
             </button>
             <button onClick={telechargerPdf} disabled={generationPdf || !contenu.trim()}
               className="px-4 py-2 rounded-lg text-sm font-semibold transition-opacity"
-              style={{ background: '#FDFAF5', color: '#3D2B1A', border: '1px solid #C4B0A0', opacity: (generationPdf || !contenu.trim()) ? 0.5 : 1 }}>
-              {generationPdf ? 'Génération...' : '⬇ Télécharger PDF'}
+              style={{ background: 'var(--f-card)', color: 'var(--f-heading)', border: '1px solid var(--f-border)', opacity: (generationPdf || !contenu.trim()) ? 0.5 : 1 }}>
+              {generationPdf ? 'Génération…' : '⬇ Télécharger PDF'}
             </button>
-            {succes && <p className="text-xs" style={{ color: '#6B8E4E' }}>✓ Enregistré</p>}
+            {succes && <p className="text-xs" style={{ color: 'var(--f-success)' }}>✓ Enregistré</p>}
           </div>
         </div>
 
         {/* Aperçu rendu (utilisé pour la génération PDF) */}
         {contenu.replace(/<[^>]*>/g, '').trim().length > 0 && (
-          <div className="rounded-xl border p-6" style={{ background: '#FDFAF5', borderColor: '#C4B0A0' }}>
-            <p className="text-xs font-medium mb-4" style={{ color: '#2C1F0E' }}>Aperçu du document</p>
+          <div className="rounded-xl border p-6" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+            <p className="text-xs font-medium mb-4" style={{ color: 'var(--f-text)' }}>Aperçu du document</p>
             <div
               ref={apercuRef}
               style={{

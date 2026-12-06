@@ -1,5 +1,5 @@
 import { Plus, Trash2, Sparkles } from 'lucide-react'
-import { deuxDecimales } from '../../../utils/montant'
+import { deuxDecimales, euros } from '../../../utils/montant'
 
 const champ = 'px-2 py-1.5 rounded-lg border text-sm outline-none focus:border-[var(--f-accent)]'
 const champStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
@@ -80,9 +80,9 @@ function FormatsProduit({ formats, onChange, catalogue, morceauId }) {
               <div className="flex flex-wrap items-center gap-2 text-xs pl-1" style={{ color: 'var(--f-muted)' }}>
                 {s.donneesSuffisantes ? (
                   <>
-                    <span title={`Revient ${s.prixRevient.toFixed(2)} € (matière ${s.detail.coutMatiere.toFixed(2)} €, frais ${s.detail.fraisPreparation.toFixed(2)} €, tournée ${s.detail.fraisTournee.toFixed(2)} €, travail ${s.detail.mainOeuvre.toFixed(2)} €) + ${s.marge} %`}>
+                    <span title={`Revient ${euros(s.prixRevient)} (matière ${euros(s.detail.coutMatiere)}, frais ${euros(s.detail.fraisPreparation)}, tournée ${euros(s.detail.fraisTournee)}, travail ${euros(s.detail.mainOeuvre)}) + ${s.marge} %`}>
                       Conseillé : <strong style={{ color: 'var(--f-accent)' }}>{s.prix} €</strong>
-                      {' '}(matière {s.detail.coutMatiere.toFixed(2)} € + frais et travail)
+                      {' '}(matière {euros(s.detail.coutMatiere)} + frais et travail)
                     </span>
                     {parseFloat(f.prix) !== s.prix && (
                       <button type="button" onClick={() => maj(i, 'prix', deuxDecimales(s.prix))} className="flex items-center gap-1 font-semibold" style={{ color: 'var(--f-accent)' }}>

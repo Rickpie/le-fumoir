@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CreditCard, ChefHat, Flame, Inbox, ImageOff, FilePen, CheckCircle2, ArrowRight, TrendingUp, Users, Package } from 'lucide-react'
 import { supabase } from '../../supabase'
+import { euros } from '../../utils/montant'
 
-const euros = n => `${(parseFloat(n) || 0).toFixed(2)} €`
 
 // Page d'accueil de l'admin : ce qui demande une action, puis quelques chiffres du mois.
 function Aujourdhui() {

@@ -4,6 +4,7 @@ import { Trash2, X } from 'lucide-react'
 import { supabase } from '../../supabase'
 import { useNotifications } from '../../context/NotificationContext'
 import ImportReleves from './bibliotheque/ImportReleves'
+import { euros } from '../../utils/montant'
 
 const champ = 'px-2 py-1.5 rounded-lg border text-sm outline-none focus:border-[var(--f-accent)]'
 const champStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
@@ -109,7 +110,7 @@ function AdminReleves() {
         {liste.length > 0 && (
           <p className="px-4 py-2 text-xs border-b" style={{ borderColor: 'var(--f-border)', background: 'var(--f-bg-subtle)', color: 'var(--f-text)' }}>
             {liste.length} relevé(s)
-            {moyKg != null && filtrePiece && <> · moyenne <strong style={{ color: 'var(--f-heading)' }}>{moyKg.toFixed(2)} {enLitres ? '€/L' : '€/kg'}</strong></>}
+            {moyKg != null && filtrePiece && <> · moyenne <strong style={{ color: 'var(--f-heading)' }}>{moyKg.toFixed(2).replace('.', ',')} {enLitres ? '€/L' : '€/kg'}</strong></>}
             {moyPoids != null && filtrePiece && <> · {enLitres ? 'volume' : 'poids'} moyen <strong style={{ color: 'var(--f-heading)' }}>{Math.round(moyPoids)} {enLitres ? 'ml' : 'g'}</strong></>}
             {!filtrePiece && <span style={{ color: 'var(--f-muted)' }}> · choisissez une pièce pour voir ses moyennes</span>}
           </p>
@@ -127,9 +128,9 @@ function AdminReleves() {
                 <button onClick={() => navigate(`/admin/referentiel?piece=${o.morceau_id}`)} className="flex-1 min-w-[140px] text-left font-medium hover:underline"
                   style={{ color: 'var(--f-heading)' }} title="Ouvrir la pièce dans la Bibliothèque">{piece?.nom || '?'}</button>
                 <span className="w-36 truncate">{o.magasin || '—'}</span>
-                <span className="w-24 text-right">{o.prix_kg ? `${parseFloat(o.prix_kg).toFixed(2)} ${litre ? '€/L' : '€/kg'}` : '—'}</span>
+                <span className="w-24 text-right">{o.prix_kg ? `${parseFloat(o.prix_kg).toFixed(2).replace('.', ',')} ${litre ? '€/L' : '€/kg'}` : '—'}</span>
                 <span className="w-20 text-right">{o.poids_g ? `${o.poids_g} ${litre ? 'ml' : 'g'}` : '—'}</span>
-                <span className="w-20 text-right">{o.prix_piece ? `${parseFloat(o.prix_piece).toFixed(2)} €` : ''}</span>
+                <span className="w-20 text-right">{o.prix_piece ? euros(o.prix_piece) : ''}</span>
                 <button onClick={() => supprimer(o)} title="Supprimer ce relevé" style={{ color: 'var(--f-danger)' }}><Trash2 size={14} /></button>
               </div>
             )

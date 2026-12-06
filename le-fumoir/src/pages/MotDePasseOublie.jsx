@@ -51,8 +51,8 @@ function MotDePasseOublie() {
           </p>
 
           <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Email</label>
-            <input type="email" value={email} onChange={e => setEmail(e.target.value)} required
+            <label htmlFor="motdepasseoublie-email" className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Email</label>
+            <input id="motdepasseoublie-email" type="email" value={email} onChange={e => setEmail(e.target.value)} required
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
 
@@ -61,7 +61,7 @@ function MotDePasseOublie() {
           <button type="submit" disabled={envoi}
             className="px-4 py-2 rounded-lg text-sm font-semibold self-start transition-opacity"
             style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)', opacity: envoi ? 0.6 : 1 }}>
-            {envoi ? 'Envoi...' : 'Envoyer le lien'}
+            {envoi ? 'Envoi…' : 'Envoyer le lien'}
           </button>
 
           <Link to="/connexion" className="text-xs text-center mt-2" style={{ color: 'var(--f-text)' }}>

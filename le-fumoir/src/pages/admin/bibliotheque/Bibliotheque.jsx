@@ -14,7 +14,7 @@ import { useNotifications } from '../../../context/NotificationContext'
 import { calculerPrixSuggere, coutFrais } from '../../../utils/prixSuggere'
 import { illustrationPour } from '../../../utils/illustration'
 import { envoyerPhoto } from '../../../utils/photos'
-import { deuxDecimales } from '../../../utils/montant'
+import { deuxDecimales, euros } from '../../../utils/montant'
 
 // Bibliothèque : la page centrale du catalogue. Une ligne = une pièce achetée + le(s) produit(s) vendu(s) avec.
 //  - Pièces (table morceaux), rangées par catégorie, avec leurs relevés de prix d'achat (observations_marche)
@@ -27,7 +27,6 @@ const champStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', 
 const champDiscret = { borderColor: 'transparent', background: 'transparent', color: 'var(--f-heading)' }
 // Unité de la pièce : au kg (poids en g) ou au litre (volume en ml)
 const unites = piece => (piece?.unite === 'L' ? { prix: '€/L', qte: 'ml', qteLong: 'Volume (ml)' } : { prix: '€/kg', qte: 'g', qteLong: 'Poids (g)' })
-const euros = n => `${(parseFloat(n) || 0).toFixed(2)} €`
 const grouper = (lignes, cle) => (lignes || []).reduce((acc, l) => { (acc[l[cle]] ||= []).push(l); return acc }, {})
 
 // Champ texte/nombre enregistré quand on quitte le champ (ou Entrée)
@@ -452,7 +451,7 @@ function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
                           <div className="w-24 flex justify-end">
                             {produit.formats?.length ? (
                               <button onClick={() => actions.ouvrir(produit)} className="flex flex-col items-end leading-tight" title="Prix par format : ouvrir la fiche">
-                                <span className="text-base font-semibold" style={{ color: 'var(--f-heading)' }}>dès {Math.min(...produit.formats.map(f => parseFloat(f.prix) || 0)).toFixed(2).replace('.00', '')} €</span>
+                                <span className="text-base font-semibold" style={{ color: 'var(--f-heading)' }}>dès {euros(Math.min(...produit.formats.map(f => parseFloat(f.prix) || 0)))}</span>
                                 <span className="text-[11px]" style={{ color: 'var(--f-muted)' }}>{produit.formats.length} format{produit.formats.length > 1 ? 's' : ''}</span>
                               </button>
                             ) : <ChampPrix produit={produit} prixConseille={conseille} onValide={v => actions.prix(produit, v)} />}
@@ -805,7 +804,7 @@ function Bibliotheque({ onglet = 'pieces' }) {
           ...optionsParDefaut(d.catalogue, m.categorie_id),
           nom: m.nom, prix, morceau_id: m.id, categorie_id: m.categorie_id, visible: false, photos: [],
         })
-        notifier(`« ${m.nom} » : fiche créée en brouillon à ${prix.toFixed(2)} €. Allumez l'interrupteur pour la mettre en vente.`)
+        notifier(`« ${m.nom} » : fiche créée en brouillon à ${euros(prix)}. Allumez l'interrupteur pour la mettre en vente.`)
         charger()
       } catch (e) { notifier('Fiche non créée : ' + e.message, 'erreur') }
     },
@@ -841,7 +840,7 @@ function Bibliotheque({ onglet = 'pieces' }) {
       const prix = parseFloat(String(valeur).replace(',', '.'))
       if (!(prix >= 0)) return action(null, null, 'Prix invalide.')
       if (produit.visible && !(prix > 0)) return action(null, null, "Un produit en vente doit avoir un prix : retirez-le d'abord de la boutique.")
-      action(() => supabase.from('produits').update({ prix }).eq('id', produit.id), `Prix de « ${produit.nom} » : ${prix.toFixed(2)} €`)
+      action(() => supabase.from('produits').update({ prix }).eq('id', produit.id), `Prix de « ${produit.nom} » : ${euros(prix)}`)
     },
 
     vente(produit) {

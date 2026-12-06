@@ -5,7 +5,7 @@ import { useNotifications } from '../../context/NotificationContext'
 import { appliquerCategoriesOption, TABLES_OPTIONS } from './produits/donnees'
 import Button from '../../components/ui/Button'
 import { supplementConseille } from '../../utils/prixSuggere'
-import { deuxDecimales } from '../../utils/montant'
+import { deuxDecimales, euros } from '../../utils/montant'
 
 const champStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
 
@@ -61,8 +61,8 @@ function CoutInsert({ o, config, modifier }) {
       {champ('cout_achat', 'Achat', '€', '0.01')}
       {champ('temps_min', 'Temps', 'min', '1')}
       {s ? (
-        <span className="flex items-center gap-2" title={`Revient ${s.revient.toFixed(2)} € (achat ${s.cout.toFixed(2)} € + ${s.mainOeuvre.toFixed(2)} € de travail à ${s.tauxHoraire} €/h), + ${s.marge} % de marge et les charges`}>
-          → conseillé <strong style={{ color: 'var(--f-accent)' }}>{s.prix.toFixed(2)} €</strong>
+        <span className="flex items-center gap-2" title={`Revient ${euros(s.revient)} (achat ${euros(s.cout)} + ${euros(s.mainOeuvre)} de travail à ${s.tauxHoraire} €/h), + ${s.marge} % de marge et les charges`}>
+          → conseillé <strong style={{ color: 'var(--f-accent)' }}>{euros(s.prix)}</strong>
           {Math.abs(s.prix - actuel) >= 0.01 && (
             <button type="button" onClick={() => modifier(o, { prix_supplement: s.prix })}
               className="px-1.5 py-0.5 rounded border" style={{ borderColor: 'var(--f-accent)', color: 'var(--f-accent)' }}>

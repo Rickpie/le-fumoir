@@ -5,8 +5,8 @@ import { supabase } from '../../../supabase'
 import { useNotifications } from '../../../context/NotificationContext'
 import Button from '../../../components/ui/Button'
 import { ETAPES, etape } from './statuts'
+import { euros } from '../../../utils/montant'
 
-const euros = n => `${(parseFloat(n) || 0).toFixed(2)} €`
 const date = d => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
 const surPlace = c => c.adresse_livraison === 'Récupération sur place'
 // Raison exacte renvoyée par une fonction serveur (ex. « Commande déjà encaissée ») plutôt qu'un message technique
@@ -173,7 +173,7 @@ function Commandes() {
         <h2 className="text-2xl" style={{ color: 'var(--f-heading)' }}>Commandes</h2>
         <div className="relative w-full sm:w-72">
           <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: 'var(--f-muted)' }} />
-          <input value={recherche} onChange={e => setRecherche(e.target.value)} placeholder="Client ou n° de commande…"
+          <input value={recherche} onChange={e => setRecherche(e.target.value)} placeholder="Client ou n° de commande…" aria-label="Rechercher une commande"
             className="w-full pl-9 pr-3 py-2 rounded-lg border text-sm outline-none"
             style={{ borderColor: 'var(--f-border)', background: 'var(--f-card)', color: 'var(--f-heading)' }} />
         </div>
@@ -181,7 +181,7 @@ function Commandes() {
 
       {nouvelle && (
         <div className="flex items-center gap-2 rounded-xl border px-4 py-3 text-sm"
-          style={{ borderColor: 'var(--f-purple)', background: 'rgba(176,155,255,0.1)', color: 'var(--f-heading)' }}>
+          style={{ borderColor: 'var(--f-purple)', background: 'color-mix(in srgb, var(--f-purple) 10%, transparent)', color: 'var(--f-heading)' }}>
           <Bell size={16} style={{ color: 'var(--f-purple)' }} /> Nouvelle commande payée à valider !
         </div>
       )}

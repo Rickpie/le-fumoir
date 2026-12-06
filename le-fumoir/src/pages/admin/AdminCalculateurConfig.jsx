@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
 import { useNotifications } from '../../context/NotificationContext'
 import { chargerCatalogue, calculerAlignements, texteAlignements, appliquerAlignements } from './produits/donnees'
+import { euros } from '../../utils/montant'
 
 const INPUT_STYLE = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
 
@@ -168,7 +169,7 @@ function AdminCalculateurConfig() {
     }
   }
 
-  if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement...</p>
+  if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement…</p>
 
   const inputStyle = INPUT_STYLE
 
@@ -214,7 +215,7 @@ function AdminCalculateurConfig() {
             <div className="pt-2 mt-1 border-t flex justify-between items-center" style={{ borderColor: 'var(--f-border)' }}>
               <span className="text-xs font-medium" style={{ color: 'var(--f-text)' }}>Total par tournée</span>
               <span className="text-base font-semibold" style={{ color: 'var(--f-accent)' }}>
-                {totalTournee.toFixed(2)} €
+                {euros(totalTournee)}
               </span>
             </div>
 
@@ -402,7 +403,7 @@ function AdminCalculateurConfig() {
             </label>
           </div>
           <p className="text-xs mt-3" style={{ color: 'var(--f-muted)' }}>
-            Valeur conseillée = frais de tournée ({totalTournee.toFixed(2)} €) + marge ({margePct} %) + charges ({chargesPct.toFixed(1)} %). Exemple : 3 pièces → {(Math.max(0, parseFloat(remise) || 0) * 2).toFixed(2)} € de remise.
+            Valeur conseillée = frais de tournée ({euros(totalTournee)}) + marge ({margePct} %) + charges ({chargesPct.toFixed(1)} %). Exemple : 3 pièces → {euros(Math.max(0, parseFloat(remise) || 0) * 2)} de remise.
           </p>
         </div>
 
@@ -412,7 +413,7 @@ function AdminCalculateurConfig() {
           className="px-5 py-2.5 rounded-lg text-sm font-semibold self-start transition-opacity"
           style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)', opacity: sauvegarde ? 0.6 : 1 }}
         >
-          {sauvegarde ? 'Enregistrement...' : 'Enregistrer la configuration'}
+          {sauvegarde ? 'Enregistrement…' : 'Enregistrer la configuration'}
         </button>
       </div>
     </div>

@@ -81,27 +81,27 @@ function Inscription() {
         {piege}
         <div className="flex gap-3">
           <div className="flex-1">
-            <label className="block text-sm mb-1 font-medium" style={labelStyle}>Prénom</label>
-            <input name="prenom" value={form.prenom} onChange={handleChange} required maxLength={60}
+            <label htmlFor="inscription-prenom" className="block text-sm mb-1 font-medium" style={labelStyle}>Prénom</label>
+            <input id="inscription-prenom" name="prenom" value={form.prenom} onChange={handleChange} required maxLength={60}
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
           <div className="flex-1">
-            <label className="block text-sm mb-1 font-medium" style={labelStyle}>Nom</label>
-            <input name="nom" value={form.nom} onChange={handleChange} required maxLength={60}
+            <label htmlFor="inscription-nom" className="block text-sm mb-1 font-medium" style={labelStyle}>Nom</label>
+            <input id="inscription-nom" name="nom" value={form.nom} onChange={handleChange} required maxLength={60}
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
         </div>
 
         <div>
-          <label className="block text-sm mb-1 font-medium" style={labelStyle}>Email</label>
-          <input name="email" type="email" value={form.email} onChange={handleChange} required maxLength={200}
+          <label htmlFor="inscription-email" className="block text-sm mb-1 font-medium" style={labelStyle}>Email</label>
+          <input id="inscription-email" name="email" type="email" value={form.email} onChange={handleChange} required maxLength={200}
             className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
         </div>
 
         <div>
-          <label className="block text-sm mb-1 font-medium" style={labelStyle}>Mot de passe</label>
+          <label htmlFor="inscription-mot-de-passe" className="block text-sm mb-1 font-medium" style={labelStyle}>Mot de passe</label>
           <div className="relative">
-            <input name="motDePasse" type={visible ? 'text' : 'password'} value={form.motDePasse} onChange={handleChange} required minLength={8} maxLength={72} placeholder="8 caractères minimum"
+            <input id="inscription-mot-de-passe" name="motDePasse" type={visible ? 'text' : 'password'} value={form.motDePasse} onChange={handleChange} required minLength={8} maxLength={72} placeholder="8 caractères minimum"
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none pr-10" style={inputStyle} />
             <button type="button" onClick={() => setVisible(v => !v)} tabIndex={-1}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-xs"
@@ -112,20 +112,20 @@ function Inscription() {
         </div>
 
         <div>
-          <label className="block text-sm mb-1 font-medium" style={labelStyle}>Adresse</label>
-          <input name="adresse" value={form.adresse} onChange={handleChange} required maxLength={200}
+          <label htmlFor="inscription-adresse" className="block text-sm mb-1 font-medium" style={labelStyle}>Adresse</label>
+          <input id="inscription-adresse" name="adresse" value={form.adresse} onChange={handleChange} required maxLength={200}
             className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
         </div>
 
         <div className="flex gap-3">
           <div className="flex-1">
-            <label className="block text-sm mb-1 font-medium" style={labelStyle}>Code postal</label>
-            <input name="code_postal" inputMode="numeric" pattern="[0-9]{5}" title="5 chiffres" value={form.code_postal} onChange={handleChange} required maxLength={10}
+            <label htmlFor="inscription-code-postal" className="block text-sm mb-1 font-medium" style={labelStyle}>Code postal</label>
+            <input id="inscription-code-postal" name="code_postal" inputMode="numeric" pattern="[0-9]{5}" title="5 chiffres" value={form.code_postal} onChange={handleChange} required maxLength={10}
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
           <div className="flex-1">
-            <label className="block text-sm mb-1 font-medium" style={labelStyle}>Téléphone</label>
-            <input name="telephone" type="tel" value={form.telephone} onChange={handleChange} maxLength={20}
+            <label htmlFor="inscription-telephone" className="block text-sm mb-1 font-medium" style={labelStyle}>Téléphone</label>
+            <input id="inscription-telephone" name="telephone" type="tel" value={form.telephone} onChange={handleChange} maxLength={20}
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
         </div>
@@ -136,7 +136,7 @@ function Inscription() {
           className="py-2 px-4 rounded-lg text-sm font-semibold transition-opacity"
           style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)', opacity: chargement ? 0.6 : 1 }}
         >
-          {chargement ? 'Inscription...' : 'Créer mon compte'}
+          {chargement ? 'Inscription…' : 'Créer mon compte'}
         </button>
       </form>
 

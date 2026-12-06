@@ -45,7 +45,7 @@ function Contact() {
 
   if (chargement) return (
     <div className="flex items-center justify-center h-40">
-      <p style={{ color: 'var(--f-text)' }}>Chargement...</p>
+      <p style={{ color: 'var(--f-text)' }}>Chargement…</p>
     </div>
   )
 
@@ -79,25 +79,25 @@ function Contact() {
           style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)', position: 'relative' }}>
           {piege}
           <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Votre nom</label>
-            <input value={nom} onChange={e => setNom(e.target.value)} required maxLength={100}
+            <label htmlFor="contact-votre-nom" className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Votre nom</label>
+            <input id="contact-votre-nom" value={nom} onChange={e => setNom(e.target.value)} required maxLength={100}
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
           <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Votre email</label>
-            <input type="email" value={email} onChange={e => setEmail(e.target.value)} required maxLength={200}
+            <label htmlFor="contact-votre-email" className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Votre email</label>
+            <input id="contact-votre-email" type="email" value={email} onChange={e => setEmail(e.target.value)} required maxLength={200}
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
           <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Votre message</label>
-            <textarea value={message} onChange={e => setMessage(e.target.value)} required rows={5} maxLength={5000}
+            <label htmlFor="contact-votre-message" className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Votre message</label>
+            <textarea id="contact-votre-message" value={message} onChange={e => setMessage(e.target.value)} required rows={5} maxLength={5000}
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
           {erreur && <p className="text-xs" style={{ color: 'var(--f-danger)' }}>{erreur}</p>}
           <button type="submit" disabled={envoi}
             className="px-4 py-2 rounded-lg text-sm font-semibold self-start transition-opacity"
             style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)', opacity: envoi ? 0.6 : 1 }}>
-            {envoi ? 'Envoi...' : 'Envoyer'}
+            {envoi ? 'Envoi…' : 'Envoyer'}
           </button>
         </form>
       )}

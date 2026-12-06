@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../supabase'
 import { useNotifications } from '../../context/NotificationContext'
+import { euros } from '../../utils/montant'
 
 const STATUTS = [
   { valeur: 'expediee', label: 'Expédiée',  couleur: 'var(--f-blue)', bg: 'rgba(74,144,217,0.09)' },
@@ -77,7 +78,7 @@ function AdminCommandesHistorique() {
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3">
         {[
-          { label: 'CA réalisé', valeur: `${caRealise.toFixed(2)} €`, sous: `${nbExpediees} commande${nbExpediees > 1 ? 's' : ''} expédiée${nbExpediees > 1 ? 's' : ''}`, couleur: 'var(--f-success)' },
+          { label: 'CA réalisé', valeur: euros(caRealise), sous: `${nbExpediees} commande${nbExpediees > 1 ? 's' : ''} expédiée${nbExpediees > 1 ? 's' : ''}`, couleur: 'var(--f-success)' },
           { label: 'Total historique', valeur: commandes.length, sous: 'commandes terminées', couleur: 'var(--f-amber)' },
         ].map(({ label, valeur, sous, couleur }) => (
           <div key={label} className="rounded-xl p-4 border relative overflow-hidden" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
@@ -92,7 +93,7 @@ function AdminCommandesHistorique() {
       {/* Recherche + Filtres */}
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <input type="text" placeholder="Rechercher par nom ou numéro de commande..."
+          <input type="text" placeholder="Rechercher par nom ou numéro de commande…"
             value={recherche} onChange={e => setRecherche(e.target.value)}
             className="w-full px-3 py-2 pl-8 rounded-lg border text-sm outline-none"
             style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)', color: 'var(--f-heading)' }} />
@@ -148,7 +149,7 @@ function AdminCommandesHistorique() {
                     <p className="text-xs mt-0.5" style={{ color: 'var(--f-muted)' }}>#{c.id.slice(0, 8).toUpperCase()}</p>
                   </div>
                   <div className="flex-shrink-0 text-right">
-                    <p className="text-base font-bold" style={{ color: 'var(--f-accent)' }}>{c.total != null ? `${parseFloat(c.total).toFixed(2)} €` : '—'}</p>
+                    <p className="text-base font-bold" style={{ color: 'var(--f-accent)' }}>{c.total != null ? euros(c.total) : '—'}</p>
                     <p className="text-xs" style={{ color: 'var(--f-muted)' }}>{new Date(c.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
                   </div>
                   <span style={{ color: 'var(--f-muted)', fontSize: '0.65rem', marginLeft: 4 }}>{ouvert ? '▲' : '▼'}</span>
@@ -166,12 +167,12 @@ function AdminCommandesHistorique() {
                               <span className="flex-1 text-sm font-medium" style={{ color: 'var(--f-heading)' }}>{l.nom || '—'}</span>
                               <span className="text-xs font-medium px-2" style={{ color: 'var(--f-text)' }}>× {l.quantite || 1}</span>
                               <span className="text-sm font-semibold" style={{ color: 'var(--f-accent)', minWidth: 60, textAlign: 'right' }}>
-                                {l.prix_unitaire != null ? `${parseFloat(l.prix_unitaire).toFixed(2)} €` : ''}
+                                {l.prix_unitaire != null ? euros(l.prix_unitaire) : ''}
                               </span>
                             </div>
                           ))}
                           <div className="flex justify-end px-3 py-2.5" style={{ background: 'var(--f-sidebar)', borderTop: '1px solid var(--f-border)' }}>
-                            <span className="text-sm font-bold" style={{ color: 'var(--f-accent)' }}>Total : {parseFloat(c.total || 0).toFixed(2)} €</span>
+                            <span className="text-sm font-bold" style={{ color: 'var(--f-accent)' }}>Total : {euros(c.total || 0)}</span>
                           </div>
                         </div>
                       </div>

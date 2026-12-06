@@ -37,7 +37,7 @@ function FAQ() {
 
   if (chargement) return (
     <div className="flex items-center justify-center h-40">
-      <p style={{ color: 'var(--f-text)' }}>Chargement...</p>
+      <p style={{ color: 'var(--f-text)' }}>Chargement…</p>
     </div>
   )
 

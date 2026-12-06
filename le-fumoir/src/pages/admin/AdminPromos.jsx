@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
 import { useNotifications } from '../../context/NotificationContext'
+import { euros } from '../../utils/montant'
 
 const inputStyle = { background: 'var(--f-bg)', borderColor: 'var(--f-border)', color: 'var(--f-heading)' }
 
@@ -67,39 +68,39 @@ function AdminPromos() {
       {/* Formulaire création */}
       <div className="rounded-xl border p-5 mb-8" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
         <h3 className="text-sm font-semibold mb-4" style={{ color: 'var(--f-accent)' }}>Créer un code promo</h3>
-        {erreur && <p className="text-xs mb-3 p-2 rounded" style={{ background: 'rgba(176,58,46,0.15)', color: '#E74C3C' }}>{erreur}</p>}
+        {erreur && <p className="text-xs mb-3 p-2 rounded" style={{ background: 'color-mix(in srgb, var(--f-danger) 15%, transparent)', color: 'var(--f-danger)' }}>{erreur}</p>}
         <form onSubmit={creer} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Code *</label>
-            <input value={form.code} onChange={e => setForm(p => ({ ...p, code: e.target.value.toUpperCase() }))}
+            <label htmlFor="adminpromos-code" className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Code *</label>
+            <input id="adminpromos-code" value={form.code} onChange={e => setForm(p => ({ ...p, code: e.target.value.toUpperCase() }))}
               placeholder="EX: BIENVENUE10" required
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none font-mono" style={inputStyle} />
           </div>
           <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Description (interne)</label>
-            <input value={form.description} onChange={e => setForm(p => ({ ...p, description: e.target.value }))}
+            <label htmlFor="adminpromos-description-interne" className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Description (interne)</label>
+            <input id="adminpromos-description-interne" value={form.description} onChange={e => setForm(p => ({ ...p, description: e.target.value }))}
               placeholder="Ex: Code bienvenue nouveaux clients"
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
           <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Type de réduction *</label>
-            <select value={form.type} onChange={e => setForm(p => ({ ...p, type: e.target.value }))}
+            <label htmlFor="adminpromos-type-de-reduction" className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Type de réduction *</label>
+            <select id="adminpromos-type-de-reduction" value={form.type} onChange={e => setForm(p => ({ ...p, type: e.target.value }))}
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle}>
               <option value="percent">Pourcentage (%)</option>
               <option value="fixed">Montant fixe (€)</option>
             </select>
           </div>
           <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>
+            <label htmlFor="adminpromos-valeur" className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>
               Valeur * {form.type === 'percent' ? '(%)' : '(€)'}
             </label>
-            <input type="number" min="1" max={form.type === 'percent' ? 100 : undefined} step="0.01"
+            <input id="adminpromos-valeur" type="number" min="1" max={form.type === 'percent' ? 100 : undefined} step="0.01"
               value={form.valeur} onChange={e => setForm(p => ({ ...p, valeur: e.target.value }))} required
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
           <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Nb max d'utilisations (vide = illimité)</label>
-            <input type="number" min="1" value={form.max_utilisations}
+            <label htmlFor="adminpromos-nb-max-d-utilisations-vide-ill" className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Nb max d'utilisations (vide = illimité)</label>
+            <input id="adminpromos-nb-max-d-utilisations-vide-ill" type="number" min="1" value={form.max_utilisations}
               onChange={e => setForm(p => ({ ...p, max_utilisations: e.target.value }))}
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
@@ -107,7 +108,7 @@ function AdminPromos() {
             <button type="submit" disabled={creation}
               className="px-4 py-2 rounded-lg text-sm font-semibold transition-opacity"
               style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)', opacity: creation ? 0.6 : 1 }}>
-              {creation ? 'Création...' : 'Créer le code'}
+              {creation ? 'Création…' : 'Créer le code'}
             </button>
           </div>
         </form>
@@ -117,7 +118,7 @@ function AdminPromos() {
       <div>
         <h3 className="text-sm font-semibold mb-3" style={{ color: 'var(--f-accent)' }}>Codes actifs</h3>
         {chargement ? (
-          <p className="text-sm" style={{ color: 'var(--f-text)' }}>Chargement...</p>
+          <p className="text-sm" style={{ color: 'var(--f-text)' }}>Chargement…</p>
         ) : promos.length === 0 ? (
           <p className="text-sm" style={{ color: 'var(--f-muted)' }}>Aucun code promo actif pour le moment.</p>
         ) : (
@@ -135,7 +136,7 @@ function AdminPromos() {
                   <tr key={p.id} style={{ borderBottom: i < promos.length - 1 ? '1px solid var(--f-border)' : 'none', background: i % 2 ? 'var(--f-bg)' : 'transparent' }}>
                     <td className="px-4 py-3 font-mono font-semibold" style={{ color: 'var(--f-accent)' }}>{p.code}</td>
                     <td className="px-4 py-3" style={{ color: 'var(--f-heading)' }}>
-                      {p.coupon?.percent_off ? `${p.coupon.percent_off}%` : p.coupon?.amount_off ? `${(p.coupon.amount_off / 100).toFixed(2)} €` : '—'}
+                      {p.coupon?.percent_off ? `${p.coupon.percent_off}%` : p.coupon?.amount_off ? euros(p.coupon.amount_off / 100) : '—'}
                     </td>
                     <td className="px-4 py-3" style={{ color: 'var(--f-text)' }}>
                       {p.times_redeemed ?? 0}{p.max_redemptions ? ` / ${p.max_redemptions}` : ''}

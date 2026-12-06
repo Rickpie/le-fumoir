@@ -29,7 +29,7 @@ function AdminConservation() {
   async function modifier(m, champs) {
     const { error } = await supabase.from('modeles_conservation').update(champs).eq('id', m.id)
     if (error) return notifier('Modification non enregistrée : ' + error.message, 'erreur')
-    notifier(`« ${champs.nom || m.nom} » enregistré${usages[m.id] ? ` (${usages[m.id]} fiche(s) mises à jour)` : ''}`)
+    notifier(`« ${champs.nom || m.nom} » enregistré${usages[m.id] ? ` (${usages[m.id]} fiche${usages[m.id] > 1 ? 's' : ''} mise${usages[m.id] > 1 ? 's' : ''} à jour)` : ''}`)
     charger()
   }
 
@@ -46,7 +46,7 @@ function AdminConservation() {
 
   async function supprimer(m) {
     const n = usages[m.id] || 0
-    if (!(await confirmer(`Supprimer le modèle « ${m.nom} » ?${n ? `\n${n} fiche(s) l'utilisent : elles afficheront le texte par défaut.` : ''}`, { danger: true }))) return
+    if (!(await confirmer(`Supprimer le modèle « ${m.nom} » ?${n ? `\n${n > 1 ? `${n} fiches l'utilisent : elles afficheront` : `1 fiche l'utilise : elle affichera`} le texte par défaut.` : ''}`, { danger: true }))) return
     const { error } = await supabase.from('modeles_conservation').delete().eq('id', m.id)
     if (error) return notifier('Suppression impossible : ' + error.message, 'erreur')
     notifier('Modèle supprimé')
@@ -72,8 +72,8 @@ function AdminConservation() {
               onKeyDown={e => e.key === 'Enter' && e.currentTarget.blur()}
               className="flex-1 px-2 py-1 rounded border text-lg f-display outline-none focus:border-[var(--f-accent)]"
               style={{ borderColor: 'transparent', background: 'transparent', color: 'var(--f-accent)' }} />
-            <span className="text-xs" style={{ color: 'var(--f-muted)' }}>{usages[m.id] || 0} fiche(s)</span>
-            <button onClick={() => supprimer(m)} title="Supprimer le modèle" style={{ color: 'var(--f-danger)' }}><Trash2 size={15} /></button>
+            <span className="text-xs" style={{ color: 'var(--f-muted)' }}>{usages[m.id] || 0} fiche{usages[m.id] > 1 ? 's' : ''}</span>
+            <button onClick={() => supprimer(m)} title="Supprimer le modèle" aria-label="Supprimer le modèle" style={{ color: 'var(--f-danger)' }}><Trash2 size={15} /></button>
           </div>
           <textarea defaultValue={m.texte} key={`t${m.id}${m.texte}`} rows={3} placeholder="Texte affiché au client sur la fiche produit…"
             onBlur={e => { if (e.target.value !== m.texte) modifier(m, { texte: e.target.value.trim() }) }}

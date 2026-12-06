@@ -13,7 +13,7 @@ function AdminContact() {
   const [succes, setSucces] = useState(false)
 
   async function chargerDonnees() {
-    const { data: page } = await supabase.from('contact_page').select('*').limit(1).single()
+    const { data: page } = await supabase.from('contact_page').select('*').limit(1).maybeSingle()
     if (page) {
       setPageId(page.id)
       setContenu(page.contenu || '')
@@ -50,7 +50,7 @@ function AdminContact() {
     setEnregistrement(false)
   }
 
-  if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement...</p>
+  if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement…</p>
 
   const inputStyle = { borderColor: 'var(--f-border)', background: 'var(--f-bg)', color: 'var(--f-heading)' }
 
@@ -59,15 +59,15 @@ function AdminContact() {
       <h2 className="text-lg font-medium mb-4" style={{ color: 'var(--f-heading)' }}>Page Infos & Contact</h2>
 
       <div className="rounded-xl border p-4 mb-8 max-w-2xl flex flex-col gap-3" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
-        <div>
-          <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Email de contact affiché</label>
-          <input value={emailContact} onChange={e => setEmailContact(e.target.value)}
+        <label className="block">
+          <span className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Email de contact affiché</span>
+          <input type="email" value={emailContact} onChange={e => setEmailContact(e.target.value)}
             placeholder="pc.lefumoir@gmail.com"
             className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
-        </div>
+        </label>
 
         <div>
-          <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Texte explicatif</label>
+          <p className="text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Texte explicatif (affiché en haut de la page FAQ)</p>
           <EditeurTexte contenu={contenu} onChange={setContenu} />
         </div>
 
@@ -76,7 +76,7 @@ function AdminContact() {
         <button onClick={enregistrer} disabled={enregistrement}
           className="px-4 py-2 rounded-lg text-sm font-semibold self-start transition-opacity"
           style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)', opacity: enregistrement ? 0.6 : 1 }}>
-          {enregistrement ? 'Enregistrement...' : 'Enregistrer'}
+          {enregistrement ? 'Enregistrement…' : 'Enregistrer'}
         </button>
       </div>
     </div>

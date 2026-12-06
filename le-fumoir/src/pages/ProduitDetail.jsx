@@ -196,7 +196,7 @@ function ProduitDetail() {
 
   if (chargement) return (
     <div className="flex items-center justify-center h-40">
-      <p style={{ color: 'var(--f-text)' }}>Chargement...</p>
+      <p style={{ color: 'var(--f-text)' }}>Chargement…</p>
     </div>
   )
 
@@ -304,7 +304,7 @@ function ProduitDetail() {
         {/* Contenance (formats) */}
         {formats.length > 0 && (
           <div className="mb-6">
-            <label className="text-sm font-medium block mb-2" style={{ color: 'var(--f-heading)' }}>Contenance</label>
+            <p className="text-sm font-medium block mb-2" style={{ color: 'var(--f-heading)' }}>Contenance</p>
             <div className="flex flex-wrap gap-2">
               {formats.map(f => (
                 <button key={f.id} type="button" onClick={() => setFormatId(f.id)}
@@ -323,7 +323,7 @@ function ProduitDetail() {
         {epices.length > 0 && (
           <div className="mb-6">
             <div className="flex items-center justify-between mb-2">
-              <label className="text-sm font-medium" style={{ color: 'var(--f-heading)' }}>Épices</label>
+              <p className="text-sm font-medium" style={{ color: 'var(--f-heading)' }}>Épices</p>
               <span className="text-xs" style={{ color: 'var(--f-text)' }}>
                 1re gratuite · +0,20 € par épice supplémentaire
               </span>
@@ -391,7 +391,7 @@ function ProduitDetail() {
         {/* Inserts */}
         {inserts.length > 0 && (
           <div className="mb-6">
-            <label className="block text-sm font-medium mb-2" style={{ color: 'var(--f-heading)' }}>Inserts (optionnel)</label>
+            <p className="block text-sm font-medium mb-2" style={{ color: 'var(--f-heading)' }}>Inserts (optionnel)</p>
             <div className="flex flex-wrap gap-2">
               {inserts.map(ins => {
                 const actif = !!insertsChoisis.find(i => i.id === ins.id)
@@ -413,15 +413,15 @@ function ProduitDetail() {
 
         {/* Quantité */}
         <div className="mb-6">
-          <label className="block text-sm font-medium mb-2" style={{ color: 'var(--f-heading)' }}>Quantité</label>
+          <p className="block text-sm font-medium mb-2" style={{ color: 'var(--f-heading)' }}>Quantité</p>
           <div className="flex items-center gap-3">
-            <button onClick={() => setQuantite(q => Math.max(1, q - 1))}
+            <button onClick={() => setQuantite(q => Math.max(1, q - 1))} aria-label="Retirer un"
               className="w-8 h-8 rounded-lg font-medium flex items-center justify-center"
               style={{ background: 'var(--f-bg)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>
               <Minus size={14} strokeWidth={2.5} />
             </button>
             <span className="text-sm font-medium" style={{ color: 'var(--f-heading)' }}>{quantite}</span>
-            <button onClick={() => setQuantite(q => Math.min(QUANTITE_MAX, q + 1))}
+            <button onClick={() => setQuantite(q => Math.min(QUANTITE_MAX, q + 1))} aria-label="Ajouter un"
               className="w-8 h-8 rounded-lg font-medium flex items-center justify-center"
               style={{ background: 'var(--f-bg)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>
               <Plus size={14} strokeWidth={2.5} />

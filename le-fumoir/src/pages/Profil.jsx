@@ -127,36 +127,36 @@ function ContenuProfil() {
         <form onSubmit={enregistrer} className="rounded-xl border p-4 flex flex-col gap-3"
           style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
           <div>
-            <label className="block text-xs mb-1 font-medium" style={labelStyle}>Email</label>
-            <input value={utilisateur?.email || ''} disabled
+            <label htmlFor="profil-email" className="block text-xs mb-1 font-medium" style={labelStyle}>Email</label>
+            <input id="profil-email" value={utilisateur?.email || ''} disabled
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none opacity-50" style={inputStyle} />
           </div>
           <div className="flex gap-3">
             <div className="flex-1">
-              <label className="block text-xs mb-1 font-medium" style={labelStyle}>Prénom</label>
-              <input value={prenom} onChange={e => setPrenom(e.target.value)}
+              <label htmlFor="profil-prenom" className="block text-xs mb-1 font-medium" style={labelStyle}>Prénom</label>
+              <input id="profil-prenom" value={prenom} onChange={e => setPrenom(e.target.value)}
                 className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
             </div>
             <div className="flex-1">
-              <label className="block text-xs mb-1 font-medium" style={labelStyle}>Nom</label>
-              <input value={nom} onChange={e => setNom(e.target.value)}
+              <label htmlFor="profil-nom" className="block text-xs mb-1 font-medium" style={labelStyle}>Nom</label>
+              <input id="profil-nom" value={nom} onChange={e => setNom(e.target.value)}
                 className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
             </div>
           </div>
           <div>
-            <label className="block text-xs mb-1 font-medium" style={labelStyle}>Adresse de livraison</label>
-            <input value={adresse} onChange={e => setAdresse(e.target.value)}
+            <label htmlFor="profil-adresse-de-livraison" className="block text-xs mb-1 font-medium" style={labelStyle}>Adresse de livraison</label>
+            <input id="profil-adresse-de-livraison" value={adresse} onChange={e => setAdresse(e.target.value)}
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
           </div>
           <div className="flex gap-3">
             <div className="flex-1">
-              <label className="block text-xs mb-1 font-medium" style={labelStyle}>Code postal</label>
-              <input value={codePostal} onChange={e => setCodePostal(e.target.value)}
+              <label htmlFor="profil-code-postal" className="block text-xs mb-1 font-medium" style={labelStyle}>Code postal</label>
+              <input id="profil-code-postal" value={codePostal} onChange={e => setCodePostal(e.target.value)}
                 className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
             </div>
             <div className="flex-1">
-              <label className="block text-xs mb-1 font-medium" style={labelStyle}>Téléphone</label>
-              <input value={telephone} onChange={e => setTelephone(e.target.value)}
+              <label htmlFor="profil-telephone" className="block text-xs mb-1 font-medium" style={labelStyle}>Téléphone</label>
+              <input id="profil-telephone" value={telephone} onChange={e => setTelephone(e.target.value)}
                 className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
             </div>
           </div>
@@ -164,7 +164,7 @@ function ContenuProfil() {
           <button type="submit" disabled={enregistrement}
             className="px-4 py-2 rounded-lg text-sm font-semibold self-start transition-opacity"
             style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)', opacity: enregistrement ? 0.6 : 1 }}>
-            {enregistrement ? 'Enregistrement...' : 'Enregistrer'}
+            {enregistrement ? 'Enregistrement…' : 'Enregistrer'}
           </button>
         </form>
       </div>
@@ -197,7 +197,7 @@ function ContenuProfil() {
           <button type="submit" disabled={mdpChargement}
             className="px-4 py-2 rounded-lg text-sm font-semibold self-start transition-opacity"
             style={{ background: 'var(--f-card)', color: 'var(--f-heading)', border: '1px solid var(--f-border)', opacity: mdpChargement ? 0.6 : 1 }}>
-            {mdpChargement ? 'Modification...' : 'Changer le mot de passe'}
+            {mdpChargement ? 'Modification…' : 'Changer le mot de passe'}
           </button>
         </form>
       </div>
@@ -206,7 +206,7 @@ function ContenuProfil() {
       <div>
         <h2 className="text-lg font-medium mb-4" style={{ color: 'var(--f-heading)' }}>Mes commandes</h2>
         {chargementCommandes ? (
-          <p className="text-sm" style={{ color: 'var(--f-text)' }}>Chargement...</p>
+          <p className="text-sm" style={{ color: 'var(--f-text)' }}>Chargement…</p>
         ) : commandes.length === 0 ? (
           <div className="rounded-xl border p-6 text-center" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
             <p className="text-3xl mb-2">🛍️</p>
@@ -293,7 +293,7 @@ function ContenuProfil() {
           <button onClick={supprimerCompte} disabled={suppressionEnCours}
             className="px-4 py-2 rounded-lg text-sm font-semibold transition-opacity"
             style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.4)', opacity: suppressionEnCours ? 0.6 : 1 }}>
-            {suppressionEnCours ? 'Suppression...' : 'Supprimer mon compte'}
+            {suppressionEnCours ? 'Suppression…' : 'Supprimer mon compte'}
           </button>
         </div>
       </div>

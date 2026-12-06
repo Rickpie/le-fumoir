@@ -1,5 +1,6 @@
 import { supabase } from '../../../supabase'
 import { calculerPrixSuggere } from '../../../utils/prixSuggere'
+import { euros } from '../../../utils/montant'
 
 // Charge en une fois tout ce dont l'écran Produits a besoin.
 export async function chargerCatalogue() {
@@ -223,7 +224,7 @@ export function calculerAlignements(catalogue, ids = catalogue.produits.map(p =>
 }
 
 export function texteAlignements({ changements, sansCalcul }) {
-  const lignes = changements.slice(0, 15).map(c => `${c.nom} : ${c.ancien.toFixed(2)} € → ${c.nouveau} €`)
+  const lignes = changements.slice(0, 15).map(c => `${c.nom} : ${euros(c.ancien)} → ${c.nouveau} €`)
   if (changements.length > 15) lignes.push(`… et ${changements.length - 15} autre(s)`)
   if (sansCalcul.length) lignes.push('', `${sansCalcul.length} produit(s) ignoré(s) : pas de pièce ou pas de relevé de prix.`)
   return lignes.join('\n')

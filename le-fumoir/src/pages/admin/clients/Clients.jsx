@@ -6,8 +6,8 @@ import { supabase } from '../../../supabase'
 import { useNotifications } from '../../../context/NotificationContext'
 import Button from '../../../components/ui/Button'
 import { etape } from '../commandes/statuts'
+import { euros } from '../../../utils/montant'
 
-const euros = n => `${(parseFloat(n) || 0).toFixed(2)} €`
 const dateCourte = d => (d ? new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : '—')
 const PAYEES = ['confirmee', 'en_preparation', 'expediee']
 const nomComplet = c => [c.prenom, c.nom].filter(Boolean).join(' ') || c.email || 'Sans nom'
@@ -27,7 +27,7 @@ function FicheClient({ client, messages, onFerme, onMaj, onSupprime }) {
 
   async function basculerBan() {
     const banni = !client.banni
-    if (banni && !(await confirmer(`Bannir ${nomComplet(client)} ?\nIl ne pourra plus se connecter ni commander.`, { danger: true, texteBouton: 'Bannir' }))) return
+    if (banni && !(await confirmer(`Bannir ${nomComplet(client)} ?\nCe compte ne pourra plus se connecter ni commander.`, { danger: true, texteBouton: 'Bannir' }))) return
     const { error } = await supabase.from('profils').update({ banni }).eq('id', client.id)
     if (error) return notifier(error.message, 'erreur')
     onMaj({ banni })
@@ -74,13 +74,13 @@ function FicheClient({ client, messages, onFerme, onMaj, onSupprime }) {
             {ligne(MapPin, [client.adresse, client.code_postal].filter(Boolean).join(' — '))}
           </section>
 
-          <section className="flex flex-col gap-1">
-            <label className="text-xs font-medium" style={{ color: 'var(--f-text)' }}>Note privée (visible par vous seul)</label>
+          <label className="flex flex-col gap-1">
+            <span className="text-xs font-medium" style={{ color: 'var(--f-text)' }}>Note privée (visible par vous seul)</span>
             <textarea value={note} onChange={e => setNote(e.target.value)} onBlur={enregistrerNote} rows={3}
               placeholder="ex : préfère le retrait sur place, allergique aux noix…"
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none resize-y"
               style={{ borderColor: 'var(--f-border)', background: 'var(--f-card)', color: 'var(--f-heading)' }} />
-          </section>
+          </label>
 
           <section className="flex flex-col gap-2">
             <h3 className="text-sm uppercase tracking-wider flex items-center gap-2" style={{ color: 'var(--f-muted)' }}>
@@ -160,11 +160,11 @@ function Clients() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-2xl" style={{ color: 'var(--f-heading)' }}>Clients</h2>
-          <p className="text-xs" style={{ color: 'var(--f-muted)' }}>{clients.length} compte(s) · {clients.filter(c => c.depense > 0).length} ont déjà acheté</p>
+          <p className="text-xs" style={{ color: 'var(--f-muted)' }}>{clients.length} compte{clients.length > 1 ? 's' : ''} · {clients.filter(c => c.depense > 0).length} avec au moins un achat</p>
         </div>
         <div className="relative w-full sm:w-72">
           <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: 'var(--f-muted)' }} />
-          <input value={recherche} onChange={e => setRecherche(e.target.value)} placeholder="Nom, email, téléphone…"
+          <input value={recherche} onChange={e => setRecherche(e.target.value)} placeholder="Nom, email, téléphone…" aria-label="Rechercher un client"
             className="w-full pl-9 pr-3 py-2 rounded-lg border text-sm outline-none"
             style={{ borderColor: 'var(--f-border)', background: 'var(--f-card)', color: 'var(--f-heading)' }} />
         </div>

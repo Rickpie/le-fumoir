@@ -1,41 +1,8 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../../supabase'
+import ChampFacture from './ChampFacture'
+import { CONDITIONS_PAR_DEFAUT, MENTIONS_PAR_DEFAUT } from './facturation'
 import { useNotifications } from '../../context/NotificationContext'
-
-const inputStyle = {
-  border: '1px solid var(--f-border)',
-  background: 'var(--f-bg)',
-  color: 'var(--f-heading)',
-  borderRadius: '8px',
-  padding: '6px 10px',
-  fontSize: '0.875rem',
-  width: '100%',
-  outline: 'none',
-}
-
-const labelStyle = {
-  fontSize: '0.68rem',
-  fontWeight: '700',
-  letterSpacing: '0.08em',
-  textTransform: 'uppercase',
-  color: 'var(--f-text)',
-  marginBottom: '4px',
-  display: 'block',
-}
-
-function Champ({ label, value, onChange, placeholder, type = 'text', multiline = false }) {
-  return (
-    <div>
-      <label style={labelStyle}>{label}</label>
-      {multiline
-        ? <textarea value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} rows={3}
-            style={{ ...inputStyle, resize: 'vertical' }} />
-        : <input type={type} value={value} onChange={e => onChange(e.target.value)}
-            placeholder={placeholder} style={inputStyle} />
-      }
-    </div>
-  )
-}
 
 function AdminParametresFacturation() {
   const { notifier } = useNotifications()
@@ -53,8 +20,8 @@ function AdminParametresFacturation() {
           vendeur_siret: '',
           vendeur_email: '',
           vendeur_telephone: '',
-          conditions_paiement: 'Paiement à réception de la facture.',
-          mentions_legales: "TVA non applicable, art. 293 B du CGI. Pas d'escompte pour paiement anticipé. Pénalité de retard : 3 fois le taux d'intérêt légal. Indemnité forfaitaire de recouvrement : 40 €.",
+          conditions_paiement: CONDITIONS_PAR_DEFAUT,
+          mentions_legales: MENTIONS_PAR_DEFAUT,
         })
         setChargement(false)
       })
@@ -85,7 +52,7 @@ function AdminParametresFacturation() {
     setEnregistrement(false)
   }
 
-  if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement...</p>
+  if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement…</p>
 
   return (
     <div>
@@ -98,23 +65,23 @@ function AdminParametresFacturation() {
         {/* Infos vendeur */}
         <div className="rounded-xl border p-4 flex flex-col gap-3" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
           <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--f-accent)' }}>Vos informations</p>
-          <Champ label="Nom / Raison sociale" value={params.vendeur_nom || ''} onChange={v => maj('vendeur_nom', v)} />
-          <Champ label="Adresse complète" value={params.vendeur_adresse || ''} onChange={v => maj('vendeur_adresse', v)} multiline placeholder={"15 rue des Fumeurs\n75001 Paris"} />
-          <Champ label="SIRET" value={params.vendeur_siret || ''} onChange={v => maj('vendeur_siret', v)} placeholder="XXX XXX XXX XXXXX" />
-          <Champ label="Email" value={params.vendeur_email || ''} onChange={v => maj('vendeur_email', v)} type="email" />
-          <Champ label="Téléphone" value={params.vendeur_telephone || ''} onChange={v => maj('vendeur_telephone', v)} placeholder="06 XX XX XX XX" />
+          <ChampFacture label="Nom / Raison sociale" value={params.vendeur_nom || ''} onChange={v => maj('vendeur_nom', v)} />
+          <ChampFacture label="Adresse complète" value={params.vendeur_adresse || ''} onChange={v => maj('vendeur_adresse', v)} multiline placeholder={"15 rue des Fumeurs\n75001 Paris"} />
+          <ChampFacture label="SIRET" value={params.vendeur_siret || ''} onChange={v => maj('vendeur_siret', v)} placeholder="XXX XXX XXX XXXXX" />
+          <ChampFacture label="Email" value={params.vendeur_email || ''} onChange={v => maj('vendeur_email', v)} type="email" />
+          <ChampFacture label="Téléphone" value={params.vendeur_telephone || ''} onChange={v => maj('vendeur_telephone', v)} placeholder="06 XX XX XX XX" />
         </div>
 
         {/* Textes par défaut */}
         <div className="rounded-xl border p-4 flex flex-col gap-3" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
           <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--f-accent)' }}>Textes par défaut</p>
-          <Champ
+          <ChampFacture
             label="Conditions de paiement"
             value={params.conditions_paiement || ''}
             onChange={v => maj('conditions_paiement', v)}
             multiline
           />
-          <Champ
+          <ChampFacture
             label="Mentions légales"
             value={params.mentions_legales || ''}
             onChange={v => maj('mentions_legales', v)}
@@ -135,7 +102,7 @@ function AdminParametresFacturation() {
           <button onClick={enregistrer} disabled={enregistrement}
             className="px-4 py-2 rounded-lg text-sm font-semibold"
             style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)', opacity: enregistrement ? 0.6 : 1 }}>
-            {enregistrement ? 'Enregistrement...' : 'Enregistrer'}
+            {enregistrement ? 'Enregistrement…' : 'Enregistrer'}
           </button>
           {succes && <span className="text-xs" style={{ color: 'var(--f-success)' }}>✓ Enregistré — ces données seront utilisées pour les prochaines factures</span>}
         </div>

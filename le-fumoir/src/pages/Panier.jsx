@@ -246,7 +246,7 @@ function Panier() {
             disabled={chargementPaiement || !cgvAcceptees || seulementAccompagnements || indisponibles.length > 0}
             icon={<CreditCard size={16} strokeWidth={2} />}
           >
-            {chargementPaiement ? 'Redirection...' : 'Commander et payer'}
+            {chargementPaiement ? 'Redirection…' : 'Commander et payer'}
           </Button>
         </div>
 

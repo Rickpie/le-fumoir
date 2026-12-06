@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Pencil, Copy, Trash2, Loader2, ImagePlus } from 'lucide-react'
 import Interrupteur from '../../../components/admin/Interrupteur'
-import { deuxDecimales } from '../../../utils/montant'
+import { deuxDecimales, euros } from '../../../utils/montant'
 
 
 // Vignette photo : cliquer pour choisir une image, ou glisser une photo depuis l'Explorateur.
@@ -38,11 +38,6 @@ export function Vignette({ photo, illustration, onFichier, taille = 'w-11 h-11' 
 }
 
 // Champ prix enregistré quand on quitte le champ (ou Entrée)
-const formatPrix = v => {
-  const n = parseFloat(v) || 0
-  return `${Number.isInteger(n) ? n : n.toFixed(2).replace('.', ',')} €`
-}
-
 // Prix en boutique : affiché comme un prix (cliquer pour le modifier), avec l'écart au prix conseillé dessous
 export function ChampPrix({ produit, prixConseille, onValide }) {
   const [edition, setEdition] = useState(false)
@@ -61,12 +56,12 @@ export function ChampPrix({ produit, prixConseille, onValide }) {
       ) : (
         <button type="button" onClick={() => setEdition(true)} title="Cliquer pour modifier le prix en boutique"
           className="text-base font-semibold px-1 rounded hover:bg-[var(--f-hover)]" style={{ color: couleur }}>
-          {formatPrix(prix)}
+          {euros(prix)}
         </button>
       )}
       {ecart !== null && (
         <span className="text-[11px] px-1" style={{ color: ecart < 0 ? 'var(--f-soft-danger)' : ecart > 0 ? 'var(--f-success)' : 'var(--f-muted)' }}>
-          {ecart === 0 ? '= conseillé' : ecart < 0 ? `−${formatPrix(-ecart)} / conseillé` : `+${formatPrix(ecart)} / conseillé`}
+          {ecart === 0 ? '= conseillé' : ecart < 0 ? `−${euros(-ecart)} / conseillé` : `+${euros(ecart)} / conseillé`}
         </span>
       )}
     </span>
@@ -101,7 +96,7 @@ export function LigneProduit({ produit, illustration, prixConseille, actions, et
       </button>
       {produit.formats?.length ? (
         <button onClick={() => actions.ouvrir(produit)} className="flex flex-col items-end leading-tight" title="Prix par format : ouvrir la fiche">
-          <span className="text-base font-semibold" style={{ color: 'var(--f-heading)' }}>dès {Math.min(...produit.formats.map(f => parseFloat(f.prix) || 0)).toFixed(2)} €</span>
+          <span className="text-base font-semibold" style={{ color: 'var(--f-heading)' }}>dès {euros(Math.min(...produit.formats.map(f => parseFloat(f.prix) || 0)))}</span>
           <span className="text-[11px]" style={{ color: 'var(--f-muted)' }}>{produit.formats.length} format{produit.formats.length > 1 ? 's' : ''}</span>
         </button>
       ) : <ChampPrix produit={produit} prixConseille={prixConseille} onValide={v => actions.prix(produit, v)} />}

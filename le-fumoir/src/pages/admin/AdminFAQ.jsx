@@ -81,7 +81,7 @@ function AdminFAQ() {
         style={{ background: 'var(--f-card)', borderColor: editId ? 'var(--f-accent)' : 'var(--f-border)' }}>
         {editId && (
           <div className="mb-3 text-xs px-2 py-1 rounded inline-block"
-            style={{ background: 'rgba(217,113,43,0.15)', color: 'var(--f-accent)' }}>
+            style={{ background: 'color-mix(in srgb, var(--f-accent) 15%, transparent)', color: 'var(--f-accent)' }}>
             Mode édition —{' '}
             <button onClick={() => { setEditId(null); setForm(FORM_VIDE) }} className="underline">
               Annuler
@@ -92,27 +92,27 @@ function AdminFAQ() {
           {editId ? 'Modifier la question' : 'Ajouter une question'}
         </h3>
         <form onSubmit={soumettre} className="flex flex-col gap-3">
-          <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Question *</label>
+          <label className="block">
+            <span className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Question *</span>
             <input value={form.question} onChange={e => setForm(p => ({ ...p, question: e.target.value }))} required
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none" style={inputStyle} />
-          </div>
-          <div>
-            <label className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Réponse *</label>
+          </label>
+          <label className="block">
+            <span className="block text-xs mb-1 font-medium" style={{ color: 'var(--f-text)' }}>Réponse *</span>
             <textarea value={form.reponse} onChange={e => setForm(p => ({ ...p, reponse: e.target.value }))} required rows={4}
               className="w-full px-3 py-2 rounded-lg border text-sm outline-none resize-y" style={inputStyle} />
-          </div>
+          </label>
           <button type="submit" disabled={sauvegarde}
             className="px-4 py-2 rounded-lg text-sm font-semibold self-start transition-opacity"
             style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)', opacity: sauvegarde ? 0.6 : 1 }}>
-            {sauvegarde ? 'Sauvegarde...' : editId ? 'Mettre à jour' : 'Ajouter'}
+            {sauvegarde ? 'Sauvegarde…' : editId ? 'Mettre à jour' : 'Ajouter'}
           </button>
         </form>
       </div>
 
       {/* Liste */}
       {chargement ? (
-        <p className="text-sm" style={{ color: 'var(--f-text)' }}>Chargement...</p>
+        <p className="text-sm" style={{ color: 'var(--f-text)' }}>Chargement…</p>
       ) : items.length === 0 ? (
         <p className="text-sm" style={{ color: 'var(--f-muted)' }}>Aucune question. Ajoutez-en une ci-dessus.</p>
       ) : (
@@ -123,12 +123,12 @@ function AdminFAQ() {
               <div className="flex items-start gap-3">
                 {/* Flèches de tri */}
                 <div className="flex flex-col gap-0.5 shrink-0 mt-0.5">
-                  <button onClick={() => deplacer(item.id, 'up')} disabled={idx === 0}
+                  <button onClick={() => deplacer(item.id, 'up')} disabled={idx === 0} aria-label="Monter"
                     className="w-6 h-6 rounded flex items-center justify-center text-xs transition-opacity"
                     style={{ background: 'var(--f-bg)', color: 'var(--f-muted)', border: '1px solid var(--f-border)', opacity: idx === 0 ? 0.3 : 1 }}>
                     ▲
                   </button>
-                  <button onClick={() => deplacer(item.id, 'down')} disabled={idx === items.length - 1}
+                  <button onClick={() => deplacer(item.id, 'down')} disabled={idx === items.length - 1} aria-label="Descendre"
                     className="w-6 h-6 rounded flex items-center justify-center text-xs transition-opacity"
                     style={{ background: 'var(--f-bg)', color: 'var(--f-muted)', border: '1px solid var(--f-border)', opacity: idx === items.length - 1 ? 0.3 : 1 }}>
                     ▼

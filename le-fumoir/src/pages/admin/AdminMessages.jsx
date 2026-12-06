@@ -50,7 +50,7 @@ function AdminMessages() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-2xl" style={{ color: 'var(--f-heading)' }}>Messages</h2>
-          <p className="text-xs" style={{ color: 'var(--f-muted)' }}>{nonLus} non lu(s) sur {messages.length}</p>
+          <p className="text-xs" style={{ color: 'var(--f-muted)' }}>{nonLus} non lu{nonLus > 1 ? 's' : ''} sur {messages.length}</p>
         </div>
         <label className="flex items-center gap-2 text-sm" style={{ color: 'var(--f-text)' }}>
           <input type="checkbox" checked={nonLusSeulement} onChange={e => setNonLusSeulement(e.target.checked)} style={{ accentColor: 'var(--f-accent)' }} />
@@ -78,9 +78,10 @@ function AdminMessages() {
                   <p className="text-sm whitespace-pre-line" style={{ color: 'var(--f-heading)' }}>{m.message}</p>
                   <div className="flex flex-wrap gap-2">
                     {m.email && (
-                      <a href={`mailto:${m.email}?subject=${encodeURIComponent('Re : votre message à PC Le Fumoir')}`}>
-                        <Button size="sm" icon={<Reply size={14} />}>Répondre</Button>
-                      </a>
+                      <Button size="sm" icon={<Reply size={14} />}
+                        onClick={() => { window.location.href = `mailto:${m.email}?subject=${encodeURIComponent('Re : votre message à PC Le Fumoir')}` }}>
+                        Répondre
+                      </Button>
                     )}
                     <Button size="sm" variant="secondary" icon={m.lu ? <Mail size={14} /> : <MailOpen size={14} />} onClick={() => marquer(m, !m.lu)}>
                       Marquer {m.lu ? 'non lu' : 'lu'}

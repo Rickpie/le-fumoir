@@ -4,6 +4,7 @@ import { supabase } from '../../../supabase'
 import { optionsParDefaut } from './donnees'
 import { useNotifications } from '../../../context/NotificationContext'
 import { supplementConseille } from '../../../utils/prixSuggere'
+import { euros } from '../../../utils/montant'
 
 const TABLES = [['epices', 'épice', 'Épices'], ['inserts', 'insert', 'Inserts']]
 const pastille = actif => (actif
@@ -164,7 +165,7 @@ function OptionsProduit({ catalogue, categorieId, nomCategorie, selection, onCha
                     </label>
                   ))}
                   <span style={{ color: 'var(--f-muted)' }}>
-                    → supplément <strong style={{ color: 'var(--f-accent)' }}>{suggestionInsert ? `${suggestionInsert.prix.toFixed(2)} €` : '0,00 €'}</strong>
+                    → supplément <strong style={{ color: 'var(--f-accent)' }}>{suggestionInsert ? euros(suggestionInsert.prix) : '0,00 €'}</strong>
                   </span>
                 </>
               )}
