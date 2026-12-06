@@ -13,8 +13,36 @@ function AdminFacture() {
   const [enregistrement, setEnregistrement] = useState(false)
   const [succes, setSucces] = useState(false)
   const [erreur, setErreur] = useState('')
+  // /admin/facture/exemple : facture fictive pour voir le rendu (rien n'est lu ni écrit côté commandes et factures)
+  const exemple = commandeId === 'exemple'
 
   async function _initialiserFacture() {
+    if (exemple) {
+      const { data: params } = await supabase.from('parametres_facturation').select('*').limit(1).maybeSingle()
+      setFacture({
+        numero: `FAC-${new Date().getFullYear()}-000`,
+        date_emission: new Date().toISOString().split('T')[0],
+        vendeur_nom: params?.vendeur_nom || 'Le Fumoir',
+        vendeur_adresse: params?.vendeur_adresse || '',
+        vendeur_siret: params?.vendeur_siret || '',
+        vendeur_email: params?.vendeur_email || '',
+        vendeur_telephone: params?.vendeur_telephone || '',
+        client_nom: 'Jeanne Exemple',
+        client_adresse: '12 rue des Lilas\n44000 Nantes',
+        client_email: 'jeanne.exemple@exemple.fr',
+        lignes: [
+          { description: 'Magret de canard fumé', quantite: 1, prix_ht: 27 },
+          { description: 'Filet mignon fumé', quantite: 2, prix_ht: 22 },
+        ],
+        tva_applicable: false,
+        tva_taux: 5.5,
+        notes: '',
+        conditions_paiement: params?.conditions_paiement || CONDITIONS_PAR_DEFAUT,
+        mentions_legales: params?.mentions_legales || MENTIONS_PAR_DEFAUT,
+      })
+      setChargement(false)
+      return
+    }
     const { data: existante } = await supabase
       .from('factures').select('*').eq('commande_id', commandeId).maybeSingle()
 
@@ -132,6 +160,12 @@ function AdminFacture() {
           </button>
           <h2 className="text-lg font-medium" style={{ color: 'var(--f-heading)' }}>Facture {facture.numero}</h2>
         </div>
+        {exemple && (
+          <p className="text-sm rounded-lg p-3 mb-4" style={{ background: 'color-mix(in srgb, var(--f-amber) 12%, transparent)', color: 'var(--f-heading)' }}>
+            Exemple fictif : vos informations viennent du « Modèle de facture », le client et les lignes sont inventés.
+            Vous pouvez tout modifier pour essayer et imprimer, rien n'est enregistré.
+          </p>
+        )}
 
         {/* Grille vendeur / client */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
@@ -217,11 +251,13 @@ function AdminFacture() {
 
         {/* Actions */}
         <div className="flex gap-3 items-center flex-wrap mb-8">
-          <button onClick={enregistrer} disabled={enregistrement}
-            className="px-4 py-2 rounded-lg text-sm font-semibold"
-            style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)', opacity: enregistrement ? 0.6 : 1 }}>
-            {enregistrement ? 'Enregistrement…' : 'Enregistrer'}
-          </button>
+          {!exemple && (
+            <button onClick={enregistrer} disabled={enregistrement}
+              className="px-4 py-2 rounded-lg text-sm font-semibold"
+              style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)', opacity: enregistrement ? 0.6 : 1 }}>
+              {enregistrement ? 'Enregistrement…' : 'Enregistrer'}
+            </button>
+          )}
           <button onClick={() => window.print()}
             className="px-4 py-2 rounded-lg text-sm font-semibold"
             style={{ background: 'var(--f-card)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>

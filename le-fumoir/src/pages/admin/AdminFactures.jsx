@@ -46,7 +46,13 @@ function AdminFactures() {
 
   return (
     <div>
-      <h2 className="text-lg font-medium mb-4" style={{ color: 'var(--f-heading)' }}>Factures</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h2 className="text-lg font-medium" style={{ color: 'var(--f-heading)' }}>Factures</h2>
+        <button onClick={() => navigate('/admin/facture/exemple')} className="text-sm px-3 py-1.5 rounded-lg border hover:bg-[var(--f-hover)]"
+          style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }}>
+          Voir un exemple de facture
+        </button>
+      </div>
 
       <div className="flex flex-wrap gap-2 mb-4">
         <input
