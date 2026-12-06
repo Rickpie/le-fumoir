@@ -117,18 +117,22 @@ function PageEtape({ parcours, index }) {
       <Fil elements={[[parcours.titre, lien(parcours.etapes[0])], [etape.court]]} />
 
       {/* Progression dans le parcours */}
-      <ol className="flex gap-1 overflow-x-auto pb-1 -mx-1 px-1">
+      <ol className="flex flex-wrap gap-2">
         {parcours.etapes.map((e, i) => {
           const etat = i < index ? 'fait' : i === index ? 'actuel' : 'avenir'
           return (
-            <li key={e.slug} className="shrink-0">
-              <Link to={lien(e)} className="flex items-center gap-2 px-3 py-1.5 rounded-full text-sm border whitespace-nowrap"
+            <li key={e.slug}>
+              <Link to={lien(e)} className="flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full text-sm font-medium border-2 whitespace-nowrap transition-colors hover:border-[var(--f-accent)]"
                 style={etat === 'actuel'
                   ? { background: 'var(--f-accent)', borderColor: 'var(--f-accent)', color: '#fff' }
-                  : { borderColor: 'var(--f-border)', color: etat === 'fait' ? 'var(--f-text)' : 'var(--f-muted)' }}>
-                <span className="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold"
-                  style={{ background: etat === 'actuel' ? 'rgba(0,0,0,0.2)' : 'var(--f-bg-subtle)' }}>
-                  {etat === 'fait' ? <Check size={12} /> : i + 1}
+                  : { background: 'var(--f-card)', borderColor: etat === 'fait' ? 'rgba(130,186,94,0.55)' : 'var(--f-border)', color: 'var(--f-heading)' }}>
+                <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold"
+                  style={etat === 'actuel'
+                    ? { background: '#fff', color: 'var(--f-accent)' }
+                    : etat === 'fait'
+                      ? { background: 'var(--f-success)', color: '#fff' }
+                      : { background: 'var(--f-bg-subtle)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>
+                  {etat === 'fait' ? <Check size={13} strokeWidth={3} /> : i + 1}
                 </span>
                 {e.court}
               </Link>
