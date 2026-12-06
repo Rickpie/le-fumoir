@@ -10,7 +10,25 @@ statut: v4 — vouvoiement, à relire
 # 1. Préparer le poisson
 
 ## L'essentiel
-Le poisson se travaille **en filets**. Achetez-le déjà en filets, ou levez-les vous-même.
+Le poisson se travaille **en filets**, achetés tels quels ou levés vous-même. Avant le salage, on le **congèle** par sécurité, puis on retire les **arêtes** et les **parties grasses** pour un filet propre et régulier.
+
+## Ce qu'il vous faut
+- Un filet de poisson, **avec sa peau**
+- Une pince à arêtes (ou une pince à épiler propre)
+- Un couteau bien aiguisé
+- Du papier absorbant
+
+## Pas à pas
+1. **Congelez le poisson** au moins **24 h à −20 °C**, puis laissez-le décongeler au réfrigérateur. Vous pouvez aussi l'acheter déjà congelé (voir ci-dessous).
+2. **Gardez la peau** : elle maintient le filet pendant le salage et le fumage.
+3. **Retirez les arêtes** : passez le doigt sur la chair, à contre-sens, pour les sentir, et retirez-les une à une avec la pince.
+4. **Retirez les parties grasses** : la bande de gras du ventre, plus fine et plus grasse que le reste, et les zones brunes sous la peau si elles sont épaisses. Elles prennent mal le sel et peuvent donner un goût fort.
+5. **Égalisez le filet** : coupez les bords trop fins, qui sécheraient et saleraient trop vite.
+6. **Rincez rapidement** à l'eau froide, puis **séchez bien** avec du papier absorbant.
+
+## Pourquoi congeler ?
+Un poisson cru peut contenir des **parasites** (comme l'anisakis). Le fumage à froid **ne les tue pas** : seule la congélation le fait.
+> **La règle** : au moins **24 h à −20 °C**. Un congélateur domestique n'atteint pas toujours cette température : laissez-y alors le poisson **7 jours**. Le poisson acheté surgelé a déjà été traité.
 
 ---
 
