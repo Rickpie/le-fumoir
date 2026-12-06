@@ -162,13 +162,37 @@ function Section({ s }) {
     return (
       <section id={s.id} className="scroll-mt-20 flex flex-col gap-4">
         {titreBloc}
-        <div className="grid sm:grid-cols-2 gap-3">
-          {familles.map(f => (
-            <div key={f.titre} className="rounded-xl border p-4 flex flex-col gap-2 text-sm" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
-              <h3 className="text-base font-semibold" style={{ color: 'var(--f-heading)' }}>{f.titre}</h3>
-              <Md texte={f.texte} />
-            </div>
-          ))}
+        <div className="grid sm:grid-cols-2 gap-3 items-start">
+          {familles.map(f => {
+            // « - **Nom** précision : durée, détail » → une ligne : nom à gauche, durée en pastille à droite
+            const lignes = f.texte.split(/\r?\n/)
+            const items = lignes.filter(l => /^\s*-\s+/.test(l)).map(l => {
+              const brut = l.replace(/^\s*-\s+/, '')
+              const i = brut.lastIndexOf(' : ')
+              const nom = i >= 0 ? brut.slice(0, i) : brut
+              const reste = i >= 0 ? brut.slice(i + 3) : ''
+              const [duree, ...detail] = reste.split(/,\s*/)
+              return { nom, duree, detail: detail.join(', ') }
+            })
+            const notes = lignes.filter(l => l.trim() && !/^\s*-\s+/.test(l)).join('\n')
+            return (
+              <div key={f.titre} className="rounded-xl border overflow-hidden" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+                <h3 className="text-base font-semibold px-4 py-2.5 border-b" style={{ color: 'var(--f-heading)', borderColor: 'var(--f-border)', background: 'var(--f-sidebar)' }}>{f.titre}</h3>
+                <ul className="divide-y" style={{ borderColor: 'var(--f-border)' }}>
+                  {items.map(x => (
+                    <li key={x.nom} className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm" style={{ borderColor: 'var(--f-border)' }}>
+                      <div className="min-w-0 [&_p]:m-0 [&_strong]:font-semibold">
+                        <Md texte={x.nom} />
+                        {x.detail && <p className="text-xs mt-0.5" style={{ color: 'var(--f-muted)' }}>{x.detail}</p>}
+                      </div>
+                      {x.duree && <span className="shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold" style={{ background: 'rgba(217,113,43,0.15)', color: 'var(--f-accent)' }}>{x.duree}</span>}
+                    </li>
+                  ))}
+                </ul>
+                {notes && <div className="px-4 py-3 text-xs border-t" style={{ color: 'var(--f-muted)', borderColor: 'var(--f-border)' }}><Md texte={notes} /></div>}
+              </div>
+            )
+          })}
         </div>
         {note && <Md texte={note} />}
       </section>

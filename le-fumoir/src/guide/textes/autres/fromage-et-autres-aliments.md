@@ -86,7 +86,7 @@ Pour l'huile, utilisez **le plus grand plat possible** : plus il y a de surface,
 - **Spiritueux** : 10 à 20 min
 
 ### 🥚 Et aussi
-- **Œufs durs** : 1 à 2 h avec la coquille, 1 h écalés
-- **Saucisses** : 2 à 4 h selon l'épaisseur
+- **Œufs durs** : 1 à 2 h, avec la coquille (1 h s'ils sont écalés)
+- **Saucisses** : 2 à 4 h, selon l'épaisseur
 
 > **Ces durées sont indicatives**, pas une vérité absolue. La seule vraie durée de fumage, c'est **celle que vous aimez** !
