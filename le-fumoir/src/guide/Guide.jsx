@@ -116,30 +116,36 @@ function PageEtape({ parcours, index }) {
     <div className="flex flex-col gap-6">
       <Fil elements={[[parcours.titre, lien(parcours.etapes[0])], [etape.court]]} />
 
-      {/* Progression dans le parcours */}
-      <ol className="flex flex-wrap gap-2">
-        {parcours.etapes.map((e, i) => {
-          const etat = i < index ? 'fait' : i === index ? 'actuel' : 'avenir'
-          return (
-            <li key={e.slug}>
-              <Link to={lien(e)} className="flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full text-sm font-medium border-2 whitespace-nowrap transition-colors hover:border-[var(--f-accent)]"
-                style={etat === 'actuel'
-                  ? { background: 'var(--f-accent)', borderColor: 'var(--f-accent)', color: '#fff' }
-                  : { background: 'var(--f-card)', borderColor: etat === 'fait' ? 'rgba(130,186,94,0.55)' : 'var(--f-border)', color: 'var(--f-heading)' }}>
-                <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold"
+      {/* Progression dans le parcours : une tuile par étape, bien visible */}
+      <nav aria-label="Étapes" className="rounded-2xl border p-3" style={{ background: '#231E17', borderColor: '#4A3B2A' }}>
+        <p className="text-xs uppercase tracking-widest font-bold mb-2 px-1" style={{ color: 'var(--f-muted)' }}>
+          {parcours.titre} · les {parcours.etapes.length} étapes
+        </p>
+        <ol className="flex flex-wrap gap-2">
+          {parcours.etapes.map((e, i) => {
+            const etat = i < index ? 'fait' : i === index ? 'actuel' : 'avenir'
+            return (
+              <li key={e.slug}>
+                <Link to={lien(e)} aria-current={etat === 'actuel' ? 'step' : undefined}
+                  className="flex items-center gap-2 rounded-xl border-2 pl-2 pr-3.5 py-2 text-sm font-semibold whitespace-nowrap transition-colors hover:border-[var(--f-accent)]"
                   style={etat === 'actuel'
-                    ? { background: '#fff', color: 'var(--f-accent)' }
-                    : etat === 'fait'
-                      ? { background: 'var(--f-success)', color: '#fff' }
-                      : { background: 'var(--f-bg-subtle)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>
-                  {etat === 'fait' ? <Check size={13} strokeWidth={3} /> : i + 1}
-                </span>
-                {e.court}
-              </Link>
-            </li>
-          )
-        })}
-      </ol>
+                    ? { background: 'var(--f-accent)', borderColor: 'var(--f-accent)', color: '#fff' }
+                    : { background: '#2E271E', borderColor: etat === 'fait' ? 'rgba(130,186,94,0.7)' : '#5A4630', color: 'var(--f-heading)' }}>
+                  <span className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold"
+                    style={etat === 'actuel'
+                      ? { background: '#fff', color: 'var(--f-accent)' }
+                      : etat === 'fait'
+                        ? { background: 'var(--f-success)', color: '#fff' }
+                        : { background: '#15130F', color: 'var(--f-heading)', border: '1px solid #5A4630' }}>
+                    {etat === 'fait' ? <Check size={15} strokeWidth={3} /> : i + 1}
+                  </span>
+                  <span>{e.court}</span>
+                </Link>
+              </li>
+            )
+          })}
+        </ol>
+      </nav>
 
       <header className="flex flex-col gap-2">
         <p className="text-xs uppercase tracking-widest font-bold" style={{ color: 'var(--f-accent)' }}>

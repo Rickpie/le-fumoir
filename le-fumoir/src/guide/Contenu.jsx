@@ -31,27 +31,21 @@ const composants = {
   td: ({ children }) => <td className="px-3 py-2 border-t align-top" style={{ borderColor: 'var(--f-border)' }}>{children}</td>,
 }
 
-// Étapes numérotées « 1. **…** » : pastilles numérotées bien visibles
+// Étapes numérotées « 1. **…** » : pastilles numérotées bien visibles (compteur CSS, toujours juste)
 const composantsPasAPas = {
   ...composants,
-  ol: ({ children }) => <ol className="flex flex-col gap-3 pl-0 list-none">{children}</ol>,
-  li: ({ children, ...props }) => {
-    const n = props.index !== undefined ? props.index + 1 : null
-    return (
-      <li className="flex gap-3 items-start">
-        <span className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold" style={{ background: 'var(--f-accent)', color: '#fff' }}>{n}</span>
-        <div className="pt-0.5 leading-relaxed flex-1 [&_p]:m-0">{children}</div>
-      </li>
-    )
-  },
+  ol: ({ children }) => <ol className="flex flex-col gap-3 pl-0 list-none [counter-reset:etape]">{children}</ol>,
+  li: ({ children }) => (
+    <li className="flex gap-3 items-start [counter-increment:etape]">
+      <span className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold before:content-[counter(etape)]" style={{ background: 'var(--f-accent)', color: '#fff' }} />
+      <div className="pt-0.5 leading-relaxed flex-1 [&_p]:m-0">{children}</div>
+    </li>
+  ),
 }
 
 function Md({ texte, pasAPas = false }) {
   if (!pasAPas) return <div className="flex flex-col gap-3"><ReactMarkdown remarkPlugins={[remarkGfm]} components={composants}>{texte}</ReactMarkdown></div>
-  // Numérotation : on passe l'index de chaque élément de liste ordonnée
-  let i = 0
-  const avecIndex = { ...composantsPasAPas, li: p => composantsPasAPas.li({ ...p, index: i++ }) }
-  return <div className="flex flex-col gap-3"><ReactMarkdown remarkPlugins={[remarkGfm]} components={avecIndex}>{texte}</ReactMarkdown></div>
+  return <div className="flex flex-col gap-3"><ReactMarkdown remarkPlugins={[remarkGfm]} components={composantsPasAPas}>{texte}</ReactMarkdown></div>
 }
 
 function QuestionsFrequentes({ texte }) {
