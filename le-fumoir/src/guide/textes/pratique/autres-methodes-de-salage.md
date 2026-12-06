@@ -35,7 +35,7 @@ Pas besoin d'aromates dans le sel : le goût vient ensuite, avec l'enrobage d'é
 |---|---|
 | **Magret de canard** | environ 12 h |
 | **Filet mignon de porc** | environ 24 h |
-| **Pièce de bœuf** (environ 1 kg) | 2 à 3 jours |
+| **Pièce de bœuf** (environ 1 kg) | environ 24 h |
 
 **Pourquoi du gros sel ?** Il sale plus doucement que le sel fin, qui pénètre trop vite et sale trop fort.
 
