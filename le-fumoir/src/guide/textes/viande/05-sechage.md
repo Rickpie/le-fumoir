@@ -2,14 +2,14 @@
 famille: viande
 etape: 5
 titre: Faire sécher la viande
-duree: environ 3 semaines au réfrigérateur
+duree: environ 3 semaines pour un magret au réfrigérateur
 statut: v4 — restructurée par méthode, à relire
 ---
 
 # Faire sécher la viande
 
 ## L'essentiel
-La viande sèche lentement, au frais, jusqu'à perdre **30 à 40 % de son poids**. Au réfrigérateur, comptez **environ 3 semaines**.
+La viande sèche lentement, au frais, jusqu'à perdre **30 à 40 % de son poids**. Pour un magret au réfrigérateur, comptez **environ 3 semaines**.
 C'est l'étape la plus longue… et **la plus sensible** : si une viande doit s'abîmer, c'est maintenant. D'où l'importance de la surveiller (étape suivante).
 
 ## Quelle méthode choisir ?
@@ -81,4 +81,10 @@ Suspendez la viande pour que l'air circule tout autour.
 
 ## Questions fréquentes
 **Combien de temps ça sèche ?**
-Comptez **environ 3 semaines** au réfrigérateur : cela dépend de l'épaisseur, de votre réfrigérateur et de la méthode. C'est la **perte de poids** qui dit quand c'est prêt (voir l'étape suivante).
+Cela dépend de la pièce et de la méthode : une **grosse pièce** met plus de temps qu'une petite, et le séchage est plus long **au réfrigérateur** qu'en cave.
+**Ne comptez donc pas en jours, mais en perte de poids** :
+- **30 %** : une viande **très moelleuse** ;
+- **40 %** : une viande **très sèche**.
+
+Entre les deux, c'est une question de goût (voir l'étape suivante).
+Pour vous donner un ordre d'idée : **un magret, au réfrigérateur, met environ 3 semaines**.

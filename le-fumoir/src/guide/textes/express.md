@@ -38,7 +38,7 @@ Suivez les étapes dans l'ordre et cochez-les au fur et à mesure. Chaque étape
 ☐ **12. Posez-la sur une grille au réfrigérateur** : le séchage commence. → *Faire sécher*
 
 ## Pendant le séchage
-☐ **13. Pesez-la régulièrement** et comparez au poids de départ que vous avez noté. Au réfrigérateur, comptez environ 3 semaines de séchage. → *Surveiller*
+☐ **13. Pesez-la régulièrement** et comparez au poids de départ que vous avez noté. Pour un magret au réfrigérateur, comptez environ 3 semaines de séchage. → *Surveiller*
 
 ## Quand est-ce prêt ?
 ☐ **14. Elle est prête quand elle a perdu 30 à 40 % de son poids de départ** : 30 % pour une viande moelleuse, 40 % pour une viande très sèche. Exemple pour 500 g au départ : moelleuse à 350 g, très sèche à 300 g.
