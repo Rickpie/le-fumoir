@@ -15,7 +15,7 @@ Suivez les étapes dans l'ordre et cochez-les au fur et à mesure. Chaque étape
 ☐ Des épices pour le salage : poivre, genièvre, laurier…
 ☐ Des épices pour l'enrobage final, au choix : paprika, curry, poivre…
 ☐ Une machine sous vide et ses sachets
-☐ Une balance, une règle et de la ficelle de cuisine
+☐ Une balance et une règle
 
 ## Jour 1 : saler (20 minutes)
 ☐ **1. Parez la viande** : retirez les nerfs, l'excès de gras et tout ce qui dépasse, pour obtenir un morceau lisse. → *Préparer la viande*
@@ -28,15 +28,17 @@ Suivez les étapes dans l'ordre et cochez-les au fur et à mesure. Chaque étape
 ## Fin du salage : rincer et peser
 ☐ **7. Rincez la viande à l'eau froide**, puis séchez-la soigneusement.
 ☐ **8. Vous allez la fumer ? Laissez-la reposer 24 h au réfrigérateur.** Vous ne la fumez pas ? Passez directement à l'étape 9.
-☐ **9. Pesez-la et notez ce poids de départ** sur une étiquette attachée à la ficelle : c'est lui qui vous dira quand elle est prête.
+☐ **9. Pesez-la et notez bien ce poids de départ**, sans le perdre : c'est lui qui vous dira quand elle est prête.
 
-## Fumer (facultatif) et épicer
+## Fumer (facultatif)
 ☐ **10. Fumez-la, si vous avez un fumoir.** Pour un fumage léger : 6 à 12 h de fumée. Pour un fumage plus intense (qui peut être trop fort pour certains) : 6 à 12 h de fumée, 12 h de repos, puis encore 6 à 12 h de fumée. Tout dépend du résultat recherché. Sans fumoir, passez à l'étape 11. → *Fumer*
+
+## Épicer et mettre à sécher
 ☐ **11. Roulez la viande dans vos épices d'enrobage**, sur toutes les faces. → *Enrober d'épices*
 ☐ **12. Posez-la sur une grille au réfrigérateur** : le séchage commence. → *Faire sécher*
 
 ## Pendant le séchage
-☐ **13. Pesez-la régulièrement** et comparez au poids de départ noté sur l'étiquette. → *Surveiller*
+☐ **13. Pesez-la régulièrement** et comparez au poids de départ que vous avez noté. Au réfrigérateur, comptez environ 3 semaines de séchage. → *Surveiller*
 
 ## Quand est-ce prêt ?
 ☐ **14. Elle est prête quand elle a perdu 30 à 40 % de son poids de départ** : 30 % pour une viande moelleuse, 40 % pour une viande très sèche. Exemple pour 500 g au départ : moelleuse à 350 g, très sèche à 300 g.
