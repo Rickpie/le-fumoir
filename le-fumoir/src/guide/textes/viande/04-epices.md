@@ -3,27 +3,24 @@ famille: viande
 etape: 4
 titre: Enrober d'épices
 duree: 5 minutes
-statut: brouillon v2
+statut: v3 — vouvoiement, à relire
 ---
 
 # Enrober d'épices
 
 ## L'essentiel
-C'est le « coup de peps » : on roule la viande dans les épices de son choix, puis on la **pèse** et on **note son poids**. Ce poids servira à savoir quand le séchage est terminé.
+C'est le « coup de peps » : on roule la viande dans les épices de son choix, juste avant de la mettre à sécher.
 
-## Ce qu'il te faut
-- Les épices de ton choix (voir le catalogue des mélanges)
-- Une balance
-- De la ficelle de cuisine, un post-it et une agrafeuse (pour noter le poids)
+## Ce qu'il vous faut
+- Les épices de votre choix (voir le catalogue des mélanges)
 
 ## Pas à pas
-1. **Choisis tes épices** : une seule (thym, paprika, poivre…) ou un mélange.
-2. **Roule la viande dedans** et masse : elle doit être **recouverte de façon homogène**, sur toutes les faces.
-3. **Pèse la viande** enrobée.
-4. **Note le poids** sur un post-it, agrafé à une ficelle nouée autour de la viande. **Le post-it ne doit pas toucher la viande.**
+1. **Choisissez vos épices** : une seule (thym, paprika, poivre…) ou un mélange.
+2. **Roulez la viande dedans** et massez : elle doit être **recouverte de façon homogène**, sur toutes les faces.
+3. **Mettez-la à sécher** (étape suivante).
 
 ## Quelles épices ?
-Libre à toi : c'est l'étape la plus personnelle. Quelques idées :
+Libre à vous : c'est l'étape la plus personnelle. Quelques idées :
 
 | Épice | Ce qu'elle apporte |
 |---|---|
@@ -35,12 +32,8 @@ Libre à toi : c'est l'étape la plus personnelle. Quelques idées :
 | Gingembre, anis étoilé, cannelle | Pour des mélanges exotiques ou sucrés-salés |
 | Piment de Cayenne, d'Espelette | Pour les amateurs de piquant |
 
-👉 Tu manques d'idées ? Le **catalogue des mélanges** en propose des dizaines, par pièce.
+👉 Vous manquez d'idées ? Le **catalogue des mélanges** en propose des dizaines, par pièce.
 
-## Bon à savoir
-- Les épices de cette étape restent **en surface** : c'est ce qui donne des saveurs nettes dès la première bouchée.
+## Épices du salage ou de l'enrobage ?
+- Les épices de cette étape restent **en surface** : elles donnent des saveurs nettes dès la première bouchée.
 - Celles du salage, elles, ont déjà parfumé l'intérieur de la viande.
-
-## Questions fréquentes
-**Pourquoi peser maintenant ?**
-Pour suivre la perte de poids pendant le séchage : c'est le meilleur indicateur pour savoir quand la viande est prête.

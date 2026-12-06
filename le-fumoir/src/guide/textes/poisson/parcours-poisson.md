@@ -1,7 +1,7 @@
 ---
 famille: poisson
 titre: Le parcours poisson (préparation, salage, fumage, conservation)
-statut: brouillon v3
+statut: v4 — vouvoiement, à relire
 ---
 
 <!-- Le parcours poisson est plus court : pas d'enrobage d'épices ni de séchage longue durée.
@@ -10,17 +10,17 @@ statut: brouillon v3
 # 1. Préparer le poisson
 
 ## L'essentiel
-Le poisson se travaille **en filets**. Achète-le déjà en filets, ou lève-les toi-même.
+Le poisson se travaille **en filets**. Achetez-le déjà en filets, ou levez-les vous-même.
 
 ---
 
 # 2. Saler le poisson sous vide
 
 ## L'essentiel
-Même principe que pour la viande : **sel + sucre + épices, massés côté chair**, puis sous vide au frigo.
+Même principe que pour la viande : **sel + sucre + épices, massés côté chair**, puis sous vide au réfrigérateur.
 Mais c'est **bien plus court** : quelques heures à 3 jours, pas plus.
 
-## Ce qu'il te faut
+## Ce qu'il vous faut
 - Sel, sucre, baies de genièvre
 - Une machine sous vide et des sachets
 - La **calculatrice « Saumon fumé »** du site pour les quantités
@@ -30,17 +30,17 @@ La calculatrice saumon dose : **3,4 % de sel, 1,7 % de sucre, 0,1 % de genièvre
 > Pour 1 kg : 34 g de sel, 17 g de sucre, 1 g de genièvre.
 
 ## Pas à pas
-1. **Pèse le filet** et calcule ton mélange.
-2. **Masse le mélange côté chair uniquement**, sur toute la surface.
-3. **Mets sous vide** et place au frigo.
-4. **Respecte la durée** (tableau ci-dessous).
+1. **Pesez le filet** et calculez votre mélange.
+2. **Massez le mélange côté chair uniquement**, sur toute la surface.
+3. **Mettez sous vide** et placez au réfrigérateur.
+4. **Respectez la durée** (tableau ci-dessous).
 
 ## Combien de temps ?
 | Goût recherché | Pour un filet d'environ 1 kg |
 |---|---|
 | Peu salé | 12 à 24 h |
 | Plus salé | 48 à 72 h |
-| **Maximum** | **72 h — ne dépasse pas** |
+| **Maximum** | **72 h, ne dépassez pas** |
 
 > Même pour des filets plus petits (environ 600 g), je laisse 24 h : je n'ai jamais eu le moindre souci.
 
@@ -49,7 +49,7 @@ La calculatrice saumon dose : **3,4 % de sel, 1,7 % de sucre, 0,1 % de genièvre
 # 3. Fumer le poisson
 
 ## L'essentiel
-Après le salage, laisse le poisson reposer **2 à 4 heures au frigo** pour que sa surface sèche, puis fume-le à froid.
+Après le salage, laissez le poisson reposer **2 à 4 heures au réfrigérateur** pour que sa surface sèche, puis fumez-le à froid.
 
 ## Durées indicatives
 | Poisson | Durée de fumage |
@@ -63,7 +63,7 @@ Après le salage, laisse le poisson reposer **2 à 4 heures au frigo** pour que 
 > Exemple pour le saumon : 4 h de fumage, 2 h de repos, à répéter 2 ou 3 fois pour un goût plus marqué.
 
 ## ⚠ Attention
-- **Ne mélange jamais poisson et viande** dans la même tournée.
+- **Ne mélangez jamais poisson et viande** dans la même tournée.
 - Température dans le fumoir : **15 à 25 °C**.
 
 ---
@@ -71,7 +71,7 @@ Après le salage, laisse le poisson reposer **2 à 4 heures au frigo** pour que 
 # 4. Conserver le poisson
 
 ## L'essentiel
-Le poisson fumé est fragile : **mets-le sous vide rapidement.**
+Le poisson fumé est fragile : **mettez-le sous vide rapidement.**
 
-Garde-le au réfrigérateur et consomme-le rapidement : une durée précise ne peut être garantie que par une analyse en laboratoire.
+Gardez-le au réfrigérateur et consommez-le rapidement : une durée précise ne peut être garantie que par une analyse en laboratoire.
 Pas de machine sous vide ? Un film alimentaire bien serré fait l'affaire, mais la conservation sera plus courte.

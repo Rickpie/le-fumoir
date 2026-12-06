@@ -18,5 +18,5 @@ Le **hêtre** convient à tout : c'est le bon choix pour commencer. Les autres b
 | **Noyer** | Complexe, légèrement amère et chocolatée | Viandes rouges, fromages affinés (plus rare) |
 
 ## Bon à savoir
-- Quelle que soit la sciure, **elle doit être parfaitement sèche** : stocke-la au sec.
+- Quelle que soit la sciure, **elle doit être parfaitement sèche** : stockez-la au sec.
 - Une sciure **trop fine** suit mal la spirale du serpentin.

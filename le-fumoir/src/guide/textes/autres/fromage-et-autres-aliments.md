@@ -1,7 +1,7 @@
 ---
 famille: fromage, divers
 titre: Fumer le fromage et les autres aliments
-statut: brouillon v3
+statut: v4 — vouvoiement, à relire
 ---
 
 # Fumer le fromage
@@ -10,14 +10,14 @@ statut: brouillon v3
 Le fromage se fume **à froid, sans salage ni séchage** : on le met au fumoir quelques heures, en veillant à ce qu'il **ne chauffe pas**.
 
 ## Pas à pas
-1. **Choisis un fromage à pâte dure ou mi-dure** : comté, cheddar, gouda… Il doit être **bien froid**.
-2. **Mets-le au fumoir**, avec un bois doux et fruité : pommier, cerisier ou hêtre.
-3. **Fume selon le type de fromage** : **1 à 3 h** pour une pâte molle (surveille de près), **2 à 6 h** pour une pâte dure. Commence court, goûte, puis ajuste.
-4. **Laisse-le reposer 30 minutes** à température ambiante, puis **au réfrigérateur**.
+1. **Choisissez un fromage à pâte dure ou mi-dure** : comté, cheddar, gouda… Il doit être **bien froid**.
+2. **Mettez-le au fumoir**, avec un bois doux et fruité : pommier, cerisier ou hêtre.
+3. **Fumez selon le type de fromage** : **1 à 3 h** pour une pâte molle (surveillez de près), **2 à 6 h** pour une pâte dure. Commencez court, goûtez, puis ajustez.
+4. **Laissez-le reposer 30 minutes** à température ambiante, puis **au réfrigérateur**.
 
 ## ⚠ Attention
 - **Idéalement entre 15 et 25 °C, et jamais au-dessus de 30 °C** dans le fumoir : le fromage fond et perd sa texture.
-- **Surveille régulièrement** qu'il ne se réchauffe pas.
+- **Surveillez régulièrement** qu'il ne se réchauffe pas.
 
 ## Idées
 | Fromage | Bois | Durée | Petit plus |
@@ -27,7 +27,7 @@ Le fromage se fume **à froid, sans salage ni séchage** : on le met au fumoir q
 | Comté | Hêtre ou chêne | ~2 h | Un peu de poivre noir moulu |
 
 ## Conserver
-Au réfrigérateur. Emballe-le dans du **papier ciré ou du film alimentaire** plutôt que sous vide, qui rendrait la croûte trop humide.
+Au réfrigérateur. Emballez-le dans du **papier ciré ou du film alimentaire** plutôt que sous vide, qui rendrait la croûte trop humide.
 
 ---
 

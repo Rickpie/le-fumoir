@@ -6,7 +6,7 @@ statut: brouillon v3 — liens affiliés plus tard (voir A_FAIRE.md)
 
 # Mon matériel
 
-> *Liens affiliés : si tu achètes via ces liens, je touche une petite commission, sans surcoût pour toi.* (à afficher une fois les liens en place)
+> *Liens affiliés : si vous achetez via ces liens, je touche une petite commission, sans surcoût pour vous.* (à afficher une fois les liens en place)
 
 ## Indispensable
 | Matériel | À quoi ça sert | Étape |
@@ -15,8 +15,8 @@ statut: brouillon v3 — liens affiliés plus tard (voir A_FAIRE.md)
 | **Balance de cuisine** | Doser le sel et suivre le séchage | Préparation, salage, surveillance |
 | **Couteau bien affûté** + planche | Parer la viande | Préparation |
 | **Règle ou mètre** | Mesurer l'épaisseur (durée de salage) | Salage |
-| **Grille** | Faire sécher au frigo | Séchage |
-| **Ficelle de cuisine**, post-it, agrafeuse | Noter le poids sur la viande | Épices, séchage |
+| **Grille** | Faire sécher au réfrigérateur | Séchage |
+| **Ficelle de cuisine** | Ficeler la viande dans un torchon | Séchage |
 
 ## Pour le fumage
 | Matériel | À quoi ça sert |
