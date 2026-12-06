@@ -39,10 +39,14 @@ C'est l'étape la plus longue… et **la plus sensible** : si une viande doit s'
 > Le torchon demande **beaucoup plus de vigilance** : il absorbe le jus de la viande, et il ne doit **jamais rester sale**. Le résultat peut aussi être un peu moins homogène, car l'air circule moins bien qu'à l'air libre.
 
 ## En cave à vin
-Une cave à vin réglable offre une température stable, plus douce qu'un réfrigérateur.
-- **Température** : 10 à 12 °C.
-- **Humidité** : 50 à 65 %.
+Une cave à vin réglable offre une température et une humidité stables, plus douces qu'un réfrigérateur.
+- **Température** : entre **10 et 13 °C**. Stabilisée autour de **12 °C**, c'est très bien. **Ne dépassez pas 15 °C.**
+- **Humidité** : entre **70 et 80 %**. Jamais **sous 65 %**, ni **au-dessus de 85 %** (voir ci-dessous).
 - **Circulation de l'air** : indispensable. Suspendez la viande ou posez-la sur une grille, sans qu'elle touche les parois.
+
+**Pourquoi surveiller l'humidité ?**
+- **Trop sec (sous 65 %) : la viande « croûte ».** Sa surface sèche trop vite et forme une **croûte dure** qui bouche la viande : l'humidité reste prisonnière à l'intérieur. Résultat : l'extérieur est sec, mais le cœur ne sèche pas et peut s'abîmer.
+- **Trop humide (au-dessus de 85 %) : la viande sèche mal.** Elle reste humide en surface, sèche beaucoup trop lentement, et les **moisissures** et les **bactéries** ont le temps de se développer.
 
 ## Le séchoir maison
 Certains passionnés transforment un **ancien réfrigérateur** en séchoir, pour régler précisément la température et l'humidité.
