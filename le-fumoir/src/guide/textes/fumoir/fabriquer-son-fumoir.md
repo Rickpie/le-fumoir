@@ -51,6 +51,19 @@ Chaque pièce porte un numéro sur la vue éclatée : vous le retrouvez dans les
 - 1 grille d'aération réglable de 95 mm (type barbecue)
 - 4 roulettes de meuble
 - Des crochets en métal pour suspendre la viande et le poisson (environ 10 cm)
+- Une plaque en métal pour poser le serpentin (voir ci-dessous)
+
+## Le montage
+1. **Assemblez les tasseaux en cadre** (montants n° 10 et traverses n° 9).
+2. **Fixez toutes les planches sur le cadre** : côtés, arrière, dessus, dessous, puis la porte avec ses charnières.
+3. **Installez l'intérieur** : la plaque de séparation, les supports du serpentin et les barres pour les crochets.
+
+## À quoi sert chaque élément ?
+| Élément | Son rôle |
+|---|---|
+| **Plaque de séparation** (n° 8) | Percée tout autour sur les côtés, elle **laisse monter la fumée**. Surtout, elle **retient la graisse** qui coule des aliments : sans elle, la graisse tomberait sur le serpentin… et la graisse, ça brûle. |
+| **Supports du serpentin** (n° 11) | Deux tasseaux espacés pour **faire coulisser la plaque en métal** du serpentin. Ils peuvent accueillir une plaque plus grande. |
+| **Grille d'aération** | Elle **fait entrer l'air** : la sciure en a besoin pour continuer à se consumer, et la fumée se **renouvelle** au lieu de stagner (une fumée qui stagne devient âcre). |
 
 ## Astuce
 Pas beaucoup d'outils ? Beaucoup de magasins de bricolage **découpent les planches aux bonnes dimensions** pour quelques euros : coupes droites et mesures exactes garanties.
