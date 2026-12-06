@@ -290,3 +290,9 @@ h1, h2, h3, .f-display {
   body.impression .a-imprimer { position: absolute; left: 0; top: 0; width: 100%; }
   body.impression .no-print { display: none !important; }
 }
+
+/* Guide : apparition douce de l'encadré des familles */
+@keyframes apparition {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

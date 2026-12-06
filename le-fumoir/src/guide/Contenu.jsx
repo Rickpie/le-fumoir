@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { AlertTriangle, ChevronDown, Clock, Lightbulb, PackageCheck, Sparkles } from 'lucide-react'
+import { AlertTriangle, ChevronDown, Lightbulb, PackageCheck, Sparkles } from 'lucide-react'
 import { slugifier } from './catalogue'
 
 // Rendu Markdown aux couleurs du site
@@ -111,6 +111,84 @@ function CalculateurPerte() {
   )
 }
 
+// « - **Nom** précision : durée, détail » → { nom, duree, detail }
+function lireItems(texte) {
+  return texte.split(/\r?\n/).filter(l => /^\s*-\s+/.test(l)).map(l => {
+    const brut = l.replace(/^\s*-\s+/, '')
+    const i = brut.lastIndexOf(' : ')
+    const [duree, ...detail] = (i >= 0 ? brut.slice(i + 3) : '').split(/,\s*/)
+    return { nom: i >= 0 ? brut.slice(0, i) : brut, duree, detail: detail.join(', ') }
+  })
+}
+
+// Cartes de familles : au clic, un encadré s'ouvre en douceur avec les aliments et leurs durées
+function FamillesDurees({ familles }) {
+  const [ouverte, setOuverte] = useState(null)
+  const liste = familles.map(f => {
+    const [, emoji, nom] = f.titre.match(/^(\p{Extended_Pictographic}️?)\s*(.+)$/u) || [null, '', f.titre]
+    const items = lireItems(f.texte)
+    const notes = f.texte.split(/\r?\n/).filter(l => l.trim() && !/^\s*-\s+/.test(l)).join('\n')
+    return { cle: f.titre, emoji, nom, items, notes }
+  })
+  const active = liste.find(f => f.cle === ouverte)
+
+  return (
+    <div className="flex flex-col">
+      <p className="text-sm mb-3" style={{ color: 'var(--f-muted)' }}>Choisissez une famille pour voir les durées.</p>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        {liste.map(f => {
+          const actif = f.cle === ouverte
+          return (
+            <button key={f.cle} type="button" onClick={() => setOuverte(actif ? null : f.cle)} aria-expanded={actif}
+              className="group relative text-left rounded-2xl p-4 border transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--f-accent)]"
+              style={{
+                background: actif ? 'linear-gradient(145deg, rgba(217,113,43,0.22), rgba(217,113,43,0.06))' : 'var(--f-card)',
+                borderColor: actif ? 'rgba(217,113,43,0.7)' : 'var(--f-border)',
+                boxShadow: actif ? '0 10px 30px -12px rgba(217,113,43,0.55)' : 'none',
+              }}>
+              <span className="block text-3xl mb-3 transition-transform duration-300 group-hover:scale-110 origin-left">{f.emoji}</span>
+              <span className="block font-semibold leading-tight" style={{ color: 'var(--f-heading)' }}>{f.nom}</span>
+              <span className="block text-xs mt-1" style={{ color: actif ? 'var(--f-accent)' : 'var(--f-muted)' }}>
+                {f.items.length} aliment{f.items.length > 1 ? 's' : ''}
+              </span>
+              <ChevronDown size={16} className="absolute top-4 right-4 transition-transform duration-300"
+                style={{ color: actif ? 'var(--f-accent)' : 'var(--f-muted)', transform: actif ? 'rotate(180deg)' : 'none' }} />
+            </button>
+          )
+        })}
+      </div>
+
+      {/* Encadré : s'ouvre en glissant (grille 0fr → 1fr), le contenu apparaît en fondu */}
+      <div className="grid transition-all duration-500 ease-out" style={{ gridTemplateRows: active ? '1fr' : '0fr', opacity: active ? 1 : 0, marginTop: active ? '1rem' : 0 }}>
+        <div className="overflow-hidden">
+          {active && (
+            <div key={active.cle} className="rounded-2xl border p-5 md:p-6 animate-[apparition_0.4s_ease-out]"
+              style={{ background: 'linear-gradient(180deg, rgba(217,113,43,0.08), var(--f-card) 40%)', borderColor: 'rgba(217,113,43,0.4)' }}>
+              <div className="flex items-center gap-3 mb-5">
+                <span className="text-3xl">{active.emoji}</span>
+                <h3 className="text-xl font-semibold" style={{ color: 'var(--f-heading)' }}>{active.nom}</h3>
+              </div>
+              <ul className="grid sm:grid-cols-2 gap-x-10">
+                {active.items.map(x => (
+                  <li key={x.nom} className="py-3 border-b" style={{ borderColor: 'var(--f-border)' }}>
+                    <div className="flex items-baseline gap-3">
+                      <span className="text-[15px] [&_p]:m-0 [&_p]:inline" style={{ color: 'var(--f-heading)' }}><Md texte={x.nom} /></span>
+                      <span className="flex-1 border-b border-dotted translate-y-[-4px]" style={{ borderColor: 'var(--f-border)' }} />
+                      {x.duree && <span className="whitespace-nowrap font-semibold" style={{ color: 'var(--f-accent)' }}>{x.duree}</span>}
+                    </div>
+                    {x.detail && <p className="text-xs mt-1" style={{ color: 'var(--f-muted)' }}>{x.detail}</p>}
+                  </li>
+                ))}
+              </ul>
+              {active.notes && <div className="text-sm mt-4" style={{ color: 'var(--f-muted)' }}><Md texte={active.notes} /></div>}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function Section({ s }) {
   const t = (s.titre || '').toLowerCase()
   const titre = s.titre && <h2 className="text-xl mb-3" style={{ color: 'var(--f-heading)' }}>{s.titre.replace(/^⚠\s*/, '')}</h2>
@@ -159,42 +237,10 @@ function Section({ s }) {
       titre: m.match(/^###\s+(.+)$/m)[1].trim(),
       texte: m.replace(/^###\s+.+\r?\n?/, '').trim(),
     }))
-    // « - **Nom** précision : durée, détail » → une tuile : nom, durée en grand, détail en petit
-    const lireItems = texte => texte.split(/\r?\n/).filter(l => /^\s*-\s+/.test(l)).map(l => {
-      const brut = l.replace(/^\s*-\s+/, '')
-      const i = brut.lastIndexOf(' : ')
-      const [duree, ...detail] = (i >= 0 ? brut.slice(i + 3) : '').split(/,\s*/)
-      return { nom: i >= 0 ? brut.slice(0, i) : brut, duree, detail: detail.join(', ') }
-    })
     return (
-      <section id={s.id} className="scroll-mt-20 flex flex-col gap-8">
+      <section id={s.id} className="scroll-mt-20 flex flex-col gap-5">
         {titreBloc}
-        {familles.map(f => {
-          const [, emoji, nomFamille] = f.titre.match(/^(\p{Extended_Pictographic}\uFE0F?)\s*(.+)$/u) || [null, '', f.titre]
-          const notes = f.texte.split(/\r?\n/).filter(l => l.trim() && !/^\s*-\s+/.test(l)).join('\n')
-          return (
-            <div key={f.titre} className="flex flex-col gap-4">
-              <h3 className="flex items-center gap-3 text-lg font-semibold" style={{ color: 'var(--f-heading)' }}>
-                {emoji && <span className="w-11 h-11 rounded-full flex items-center justify-center text-2xl shrink-0" style={{ background: 'rgba(217,113,43,0.12)' }}>{emoji}</span>}
-                {nomFamille}
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {lireItems(f.texte).map(x => (
-                  <div key={x.nom} className="rounded-2xl border p-5 flex flex-col gap-2" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
-                    <div className="text-[15px] leading-snug [&_p]:m-0" style={{ color: 'var(--f-heading)' }}><Md texte={x.nom} /></div>
-                    {x.duree && (
-                      <p className="flex items-center gap-1.5 text-xl font-semibold" style={{ color: 'var(--f-accent)', fontFamily: 'var(--f-font-body)' }}>
-                        <Clock size={18} className="shrink-0" /> {x.duree}
-                      </p>
-                    )}
-                    {x.detail && <p className="text-sm leading-snug" style={{ color: 'var(--f-muted)' }}>{x.detail}</p>}
-                  </div>
-                ))}
-              </div>
-              {notes && <div className="text-sm" style={{ color: 'var(--f-muted)' }}><Md texte={notes} /></div>}
-            </div>
-          )
-        })}
+        <FamillesDurees familles={familles} />
         {note && <Md texte={note} />}
       </section>
     )
