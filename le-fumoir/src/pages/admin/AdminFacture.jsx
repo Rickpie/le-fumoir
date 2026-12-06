@@ -6,6 +6,7 @@ import { CONDITIONS_PAR_DEFAUT, MENTIONS_PAR_DEFAUT, styleChamp, styleLibelle } 
 import { euros } from '../../utils/montant'
 import { libelleMode, dateFr } from './compta/donnees'
 import PaiementFacture from './compta/PaiementFacture'
+import { fabriquerPdf, partagerPdf } from '../../utils/facturePdf'
 
 function AdminFacture() {
   // /admin/facture/:commandeId      : facture d'une commande du site
@@ -21,6 +22,8 @@ function AdminFacture() {
   const [enregistrement, setEnregistrement] = useState(false)
   const [succes, setSucces] = useState(false)
   const [erreur, setErreur] = useState('')
+  const [envoi, setEnvoi] = useState('') // '' | 'preparation' | message affiché après l'envoi
+  const [pdfPret, setPdfPret] = useState(null) // PDF prêt, si le navigateur demande d'appuyer à nouveau
   // /admin/facture/exemple : facture fictive pour voir le rendu (rien n'est lu ni écrit côté commandes et factures)
   const exemple = commandeId === 'exemple'
 
@@ -181,6 +184,26 @@ function AdminFacture() {
     return true
   }
 
+  // Enregistre (sauf exemple), fabrique le PDF puis ouvre le menu « Partager » du téléphone
+  async function envoyer() {
+    setPdfPret(null)
+    if (!exemple && !(await enregistrer())) return
+    setEnvoi('preparation')
+    try {
+      const fichier = await fabriquerPdf(document.getElementById('facture-print'), `Facture-${facture.numero || 'brouillon'}.pdf`)
+      await partager(fichier)
+    } catch (err) {
+      setEnvoi('PDF impossible : ' + (err.message || err))
+    }
+  }
+
+  async function partager(fichier) {
+    const resultat = await partagerPdf(fichier, `Facture ${facture.numero} — ${facture.vendeur_nom}`)
+    if (resultat === 'geste') { setPdfPret(fichier); setEnvoi(''); return }
+    setPdfPret(null)
+    setEnvoi(resultat === 'telecharge' ? 'PDF téléchargé : joignez-le à votre email.' : '')
+  }
+
   if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement…</p>
   if (!facture) return <p style={{ color: 'var(--f-text)' }}>{erreur || (mouvementId ? 'Vente introuvable.' : commandeId ? 'Commande introuvable.' : 'Facture introuvable.')}</p>
 
@@ -315,12 +338,27 @@ function AdminFacture() {
               {enregistrement ? 'Enregistrement…' : 'Enregistrer'}
             </button>
           )}
+          {pdfPret ? (
+            <button onClick={() => partager(pdfPret)}
+              className="px-4 py-2 rounded-lg text-sm font-semibold"
+              style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)' }}>
+              PDF prêt : envoyer
+            </button>
+          ) : (
+            <button onClick={envoyer} disabled={envoi === 'preparation' || enregistrement}
+              className="px-4 py-2 rounded-lg text-sm font-semibold disabled:opacity-60"
+              style={{ background: 'var(--f-card)', color: 'var(--f-accent)', border: '1px solid var(--f-accent)' }}
+              title="Fabrique le PDF et l'envoie par email, WhatsApp… (sur ordinateur : le télécharge)">
+              {envoi === 'preparation' ? 'Préparation du PDF…' : 'Envoyer (PDF)'}
+            </button>
+          )}
           <button onClick={() => window.print()}
             className="px-4 py-2 rounded-lg text-sm font-semibold"
             style={{ background: 'var(--f-card)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' }}>
             Imprimer / PDF
           </button>
           {succes && <span className="text-xs" style={{ color: 'var(--f-success)' }}>✓ Enregistré</span>}
+          {envoi && envoi !== 'preparation' && <span className="text-xs" style={{ color: 'var(--f-text)' }}>{envoi}</span>}
           {erreur && <span className="text-xs" style={{ color: 'var(--f-danger)' }}>{erreur}</span>}
         </div>
 
