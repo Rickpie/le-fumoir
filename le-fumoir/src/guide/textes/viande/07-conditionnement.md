@@ -24,9 +24,9 @@ Avant de la manger, sortez-la du sachet **quelques heures à l'avance** pour qu'
 > Laissée **plusieurs jours** hors du sachet, la viande continue de sécher et devient plus dure. Remettez-la sous vide si vous ne la finissez pas.
 
 ## Combien de temps ça se garde ?
-Sous vide, au réfrigérateur ou au congélateur, la viande se garde bien plus longtemps qu'à l'air libre.
-Une durée de conservation précise ne peut être garantie que par une analyse en laboratoire : je ne vous en donne donc pas.
-**Gardez-la au froid, sous vide, et fiez-vous à l'aspect et à l'odeur** (voir « Surveiller »).
+Bien préparée (salage bien dosé, séchage complet) et conservée **sous vide, au froid**, la viande séchée se garde longtemps. Traditionnellement, on prépare d'ailleurs en hiver des réserves pour toute l'année : saucissons, viandes séchées, viandes fumées… On parle donc de **plusieurs mois**.
+
+> **Ce n'est pas une garantie.** Seule une analyse en laboratoire peut garantir une durée de conservation, et chaque préparation est différente. Avant de manger une viande gardée longtemps, **vérifiez son aspect et son odeur** (voir « [Surveiller](/guide/viande/surveiller-le-sechage-et-savoir-quand-c-est-pret) »). **Dans le doute, on jette.**
 
 ## ⚠ Attention
 - **Avant la mise sous vide, la viande doit être à température ambiante** : sinon de la condensation se forme dans le sachet, ce qui abîme la texture et favorise la moisissure.
