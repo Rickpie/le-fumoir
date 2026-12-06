@@ -10,7 +10,7 @@ statut: v3 — vouvoiement, à relire
 
 ## L'essentiel
 Pendant tout le séchage, on surveille **l'aspect, l'odeur et le poids**.
-La viande est prête quand elle a perdu **30 à 40 % de son poids de départ** : 30 % pour une viande moelleuse, 40 % pour une viande très sèche.
+La viande est prête quand elle a perdu **30 à 40 % de son poids de départ** : 30 % pour une viande très moelleuse, 40 % pour une viande très sèche.
 
 ## Ce qu'il vous faut
 - Votre balance
@@ -20,17 +20,16 @@ La viande est prête quand elle a perdu **30 à 40 % de son poids de départ** :
 1. **Regardez la viande régulièrement** : couleur, surface.
 2. **Sentez-la** de temps en temps.
 3. **Pesez-la** et comparez au poids de départ.
-4. **Retournez-la** si elle est dans un torchon (tous les jours, 3 jours maximum).
-5. **Arrêtez le séchage** quand la perte de poids est atteinte.
+4. **Arrêtez le séchage** quand la perte de poids est atteinte.
 
 ## Quand est-ce prêt ?
 | Perte de poids | Résultat |
 |---|---|
-| **30 %** | Prête, texture **moelleuse** |
+| **30 %** | Prête, texture **très moelleuse** |
 | **40 %** | Prête, texture **très sèche** |
 
 > **Calcul rapide :** pour 40 % de perte, la viande doit peser **60 % de son poids de départ**.
-> Exemple : 500 g au départ → moelleuse à **350 g**, très sèche à **300 g**.
+> Exemple : 500 g au départ → très moelleuse à **350 g**, très sèche à **300 g**.
 
 ## Ce qui doit vous alerter
 | Ce que vous voyez | Que faire |
