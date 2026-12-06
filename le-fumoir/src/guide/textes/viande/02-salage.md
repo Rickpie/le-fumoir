@@ -2,7 +2,7 @@
 famille: viande
 etape: 2
 titre: Saler la viande sous vide
-duree: 15 minutes de travail, puis 3 à 8 jours au réfrigérateur
+duree: 15 minutes de travail, puis quelques jours au réfrigérateur (selon l'épaisseur)
 statut: v2 — vouvoiement, à valider
 ---
 
@@ -15,7 +15,7 @@ La durée dépend de son épaisseur : **épaisseur (en cm) ÷ 2 + 1 = nombre de 
 ## Ce qu'il vous faut
 - Du **sel fin de mer, non iodé de préférence**
 - Du **sucre**
-- Des **épices** douces de votre choix (poivre, baies de genièvre, laurier…)
+- Des **épices** de votre choix (poivre, baies de genièvre, laurier…)
 - Une **machine sous vide** et des sachets adaptés
 - Une **balance de cuisine**
 - Une **règle** ou un mètre
@@ -53,6 +53,7 @@ La [calculatrice](/calculatrice) fait le calcul pour vous à partir du poids de 
 | 12 cm | 7 jours |
 
 La formule fonctionne pour toutes les viandes, et donne aussi des demi-journées : 7 cm → 4 jours et demi.
+Un doute ? L'onglet [Temps SSV de la calculatrice](/calculatrice?onglet=ssv) fait le calcul pour vous.
 
 ## Le gros avantage du sous vide : pas de sur-salage
 Dans le sachet, la quantité de sel est **dosée une fois pour toutes** d'après le poids de la viande. Elle ne peut pas en absorber plus que ce qu'il y a dans le sachet.

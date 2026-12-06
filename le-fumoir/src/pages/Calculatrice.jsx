@@ -1,4 +1,5 @@
 import { useState, Fragment } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import SEO from '../components/SEO'
 
 const CALCULATRICES = [
@@ -256,7 +257,9 @@ function CalculatriceSaumure() {
 }
 
 function Calculatrice() {
-  const [actif, setActif] = useState('viande')
+  // ?onglet=ssv : lien direct vers un onglet (ex. depuis le guide)
+  const [params] = useSearchParams()
+  const [actif, setActif] = useState(() => (CALCULATRICES.some(c => c.id === params.get('onglet')) ? params.get('onglet') : 'viande'))
   const calc = CALCULATRICES.find(c => c.id === actif)
 
   return (
