@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { AlertTriangle, ChevronDown, Lightbulb, PackageCheck, Sparkles } from 'lucide-react'
+import { AlertTriangle, ChevronDown, Lightbulb, PackageCheck, Sparkles, X } from 'lucide-react'
 import { slugifier } from './catalogue'
 
 // Rendu Markdown aux couleurs du site
@@ -121,9 +121,10 @@ function lireItems(texte) {
   })
 }
 
-// Cartes de familles : au clic, un encadré s'ouvre en douceur avec les aliments et leurs durées
+// Cartes de familles : au clic, une fenêtre s'ouvre par-dessus la page avec les aliments et leurs durées
 function FamillesDurees({ familles }) {
-  const [ouverte, setOuverte] = useState(null)
+  const [ouverte, setOuverte] = useState(null) // famille affichée dans la fenêtre
+  const [visible, setVisible] = useState(false) // pour l'animation d'entrée / de sortie
   const liste = familles.map(f => {
     const [, emoji, nom] = f.titre.match(/^(\p{Extended_Pictographic}️?)\s*(.+)$/u) || [null, '', f.titre]
     const items = lireItems(f.texte)
@@ -132,59 +133,78 @@ function FamillesDurees({ familles }) {
   })
   const active = liste.find(f => f.cle === ouverte)
 
+  const ouvrir = cle => { setOuverte(cle); requestAnimationFrame(() => requestAnimationFrame(() => setVisible(true))) }
+  const fermer = () => { setVisible(false); setTimeout(() => setOuverte(null), 250) }
+
+  // Échap pour fermer, et la page derrière ne défile plus tant que la fenêtre est ouverte
+  useEffect(() => {
+    if (!ouverte) return
+    const touche = e => { if (e.key === 'Escape') fermer() }
+    document.addEventListener('keydown', touche)
+    const avant = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.removeEventListener('keydown', touche); document.body.style.overflow = avant }
+  }, [ouverte])
+
   return (
     <div className="flex flex-col">
       <p className="text-sm mb-3" style={{ color: 'var(--f-muted)' }}>Choisissez une famille pour voir les durées.</p>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        {liste.map(f => {
-          const actif = f.cle === ouverte
-          return (
-            <button key={f.cle} type="button" onClick={() => setOuverte(actif ? null : f.cle)} aria-expanded={actif}
-              className="group relative text-left rounded-2xl p-4 border transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--f-accent)]"
-              style={{
-                background: actif ? 'linear-gradient(145deg, rgba(217,113,43,0.22), rgba(217,113,43,0.06))' : 'var(--f-card)',
-                borderColor: actif ? 'rgba(217,113,43,0.7)' : 'var(--f-border)',
-                boxShadow: actif ? '0 10px 30px -12px rgba(217,113,43,0.55)' : 'none',
-              }}>
-              <span className="block text-3xl mb-3 transition-transform duration-300 group-hover:scale-110 origin-left">{f.emoji}</span>
-              <span className="block font-semibold leading-tight" style={{ color: 'var(--f-heading)' }}>{f.nom}</span>
-              <span className="block text-xs mt-1" style={{ color: actif ? 'var(--f-accent)' : 'var(--f-muted)' }}>
-                {f.items.length} aliment{f.items.length > 1 ? 's' : ''}
-              </span>
-              <ChevronDown size={16} className="absolute top-4 right-4 transition-transform duration-300"
-                style={{ color: actif ? 'var(--f-accent)' : 'var(--f-muted)', transform: actif ? 'rotate(180deg)' : 'none' }} />
-            </button>
-          )
-        })}
+        {liste.map(f => (
+          <button key={f.cle} type="button" onClick={() => ouvrir(f.cle)}
+            className="group text-left rounded-2xl p-4 border transition-all duration-300 hover:-translate-y-0.5 hover:border-[rgba(217,113,43,0.6)] hover:shadow-[0_10px_30px_-12px_rgba(217,113,43,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--f-accent)]"
+            style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+            <span className="block text-3xl mb-3 transition-transform duration-300 group-hover:scale-110 origin-left">{f.emoji}</span>
+            <span className="block font-semibold leading-tight" style={{ color: 'var(--f-heading)' }}>{f.nom}</span>
+            <span className="block text-xs mt-1" style={{ color: 'var(--f-muted)' }}>
+              {f.items.length} aliment{f.items.length > 1 ? 's' : ''}
+            </span>
+          </button>
+        ))}
       </div>
 
-      {/* Encadré : s'ouvre en glissant (grille 0fr → 1fr), le contenu apparaît en fondu */}
-      <div className="grid transition-all duration-500 ease-out" style={{ gridTemplateRows: active ? '1fr' : '0fr', opacity: active ? 1 : 0, marginTop: active ? '1rem' : 0 }}>
-        <div className="overflow-hidden">
-          {active && (
-            <div key={active.cle} className="rounded-2xl border p-5 md:p-6 animate-[apparition_0.4s_ease-out]"
-              style={{ background: 'linear-gradient(180deg, rgba(217,113,43,0.08), var(--f-card) 40%)', borderColor: 'rgba(217,113,43,0.4)' }}>
-              <div className="flex items-center gap-3 mb-5">
-                <span className="text-3xl">{active.emoji}</span>
-                <h3 className="text-xl font-semibold" style={{ color: 'var(--f-heading)' }}>{active.nom}</h3>
+      {/* Fenêtre par-dessus la page : fond assombri + panneau qui apparaît en fondu avec un léger zoom */}
+      {active && (
+        <div role="dialog" aria-modal="true" aria-label={active.nom} onClick={fermer}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 transition-all duration-300"
+          style={{ background: visible ? 'rgba(10,7,5,0.7)' : 'rgba(10,7,5,0)', backdropFilter: visible ? 'blur(6px)' : 'blur(0px)' }}>
+          <div onClick={e => e.stopPropagation()}
+            className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl border p-6 md:p-8 transition-all duration-300 ease-out"
+            style={{
+              background: 'linear-gradient(180deg, #2a1d14 0%, var(--f-card) 45%)',
+              borderColor: 'rgba(217,113,43,0.45)',
+              boxShadow: '0 30px 80px -20px rgba(0,0,0,0.8), 0 0 0 1px rgba(217,113,43,0.08)',
+              opacity: visible ? 1 : 0,
+              transform: visible ? 'scale(1) translateY(0)' : 'scale(0.94) translateY(12px)',
+            }}>
+            <button type="button" onClick={fermer} aria-label="Fermer"
+              className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center transition-colors hover:bg-[rgba(255,255,255,0.08)]"
+              style={{ color: 'var(--f-muted)' }}>
+              <X size={20} />
+            </button>
+            <div className="flex items-center gap-4 mb-6 pr-10">
+              <span className="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shrink-0" style={{ background: 'rgba(217,113,43,0.14)' }}>{active.emoji}</span>
+              <div>
+                <h3 className="text-2xl font-semibold leading-tight" style={{ color: 'var(--f-heading)' }}>{active.nom}</h3>
+                <p className="text-sm" style={{ color: 'var(--f-muted)' }}>Durées de fumage à froid</p>
               </div>
-              <ul className="grid sm:grid-cols-2 gap-x-10">
-                {active.items.map(x => (
-                  <li key={x.nom} className="py-3 border-b" style={{ borderColor: 'var(--f-border)' }}>
-                    <div className="flex items-baseline gap-3">
-                      <span className="text-[15px] [&_p]:m-0 [&_p]:inline" style={{ color: 'var(--f-heading)' }}><Md texte={x.nom} /></span>
-                      <span className="flex-1 border-b border-dotted translate-y-[-4px]" style={{ borderColor: 'var(--f-border)' }} />
-                      {x.duree && <span className="whitespace-nowrap font-semibold" style={{ color: 'var(--f-accent)' }}>{x.duree}</span>}
-                    </div>
-                    {x.detail && <p className="text-xs mt-1" style={{ color: 'var(--f-muted)' }}>{x.detail}</p>}
-                  </li>
-                ))}
-              </ul>
-              {active.notes && <div className="text-sm mt-4" style={{ color: 'var(--f-muted)' }}><Md texte={active.notes} /></div>}
             </div>
-          )}
+            <ul className="flex flex-col">
+              {active.items.map(x => (
+                <li key={x.nom} className="py-3.5 border-b last:border-b-0" style={{ borderColor: 'var(--f-border)' }}>
+                  <div className="flex items-baseline gap-3">
+                    <span className="text-base [&_p]:m-0 [&_p]:inline" style={{ color: 'var(--f-heading)' }}><Md texte={x.nom} /></span>
+                    <span className="flex-1 border-b border-dotted -translate-y-1" style={{ borderColor: 'rgba(255,255,255,0.15)' }} />
+                    {x.duree && <span className="whitespace-nowrap text-base font-semibold" style={{ color: 'var(--f-accent)' }}>{x.duree}</span>}
+                  </div>
+                  {x.detail && <p className="text-sm mt-1" style={{ color: 'var(--f-muted)' }}>{x.detail}</p>}
+                </li>
+              ))}
+            </ul>
+            {active.notes && <div className="text-sm mt-5 pt-4 border-t" style={{ color: 'var(--f-muted)', borderColor: 'var(--f-border)' }}><Md texte={active.notes} /></div>}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   )
 }
