@@ -120,7 +120,7 @@ function Inscription() {
           type="submit"
           disabled={chargement}
           className="py-2 px-4 rounded-lg text-sm font-semibold transition-opacity"
-          style={{ background: 'var(--f-accent)', color: '#FFFFFF', opacity: chargement ? 0.6 : 1 }}
+          style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)', opacity: chargement ? 0.6 : 1 }}
         >
           {chargement ? 'Inscription...' : 'Créer mon compte'}
         </button>

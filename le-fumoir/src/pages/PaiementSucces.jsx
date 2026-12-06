@@ -36,7 +36,7 @@ function PaiementSucces() {
         <button
           onClick={() => navigate('/boutique')}
           className="px-5 py-2.5 rounded-lg text-sm font-semibold"
-          style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>
+          style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)' }}>
           Retour à la boutique
         </button>
         <button

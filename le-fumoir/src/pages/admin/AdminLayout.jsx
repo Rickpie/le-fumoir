@@ -100,13 +100,13 @@ function AdminLayout() {
                   to={path}
                   end={exact}
                   onClick={() => setMenuOuvert(false)}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium border-l-2 transition-colors hover:bg-white/5"
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium border-l-2 transition-colors hover:bg-[var(--f-hover)]"
                   style={({ isActive }) => lienStyle(isActive || !!actifSur?.some(p => pathname.startsWith(p)))}
                 >
                   <Icon size={16} strokeWidth={2} className="shrink-0" />
                   <span className="flex-1">{label}</span>
                   {compteur && compteurs[compteur] > 0 && (
-                    <span className="text-[0.7rem] font-bold px-1.5 rounded-full" style={{ background: 'var(--f-danger)', color: '#fff' }}>
+                    <span className="text-[0.7rem] font-bold px-1.5 rounded-full" style={{ background: 'var(--f-danger)', color: 'var(--f-on-accent)' }}>
                       {compteurs[compteur]}
                     </span>
                   )}

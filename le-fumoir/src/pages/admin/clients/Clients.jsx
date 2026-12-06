@@ -89,7 +89,7 @@ function FicheClient({ client, messages, onFerme, onMaj, onSupprime }) {
             {client.commandes.length === 0 && <p className="text-sm" style={{ color: 'var(--f-muted)' }}>Aucune commande.</p>}
             {client.commandes.map(c => (
               <Link key={c.id} to={`/admin/commandes?q=${c.id.slice(0, 8)}`}
-                className="flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm hover:bg-white/5"
+                className="flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm hover:bg-[var(--f-hover)]"
                 style={{ borderColor: 'var(--f-border)', background: 'var(--f-card)' }}>
                 <span style={{ color: 'var(--f-text)' }}>{dateCourte(c.created_at)}</span>
                 <span className="text-xs" style={{ color: etape(c.statut).couleur }}>{etape(c.statut).label}</span>
@@ -173,7 +173,7 @@ function Clients() {
       <div className="flex gap-1">
         {[['tous', 'Tous'], ['acheteurs', 'Ont acheté'], ['bannis', 'Bannis']].map(([id, label]) => (
           <button key={id} onClick={() => setFiltre(id)} className="text-xs px-3 py-1.5 rounded-full border"
-            style={filtre === id ? { background: 'var(--f-accent)', borderColor: 'var(--f-accent)', color: '#fff' } : { borderColor: 'var(--f-border)', color: 'var(--f-text)' }}>
+            style={filtre === id ? { background: 'var(--f-accent)', borderColor: 'var(--f-accent)', color: 'var(--f-on-accent)' } : { borderColor: 'var(--f-border)', color: 'var(--f-text)' }}>
             {label}
           </button>
         ))}
@@ -183,7 +183,7 @@ function Clients() {
         {liste.length === 0 && <p className="text-center py-12 text-sm" style={{ color: 'var(--f-muted)' }}>Aucun client.</p>}
         {liste.map(c => (
           <button key={c.id} onClick={() => setOuvert(c.id)}
-            className="w-full flex flex-wrap md:flex-nowrap items-center gap-x-4 gap-y-1 px-4 py-3 border-b last:border-b-0 text-left hover:bg-white/5"
+            className="w-full flex flex-wrap md:flex-nowrap items-center gap-x-4 gap-y-1 px-4 py-3 border-b last:border-b-0 text-left hover:bg-[var(--f-hover)]"
             style={{ borderColor: 'var(--f-border)', background: 'var(--f-card)' }}>
             <span className="font-medium flex-1 min-w-[160px]" style={{ color: c.banni ? 'var(--f-danger)' : 'var(--f-heading)' }}>
               {nomComplet(c)}{c.banni && ' (banni)'}

@@ -32,7 +32,7 @@ function GuideReserve({ children }) {
       <div className="flex flex-col sm:flex-row gap-3 justify-center">
         <Link to="/inscription" state={retour}
           className="inline-flex items-center justify-center gap-2 rounded-xl font-semibold px-5 py-3 text-sm"
-          style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>
+          style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)' }}>
           <UserPlus size={17} /> Créer mon compte
         </Link>
         <Link to="/connexion" state={retour}

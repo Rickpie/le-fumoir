@@ -239,7 +239,7 @@ function AdminCalculateurConfig() {
               <button
                 onClick={ajouterFraisTournee}
                 className="px-3 py-1.5 rounded-lg text-sm font-medium shrink-0"
-                style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}
+                style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)' }}
               >
                 + Ajouter
               </button>
@@ -335,7 +335,7 @@ function AdminCalculateurConfig() {
                     />
                     <span className="text-xs w-20 shrink-0" style={{ color: 'var(--f-muted)' }}>€/commande</span>
                     <button onClick={() => sauvegarderFraisCommande(item.id)}
-                      className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-success)', color: '#fff' }}>✓</button>
+                      className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-success)', color: 'var(--f-on-accent)' }}>✓</button>
                     <button onClick={() => setEditFraisCommande(prev => { const n = { ...prev }; delete n[item.id]; return n })}
                       className="text-xs px-2 py-1 rounded" style={{ background: 'var(--f-bg-subtle)', color: 'var(--f-muted)' }}>✕</button>
                   </>
@@ -374,7 +374,7 @@ function AdminCalculateurConfig() {
               <button
                 onClick={ajouterFraisCommande}
                 className="px-3 py-1.5 rounded-lg text-sm font-medium shrink-0"
-                style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}
+                style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)' }}
               >
                 + Ajouter
               </button>
@@ -410,7 +410,7 @@ function AdminCalculateurConfig() {
           onClick={sauvegarder}
           disabled={sauvegarde}
           className="px-5 py-2.5 rounded-lg text-sm font-semibold self-start transition-opacity"
-          style={{ background: 'var(--f-accent)', color: '#FFFFFF', opacity: sauvegarde ? 0.6 : 1 }}
+          style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)', opacity: sauvegarde ? 0.6 : 1 }}
         >
           {sauvegarde ? 'Enregistrement...' : 'Enregistrer la configuration'}
         </button>

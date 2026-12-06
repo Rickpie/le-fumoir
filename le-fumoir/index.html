@@ -9,6 +9,14 @@
     <meta property="og:site_name" content="PC Le Fumoir" />
     <meta property="og:locale" content="fr_FR" />
     <meta name="robots" content="index, follow" />
+    <script>
+      // Thème d'affichage appliqué avant l'affichage (évite un flash) : choix enregistré, sinon réglage de l'appareil
+      try {
+        var t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('fumoir-theme')
+        if (!t) t = matchMedia('(prefers-contrast: more)').matches ? 'confort' : matchMedia('(prefers-color-scheme: light)').matches ? 'clair' : 'sombre'
+        document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
     <meta name="google-site-verification" content="jpkAKU-OLYg61LKEsZzdDTbQQPLuiDy4cJa_uQHhqJ0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

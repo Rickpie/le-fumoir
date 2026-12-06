@@ -19,7 +19,7 @@ function PaiementAnnule() {
         <button
           onClick={() => navigate('/panier')}
           className="px-5 py-2.5 rounded-lg text-sm font-semibold"
-          style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>
+          style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)' }}>
           Retourner au panier
         </button>
         <button

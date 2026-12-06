@@ -105,7 +105,7 @@ function AdminCommandesHistorique() {
           {[['', 'Tout'], ['expediee', 'Expédiées'], ['annulee', 'Annulées']].map(([v, l]) => (
             <button key={v} onClick={() => setFiltreStatut(v)}
               className="text-xs px-3 py-1.5 rounded-full font-medium whitespace-nowrap"
-              style={filtreStatut === v ? { background: 'var(--f-accent)', color: '#FFFFFF' } : { background: 'var(--f-card)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
+              style={filtreStatut === v ? { background: 'var(--f-accent)', color: 'var(--f-on-accent)' } : { background: 'var(--f-card)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
               {l}
             </button>
           ))}
@@ -131,7 +131,7 @@ function AdminCommandesHistorique() {
                 style={{ background: 'var(--f-card)', borderColor: ouvert ? s.couleur + '80' : 'var(--f-border)', transition: 'border-color 0.2s' }}>
                 <div style={{ height: 3, background: s.couleur }} />
                 <button onClick={() => setOuvertes(prev => ({ ...prev, [c.id]: !prev[c.id] }))}
-                  className="w-full px-4 py-3 flex items-center gap-3 text-left hover:bg-white/5 transition-all">
+                  className="w-full px-4 py-3 flex items-center gap-3 text-left hover:bg-[var(--f-hover)] transition-all">
                   <div className="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold"
                     style={{ background: s.couleur + '22', color: s.couleur, border: `1px solid ${s.couleur}44` }}>
                     {initiales(c.profils)}

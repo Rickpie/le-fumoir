@@ -140,7 +140,7 @@ function OptionsProduit({ catalogue, categorieId, nomCategorie, selection, onCha
           <div className="flex flex-wrap gap-1 max-h-32 overflow-y-auto">
             {disponibles.map(({ t, mot, o }) => (
               <button key={`${t}-${o.id}`} type="button" onClick={() => ajouter(t, o.id)}
-                className="text-xs px-2 py-0.5 rounded-full border hover:bg-white/5" style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }}>
+                className="text-xs px-2 py-0.5 rounded-full border hover:bg-[var(--f-hover)]" style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }}>
                 + {o.nom} <span style={{ color: 'var(--f-muted)' }}>({mot})</span>
               </button>
             ))}
@@ -168,7 +168,7 @@ function OptionsProduit({ catalogue, categorieId, nomCategorie, selection, onCha
                   </span>
                 </>
               )}
-              <button type="button" onClick={creer} className="px-2 py-1 rounded font-semibold" style={{ background: 'var(--f-accent)', color: '#fff' }}>Créer et ajouter</button>
+              <button type="button" onClick={creer} className="px-2 py-1 rounded font-semibold" style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)' }}>Créer et ajouter</button>
               <span style={{ color: 'var(--f-muted)' }}>(pour ce produit seulement)</span>
             </div>
           )}

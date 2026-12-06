@@ -70,7 +70,7 @@ function PctButtons({ value, onChange }) {
             border: '1px solid',
             borderColor: value === p ? 'var(--f-accent)' : 'var(--f-border)',
             background: value === p ? 'var(--f-accent)' : 'var(--f-bg)',
-            color: value === p ? '#fff' : 'var(--f-muted)',
+            color: value === p ? 'var(--f-on-accent)' : 'var(--f-muted)',
             cursor: 'pointer',
             transition: 'all 0.15s ease',
           }}>
@@ -289,7 +289,7 @@ function Calculatrice() {
             border: '1px solid',
             borderColor: actif === c.id ? 'var(--f-accent)' : 'var(--f-border)',
             background: actif === c.id ? 'var(--f-accent)' : 'var(--f-card)',
-            color: actif === c.id ? '#fff' : 'var(--f-muted)',
+            color: actif === c.id ? 'var(--f-on-accent)' : 'var(--f-muted)',
             cursor: 'pointer',
             transition: 'all 0.18s ease',
             whiteSpace: 'nowrap',

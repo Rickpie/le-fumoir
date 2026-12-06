@@ -80,7 +80,7 @@ function Aujourdhui() {
           </div>
         ) : taches.map(t => (
           <Link key={t.titre} to={t.lien}
-            className="flex items-center gap-4 rounded-xl border p-4 transition-colors hover:bg-white/5"
+            className="flex items-center gap-4 rounded-xl border p-4 transition-colors hover:bg-[var(--f-hover)]"
             style={{ borderColor: 'var(--f-border)', background: 'var(--f-card)', borderLeft: `3px solid ${t.couleur}` }}>
             <t.Icon size={22} style={{ color: t.couleur }} className="shrink-0" />
             <div className="flex-1 min-w-0">

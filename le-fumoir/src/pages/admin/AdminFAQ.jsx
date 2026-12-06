@@ -104,7 +104,7 @@ function AdminFAQ() {
           </div>
           <button type="submit" disabled={sauvegarde}
             className="px-4 py-2 rounded-lg text-sm font-semibold self-start transition-opacity"
-            style={{ background: 'var(--f-accent)', color: '#FFFFFF', opacity: sauvegarde ? 0.6 : 1 }}>
+            style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)', opacity: sauvegarde ? 0.6 : 1 }}>
             {sauvegarde ? 'Sauvegarde...' : editId ? 'Mettre à jour' : 'Ajouter'}
           </button>
         </form>
@@ -147,7 +147,7 @@ function AdminFAQ() {
                     </span>
                     <button onClick={() => toggleActif(item)}
                       className="text-xs px-2 py-1 rounded-md"
-                      style={{ background: 'rgba(255,255,255,0.05)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
+                      style={{ background: 'var(--f-hover)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
                       {item.actif ? 'Masquer' : 'Afficher'}
                     </button>
                     <button onClick={() => commencerEdition(item)}

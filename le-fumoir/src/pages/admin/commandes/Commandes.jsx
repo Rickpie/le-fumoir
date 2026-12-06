@@ -199,7 +199,7 @@ function Commandes() {
                   ? { borderColor: e.couleur, background: 'var(--f-card)', color: 'var(--f-heading)' }
                   : { borderColor: 'transparent', color: e.id === 'en_attente' || e.id === 'annulee' ? 'var(--f-muted)' : 'var(--f-text)' }}>
                 {e.label}
-                {n > 0 && <span className="text-xs font-bold px-1.5 rounded-full" style={{ background: e.couleur, color: '#fff' }}>{n}</span>}
+                {n > 0 && <span className="text-xs font-bold px-1.5 rounded-full" style={{ background: e.couleur, color: 'var(--f-on-accent)' }}>{n}</span>}
               </button>
             )
           })}

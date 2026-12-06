@@ -6,6 +6,7 @@ import { useAuth } from '../../context/AuthContext'
 import { usePanier } from '../../context/PanierContext'
 import { supabase } from '../../supabase'
 import Logo from './Logo'
+import ChoixTheme from './ChoixTheme'
 
 const navItems = [
   { path: '/boutique', label: 'Boutique', Icon: ShoppingBag },
@@ -97,7 +98,7 @@ function Sidebar({ ouvert = false }) {
                 animate={{ scale: 1 }}
                 style={{
                   fontSize: '0.65rem', padding: '1px 6px', borderRadius: '999px',
-                  background: 'var(--f-danger)', color: '#fff', fontWeight: '700', lineHeight: 1.4,
+                  background: 'var(--f-danger)', color: 'var(--f-on-accent)', fontWeight: '700', lineHeight: 1.4,
                 }}>
                 {notifAdmin > 99 ? '99+' : notifAdmin}
               </motion.span>
@@ -108,15 +109,16 @@ function Sidebar({ ouvert = false }) {
 
       {/* Bas de sidebar */}
       <div className="border-t flex flex-col mt-auto" style={{ borderColor: 'var(--f-border)' }}>
+        <ChoixTheme />
         <NavLink
           to="/panier"
-          className="flex items-center gap-3 px-4 py-2.5 text-sm border-l-2 border-transparent hover:bg-white/5 transition-all"
+          className="flex items-center gap-3 px-4 py-2.5 text-sm border-l-2 border-transparent hover:bg-[var(--f-hover)] transition-all"
           style={{ color: 'var(--f-text)' }}
         >
           <ShoppingCart size={17} strokeWidth={2} />
           <span>Panier</span>
           {nombreArticles > 0 && (
-            <span className="ml-auto text-xs font-medium rounded-full px-2 py-0.5" style={{ background: 'var(--f-accent)', color: '#FFFFFF' }}>{nombreArticles}</span>
+            <span className="ml-auto text-xs font-medium rounded-full px-2 py-0.5" style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)' }}>{nombreArticles}</span>
           )}
         </NavLink>
 
@@ -132,7 +134,7 @@ function Sidebar({ ouvert = false }) {
             </NavLink>
             <button
               onClick={handleDeconnexion}
-              className="flex items-center gap-3 px-4 py-2.5 text-sm border-l-2 border-transparent hover:bg-white/5 transition-all text-left"
+              className="flex items-center gap-3 px-4 py-2.5 text-sm border-l-2 border-transparent hover:bg-[var(--f-hover)] transition-all text-left"
               style={{ color: 'var(--f-text)' }}
             >
               <LogOut size={17} strokeWidth={2} />

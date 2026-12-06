@@ -161,7 +161,7 @@ function ContenuProfil() {
           {succes && <p className="text-xs" style={{ color: 'var(--f-success)' }}>✓ Profil mis à jour</p>}
           <button type="submit" disabled={enregistrement}
             className="px-4 py-2 rounded-lg text-sm font-semibold self-start transition-opacity"
-            style={{ background: 'var(--f-accent)', color: '#FFFFFF', opacity: enregistrement ? 0.6 : 1 }}>
+            style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)', opacity: enregistrement ? 0.6 : 1 }}>
             {enregistrement ? 'Enregistrement...' : 'Enregistrer'}
           </button>
         </form>
@@ -220,7 +220,7 @@ function ContenuProfil() {
                   style={{ background: 'var(--f-card)', borderColor: ouvert ? 'var(--f-accent)' : 'var(--f-border)' }}>
                   <div style={{ height: 3, background: s.couleur }} />
                   <button onClick={() => setCommandeOuverte(ouvert ? null : c.id)}
-                    className="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-white/5 transition-all">
+                    className="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-[var(--f-hover)] transition-all">
                     <div className="flex items-center gap-3">
                       <span className="text-sm font-medium" style={{ color: 'var(--f-heading)' }}>
                         {new Date(c.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}

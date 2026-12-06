@@ -66,7 +66,7 @@ function AdminMessages() {
         <div className="rounded-xl border overflow-hidden" style={{ borderColor: 'var(--f-border)' }}>
           {liste.map(m => (
             <div key={m.id} className="border-b last:border-b-0" style={{ borderColor: 'var(--f-border)', background: 'var(--f-card)' }}>
-              <button onClick={() => ouvrir(m)} className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-white/5">
+              <button onClick={() => ouvrir(m)} className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-[var(--f-hover)]">
                 <span className="w-2 h-2 rounded-full shrink-0" style={{ background: m.lu ? 'transparent' : 'var(--f-accent)' }} />
                 <span className={`w-40 shrink-0 truncate text-sm ${m.lu ? '' : 'font-semibold'}`} style={{ color: 'var(--f-heading)' }}>{m.nom || 'Anonyme'}</span>
                 <span className="flex-1 truncate text-sm" style={{ color: m.lu ? 'var(--f-muted)' : 'var(--f-text)' }}>{m.message}</span>

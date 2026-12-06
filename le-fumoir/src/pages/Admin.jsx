@@ -152,7 +152,7 @@ function Admin() {
               <span className="text-xs font-medium" style={{ color: 'var(--f-text)' }}>{item.label}</span>
               {item.badge > 0 && (
                 <span className="absolute top-2 right-2 text-xs px-1.5 py-0.5 rounded-full font-bold"
-                  style={{ background: 'var(--f-accent)', color: '#FFFFFF', fontSize: '0.65rem' }}>
+                  style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)', fontSize: '0.65rem' }}>
                   {item.badge}
                 </span>
               )}

@@ -9,7 +9,7 @@ function CatalogueLayout() {
       <nav className="flex gap-1 border-b pb-2 -mt-1 overflow-x-auto [scrollbar-width:thin] [scrollbar-color:var(--f-border)_transparent]" style={{ borderColor: 'var(--f-border)' }}>
         {ONGLETS_CATALOGUE.map(({ path, label, Icon }) => (
           <NavLink key={path} to={path}
-            className="flex items-center gap-1.5 text-sm px-2.5 py-1.5 rounded-lg border transition-colors hover:bg-white/5 whitespace-nowrap shrink-0"
+            className="flex items-center gap-1.5 text-sm px-2.5 py-1.5 rounded-lg border transition-colors hover:bg-[var(--f-hover)] whitespace-nowrap shrink-0"
             style={({ isActive }) => (isActive
               ? { borderColor: 'var(--f-accent)', background: 'rgba(217,113,43,0.12)', color: 'var(--f-heading)' }
               : { borderColor: 'transparent', color: 'var(--f-text)' })}>

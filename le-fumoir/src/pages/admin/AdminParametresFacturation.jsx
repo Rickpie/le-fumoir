@@ -134,7 +134,7 @@ function AdminParametresFacturation() {
         <div className="flex items-center gap-3">
           <button onClick={enregistrer} disabled={enregistrement}
             className="px-4 py-2 rounded-lg text-sm font-semibold"
-            style={{ background: 'var(--f-accent)', color: '#FFFFFF', opacity: enregistrement ? 0.6 : 1 }}>
+            style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)', opacity: enregistrement ? 0.6 : 1 }}>
             {enregistrement ? 'Enregistrement...' : 'Enregistrer'}
           </button>
           {succes && <span className="text-xs" style={{ color: 'var(--f-success)' }}>✓ Enregistré — ces données seront utilisées pour les prochaines factures</span>}

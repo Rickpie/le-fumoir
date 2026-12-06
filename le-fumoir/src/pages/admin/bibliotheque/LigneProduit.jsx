@@ -60,7 +60,7 @@ export function ChampPrix({ produit, prixConseille, onValide }) {
           style={{ borderColor: 'var(--f-accent)', background: 'var(--f-bg)', color: 'var(--f-heading)' }} />
       ) : (
         <button type="button" onClick={() => setEdition(true)} title="Cliquer pour modifier le prix en boutique"
-          className="text-base font-semibold px-1 rounded hover:bg-white/5" style={{ color: couleur }}>
+          className="text-base font-semibold px-1 rounded hover:bg-[var(--f-hover)]" style={{ color: couleur }}>
           {formatPrix(prix)}
         </button>
       )}
@@ -83,7 +83,7 @@ export function PrixAFixer({ prixConseille, onValide }) {
       className="w-20 px-2 py-0.5 rounded border text-right text-sm font-semibold outline-none"
       style={{ borderColor: 'var(--f-accent)', background: 'var(--f-bg)', color: 'var(--f-heading)' }} />
   ) : (
-    <button type="button" onClick={() => setEdition(true)} className="text-base px-1 rounded hover:bg-white/5"
+    <button type="button" onClick={() => setEdition(true)} className="text-base px-1 rounded hover:bg-[var(--f-hover)]"
       style={{ color: 'var(--f-muted)' }} title="Cliquer pour fixer un prix (la fiche se crée en brouillon)">—</button>
   )
 }

@@ -43,7 +43,7 @@ const composantsPasAPas = {
   ol: ({ children }) => <ol className="flex flex-col gap-3 pl-0 list-none [counter-reset:etape]">{children}</ol>,
   li: ({ children }) => (
     <li className="flex gap-3 items-start [counter-increment:etape]">
-      <span className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold before:content-[counter(etape)]" style={{ background: 'var(--f-accent)', color: '#fff' }} />
+      <span className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold before:content-[counter(etape)]" style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)' }} />
       <div className="pt-0.5 leading-relaxed flex-1 [&_p]:m-0">{children}</div>
     </li>
   ),
@@ -184,14 +184,14 @@ function FamillesDurees({ familles, mode = 'durees' }) {
           <div onClick={e => e.stopPropagation()}
             className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl border p-6 md:p-8 transition-all duration-300 ease-out"
             style={{
-              background: 'linear-gradient(180deg, #2a1d14 0%, var(--f-card) 45%)',
+              background: 'linear-gradient(180deg, var(--f-fenetre) 0%, var(--f-card) 45%)',
               borderColor: 'rgba(217,113,43,0.45)',
               boxShadow: '0 30px 80px -20px rgba(0,0,0,0.8), 0 0 0 1px rgba(217,113,43,0.08)',
               opacity: visible ? 1 : 0,
               transform: visible ? 'scale(1) translateY(0)' : 'scale(0.94) translateY(12px)',
             }}>
             <button type="button" onClick={fermer} aria-label="Fermer"
-              className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center transition-colors hover:bg-[rgba(255,255,255,0.08)]"
+              className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center transition-colors hover:bg-[var(--f-hover)]"
               style={{ color: 'var(--f-muted)' }}>
               <X size={20} />
             </button>
@@ -205,11 +205,11 @@ function FamillesDurees({ familles, mode = 'durees' }) {
             {melanges ? (
               <ul className="flex flex-col gap-3">
                 {active.items.map(x => (
-                  <li key={x.nom} className="rounded-2xl p-4 border" style={{ background: 'rgba(255,255,255,0.02)', borderColor: 'var(--f-border)' }}>
+                  <li key={x.nom} className="rounded-2xl p-4 border" style={{ background: 'var(--f-hover)', borderColor: 'var(--f-border)' }}>
                     <p className="text-base font-semibold [&_p]:m-0 [&_p]:inline [&_strong]:font-semibold" style={{ color: 'var(--f-heading)' }}><Md texte={x.nom} /></p>
                     <div className="flex flex-wrap gap-1.5 mt-2.5">
                       {x.ingredients.map(i => (
-                        <span key={i} className="text-xs px-2.5 py-1 rounded-full" style={{ background: 'rgba(217,113,43,0.12)', color: '#f0c7a5', border: '1px solid rgba(217,113,43,0.25)' }}>{i}</span>
+                        <span key={i} className="text-xs px-2.5 py-1 rounded-full" style={{ background: 'rgba(217,113,43,0.12)', color: 'var(--f-etiquette)', border: '1px solid rgba(217,113,43,0.25)' }}>{i}</span>
                       ))}
                     </div>
                     {x.resultat && <p className="text-sm mt-2.5 italic" style={{ color: 'var(--f-muted)' }}>{x.resultat}</p>}
@@ -222,7 +222,7 @@ function FamillesDurees({ familles, mode = 'durees' }) {
                 <li key={x.nom} className="py-3.5 border-b last:border-b-0" style={{ borderColor: 'var(--f-border)' }}>
                   <div className="flex items-baseline gap-3">
                     <span className="text-base [&_p]:m-0 [&_p]:inline" style={{ color: 'var(--f-heading)' }}><Md texte={x.nom} /></span>
-                    <span className="flex-1 border-b border-dotted -translate-y-1" style={{ borderColor: 'rgba(255,255,255,0.15)' }} />
+                    <span className="flex-1 border-b border-dotted -translate-y-1" style={{ borderColor: 'var(--f-ligne)' }} />
                     {x.duree && <span className="whitespace-nowrap text-base font-semibold" style={{ color: 'var(--f-accent)' }}>{x.duree}</span>}
                   </div>
                   {x.detail && <p className="text-sm mt-1" style={{ color: 'var(--f-muted)' }}>{x.detail}</p>}

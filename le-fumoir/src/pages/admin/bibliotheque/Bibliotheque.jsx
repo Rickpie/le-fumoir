@@ -87,7 +87,7 @@ function Releves({ piece, releves, onAjoute, onSupprime }) {
         <label className="flex flex-col text-[11px]" style={{ color: 'var(--f-muted)' }}>Date
           <input type="date" value={f.date_observation} onChange={e => maj('date_observation', e.target.value)} className={champ} style={champStyle} />
         </label>
-        <button onClick={ajouter} className="px-3 py-1.5 rounded-lg text-sm font-semibold" style={{ background: 'var(--f-accent)', color: '#fff' }}>Ajouter</button>
+        <button onClick={ajouter} className="px-3 py-1.5 rounded-lg text-sm font-semibold" style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)' }}>Ajouter</button>
       </div>
       {releves.length === 0 && <p className="text-xs" style={{ color: 'var(--f-muted)' }}>Aucun relevé : le prix conseillé ne peut pas être calculé.</p>}
       {visibles.map(o => (
@@ -296,12 +296,12 @@ function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
             {f.label} <span style={{ color: 'var(--f-muted)' }}>{compte(f.id)}</span>
           </button>
         ))}
-        <button onClick={() => alignerCategorie(null)} className="flex items-center gap-1 text-sm px-3 py-1.5 rounded-lg border hover:bg-white/5"
+        <button onClick={() => alignerCategorie(null)} className="flex items-center gap-1 text-sm px-3 py-1.5 rounded-lg border hover:bg-[var(--f-hover)]"
           style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }} title="Mettre tous les prix en boutique (et ceux de chaque format) au prix conseillé — la liste s'affiche avant de valider">
           <Sparkles size={15} /> Aligner tous les prix
         </button>
         <button onClick={nouvelleCategorie} className="flex items-center gap-1 text-sm px-3 py-1.5 rounded-lg font-semibold"
-          style={{ background: 'var(--f-accent)', color: '#fff' }} title="Créer une catégorie (ex : Agneau)">
+          style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)' }} title="Créer une catégorie (ex : Agneau)">
           <Plus size={15} /> Nouvelle catégorie
         </button>
       </div>
@@ -328,7 +328,7 @@ function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
                   }} />
                 {cat.illustration_url && (
                   <button onClick={() => action(() => supabase.from('categories').update({ illustration_url: null }).eq('id', cat.id), 'Illustration retirée (dessin par défaut)')}
-                    className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full text-[10px] leading-none" style={{ background: 'var(--f-danger)', color: '#fff' }}
+                    className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full text-[10px] leading-none" style={{ background: 'var(--f-danger)', color: 'var(--f-on-accent)' }}
                     title="Retirer cette illustration (revenir au dessin par défaut)">×</button>
                 )}
               </div>
@@ -362,13 +362,13 @@ function OngletPieces({ d, action, actions, filtreInitial, pieceInitiale }) {
                 Accompagnement
               </label>
               <button type="button" onClick={() => setOptionsOuvertes(optionsOuvertes === cat.id ? null : cat.id)}
-                className="flex items-center gap-1 text-xs px-2 py-1 rounded-lg border hover:bg-white/5"
+                className="flex items-center gap-1 text-xs px-2 py-1 rounded-lg border hover:bg-[var(--f-hover)]"
                 style={optionsOuvertes === cat.id ? { borderColor: 'var(--f-accent)', color: 'var(--f-heading)' } : { borderColor: 'var(--f-border)', color: 'var(--f-text)' }}
                 title="Choisir les épices et inserts proposés aux clients pour cette catégorie">
                 <Sprout size={13} /> Épices & inserts ({d.epices.filter(o => estProposee(o, cat.id)).length + d.inserts.filter(o => estProposee(o, cat.id)).length})
               </button>
               <button type="button" onClick={() => alignerCategorie(cat)}
-                className="flex items-center gap-1 text-xs px-2 py-1 rounded-lg border hover:bg-white/5" style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }}
+                className="flex items-center gap-1 text-xs px-2 py-1 rounded-lg border hover:bg-[var(--f-hover)]" style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }}
                 title="Mettre le prix de vente de chaque produit de la catégorie au prix conseillé (vous verrez la liste avant)">
                 <Sparkles size={13} /> Aligner les prix
               </button>
@@ -602,7 +602,7 @@ function UsageMethode({ pieces, categories, onOuvrir }) {
     .filter(c => c.pieces.length)
   const etiquette = m => (
     <button key={m.id} type="button" onClick={() => onOuvrir(m.id)}
-      className="px-2 py-0.5 rounded-full border hover:bg-white/5" style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }}
+      className="px-2 py-0.5 rounded-full border hover:bg-[var(--f-hover)]" style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }}
       title="Ouvrir cette pièce dans la Bibliothèque">{m.nom} →</button>
   )
   const court = pieces.length <= 3

@@ -61,7 +61,7 @@ function AdminAccueil() {
 
         <button onClick={enregistrer} disabled={enregistrement}
           className="px-4 py-2 rounded-lg text-sm font-semibold self-start transition-opacity"
-          style={{ background: 'var(--f-accent)', color: '#FFFFFF', opacity: enregistrement ? 0.6 : 1 }}>
+          style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)', opacity: enregistrement ? 0.6 : 1 }}>
           {enregistrement ? 'Enregistrement...' : 'Enregistrer'}
         </button>
       </div>

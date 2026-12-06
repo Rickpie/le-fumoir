@@ -28,7 +28,7 @@ export default class FiletErreur extends Component {
           <h1 className="text-xl font-medium" style={{ color: 'var(--f-heading)' }}>Le site a été mis à jour</h1>
           <p className="text-sm" style={{ color: 'var(--f-text)' }}>Rechargez la page pour afficher la nouvelle version.</p>
           <button onClick={() => window.location.reload()} className="self-start rounded-lg px-4 py-2 font-medium"
-            style={{ background: 'var(--f-accent)', color: '#fff' }}>
+            style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)' }}>
             Recharger
           </button>
         </div>
@@ -43,7 +43,7 @@ export default class FiletErreur extends Component {
           {String(erreur?.message || erreur)}
         </pre>
         <button onClick={() => window.location.reload()} className="self-start rounded-lg px-4 py-2 font-medium"
-          style={{ background: 'var(--f-accent)', color: '#fff' }}>
+          style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)' }}>
           Recharger
         </button>
       </div>

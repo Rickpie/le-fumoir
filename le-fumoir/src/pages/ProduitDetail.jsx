@@ -398,7 +398,7 @@ function ProduitDetail() {
                     whileTap={{ scale: 0.95 }}
                     className="text-xs px-3 py-1.5 rounded-full font-medium flex items-center gap-1.5"
                     style={actif
-                      ? { background: 'var(--f-accent)', color: '#FFFFFF' }
+                      ? { background: 'var(--f-accent)', color: 'var(--f-on-accent)' }
                       : { background: 'var(--f-bg)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
                     {actif && <Check size={12} strokeWidth={2.5} />}
                     {ins.nom} (+{ins.prix_supplement}€)
@@ -462,7 +462,7 @@ function ProduitDetail() {
             onClick={handleAjouterPanier}
             variant={ajoute ? 'secondary' : 'primary'}
             icon={ajoute ? <Check size={16} strokeWidth={2.5} /> : <ShoppingCart size={16} strokeWidth={2} />}
-            style={ajoute ? { background: 'var(--f-success)', color: '#FFFFFF', border: 'none' } : {}}
+            style={ajoute ? { background: 'var(--f-success)', color: 'var(--f-on-accent)', border: 'none' } : {}}
           >
             {ajoute ? 'Ajouté au panier' : 'Ajouter au panier'}
           </Button>

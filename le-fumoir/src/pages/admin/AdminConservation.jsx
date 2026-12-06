@@ -84,7 +84,7 @@ function AdminConservation() {
       <div className="flex gap-2">
         <input value={nouveau} onChange={e => setNouveau(e.target.value)} onKeyDown={e => e.key === 'Enter' && ajouter()}
           placeholder="Nouveau modèle (ex : Épicerie)… (Entrée)" className="flex-1 px-3 py-2 rounded-lg border text-sm outline-none" style={champStyle} />
-        <button onClick={ajouter} className="flex items-center gap-1 px-3 rounded-lg text-sm font-semibold" style={{ background: 'var(--f-accent)', color: '#fff' }}>
+        <button onClick={ajouter} className="flex items-center gap-1 px-3 rounded-lg text-sm font-semibold" style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)' }}>
           <Plus size={15} /> Ajouter
         </button>
       </div>

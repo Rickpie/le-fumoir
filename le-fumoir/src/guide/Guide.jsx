@@ -43,7 +43,7 @@ function AccueilGuide() {
       {/* Porte d'entrée débutant */}
       <Link to="/guide/express">
         <motion.div whileHover={{ y: -3 }} className="relative overflow-hidden rounded-3xl p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-5"
-          style={{ background: 'linear-gradient(135deg, var(--f-accent), #8f3f12)', color: '#fff' }}>
+          style={{ background: 'linear-gradient(135deg, var(--f-accent), #8f3f12)', color: 'var(--f-on-accent)' }}>
           <Rocket size={44} className="shrink-0" />
           <div className="flex-1">
             <p className="text-xs uppercase tracking-widest font-bold opacity-80">Débutant ? Commencez ici</p>
@@ -91,7 +91,7 @@ function AccueilGuide() {
             const Icone = ICONES_RESSOURCES[i] || BookOpen
             return (
               <Link key={r.slug} to={`/guide/ressources/${r.slug}`}
-                className="flex items-center gap-3 rounded-xl border px-4 py-3 transition-colors hover:bg-white/5"
+                className="flex items-center gap-3 rounded-xl border px-4 py-3 transition-colors hover:bg-[var(--f-hover)]"
                 style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
                 <Icone size={20} style={{ color: 'var(--f-accent)' }} className="shrink-0" />
                 <span className="flex-1 font-medium" style={{ color: 'var(--f-heading)' }}>{r.titre}</span>
@@ -133,9 +133,9 @@ function PageEtape({ parcours, index }) {
                   className="group relative flex flex-col items-center gap-1.5 text-center">
                   <span className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold border-2 transition-transform group-hover:scale-110"
                     style={etat === 'actuel'
-                      ? { background: 'var(--f-accent)', borderColor: 'var(--f-accent)', color: '#fff', boxShadow: '0 0 0 4px rgba(217,113,43,0.25)' }
+                      ? { background: 'var(--f-accent)', borderColor: 'var(--f-accent)', color: 'var(--f-on-accent)', boxShadow: '0 0 0 4px rgba(217,113,43,0.25)' }
                       : etat === 'fait'
-                        ? { background: 'var(--f-success)', borderColor: 'var(--f-success)', color: '#fff' }
+                        ? { background: 'var(--f-success)', borderColor: 'var(--f-success)', color: 'var(--f-on-accent)' }
                         : { background: 'var(--f-bg)', borderColor: '#6B5638', color: 'var(--f-heading)' }}>
                     {etat === 'fait' ? <Check size={16} strokeWidth={3} /> : i + 1}
                   </span>
@@ -165,18 +165,18 @@ function PageEtape({ parcours, index }) {
       {/* Navigation entre étapes */}
       <nav className="grid sm:grid-cols-2 gap-3 pt-4 border-t" style={{ borderColor: 'var(--f-border)' }}>
         {precedente ? (
-          <Link to={lien(precedente)} className="flex items-center gap-3 rounded-xl border px-4 py-3 hover:bg-white/5" style={{ borderColor: 'var(--f-border)' }}>
+          <Link to={lien(precedente)} className="flex items-center gap-3 rounded-xl border px-4 py-3 hover:bg-[var(--f-hover)]" style={{ borderColor: 'var(--f-border)' }}>
             <ArrowLeft size={18} style={{ color: 'var(--f-muted)' }} />
             <span><span className="block text-xs" style={{ color: 'var(--f-muted)' }}>Étape précédente</span><span style={{ color: 'var(--f-heading)' }}>{precedente.court}</span></span>
           </Link>
         ) : <span />}
         {suivante ? (
-          <Link to={lien(suivante)} className="flex items-center justify-end gap-3 rounded-xl px-4 py-3 text-right" style={{ background: 'var(--f-accent)', color: '#fff' }}>
+          <Link to={lien(suivante)} className="flex items-center justify-end gap-3 rounded-xl px-4 py-3 text-right" style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)' }}>
             <span><span className="block text-xs opacity-80">Étape suivante</span><span className="font-semibold">{suivante.court}</span></span>
             <ArrowRight size={18} />
           </Link>
         ) : (
-          <Link to="/boutique" className="flex items-center justify-end gap-3 rounded-xl px-4 py-3 text-right" style={{ background: 'var(--f-accent)', color: '#fff' }}>
+          <Link to="/boutique" className="flex items-center justify-end gap-3 rounded-xl px-4 py-3 text-right" style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)' }}>
             <span><span className="block text-xs opacity-80">C'est terminé !</span><span className="font-semibold">Découvrir la boutique</span></span>
             <ArrowRight size={18} />
           </Link>
@@ -239,7 +239,7 @@ function TutoExpress() {
                   style={{ borderColor: fait ? 'rgba(130,186,94,0.4)' : 'var(--f-border)', background: fait ? 'rgba(130,186,94,0.08)' : 'var(--f-card)' }}>
                   <span className="shrink-0 mt-0.5 w-5 h-5 rounded-md border-2 flex items-center justify-center"
                     style={{ borderColor: fait ? 'var(--f-success)' : 'var(--f-muted)', background: fait ? 'var(--f-success)' : 'transparent' }}>
-                    {fait && <Check size={13} color="#fff" strokeWidth={3} />}
+                    {fait && <Check size={13} color="var(--f-on-accent)" strokeWidth={3} />}
                   </span>
                   <span className={`text-[15px] leading-relaxed ${fait ? 'opacity-60' : ''}`} style={{ color: 'var(--f-text)' }}>{md(ligne.replace(/^☐\s*/, ''))}</span>
                 </button>
@@ -273,23 +273,23 @@ function PageRessource({ ressource }) {
       {/* Navigation entre les pages « Pour aller plus loin » */}
       <nav className="grid sm:grid-cols-2 gap-3 pt-4 border-t" style={{ borderColor: 'var(--f-border)' }}>
         {precedente ? (
-          <Link to={lienR(precedente)} className="flex items-center gap-3 rounded-xl border px-4 py-3 hover:bg-white/5" style={{ borderColor: 'var(--f-border)' }}>
+          <Link to={lienR(precedente)} className="flex items-center gap-3 rounded-xl border px-4 py-3 hover:bg-[var(--f-hover)]" style={{ borderColor: 'var(--f-border)' }}>
             <ArrowLeft size={18} style={{ color: 'var(--f-muted)' }} />
             <span><span className="block text-xs" style={{ color: 'var(--f-muted)' }}>Page précédente</span><span style={{ color: 'var(--f-heading)' }}>{precedente.titre}</span></span>
           </Link>
         ) : (
-          <Link to="/guide" className="flex items-center gap-3 rounded-xl border px-4 py-3 hover:bg-white/5" style={{ borderColor: 'var(--f-border)' }}>
+          <Link to="/guide" className="flex items-center gap-3 rounded-xl border px-4 py-3 hover:bg-[var(--f-hover)]" style={{ borderColor: 'var(--f-border)' }}>
             <ArrowLeft size={18} style={{ color: 'var(--f-muted)' }} />
             <span><span className="block text-xs" style={{ color: 'var(--f-muted)' }}>Retour</span><span style={{ color: 'var(--f-heading)' }}>Accueil du guide</span></span>
           </Link>
         )}
         {suivante ? (
-          <Link to={lienR(suivante)} className="flex items-center justify-end gap-3 rounded-xl px-4 py-3 text-right" style={{ background: 'var(--f-accent)', color: '#fff' }}>
+          <Link to={lienR(suivante)} className="flex items-center justify-end gap-3 rounded-xl px-4 py-3 text-right" style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)' }}>
             <span><span className="block text-xs opacity-80">Page suivante</span><span className="font-semibold">{suivante.titre}</span></span>
             <ArrowRight size={18} />
           </Link>
         ) : (
-          <Link to="/guide" className="flex items-center justify-end gap-3 rounded-xl px-4 py-3 text-right" style={{ background: 'var(--f-accent)', color: '#fff' }}>
+          <Link to="/guide" className="flex items-center justify-end gap-3 rounded-xl px-4 py-3 text-right" style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)' }}>
             <span><span className="block text-xs opacity-80">C'est tout pour cette partie</span><span className="font-semibold">Retour au guide</span></span>
             <ArrowRight size={18} />
           </Link>

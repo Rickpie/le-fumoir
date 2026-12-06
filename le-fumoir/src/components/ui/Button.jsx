@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 
 const VARIANTS = {
-  primary: { background: 'var(--f-accent)', color: '#FFFFFF', border: '1px solid transparent' },
+  primary: { background: 'var(--f-accent)', color: 'var(--f-on-accent)', border: '1px solid transparent' },
   secondary: { background: 'var(--f-card)', color: 'var(--f-heading)', border: '1px solid var(--f-border)' },
   ghost: { background: 'transparent', color: 'var(--f-text)', border: '1px solid transparent' },
   danger: { background: 'rgba(212,74,58,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(212,74,58,0.4)' },

@@ -186,10 +186,10 @@ function ListeOptions({ config, table, options, usages, categories, recharger })
               <span className="text-xs" style={{ color: 'var(--f-muted)' }}>€</span>
               </>)}
               <button onClick={() => modifier(o, { visible: o.visible === false })} title={o.visible === false ? 'Rendre visible' : 'Masquer de la boutique'}
-                className="p-1.5 rounded hover:bg-white/5" style={{ color: 'var(--f-text)' }}>
+                className="p-1.5 rounded hover:bg-[var(--f-hover)]" style={{ color: 'var(--f-text)' }}>
                 {o.visible === false ? <EyeOff size={15} /> : <Eye size={15} />}
               </button>
-              <button onClick={() => supprimer(o)} title="Supprimer" className="p-1.5 rounded hover:bg-white/5" style={{ color: 'var(--f-danger)' }}>
+              <button onClick={() => supprimer(o)} title="Supprimer" className="p-1.5 rounded hover:bg-[var(--f-hover)]" style={{ color: 'var(--f-danger)' }}>
                 <Trash2 size={15} />
               </button>
             </div>

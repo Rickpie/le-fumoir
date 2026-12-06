@@ -56,7 +56,7 @@ function ZonePhotos({ photos, onChange }) {
                 <img src={p.url} alt="" className="w-full h-full object-cover" />
                 {i === 0 && (
                   <span className="absolute top-1 left-1 text-[10px] font-bold px-1.5 py-0.5 rounded"
-                    style={{ background: 'var(--f-accent)', color: '#fff' }}>Principale</span>
+                    style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)' }}>Principale</span>
                 )}
                 <div className="absolute bottom-1 right-1 flex gap-1">
                   {i > 0 && (
@@ -64,7 +64,7 @@ function ZonePhotos({ photos, onChange }) {
                       className="p-1 rounded" style={{ background: 'rgba(0,0,0,0.65)', color: '#fff' }}><Star size={12} /></button>
                   )}
                   <button type="button" onClick={() => retirer(i)} title="Retirer"
-                    className="p-1 rounded" style={{ background: 'rgba(176,58,46,0.9)', color: '#fff' }}><Trash2 size={12} /></button>
+                    className="p-1 rounded" style={{ background: 'rgba(176,58,46,0.9)', color: 'var(--f-on-accent)' }}><Trash2 size={12} /></button>
                 </div>
               </div>
               <input value={p.legende} onChange={e => majLegende(i, e.target.value)} placeholder="Légende"

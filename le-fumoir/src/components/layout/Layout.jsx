@@ -36,7 +36,7 @@ function Layout() {
             <ShoppingCart size={22} />
             {nombreArticles > 0 && (
               <span className="absolute -top-2 -right-2 text-[10px] font-bold rounded-full px-1.5"
-                style={{ background: 'var(--f-accent)', color: '#fff' }}>{nombreArticles}</span>
+                style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)' }}>{nombreArticles}</span>
             )}
           </Link>
         </header>

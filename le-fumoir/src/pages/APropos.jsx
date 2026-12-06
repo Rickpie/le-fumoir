@@ -97,7 +97,7 @@ function APropos() {
         <div className="rounded-2xl border p-6 text-center" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
           <p className="text-sm mb-3" style={{ color: 'var(--f-text)' }}>Une question ? Une commande spéciale ?</p>
           <Link to="/contact" className="inline-block px-5 py-2.5 rounded-xl text-sm font-semibold"
-            style={{ background: 'var(--f-accent)', color: '#FFFFFF', textDecoration: 'none' }}>
+            style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)', textDecoration: 'none' }}>
             Me contacter →
           </Link>
         </div>

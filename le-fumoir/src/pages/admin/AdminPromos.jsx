@@ -106,7 +106,7 @@ function AdminPromos() {
           <div className="flex items-end">
             <button type="submit" disabled={creation}
               className="px-4 py-2 rounded-lg text-sm font-semibold transition-opacity"
-              style={{ background: 'var(--f-accent)', color: '#FFFFFF', opacity: creation ? 0.6 : 1 }}>
+              style={{ background: 'var(--f-accent)', color: 'var(--f-on-accent)', opacity: creation ? 0.6 : 1 }}>
               {creation ? 'Création...' : 'Créer le code'}
             </button>
           </div>

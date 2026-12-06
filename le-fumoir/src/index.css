@@ -30,7 +30,74 @@
   /* Typographie */
   --f-font-display: 'Oswald', sans-serif;
   --f-font-body: 'Inter', sans-serif;
+
+  /* Divers (varient selon le thème) */
+  --f-on-accent: #FFFFFF;              /* texte posé sur un bouton orange / vert / rouge */
+  --f-hover: rgba(255,255,255,0.05);   /* survol discret d'une ligne */
+  --f-ligne: rgba(255,255,255,0.15);   /* pointillés, séparateurs fins */
+  --f-fenetre: #2a1d14;                /* haut des fenêtres par-dessus la page */
+  --f-etiquette: #f0c7a5;              /* texte des petites étiquettes orange */
+  color-scheme: dark;
 }
+
+/* ─── Thème clair ─── */
+[data-theme="clair"] {
+  --f-bg: #F7F3EC;
+  --f-card: #FFFFFF;
+  --f-bg-subtle: #EFE8DD;
+  --f-sidebar: #EDE5D8;
+  --f-border: #DCCFBC;
+  --f-text: #3A3128;
+  --f-heading: #1F1A14;
+  --f-muted: #6B5E4F;
+  --f-accent: #B85A1A;
+  --f-amber: #C46A1F;
+  --f-danger: #B8362A;
+  --f-success: #4A7A2C;
+  --f-blue: #2C68B0;
+  --f-purple: #6650C4;
+  --f-soft-danger: #A8402F;
+  --f-on-accent: #FFFFFF;
+  --f-hover: rgba(0,0,0,0.05);
+  --f-ligne: rgba(0,0,0,0.18);
+  --f-fenetre: #FBEFE3;
+  --f-etiquette: #8A3F0E;
+  color-scheme: light;
+}
+
+/* ─── Thème confort visuel : contraste maximal, texte plus grand, pas d'animations ─── */
+[data-theme="confort"] {
+  --f-bg: #000000;
+  --f-card: #0F0F0F;
+  --f-bg-subtle: #080808;
+  --f-sidebar: #000000;
+  --f-border: #9A9A9A;
+  --f-text: #FFFFFF;
+  --f-heading: #FFFFFF;
+  --f-muted: #E0E0E0;
+  --f-accent: #FFB347;
+  --f-amber: #FFC870;
+  --f-danger: #FF7A6B;
+  --f-success: #8EE07A;
+  --f-blue: #8CC4FF;
+  --f-purple: #CDBEFF;
+  --f-soft-danger: #FF9A8C;
+  --f-on-accent: #000000;
+  --f-hover: rgba(255,255,255,0.12);
+  --f-ligne: rgba(255,255,255,0.5);
+  --f-fenetre: #1A1A1A;
+  --f-etiquette: #FFE0B8;
+  color-scheme: dark;
+  font-size: 112.5%;
+}
+[data-theme="confort"] body { line-height: 1.7; }
+[data-theme="confort"] main p a,
+[data-theme="confort"] main li a,
+[data-theme="confort"] main td a { text-decoration: underline; text-underline-offset: 3px; }
+[data-theme="confort"] :focus-visible { outline: 3px solid var(--f-accent) !important; outline-offset: 2px; }
+[data-theme="confort"] *,
+[data-theme="confort"] *::before,
+[data-theme="confort"] *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 
 body {
   background: var(--f-bg);

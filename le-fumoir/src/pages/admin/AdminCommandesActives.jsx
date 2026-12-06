@@ -99,7 +99,7 @@ function ModalConfirmRemboursement({ commande, onConfirmer, onAnnuler, enCours }
             style={{ background: 'var(--f-card)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>Annuler</button>
           <button onClick={onConfirmer} disabled={!valide || enCours}
             className="flex-1 py-2 rounded-lg text-sm font-semibold transition-opacity"
-            style={{ background: valide ? 'var(--f-danger)' : 'var(--f-border)', color: '#fff', opacity: enCours ? 0.6 : 1, cursor: valide && !enCours ? 'pointer' : 'not-allowed' }}>
+            style={{ background: valide ? 'var(--f-danger)' : 'var(--f-border)', color: 'var(--f-on-accent)', opacity: enCours ? 0.6 : 1, cursor: valide && !enCours ? 'pointer' : 'not-allowed' }}>
             {enCours ? 'Traitement...' : estRemboursement ? 'Rembourser' : '✗ Annuler sans frais'}
           </button>
         </div>
@@ -260,7 +260,7 @@ function AdminCommandesActives() {
       <div className="flex gap-2 flex-wrap">
         <button onClick={() => setFiltreStatut('')}
           className="text-xs px-3 py-1.5 rounded-full font-medium"
-          style={filtreStatut === '' ? { background: 'var(--f-accent)', color: '#FFFFFF' } : { background: 'var(--f-card)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
+          style={filtreStatut === '' ? { background: 'var(--f-accent)', color: 'var(--f-on-accent)' } : { background: 'var(--f-card)', color: 'var(--f-text)', border: '1px solid var(--f-border)' }}>
           Tout ({commandes.length})
         </button>
         {STATUTS.map(s => {
@@ -296,7 +296,7 @@ function AdminCommandesActives() {
                 style={{ background: 'var(--f-card)', borderColor: ouvert ? s.couleur + '80' : 'var(--f-border)', transition: 'border-color 0.2s' }}>
                 <div style={{ height: 3, background: s.couleur }} />
                 <button onClick={() => setOuvertes(prev => ({ ...prev, [c.id]: !prev[c.id] }))}
-                  className="w-full px-4 py-3 flex items-center gap-3 text-left hover:bg-white/5 transition-all">
+                  className="w-full px-4 py-3 flex items-center gap-3 text-left hover:bg-[var(--f-hover)] transition-all">
                   <div className="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold"
                     style={{ background: s.couleur + '22', color: s.couleur, border: `1px solid ${s.couleur}44` }}>
                     {initiales(c.profils)}
@@ -365,7 +365,7 @@ function AdminCommandesActives() {
                         <p className="text-xs" style={{ color: 'var(--f-text)' }}>Valide pour encaisser, ou annule si tu ne peux pas honorer la commande (aucun débit).</p>
                         <div className="flex gap-2 flex-wrap">
                           <button onClick={() => encaisser(c.id)} className="text-sm px-4 py-2 rounded-lg font-semibold"
-                            style={{ background: 'var(--f-success)', color: '#fff' }}>Valider & Encaisser</button>
+                            style={{ background: 'var(--f-success)', color: 'var(--f-on-accent)' }}>Valider & Encaisser</button>
                           <button onClick={() => setModalRemboursement(c)} className="text-sm px-4 py-2 rounded-lg font-semibold"
                             style={{ background: 'rgba(176,58,46,0.15)', color: 'var(--f-danger)', border: '1px solid rgba(176,58,46,0.3)' }}>✗ Annuler sans frais</button>
                         </div>

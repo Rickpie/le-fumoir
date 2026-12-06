@@ -175,7 +175,7 @@ function Panier() {
               className="flex-1 py-2 px-3 rounded-lg text-sm font-medium transition-all flex items-center justify-center gap-1.5"
               style={{
                 background: modeRetrait === 'livraison' ? 'var(--f-accent)' : 'var(--f-bg)',
-                color: modeRetrait === 'livraison' ? '#FFFFFF' : 'var(--f-text)',
+                color: modeRetrait === 'livraison' ? 'var(--f-on-accent)' : 'var(--f-text)',
                 border: '1px solid var(--f-border)',
               }}>
               <Truck size={14} strokeWidth={2} />
@@ -186,7 +186,7 @@ function Panier() {
               className="flex-1 py-2 px-3 rounded-lg text-sm font-medium transition-all flex items-center justify-center gap-1.5"
               style={{
                 background: modeRetrait === 'sur_place' ? 'var(--f-accent)' : 'var(--f-bg)',
-                color: modeRetrait === 'sur_place' ? '#FFFFFF' : 'var(--f-text)',
+                color: modeRetrait === 'sur_place' ? 'var(--f-on-accent)' : 'var(--f-text)',
                 border: '1px solid var(--f-border)',
               }}>
               <Store size={14} strokeWidth={2} />
