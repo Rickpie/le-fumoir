@@ -110,7 +110,14 @@ La première fois, commencez par un fumage léger, puis ajustez à votre goût.
 # 4. Conserver le poisson
 
 ## L'essentiel
-Le poisson fumé est fragile : **mettez-le sous vide rapidement.**
+Le poisson fumé est fragile : **mettez-le sous vide rapidement**, et gardez-le au réfrigérateur.
 
-Gardez-le au réfrigérateur et consommez-le rapidement : une durée précise ne peut être garantie que par une analyse en laboratoire.
-Pas de machine sous vide ? Un film alimentaire bien serré fait l'affaire, mais la conservation sera plus courte.
+## Combien de temps ça se garde ?
+Si toutes les étapes ont été bien respectées (congélation, salage, fumage à la bonne température), on parle d'environ **21 jours sous vide, au réfrigérateur**.
+Pas de machine sous vide ? Un film alimentaire bien serré fait l'affaire, mais la conservation sera beaucoup plus courte.
+
+> **Ce n'est pas une garantie.** Seule une analyse en laboratoire peut garantir une durée de conservation. Avant de le manger, **vérifiez toujours la couleur, l'odeur et l'aspect** du poisson. **Dans le doute, on jette.**
+
+## ⚠ Attention
+- **Femmes enceintes, jeunes enfants, personnes âgées ou fragiles** : le poisson fumé à froid est **déconseillé**, car il peut contenir une bactérie (la listeria) dangereuse pour ces personnes.
+- Une fois le sachet ouvert, **consommez le poisson rapidement**.
