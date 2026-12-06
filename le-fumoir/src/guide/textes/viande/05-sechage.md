@@ -44,6 +44,10 @@ Une cave à vin réglable offre une température et une humidité stables, plus 
 - **Humidité** : entre **70 et 80 %**. Jamais **sous 65 %**, ni **au-dessus de 85 %** (voir ci-dessous).
 - **Circulation de l'air** : indispensable. Suspendez la viande ou posez-la sur une grille, sans qu'elle touche les parois.
 
+**Le petit matériel qui aide :**
+- Un **petit ventilateur** : il fait circuler l'air autour de la viande, pour un séchage plus homogène.
+- Un **déshumidificateur** : si l'humidité de votre cave à vin monte trop, il la fait redescendre.
+
 **Pourquoi surveiller l'humidité ?**
 - **Trop sec (sous 65 %) : la viande « croûte ».** Sa surface sèche trop vite et forme une **croûte dure** qui bouche la viande : l'humidité reste prisonnière à l'intérieur. Résultat : l'extérieur est sec, mais le cœur ne sèche pas et peut s'abîmer.
 - **Trop humide (au-dessus de 85 %) : la viande sèche mal.** Elle reste humide en surface, sèche beaucoup trop lentement, et les **moisissures** et les **bactéries** ont le temps de se développer.
