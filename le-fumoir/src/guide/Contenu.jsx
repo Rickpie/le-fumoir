@@ -7,7 +7,7 @@ import { slugifier } from './catalogue'
 
 // Rendu Markdown aux couleurs du site
 const composants = {
-  h3: ({ children }) => <h3 className="text-base font-semibold mt-4 mb-1" style={{ color: 'var(--f-heading)' }}>{children}</h3>,
+  h3: ({ children }) => <h3 className="text-base font-semibold mt-3 mb-0.5 pl-3 border-l-[3px]" style={{ color: 'var(--f-heading)', borderColor: 'var(--f-accent)' }}>{children}</h3>,
   p: ({ children }) => <p className="leading-relaxed">{children}</p>,
   strong: ({ children }) => <strong style={{ color: 'var(--f-heading)' }}>{children}</strong>,
   ul: ({ children }) => <ul className="flex flex-col gap-1.5 pl-5 list-disc marker:text-[var(--f-accent)]">{children}</ul>,
@@ -79,6 +79,11 @@ function decouper(corps) {
 function Section({ s }) {
   const t = (s.titre || '').toLowerCase()
   const titre = s.titre && <h2 className="text-xl mb-3" style={{ color: 'var(--f-heading)' }}>{s.titre.replace(/^⚠\s*/, '')}</h2>
+  const titreBloc = s.titre && (
+    <h2 className="text-xl mb-4 pb-3 border-b flex items-center gap-2.5" style={{ color: 'var(--f-heading)', borderColor: 'var(--f-border)' }}>
+      <span className="w-1.5 h-6 rounded-full shrink-0" style={{ background: 'var(--f-accent)' }} />{s.titre}
+    </h2>
+  )
 
   if (t === "l'essentiel") {
     return (
@@ -107,18 +112,46 @@ function Section({ s }) {
   if (t === 'questions fréquentes') {
     return <section id={s.id} className="scroll-mt-20">{titre}<QuestionsFrequentes texte={s.texte} /></section>
   }
+  if (!s.titre) return <section id={s.id} className="scroll-mt-20"><Md texte={s.texte} /></section>
   return (
-    <section id={s.id} className="scroll-mt-20">
-      {titre}
+    <section id={s.id} className="rounded-2xl p-5 md:p-6 border scroll-mt-20" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
+      {titreBloc}
       <Md texte={s.texte} pasAPas={t === 'pas à pas'} />
     </section>
   )
 }
 
+// Sommaire cliquable en haut des pages longues : on va directement à la partie qui intéresse
+function Sommaire({ sections }) {
+  const liens = sections.filter(s => s.titre && s.titre.toLowerCase() !== "l'essentiel")
+  if (liens.length < 4) return null
+  const aller = (e, id) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
+  return (
+    <nav aria-label="Sur cette page" className="rounded-2xl px-5 py-4 border" style={{ borderColor: 'var(--f-border)' }}>
+      <p className="text-xs uppercase tracking-widest font-bold mb-2.5" style={{ color: 'var(--f-muted)' }}>Sur cette page</p>
+      <div className="flex flex-wrap gap-2">
+        {liens.map(s => (
+          <a key={s.id} href={`#${s.id}`} onClick={e => aller(e, s.id)}
+            className="text-sm px-3 py-1.5 rounded-full border transition-colors hover:border-[var(--f-accent)]"
+            style={{ borderColor: 'var(--f-border)', color: 'var(--f-heading)', background: 'var(--f-card)' }}>
+            {s.titre.replace(/^⚠\s*/, '')}
+          </a>
+        ))}
+      </div>
+    </nav>
+  )
+}
+
 export default function Contenu({ corps }) {
   return (
-    <div className="flex flex-col gap-8 text-[15px]" style={{ color: 'var(--f-text)' }}>
-      {decouper(corps).map(s => <Section key={s.id} s={s} />)}
+    <div className="flex flex-col gap-6 text-[15px]" style={{ color: 'var(--f-text)' }}>
+      {(() => {
+        const sections = decouper(corps)
+        const iEssentiel = sections.findIndex(s => (s.titre || '').toLowerCase() === "l'essentiel")
+        return sections.flatMap((s, i) => i === iEssentiel
+          ? [<Section key={s.id} s={s} />, <Sommaire key="sommaire" sections={sections} />]
+          : [<Section key={s.id} s={s} />])
+      })()}
     </div>
   )
 }

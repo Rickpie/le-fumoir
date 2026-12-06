@@ -44,30 +44,30 @@ Une cave à vin réglable offre une température et une humidité stables, plus 
 - **Humidité** : entre **70 et 80 %**. Jamais **sous 65 %**, ni **au-dessus de 85 %** (voir ci-dessous).
 - **Circulation de l'air** : indispensable. Suspendez la viande ou posez-la sur une grille, sans qu'elle touche les parois.
 
-**Le petit matériel qui aide :**
+### Le petit matériel qui aide
 - Un **petit ventilateur** : il fait circuler l'air autour de la viande, pour un séchage plus homogène. Deux solutions :
   - Un [ventilateur avec prise et régulateur intégrés](https://www.amazon.fr/dp/B0DDXJKKY2) : le plus simple, il se branche directement.
   - Un [ventilateur d'ordinateur classique](https://www.amazon.fr/dp/B0DJDC74BP) avec un [adaptateur USB](https://www.amazon.fr/dp/B0FKMQJ4BR), qui se branche sur une prise classique avec un embout USB : pratique si vous voulez **plusieurs ventilateurs**.
 - Un **déshumidificateur** : si l'humidité de votre cave à vin monte trop, il la fait redescendre.
 
-**Pourquoi surveiller l'humidité ?**
+### Pourquoi surveiller l'humidité ?
 - **Trop sec (sous 65 %) : la viande « croûte ».** Sa surface sèche trop vite et forme une **croûte dure** qui bouche la viande : l'humidité reste prisonnière à l'intérieur. Résultat : l'extérieur est sec, mais le cœur ne sèche pas et peut s'abîmer.
 - **Trop humide (au-dessus de 85 %) : la viande sèche mal.** Elle reste humide en surface, sèche beaucoup trop lentement, et les **moisissures** et les **bactéries** ont le temps de se développer.
 
 ## Le séchoir maison
 Un réfrigérateur, ancien ou neuf, peut devenir un vrai séchoir. Il a un seul défaut : il est réglé **trop froid**, et il ne contrôle pas **l'humidité**. On lui ajoute donc quelques appareils qui font le travail à sa place.
 
-**Pour la température : un [régulateur Inkbird](https://www.amazon.fr/dp/B016EYB03G)**
+### Pour la température : un [régulateur Inkbird](https://www.amazon.fr/dp/B016EYB03G)
 On branche le réfrigérateur dessus, et on règle la température voulue, autour de **12 °C**. Quand il fait trop froid, le régulateur **coupe le réfrigérateur**. Quand il fait trop chaud, il **le rallume**.
 
-**Pour l'humidité : un [régulateur d'hygrométrie Inkbird](https://www.amazon.fr/dp/B08923M763) et un [déshumidificateur](https://www.amazon.fr/dp/B08YKFXMB8)**
+### Pour l'humidité : un [régulateur d'hygrométrie Inkbird](https://www.amazon.fr/dp/B08923M763) et un [déshumidificateur](https://www.amazon.fr/dp/B08YKFXMB8)
 Même principe : on branche le déshumidificateur sur le régulateur, et on règle l'humidité voulue, entre **70 et 80 %**. Quand l'air devient trop humide, le régulateur **allume le déshumidificateur**. Une fois la bonne humidité retrouvée, il **le coupe**.
 > **Petit budget ?** Vous pouvez vous passer du régulateur d'hygrométrie : un simple déshumidificateur suffit, à condition de **le mettre et de l'enlever vous-même** selon les besoins. Cela demande plus de surveillance.
 
-**Pour vérifier : un [contrôleur de température et d'humidité](https://www.amazon.fr/dp/B09129FV4D)**
+### Pour vérifier : un [contrôleur de température et d'humidité](https://www.amazon.fr/dp/B09129FV4D)
 Il affiche ce qui se passe réellement dans le séchoir, pour vous assurer que tout est bien réglé. Un modèle simple suffit. Certains **enregistrent les mesures** : vous voyez d'un coup d'œil si la température ou l'humidité a bougé pendant la nuit.
 
-**Pour l'air : un ou plusieurs petits ventilateurs**
+### Pour l'air : un ou plusieurs petits ventilateurs
 Les mêmes que pour la cave à vin (voir « Le petit matériel qui aide »).
 
 ## En cave naturelle
