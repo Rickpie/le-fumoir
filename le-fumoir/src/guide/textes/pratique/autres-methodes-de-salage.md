@@ -27,15 +27,19 @@ Je ne pratique que le sous vide : les deux autres sont présentées ici pour vot
 3. **Posez la viande** et **recouvrez-la entièrement de gros sel** : aucune partie ne doit dépasser. Plusieurs morceaux ? Espacez-les, du sel entre chacun.
 4. **Couvrez d'un film** et placez le plat **au réfrigérateur**.
 5. **Laissez le temps indiqué** dans le tableau ci-dessous.
-6. **Sortez la viande, rincez-la** à l'eau froide pour retirer tout le sel, puis **séchez-la soigneusement** avec un torchon propre ou du papier absorbant.
+6. **Sortez la viande, rincez-la** à l'eau froide pour retirer tout le sel, puis, si besoin, **dessalez-la** (voir plus bas).
+7. **Séchez-la soigneusement** avec un torchon propre ou du papier absorbant.
 
 Pas besoin d'aromates dans le sel : le goût vient ensuite, avec l'enrobage d'épices. La suite ne change pas : épices, puis séchage.
 
 | Pièce | Durée dans le sel |
 |---|---|
 | **Magret de canard** | environ 12 h |
-| **Filet mignon de porc** | environ 24 h |
-| **Pièce de bœuf** (environ 1 kg) | environ 24 h |
+| **Filet mignon de porc** (environ 500 g) | environ 12 h |
+
+**Le dessalage dans l'eau**
+- **Salage court** (magret, filet mignon) : un bon rinçage à l'eau froide suffit en général.
+- **Pièce restée longtemps dans le sel**, ou salage un peu trop long : faites-la **tremper dans l'eau froide, au réfrigérateur**, en **changeant l'eau 2 ou 3 fois**. Pour une salaison de plusieurs jours, ce trempage peut aller jusqu'à 24 h.
 
 **Pourquoi du gros sel ?** Il sale plus doucement que le sel fin, qui pénètre trop vite et sale trop fort.
 
