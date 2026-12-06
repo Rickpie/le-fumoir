@@ -110,12 +110,12 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 
 ## 10. Après la grande purge du 06/12
 
-- [ ] **Thème** : choisir « Clair » dans le menu, recharger la page (F5) → le site reste en clair (avant, il repassait en sombre)
-- [ ] Thèmes clair et confort : parcourir l'admin (Factures, Facture, Guide de séchage, Bibliothèque) → tout est lisible
+- [x] **Thème** : choisir « Clair » dans le menu, recharger la page (F5) → le site reste en clair (avant, il repassait en sombre)
+- [x] Thèmes clair et confort : parcourir l'admin (Factures, Guide de séchage, Bibliothèque, Frais & marge) → tout est lisible (vérifié par Claude le 06/12)
 - [ ] **Facture** : « Imprimer / PDF » → seule la facture s'imprime (sans le menu) ; une nouvelle facture prend le numéro suivant de l'année (FAC-2026-00X)
 - [ ] **Factures** : les pastilles de statut sont colorées
-- [ ] **Statistiques** (Admin → Réglages) : visites, boutique, produits les plus consultés
-- [ ] Montants affichés à la française partout : « 12,50 € »
+- [x] **Statistiques** (Admin → Réglages) : visites, boutique, produits les plus consultés
+- [x] Montants affichés à la française partout : « 12,50 € »
 - [ ] Formulaires (connexion, inscription, contact, profil) : cliquer sur un libellé place le curseur dans le champ
 - [ ] Messages : « Répondre » ouvre la messagerie
 - [ ] Frais & marge : supprimer un frais demande confirmation
