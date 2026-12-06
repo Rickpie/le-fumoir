@@ -15,33 +15,28 @@ C'est l'étape la plus longue… et **la plus sensible** : si une viande doit s'
 ## Quelle méthode choisir ?
 | Méthode | Difficulté | Pour qui ? |
 |---|---|---|
-| **Réfrigérateur, sur grille** ⭐ | Facile | Pour débuter : c'est la méthode que je conseille |
-| **Réfrigérateur, dans un torchon** | Facile | Réfrigérateur familial très rempli |
+| **Réfrigérateur** ⭐ | Facile | Pour débuter : c'est la méthode que je conseille |
 | **Cave à vin** | Moyenne | Si vous avez déjà une cave à vin réglable |
 | **Séchoir maison** | Plus technique | Les passionnés, les grandes quantités |
 | **Cave naturelle** | Difficile à maîtriser | Si vous avez une cave fraîche et ventilée |
 
-## Au réfrigérateur, sur grille (conseillé)
-1. **Posez une grille propre et désinfectée** sur une étagère du réfrigérateur.
-2. **Déposez la viande dessus**, sans contact avec des emballages ou d'autres aliments.
+## Au réfrigérateur
+1. **Désinfectez une grille** et posez-la dans la **partie basse** du réfrigérateur (mais **pas dans le bac à légumes**, trop humide). Un réfrigérateur **ventilé** est idéal.
+2. **Déposez la viande sur la grille.**
 3. **Laissez sécher** en surveillant régulièrement (voir l'étape « Surveiller »).
 
-C'est la méthode la plus simple : on voit la viande, on la contrôle facilement, et elle sèche un peu plus vite et plus régulièrement.
+### Avec ou sans torchon ?
+**Sans torchon, dès que c'est possible.** À l'air libre, l'air circule tout autour de la viande : le séchage est plus **homogène**, et vous la surveillez d'un coup d'œil. C'est la bonne méthode si le réfrigérateur est dédié au séchage et qu'il n'y a rien d'autre dedans.
 
-## Au réfrigérateur, dans un torchon
-1. **Enfermez la viande** (avec ses épices) dans un torchon, et **ficelez le tout comme un rôti**.
-2. **Posez-la sur l'étagère la plus basse** du réfrigérateur, mais **pas dans le bac à légumes**, trop humide.
-3. **Retournez-la tous les jours** (tous les 3 jours au maximum).
-4. **Changez le torchon** dès qu'il est sale.
+**Avec un torchon, quand c'est nécessaire.** Dans un réfrigérateur familial, la viande risque d'être touchée par un produit du quotidien, un emballage… et d'être **contaminée**. Si ce risque existe, enfermez-la dans un torchon pour la protéger.
 
-Le torchon protège la viande dans un réfrigérateur familial (un objet qui tombe, un contact…). En contrepartie, il retient un peu d'humidité : il faut le retourner et le changer régulièrement.
-> Beaucoup de puristes n'aiment pas le torchon. Je l'ai pourtant souvent utilisé, sans jamais le moindre problème : c'est une vraie solution quand le réfrigérateur est partagé.
+### Le séchage en torchon
+1. **Préparez le torchon** : propre, **lavé sans adoucissant ni produit parfumé**. Gros bonus : **faites-le bouillir** quelques minutes. Puis laissez-le **sécher proprement** avant d'y mettre la viande.
+2. **Enfermez la viande** (avec ses épices) dans le torchon et **ficelez le tout comme un rôti**.
+3. **Posez-la sur la grille** et **retournez-la tous les jours**.
+4. **Changez le torchon régulièrement** : c'est important.
 
-**Préparer les torchons :**
-- Des torchons classiques, coupés en deux.
-- **Lavés sans produit** qui pourrait donner un goût, puis **bouillis plusieurs minutes** dans un grand volume d'eau.
-- **Parfaitement secs** avant utilisation : un torchon humide compromet le séchage.
-- Après usage, je les jette, pour ne prendre aucun risque.
+> Le torchon demande **beaucoup plus de vigilance** : il absorbe le jus de la viande, et il ne doit **jamais rester sale**. Le résultat peut aussi être un peu moins homogène, car l'air circule moins bien qu'à l'air libre.
 
 ## En cave à vin
 Une cave à vin réglable offre une température stable, plus douce qu'un réfrigérateur.
