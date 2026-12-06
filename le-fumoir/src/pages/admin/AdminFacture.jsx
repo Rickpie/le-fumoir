@@ -5,6 +5,7 @@ import ChampFacture from './ChampFacture'
 import { CONDITIONS_PAR_DEFAUT, MENTIONS_PAR_DEFAUT, styleChamp, styleLibelle } from './facturation'
 import { euros } from '../../utils/montant'
 import { libelleMode, dateFr } from './compta/donnees'
+import PaiementFacture from './compta/PaiementFacture'
 
 function AdminFacture() {
   // /admin/facture/:commandeId      : facture d'une commande du site
@@ -172,11 +173,12 @@ function AdminFacture() {
     if (error) {
       setErreur('Non enregistré : ' + error.message)
       setEnregistrement(false)
-      return
+      return false
     }
     setSucces(true)
     setTimeout(() => setSucces(false), 3000)
     setEnregistrement(false)
+    return true
   }
 
   if (chargement) return <p style={{ color: 'var(--f-text)' }}>Chargement…</p>
@@ -247,8 +249,10 @@ function AdminFacture() {
 
           <div className="flex flex-col gap-2">
             {(facture.lignes || []).map((ligne, i) => (
-              <div key={i} className="grid items-end gap-2" style={{ gridTemplateColumns: '1fr 70px 120px 28px' }}>
-                <div>
+              // Téléphone : désignation sur toute la largeur, puis quantité et prix en dessous
+              <div key={i} className="grid items-end gap-2 grid-cols-[64px_1fr_28px] sm:grid-cols-[1fr_70px_120px_28px] pb-2 sm:pb-0 border-b sm:border-0"
+                style={{ borderColor: 'var(--f-border)' }}>
+                <div className="col-span-3 sm:col-span-1">
                   {i === 0 && <span style={styleLibelle}>Désignation</span>}
                   <input value={ligne.description || ''} onChange={e => majLigne(i, 'description', e.target.value)}
                     placeholder="Description" style={styleChamp} />
@@ -295,6 +299,12 @@ function AdminFacture() {
           <ChampFacture label="Conditions de paiement" value={facture.conditions_paiement || ''} onChange={v => maj('conditions_paiement', v)} multiline />
           <ChampFacture label="Mentions légales" value={facture.mentions_legales || ''} onChange={v => maj('mentions_legales', v)} multiline />
         </div>
+
+        {/* Facture faite à la main : inscrire le paiement au livre des recettes */}
+        {factureId && facture.id && (
+          <PaiementFacture facture={facture} total={totalTTC} enregistrer={enregistrer}
+            onLie={id => maj('mouvement_id', id)} />
+        )}
 
         {/* Actions */}
         <div className="flex gap-3 items-center flex-wrap mb-8">
