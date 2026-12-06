@@ -43,9 +43,17 @@ Exemple : 500 g au départ → 500 × 0,7 = **350 g** (très moelleuse), 500 × 
 | Ce que vous voyez | Que faire |
 |---|---|
 | **Moisissure verte**, en surface | ⚠️ Brossez délicatement la zone. Elle vient généralement d'un séchage dans de mauvaises conditions (souvent trop humide) : **trouvez la cause et corrigez-la**. Surveillez cette viande de beaucoup plus près. |
-| **Moisissure noire** | ❌ Jetez la viande. Les moisissures font des « racines » qui s'enfoncent dans la viande : nettoyer la surface ne suffit pas. |
+| **Moisissure noire : un seul petit point** (quelques millimètres), repéré tôt | ⚠️ Frottez la zone avec un linge propre imbibé de vinaigre, pour l'assainir. Trouvez la cause et corrigez-la. Surveillez ensuite la viande de très près : **si la moisissure revient, jetez-la.** |
+| **Moisissure noire étendue**, ou plusieurs taches | ❌ Jetez la viande. |
 | **Odeur forte d'ammoniaque, acide ou de pourri** | ❌ Jetez la viande. |
 | **Viande molle, visqueuse ou collante** | ❌ Jetez la viande. |
+
+### Pourquoi la moisissure noire est-elle plus grave ?
+Une moisissure ne reste pas qu'en surface : elle pousse des **« racines » invisibles** qui s'enfoncent dans la viande.
+- **Un petit point repéré tôt** : les racines ont eu peu de temps pour s'enfoncer. Frotter au vinaigre assainit la zone et **peut** sauver la viande, mais **sans garantie**.
+- **Une moisissure étendue** : elle est installée depuis longtemps, et la contamination a gagné l'intérieur. Aucun nettoyage ne peut l'atteindre.
+
+C'est pour cela qu'il faut **regarder la viande souvent** : plus une moisissure est repérée tôt, plus on a de chances de réagir à temps.
 
 > **Dans le doute, on jette.** Ne prenez jamais de risque : une intoxication alimentaire peut être grave.
 
