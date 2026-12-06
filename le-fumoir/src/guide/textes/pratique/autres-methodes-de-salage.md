@@ -13,20 +13,31 @@ Je ne pratique que le sous vide : les deux autres sont présentées ici pour vot
 ## Les trois méthodes en un coup d'œil
 | | Sous vide ⭐ | Enfouissement | Saumure |
 |---|---|---|---|
-| **Principe** | Sel dosé selon le poids, viande en sachet sous vide | Viande entièrement recouverte de sel | Viande plongée dans une eau salée |
-| **Matériel** | Machine sous vide | Un récipient non métallique | Un récipient et de l'eau |
-| **Durée** | Plus long (ex. 4 jours) | Plus court (ex. une douzaine d'heures) | Selon la concentration et la taille |
+| **Principe** | Sel dosé selon le poids, viande en sachet sous vide | Viande enfouie dans le gros sel, au réfrigérateur | Viande plongée dans une eau salée |
+| **Matériel** | Machine sous vide | Un plat non métallique et du gros sel | Un récipient et de l'eau |
+| **Durée** | Plus long (ex. 4 jours) | Court (ex. 24 h pour un magret) | Selon la concentration et la taille |
 | **Sur-salage** | Quasi impossible | Si on dépasse la durée | Si on dépasse la durée |
 | **Suivi** | Retourner le sachet une fois par jour | Surveiller l'horaire de près | Garder la viande immergée |
 
 ## Le salage par enfouissement
-**Pour qui ?** Ceux qui n'ont pas de machine sous vide.
+**Pour qui ?** Ceux qui n'ont pas de machine sous vide. C'est la méthode la plus connue, celle du magret séché « maison ».
 
-1. **Préparez la viande** comme pour le sous vide : parée, d'épaisseur régulière.
-2. **Préparez le mélange** : **60 % de sel, 30 % de sucre, 10 % d'épices**, avec du sel non iodé de préférence.
-3. **Dans un récipient non métallique**, versez une couche de mélange, posez la viande et **recouvrez-la entièrement**. Plusieurs morceaux ? Espacez-les, avec une couche de sel entre chacun.
-4. **Comptez environ 12 heures par centimètre d'épaisseur** : 3 cm → environ 36 h, 5 cm → environ 60 h (2 jours et demi).
-5. **Rincez abondamment** à l'eau froide, puis séchez avec un torchon propre.
+1. **Parez la viande** : retirez les nerfs et le gras en trop, puis épongez-la.
+2. **Versez une couche de gros sel** d'environ 1 cm au fond d'un plat non métallique. Vous pouvez y mélanger un peu de sucre et des aromates (poivre concassé, thym, laurier).
+3. **Posez la viande** et **recouvrez-la entièrement de gros sel** : aucune partie ne doit dépasser. Plusieurs morceaux ? Espacez-les, du sel entre chacun.
+4. **Couvrez d'un film** et placez le plat **au réfrigérateur**.
+5. **Laissez le temps indiqué** dans le tableau ci-dessous.
+6. **Sortez la viande, rincez-la** à l'eau froide pour retirer tout le sel, puis **séchez-la soigneusement** avec un torchon propre ou du papier absorbant.
+
+La suite ne change pas : épices, puis séchage.
+
+| Pièce | Durée dans le sel |
+|---|---|
+| **Magret de canard** | environ 24 h |
+| **Filet mignon de porc** | environ 24 h |
+| **Pièce de bœuf** (environ 1 kg) | 2 à 3 jours |
+
+**Pourquoi du gros sel ?** Il sale plus doucement que le sel fin, qui pénètre trop vite et sale trop fort.
 
 ## ⚠ Respectez la durée
 Contrairement au sous vide, le sel n'est pas dosé : la viande en absorbe tant qu'elle y reste. **Chaque heure de trop la sale davantage**, et un dépassement donne une viande trop salée.
@@ -41,7 +52,7 @@ Le temps de saumure dépend de la concentration en sel et de la taille des morce
 
 ## Questions fréquentes
 **Quel sel utiliser ?**
-Du sel fin, non iodé de préférence, comme pour le sous vide.
+Non iodé de préférence. **Sel fin** pour le sous vide et la saumure, **gros sel** pour l'enfouissement.
 
 **Peut-on réutiliser le sel ou la saumure ?**
 Non : ils ont été en contact avec la viande crue. Préparez-en un nouveau à chaque fois.
