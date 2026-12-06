@@ -101,6 +101,8 @@ Tout dépend de votre goût :
 
 La première fois, commencez par un fumage léger, puis ajustez à votre goût.
 
+> **Ces durées sont indicatives**, pas une vérité absolue. La seule vraie durée de fumage, c'est **celle que vous aimez** !
+
 ## ⚠ Attention
 - **Ne mélangez jamais poisson et viande** dans la même tournée.
 - Température dans le fumoir : **idéalement 10 à 20 °C, jamais au-delà de 25 °C**.

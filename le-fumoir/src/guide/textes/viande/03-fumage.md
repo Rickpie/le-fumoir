@@ -36,6 +36,8 @@ Tout dépend du goût que vous recherchez :
 En deux fois, la fumée pénètre progressivement et la surface sèche un peu entre les deux sessions : le goût est plus profond.
 La première fois, commencez par un fumage léger, puis ajustez à votre goût.
 
+> **Ces durées sont indicatives**, pas une vérité absolue. La seule vraie durée de fumage, c'est **celle que vous aimez** !
+
 ## Les températures
 Visez une température **entre 10 et 20 °C** dans le fumoir. S'il fait trop chaud, ouvrez l'aération.
 

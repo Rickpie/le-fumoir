@@ -36,6 +36,8 @@ Plus le fumoir est frais, mieux le fromage se tient :
 | Gouda | Cerisier | 1 à 2 h | Une pincée de sel fumé avant fumage |
 | Comté | Hêtre ou chêne | ~2 h | Un peu de poivre noir moulu |
 
+> **Ces durées sont indicatives**, pas une vérité absolue. La seule vraie durée de fumage, c'est **celle que vous aimez** !
+
 ## Conserver
 Au réfrigérateur. Emballez-le dans du **papier ciré ou du film alimentaire** plutôt que sous vide, qui rendrait la croûte trop humide.
 
@@ -70,3 +72,5 @@ Le fumoir ne se limite pas à la viande et au poisson. Même principe : **à fro
 | **Olives, cornichons** | 1 à 2 h |
 | **Saucisses** | 2 à 4 h selon l'épaisseur |
 | **Pain** | 2 à 3 h |
+
+> **Ces durées sont indicatives**, pas une vérité absolue. La seule vraie durée de fumage, c'est **celle que vous aimez** !
