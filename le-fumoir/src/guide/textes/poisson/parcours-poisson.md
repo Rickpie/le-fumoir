@@ -36,7 +36,7 @@ Un poisson cru peut contenir des **parasites** (comme l'anisakis). Le fumage à 
 
 ## L'essentiel
 On masse le filet **côté chair** avec un mélange de **sel, de sucre et d'aromates**, puis on le met sous vide au réfrigérateur.
-Le salage du poisson est **court** : de quelques heures à 3 jours, pas plus.
+Le salage du poisson est **court** : de 12 à 48 h selon l'épaisseur du filet.
 
 ## Ce qu'il vous faut
 - Du sel, du sucre, et les aromates de votre choix (voir ci-dessous)
@@ -73,13 +73,14 @@ Vous pouvez aussi les associer :
 - **fenouil + zeste de citron**.
 
 ## Combien de temps ?
-| Goût recherché | Pour un filet d'environ 1 kg |
-|---|---|
-| Peu salé | 12 à 24 h |
-| Plus salé | 48 à 72 h |
-| **Maximum** | **72 h, ne dépassez pas** |
+Tout dépend de l'**épaisseur du filet**, mesurée à l'endroit le plus épais :
 
-> Même pour des filets plus petits (environ 600 g), je laisse 24 h : je n'ai jamais eu le moindre souci.
+| Épaisseur du filet | Durée indicative |
+|---|---|
+| 2 cm | 12 à 18 h |
+| 3 cm | 18 à 24 h |
+| 4 cm | 24 à 36 h |
+| 5 cm | 36 à 48 h |
 
 ---
 
