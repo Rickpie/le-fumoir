@@ -42,7 +42,7 @@ Chaque pièce porte un numéro sur la vue éclatée : vous le retrouvez dans les
 |---|---|---|---|
 | 10 | Montants | 120 cm | 8 |
 | 9 | Traverses | 45,2 cm | 11 (+2 pour l'accroche) |
-| 12 | Barres pour les crochets | — | 4 ou plus |
+| 12 | Barres pour les crochets | À adapter à votre fumoir | 4 ou plus |
 | 11 | Supports de la plaque du serpentin | 25 cm | 2 |
 
 ### Les accessoires
@@ -50,6 +50,7 @@ Chaque pièce porte un numéro sur la vue éclatée : vous le retrouvez dans les
 - 4 charnières en T
 - 1 grille d'aération réglable de 95 mm (type barbecue)
 - 4 roulettes de meuble
+- Des crochets en métal pour suspendre la viande et le poisson (environ 10 cm)
 
 ## Astuce
 Pas beaucoup d'outils ? Beaucoup de magasins de bricolage **découpent les planches aux bonnes dimensions** pour quelques euros : coupes droites et mesures exactes garanties.
