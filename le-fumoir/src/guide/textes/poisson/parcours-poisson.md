@@ -20,7 +20,7 @@ Le poisson se travaille **en filets**, achetés tels quels ou levés vous-même.
 
 ## Pas à pas
 1. **Congelez le poisson** au moins **24 h à −20 °C**, puis laissez-le décongeler au réfrigérateur. Vous pouvez aussi l'acheter déjà congelé (voir ci-dessous).
-2. **Gardez la peau** : c'est elle qui permet de **suspendre le filet** dans le fumoir. Sans elle, il se déchire.
+2. **Gardez la peau** : c'est elle qui tient le filet quand on le **suspend par la queue** dans le fumoir. Sans elle, il se déchire.
 3. **Retirez les arêtes** : passez le doigt sur la chair, à contre-sens, pour les sentir, et retirez-les une à une avec la pince.
 4. **Retirez les parties grasses** : la bande de gras du ventre, plus fine et plus grasse que le reste, et, au mieux, la **zone brune** sous la peau. Ce n'est pas dangereux : c'est un muscle plus foncé et plus gras, au **goût plus fort**, qui **rancit plus vite** que le reste. La retirer donne un goût plus fin et une meilleure conservation, mais ce n'est pas obligatoire.
 5. **Égalisez le filet** : coupez les bords trop fins, qui sécheraient et saleraient trop vite.
@@ -87,7 +87,7 @@ Tout dépend de l'**épaisseur du filet**, mesurée à l'endroit le plus épais 
 # 3. Fumer le poisson
 
 ## L'essentiel
-Après le salage et le rinçage, laissez le poisson reposer **au moins une nuit au réfrigérateur**, sur une grille : sa chair sèche un peu en surface, et la fumée **accroche bien**. Puis fumez-le à froid, suspendu par la peau.
+Après le salage et le rinçage, laissez le poisson reposer **au moins une nuit au réfrigérateur**, sur une grille : sa chair sèche un peu en surface, et la fumée **accroche bien**. Puis fumez-le à froid, **suspendu par la queue** : c'est la partie la plus résistante.
 
 ## Combien de temps ?
 Tout dépend de votre goût :
