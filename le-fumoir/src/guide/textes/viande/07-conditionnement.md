@@ -18,8 +18,10 @@ Avant de la manger, sortez-la du sachet **quelques heures à l'avance** pour qu'
 ## Pas à pas
 1. **Mettez la viande sous vide.** Pour une grosse pièce, coupez-la d'abord en portions : vous n'ouvrirez que ce que vous mangez.
 2. **Rangez-la** au réfrigérateur ou au congélateur.
-3. **Avant de la déguster**, sortez-la du sachet quelques heures à l'avance… mais pas trop longtemps, sinon elle se dessèche.
+3. **Avant de la déguster**, sortez-la du sachet quelques heures à l'avance : elle libère ses arômes.
 4. **Tranchez finement.**
+
+> Laissée **plusieurs jours** hors du sachet, la viande continue de sécher et devient plus dure. Remettez-la sous vide si vous ne la finissez pas.
 
 ## Combien de temps ça se garde ?
 Sous vide, au réfrigérateur ou au congélateur, la viande se garde bien plus longtemps qu'à l'air libre.
