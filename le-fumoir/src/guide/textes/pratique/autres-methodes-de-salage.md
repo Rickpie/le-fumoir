@@ -23,13 +23,13 @@ Je ne pratique que le sous vide : les deux autres sont présentées ici pour vot
 **Pour qui ?** Ceux qui n'ont pas de machine sous vide. C'est la méthode la plus connue, celle du magret séché « maison ».
 
 1. **Parez la viande** : retirez les nerfs et le gras en trop, puis épongez-la.
-2. **Versez une couche de gros sel** d'environ 1 cm au fond d'un plat non métallique. Vous pouvez y mélanger un peu de sucre et des aromates (poivre concassé, thym, laurier).
+2. **Versez une couche de gros sel** d'environ 1 cm au fond d'un plat non métallique.
 3. **Posez la viande** et **recouvrez-la entièrement de gros sel** : aucune partie ne doit dépasser. Plusieurs morceaux ? Espacez-les, du sel entre chacun.
 4. **Couvrez d'un film** et placez le plat **au réfrigérateur**.
 5. **Laissez le temps indiqué** dans le tableau ci-dessous.
 6. **Sortez la viande, rincez-la** à l'eau froide pour retirer tout le sel, puis **séchez-la soigneusement** avec un torchon propre ou du papier absorbant.
 
-La suite ne change pas : épices, puis séchage.
+Pas besoin d'aromates dans le sel : le goût vient ensuite, avec l'enrobage d'épices. La suite ne change pas : épices, puis séchage.
 
 | Pièce | Durée dans le sel |
 |---|---|
