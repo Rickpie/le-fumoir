@@ -10,6 +10,8 @@ statut: brouillon v3
 Remplissez le serpentin de sciure **bien sèche**, tassez légèrement, allumez avec un chalumeau… et laissez faire.
 Gardez un œil sur la température : **idéalement entre 10 et 20 °C, jamais au-delà de 25 °C.**
 
+Il existe d'autres façons de produire de la fumée : générateurs de fumée électriques, copeaux, granulés… Ce guide se concentre sur le **serpentin à sciure**, la méthode que je pratique et que je connais.
+
 ## Ce qu'il vous faut
 - Un serpentin (générateur de fumée froide)
 - De la sciure (voir « [Choisir sa sciure](/guide/ressources/choisir-sa-sciure) »)
