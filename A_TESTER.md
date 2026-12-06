@@ -46,11 +46,11 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [x] Bouton **Épices & inserts** d'une catégorie → pastilles (orange = proposée) ; en cliquer une → ajoutée / retirée sur les produits **de cette catégorie seulement**
 - [x] **Aligner les prix** → liste des changements, confirmer → les prix en boutique = prix conseillés
 
-## 3. Fiche produit (crayon ou « Nouveau produit »)
+## 3. Fiche produit (crayon)
 
 - [x] Photos (plusieurs d'un coup, étoile = principale, légende, retirer) ; envoi rapide
 - [x] Pièce de la bibliothèque → nom et prix conseillé pré-remplis ; « Appliquer X € »
-- [x] Allergènes et conservation visibles en boutique ; Ctrl + Entrée / Échap ; « Enregistrer et créer le suivant »
+- [x] Allergènes et conservation visibles en boutique ; Ctrl + Entrée / Échap
 - [x] Brouillon : « Enregistrer en brouillon » ; prix obligatoire seulement pour mettre en vente ; fermer sans enregistrer → confirmation
 - [x] « Ce que le client pourra choisir » : une ligne « catégorie Bœuf : 38 épice(s) · 3 insert(s) » ; **voir / en retirer** → cliquer une épice la retire pour ce produit (barrée, ↺ pour la remettre)
 - [x] **Ajouter une épice ou un insert pour ce produit** : chercher (ex : figue) → cliquer → apparaît dans « En plus »
@@ -107,6 +107,18 @@ Si quelque chose ne marche pas : une capture d'écran + ce que vous avez fait, e
 - [ ] **Panier** : changer le prix d'un produit qui est dans le panier → en rouvrant le panier, le nouveau prix s'affiche
 - [ ] **Codes promo** (1re vraie commande avec un code) : sur la page Stripe, lien « Ajouter un code promotionnel » ; après paiement, la commande affiche la ligne « Code promo » et le bon total
 - [ ] **Guide de séchage / Accueil / FAQ** : le texte s'affiche comme avant (mise en forme, images, liens)
+
+## 10. Après la grande purge du 06/12
+
+- [ ] **Thème** : choisir « Clair » dans le menu, recharger la page (F5) → le site reste en clair (avant, il repassait en sombre)
+- [ ] Thèmes clair et confort : parcourir l'admin (Factures, Facture, Guide de séchage, Bibliothèque) → tout est lisible
+- [ ] **Facture** : « Imprimer / PDF » → seule la facture s'imprime (sans le menu) ; une nouvelle facture prend le numéro suivant de l'année (FAC-2026-00X)
+- [ ] **Factures** : les pastilles de statut sont colorées
+- [ ] **Statistiques** (Admin → Réglages) : visites, boutique, produits les plus consultés
+- [ ] Montants affichés à la française partout : « 12,50 € »
+- [ ] Formulaires (connexion, inscription, contact, profil) : cliquer sur un libellé place le curseur dans le champ
+- [ ] Messages : « Répondre » ouvre la messagerie
+- [ ] Frais & marge : supprimer un frais demande confirmation
 
 ## Une fois tout validé
 

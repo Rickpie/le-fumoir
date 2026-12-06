@@ -33,12 +33,17 @@ Autres commandes : `npm run build` (version de production dans `dist/`), `npm ru
 
 | Dossier | Contenu |
 |---|---|
-| `pages/` | Pages publiques (boutique, fiche produit, panier, profil, connexion…) |
-| `pages/admin/` | Espace admin (`/admin`), protégé par `RouteProtegee` (rôle `admin` dans la table `profils`) |
-| `components/` | Composants partagés (SEO, éditeur de texte, upload photo) et `ui/` (boutons, cartes, badges) |
-| `context/` | État global : `AuthContext` (utilisateur + profil), `PanierContext` (panier, sauvegardé dans le navigateur) |
-| `utils/` | Fonctions utilitaires (traduction des erreurs d'authentification) |
-| `index.css` | Thème (variables `--f-*`) et styles globaux |
+| `pages/` | Pages publiques (boutique, fiche produit, panier, profil, connexion, calculatrice…) |
+| `pages/admin/` | Espace admin (`/admin`), protégé par `RouteProtegee` (rôle `admin` dans la table `profils`) : `bibliotheque/` (catalogue et prix conseillés), `produits/` (fiche produit), `commandes/`, `clients/` |
+| `guide/` | Le guide du fumage, réservé aux membres : textes en Markdown dans `guide/textes/`, sommaire dans `catalogue.js` |
+| `components/` | Composants partagés (SEO, éditeur de texte, filet d'erreur), `layout/` (menu, thème d'affichage), `ui/` (bouton, carte, info-bulle) |
+| `context/` | État global : `AuthContext` (utilisateur + profil), `PanierContext` (panier, sauvegardé dans le navigateur), `NotificationContext` (messages et confirmations) |
+| `hooks/` | Comptage des visites, anti-robot des formulaires, pastilles de l'admin |
+| `utils/` | Calculs et formats : prix conseillé, remise, montants en euros, pluriels, photos, nettoyage du HTML… |
+| `config/entreprise.js` | Informations légales de l'entreprise (SIRET, adresse…) et activation des pages légales |
+| `index.css` | Thèmes (variables `--f-*` : sombre par défaut, `clair`, `confort`) et styles globaux |
+
+Le thème est choisi avant l'affichage par `public/theme.js` (fichier séparé : la politique de sécurité de `vercel.json` interdit les scripts écrits dans `index.html`).
 
 Les fonctions serveur Supabase sont dans `../supabase/functions/` (paiement, encaissement, remboursement, webhook Stripe, promos, suppression de compte).
 

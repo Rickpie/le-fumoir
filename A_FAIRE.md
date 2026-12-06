@@ -1,7 +1,7 @@
 # À faire — PC Le Fumoir
 
 Liste de travail personnelle (n'apparaît pas sur le site). Cochez `[x]` au fur et à mesure.
-Dernière mise à jour : 29 novembre 2026.
+Dernière mise à jour : 6 décembre 2026.
 
 ---
 
@@ -34,7 +34,7 @@ Dernière mise à jour : 29 novembre 2026.
 ## 🟡 Guide (tutos)
 
 - [x] **Décider : guide gratuit, réservé aux clients ou payant** → réservé aux membres inscrits (gratuit)
-- [ ] Relire les brouillons dans `le-fumoir/src/guide/textes/`
+- [x] Relire les brouillons dans `le-fumoir/src/guide/textes/` (relus en décembre 2026)
 - [x] Maquette de mise en page en ligne
 - [x] Lien « Guide » dans le menu, lecture réservée aux membres connectés
 - [ ] Faire relire le guide par quelques personnes (elles doivent se créer un compte)
