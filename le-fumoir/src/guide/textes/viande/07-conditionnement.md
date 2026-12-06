@@ -30,7 +30,3 @@ Bien préparée (salage bien dosé, séchage complet) et conservée **sous vide,
 
 ## ⚠ Attention
 - **Avant la mise sous vide, la viande doit être à température ambiante** : sinon de la condensation se forme dans le sachet, ce qui abîme la texture et favorise la moisissure.
-
-## Questions fréquentes
-**Pourquoi la sortir du sachet avant de la manger ?**
-Sous vide, la viande est « enfermée » : à l'air libre quelques heures, elle respire et ses arômes se libèrent.
