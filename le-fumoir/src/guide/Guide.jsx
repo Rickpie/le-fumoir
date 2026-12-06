@@ -116,18 +116,21 @@ function PageEtape({ parcours, index }) {
     <div className="flex flex-col gap-6">
       <Fil elements={[[parcours.titre, lien(parcours.etapes[0])], [etape.court]]} />
 
+      {/* Grand écran : étapes en colonne à gauche (restent visibles), texte à droite */}
+      <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:gap-10">
+
       {/* Progression dans le parcours : une tuile par étape, bien visible */}
-      <nav aria-label="Étapes" className="rounded-2xl border p-3" style={{ background: '#231E17', borderColor: '#4A3B2A' }}>
+      <nav aria-label="Étapes" className="rounded-2xl border p-3 xl:w-60 xl:shrink-0 xl:sticky xl:top-6" style={{ background: '#231E17', borderColor: '#4A3B2A' }}>
         <p className="text-xs uppercase tracking-widest font-bold mb-2 px-1" style={{ color: 'var(--f-muted)' }}>
           {parcours.titre} · les {parcours.etapes.length} étapes
         </p>
-        <ol className="flex flex-wrap gap-2">
+        <ol className="flex flex-wrap gap-2 xl:flex-col">
           {parcours.etapes.map((e, i) => {
             const etat = i < index ? 'fait' : i === index ? 'actuel' : 'avenir'
             return (
               <li key={e.slug}>
                 <Link to={lien(e)} aria-current={etat === 'actuel' ? 'step' : undefined}
-                  className="flex items-center gap-2 rounded-xl border-2 pl-2 pr-3.5 py-2 text-sm font-semibold whitespace-nowrap transition-colors hover:border-[var(--f-accent)]"
+                  className="flex items-center gap-2 rounded-xl border-2 pl-2 pr-3.5 py-2 text-sm font-semibold whitespace-nowrap xl:w-full transition-colors hover:border-[var(--f-accent)]"
                   style={etat === 'actuel'
                     ? { background: 'var(--f-accent)', borderColor: 'var(--f-accent)', color: '#fff' }
                     : { background: '#2E271E', borderColor: etat === 'fait' ? 'rgba(130,186,94,0.7)' : '#5A4630', color: 'var(--f-heading)' }}>
@@ -147,6 +150,7 @@ function PageEtape({ parcours, index }) {
         </ol>
       </nav>
 
+      <div className="flex flex-col gap-6 min-w-0 flex-1 xl:max-w-3xl">
       <header className="flex flex-col gap-2">
         <p className="text-xs uppercase tracking-widest font-bold" style={{ color: 'var(--f-accent)' }}>
           {parcours.titre} · Étape {index + 1} sur {parcours.etapes.length}
@@ -179,6 +183,8 @@ function PageEtape({ parcours, index }) {
           </Link>
         )}
       </nav>
+      </div>
+      </div>
     </div>
   )
 }
@@ -284,7 +290,7 @@ export default function Guide() {
   }
 
   return (
-    <article className="max-w-3xl mx-auto pb-10">
+    <article className={`${a && a !== 'express' && a !== 'ressources' ? 'max-w-3xl xl:max-w-6xl' : 'max-w-3xl'} mx-auto pb-10`}>
       <SEO titre={`${titre} | Guide PC Le Fumoir`} url={`/guide${chemin ? '/' + chemin : ''}`} noindex={EN_MAQUETTE} />
       {vue}
     </article>
