@@ -15,7 +15,7 @@ Je ne pratique que le sous vide : les deux autres sont présentées ici pour vot
 |---|---|---|---|
 | **Principe** | Sel dosé selon le poids, viande en sachet sous vide | Viande enfouie dans le gros sel, au réfrigérateur | Viande plongée dans une eau salée |
 | **Matériel** | Machine sous vide | Un plat non métallique et du gros sel | Un récipient et de l'eau |
-| **Durée** | Plus long (ex. 4 jours) | Court (ex. 24 h pour un magret) | Selon la concentration et la taille |
+| **Durée** | Plus long (ex. 4 jours) | Court (ex. 12 h pour un magret) | Selon la concentration et la taille |
 | **Sur-salage** | Quasi impossible | Si on dépasse la durée | Si on dépasse la durée |
 | **Suivi** | Retourner le sachet une fois par jour | Surveiller l'horaire de près | Garder la viande immergée |
 
@@ -33,7 +33,7 @@ Pas besoin d'aromates dans le sel : le goût vient ensuite, avec l'enrobage d'é
 
 | Pièce | Durée dans le sel |
 |---|---|
-| **Magret de canard** | environ 24 h |
+| **Magret de canard** | environ 12 h |
 | **Filet mignon de porc** | environ 24 h |
 | **Pièce de bœuf** (environ 1 kg) | 2 à 3 jours |
 
