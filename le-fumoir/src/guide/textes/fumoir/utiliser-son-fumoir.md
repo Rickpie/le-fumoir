@@ -17,10 +17,21 @@ Gardez un œil sur la température : **idéalement entre 10 et 20 °C, jamais au
 
 ## Pas à pas
 1. **Utilisez une sciure parfaitement sèche** : stockez-la au sec, dans un contenant fermé. Une sciure humide se consume mal. En cas de doute, **n'hésitez pas à la passer au four** pour la sécher (attention, elle sort chaude !).
-2. **Remplissez le serpentin à ras**, en laissant le métal visible.
+2. **Remplissez le serpentin sans déborder** : la sciure doit rester dans le chemin prévu, avec le haut des parois en métal bien visible.
 3. **Tassez légèrement** en tapotant le serpentin, pour chasser l'air.
-4. **Allumez avec le chalumeau** et vérifiez que la sciure commence à se consumer lentement.
-5. **Surveillez de temps en temps** : la sciure se consume-t-elle bien ? Les aliments sont-ils toujours en place ?
+4. **Posez le serpentin** sur sa plaque en métal (voir ci-dessous).
+5. **Allumez avec le chalumeau**, jusqu'à ce que la sciure se consume.
+6. **Surveillez de temps en temps** : la sciure se consume-t-elle bien ? Les aliments sont-ils toujours en place ?
+
+> **Et le micro-ondes pour sécher la sciure ?** Ça fonctionne, mais **attention : de la sciure très sèche peut prendre feu**. Si vous l'utilisez, faites-le par **courtes séances** (30 secondes), sans jamais la quitter des yeux. Le four reste plus sûr.
+
+## Pourquoi ne pas déborder ?
+Si la sciure déborde du chemin prévu, elle ne suit plus la spirale : le feu **se propage dans tout le serpentin** en même temps. Cela dégage **une forte chaleur**, avec un **risque d'incendie** si le fumoir est mal conçu.
+
+## Où poser le serpentin ?
+Sur une **plaque en métal légèrement surélevée**, jamais directement sur le bois du fumoir :
+- les cendres brûlantes ne tombent pas sur le bois ;
+- l'air passe sous la plaque, ce qui limite la chaleur.
 
 ## Bien tasser : ni trop, ni trop peu
 | Sciure… | Résultat |
@@ -45,8 +56,10 @@ Tout dépend de sa taille :
 La sciure (qualité, finesse) et l'air dans le fumoir jouent aussi : surveillez les premières fois.
 
 ## Entretien
-**Nettoyez le serpentin entre deux fumages**, puis passez-le quelques minutes au four pour qu'il soit parfaitement sec avant de le remplir à nouveau.
+**Nettoyez le serpentin entre deux fumages** : brossez-le **fortement** pour enlever tout le brûlé. Une **paille de fer** aide beaucoup.
+Un produit décapant pour four peut venir à bout des dépôts tenaces : dans ce cas, **rincez abondamment**, pour qu'il n'en reste aucune trace avant le prochain fumage.
+Passez-le ensuite quelques minutes au four pour qu'il soit **parfaitement sec** avant de le remplir à nouveau.
 
 ## ⚠ Attention
-- **Ne posez jamais le serpentin directement sur le bois** du fumoir.
+- **Ne posez jamais le serpentin directement sur le bois** du fumoir : risque d'incendie.
 - **Ne mélangez pas viande et poisson** dans la même tournée.
