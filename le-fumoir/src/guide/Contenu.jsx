@@ -83,6 +83,34 @@ function decouper(corps) {
   }).filter(s => s.texte || s.titre)
 }
 
+// Petit calculateur : poids de départ → poids à atteindre pour 30 % et 40 % de perte
+function CalculateurPerte() {
+  const [poids, setPoids] = useState('')
+  const p = parseFloat(String(poids).replace(',', '.'))
+  const ok = p > 0
+  const g = x => `${Math.round(x)} g`
+  return (
+    <div className="rounded-xl p-4 my-3 flex flex-col gap-3" style={{ background: 'rgba(217,113,43,0.08)', border: '1px solid rgba(217,113,43,0.35)' }}>
+      <label className="flex flex-wrap items-center gap-3 font-medium" style={{ color: 'var(--f-heading)' }}>
+        Poids de départ :
+        <span className="flex items-center gap-2">
+          <input type="number" inputMode="decimal" min="0" value={poids} onChange={e => setPoids(e.target.value)} placeholder="500"
+            className="w-28 rounded-lg px-3 py-2 border text-base" style={{ background: 'var(--f-bg, #1a1410)', borderColor: 'var(--f-border)', color: 'var(--f-heading)' }} />
+          g
+        </span>
+      </label>
+      <div className="grid grid-cols-2 gap-3">
+        {[['Très moelleuse', '30 %', 0.7], ['Très sèche', '40 %', 0.6]].map(([nom, perte, k]) => (
+          <div key={nom} className="rounded-lg px-3 py-2.5 border" style={{ borderColor: 'var(--f-border)', background: 'var(--f-card)' }}>
+            <p className="text-xs uppercase tracking-wider" style={{ color: 'var(--f-muted)' }}>{nom} · {perte} de perte</p>
+            <p className="text-2xl font-bold" style={{ color: ok ? 'var(--f-accent)' : 'var(--f-muted)' }}>{ok ? g(p * k) : '—'}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function Section({ s }) {
   const t = (s.titre || '').toLowerCase()
   const titre = s.titre && <h2 className="text-xl mb-3" style={{ color: 'var(--f-heading)' }}>{s.titre.replace(/^⚠\s*/, '')}</h2>
@@ -120,10 +148,13 @@ function Section({ s }) {
     return <section id={s.id} className="scroll-mt-20">{titre}<QuestionsFrequentes texte={s.texte} /></section>
   }
   if (!s.titre) return <section id={s.id} className="scroll-mt-20"><Md texte={s.texte} /></section>
+  // {{calculateur-perte}} dans le texte : insère le petit calculateur de poids cible à cet endroit
+  const [avant, apres] = s.texte.split('{{calculateur-perte}}')
   return (
     <section id={s.id} className="rounded-2xl p-5 md:p-6 border scroll-mt-20" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
       {titreBloc}
-      <Md texte={s.texte} pasAPas={t === 'pas à pas'} />
+      <Md texte={avant} pasAPas={t === 'pas à pas'} />
+      {apres !== undefined && <><CalculateurPerte />{apres.trim() && <Md texte={apres} />}</>}
     </section>
   )
 }

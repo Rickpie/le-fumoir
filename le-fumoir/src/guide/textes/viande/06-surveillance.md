@@ -23,25 +23,30 @@ La viande est prête quand elle a perdu **30 à 40 % de son poids de départ** :
 4. **Arrêtez le séchage** quand la perte de poids est atteinte.
 
 ## Quand est-ce prêt ?
+La viande est prête quand elle a perdu **30 à 40 % de son poids de départ**. Pas besoin de goûter : c'est la balance qui le dit.
+
 | Perte de poids | Résultat |
 |---|---|
 | **30 %** | Prête, texture **très moelleuse** |
 | **40 %** | Prête, texture **très sèche** |
 
-> **Calcul rapide :** pour 40 % de perte, la viande doit peser **60 % de son poids de départ**.
-> Exemple : 500 g au départ → très moelleuse à **350 g**, très sèche à **300 g**.
+### La formule
+- Pour une viande **très moelleuse** (30 % de perte) : **poids de départ × 0,7**
+- Pour une viande **très sèche** (40 % de perte) : **poids de départ × 0,6**
+
+Exemple : 500 g au départ → 500 × 0,7 = **350 g** (très moelleuse), 500 × 0,6 = **300 g** (très sèche).
+
+### Calculez votre poids cible
+{{calculateur-perte}}
 
 ## Ce qui doit vous alerter
 | Ce que vous voyez | Que faire |
 |---|---|
-| **Moisissure verte ou noire** | ❌ Jetez la viande. |
+| **Moisissure verte**, en surface | ⚠️ Brossez délicatement la zone. Elle vient généralement d'un séchage dans de mauvaises conditions (souvent trop humide) : **trouvez la cause et corrigez-la**. Surveillez cette viande de beaucoup plus près. |
+| **Moisissure noire** | ❌ Jetez la viande. Les moisissures font des « racines » qui s'enfoncent dans la viande : nettoyer la surface ne suffit pas. |
 | **Odeur forte d'ammoniaque, acide ou de pourri** | ❌ Jetez la viande. |
 | **Viande molle, visqueuse ou collante** | ❌ Jetez la viande. |
 
 > **Dans le doute, on jette.** Ne prenez jamais de risque : une intoxication alimentaire peut être grave.
 
 Après une viande jetée, **désinfectez tout** : grille, ustensiles, réfrigérateur. La contamination peut venir des mains, de l'air, du réfrigérateur, des ustensiles…
-
-## Questions fréquentes
-**Je peux goûter pour savoir si c'est prêt ?**
-Oui, en coupant une petite tranche : la saveur doit être concentrée. Si elle a encore un goût de viande fraîche, laissez-la sécher plus longtemps.
