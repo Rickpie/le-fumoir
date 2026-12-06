@@ -49,7 +49,14 @@ function Md({ texte, pasAPas = false }) {
 }
 
 function QuestionsFrequentes({ texte }) {
-  const questions = [...texte.matchAll(/\*\*(.+?)\*\*\s*\n([\s\S]*?)(?=\n\s*\*\*|$)/g)].map(m => ({ q: m[1], r: m[2].trim() }))
+  // Une question = une ligne entièrement en gras ; la réponse = tout ce qui suit jusqu'à la question suivante
+  const questions = []
+  for (const ligne of texte.split(/\r?\n/)) {
+    const q = ligne.match(/^\s*\*\*([^*]+)\*\*\s*$/)
+    if (q) questions.push({ q: q[1], r: '' })
+    else if (questions.length) questions[questions.length - 1].r += ligne + '\n'
+  }
+  questions.forEach(x => { x.r = x.r.trim() })
   const [ouverte, setOuverte] = useState(null)
   return (
     <div className="flex flex-col gap-2">
