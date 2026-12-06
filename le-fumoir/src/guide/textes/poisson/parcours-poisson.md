@@ -20,11 +20,11 @@ Le poisson se travaille **en filets**, achetés tels quels ou levés vous-même.
 
 ## Pas à pas
 1. **Congelez le poisson** au moins **24 h à −20 °C**, puis laissez-le décongeler au réfrigérateur. Vous pouvez aussi l'acheter déjà congelé (voir ci-dessous).
-2. **Gardez la peau** : elle maintient le filet pendant le salage et le fumage.
+2. **Gardez la peau** : c'est elle qui permet de **suspendre le filet** dans le fumoir. Sans elle, il se déchire.
 3. **Retirez les arêtes** : passez le doigt sur la chair, à contre-sens, pour les sentir, et retirez-les une à une avec la pince.
-4. **Retirez les parties grasses** : la bande de gras du ventre, plus fine et plus grasse que le reste, et les zones brunes sous la peau si elles sont épaisses. Elles prennent mal le sel et peuvent donner un goût fort.
+4. **Retirez les parties grasses** : la bande de gras du ventre, plus fine et plus grasse que le reste, et, au mieux, la **zone brune** sous la peau. Ce n'est pas dangereux : c'est un muscle plus foncé et plus gras, au **goût plus fort**, qui **rancit plus vite** que le reste. La retirer donne un goût plus fin et une meilleure conservation, mais ce n'est pas obligatoire.
 5. **Égalisez le filet** : coupez les bords trop fins, qui sécheraient et saleraient trop vite.
-6. **Rincez rapidement** à l'eau froide, puis **séchez bien** avec du papier absorbant.
+6. **Rincez rapidement** à l'eau froide, pour emporter les restes d'arêtes et les petits morceaux, puis **séchez bien** avec du papier absorbant.
 
 ## Pourquoi congeler ?
 Un poisson cru peut contenir des **parasites** (comme l'anisakis). Le fumage à froid **ne les tue pas** : seule la congélation le fait.
