@@ -254,12 +254,47 @@ function TutoExpress() {
 
 // ── Ressource ────────────────────────────────────────────────────────────────
 function PageRessource({ ressource }) {
+  const i = RESSOURCES.findIndex(r => r.slug === ressource.slug)
+  const precedente = RESSOURCES[i - 1]
+  const suivante = RESSOURCES[i + 1]
+  const lienR = r => `/guide/ressources/${r.slug}`
   return (
     <div className="flex flex-col gap-6">
-      <Fil elements={[['Pour aller plus loin'], [ressource.titre]]} />
+      <div className="flex flex-col gap-3">
+        <Link to="/guide" className="self-start flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm transition-colors hover:border-[var(--f-accent)]"
+          style={{ borderColor: 'var(--f-border)', color: 'var(--f-heading)' }}>
+          <ArrowLeft size={16} style={{ color: 'var(--f-accent)' }} /> Retour au guide
+        </Link>
+        <Fil elements={[['Pour aller plus loin'], [ressource.titre]]} />
+      </div>
       <h1 className="text-3xl md:text-4xl" style={{ color: 'var(--f-heading)' }}>{ressource.titre}</h1>
       <Contenu corps={ressource.corps} />
-      <Link to="/guide" className="self-start flex items-center gap-2 text-sm" style={{ color: 'var(--f-accent)' }}><ArrowLeft size={16} /> Retour au guide</Link>
+
+      {/* Navigation entre les pages « Pour aller plus loin » */}
+      <nav className="grid sm:grid-cols-2 gap-3 pt-4 border-t" style={{ borderColor: 'var(--f-border)' }}>
+        {precedente ? (
+          <Link to={lienR(precedente)} className="flex items-center gap-3 rounded-xl border px-4 py-3 hover:bg-white/5" style={{ borderColor: 'var(--f-border)' }}>
+            <ArrowLeft size={18} style={{ color: 'var(--f-muted)' }} />
+            <span><span className="block text-xs" style={{ color: 'var(--f-muted)' }}>Page précédente</span><span style={{ color: 'var(--f-heading)' }}>{precedente.titre}</span></span>
+          </Link>
+        ) : (
+          <Link to="/guide" className="flex items-center gap-3 rounded-xl border px-4 py-3 hover:bg-white/5" style={{ borderColor: 'var(--f-border)' }}>
+            <ArrowLeft size={18} style={{ color: 'var(--f-muted)' }} />
+            <span><span className="block text-xs" style={{ color: 'var(--f-muted)' }}>Retour</span><span style={{ color: 'var(--f-heading)' }}>Accueil du guide</span></span>
+          </Link>
+        )}
+        {suivante ? (
+          <Link to={lienR(suivante)} className="flex items-center justify-end gap-3 rounded-xl px-4 py-3 text-right" style={{ background: 'var(--f-accent)', color: '#fff' }}>
+            <span><span className="block text-xs opacity-80">Page suivante</span><span className="font-semibold">{suivante.titre}</span></span>
+            <ArrowRight size={18} />
+          </Link>
+        ) : (
+          <Link to="/guide" className="flex items-center justify-end gap-3 rounded-xl px-4 py-3 text-right" style={{ background: 'var(--f-accent)', color: '#fff' }}>
+            <span><span className="block text-xs opacity-80">C'est tout pour cette partie</span><span className="font-semibold">Retour au guide</span></span>
+            <ArrowRight size={18} />
+          </Link>
+        )}
+      </nav>
     </div>
   )
 }
