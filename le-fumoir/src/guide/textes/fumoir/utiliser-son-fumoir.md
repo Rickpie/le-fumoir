@@ -16,14 +16,14 @@ Gardez un œil sur la température : **idéalement entre 10 et 20 °C, jamais au
 - Un petit chalumeau
 
 ## Pas à pas
-1. **Utilisez une sciure parfaitement sèche** : stockez-la au sec, dans un contenant fermé. Une sciure humide se consume mal. En cas de doute, **n'hésitez pas à la passer au four** pour la sécher (attention, elle sort chaude !).
+1. **Utilisez une sciure parfaitement sèche** : stockez-la au sec, dans un contenant fermé. Une sciure humide se consume mal. En cas de doute, **n'hésitez pas à la passer au four** pour la sécher : **four doux, vers 100 °C, pendant 15 à 20 minutes**, en remuant à mi-parcours (attention, elle sort chaude !).
 2. **Remplissez le serpentin sans déborder** : la sciure doit rester dans le chemin prévu, avec le haut des parois en métal bien visible.
 3. **Tassez légèrement** en tapotant le serpentin, pour chasser l'air.
 4. **Posez le serpentin** sur sa plaque en métal (voir ci-dessous).
 5. **Allumez avec le chalumeau**, jusqu'à ce que la sciure se consume.
 6. **Surveillez de temps en temps** : la sciure se consume-t-elle bien ? Les aliments sont-ils toujours en place ?
 
-> **Et le micro-ondes pour sécher la sciure ?** Ça fonctionne, mais **attention : de la sciure très sèche peut prendre feu**. Si vous l'utilisez, faites-le par **courtes séances** (30 secondes), sans jamais la quitter des yeux. Le four reste plus sûr.
+> **Et le micro-ondes pour sécher la sciure ?** Ça fonctionne, mais **attention : de la sciure très sèche peut prendre feu**. Si vous l'utilisez, faites-le par **courtes séances** (30 secondes), sans jamais la quitter des yeux. Le four reste plus sûr : à basse température, il chauffe doucement et partout pareil, alors que le micro-ondes crée des points très chauds au cœur de la sciure.
 
 ## Pourquoi ne pas déborder ?
 Si la sciure déborde du chemin prévu, elle ne suit plus la spirale : le feu **se propage dans tout le serpentin** en même temps. Cela dégage **une forte chaleur**, avec un **risque d'incendie** si le fumoir est mal conçu.
