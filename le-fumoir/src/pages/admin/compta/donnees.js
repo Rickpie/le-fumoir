@@ -22,6 +22,7 @@ export const MODES = [
   { id: 'carte', label: 'Carte bancaire' },
   { id: 'especes', label: 'Espèces' },
   { id: 'virement', label: 'Virement' },
+  { id: 'wero', label: 'Wero' },
   { id: 'cheque', label: 'Chèque' },
   { id: 'prelevement', label: 'Prélèvement' },
   { id: 'autre', label: 'Autre' },
