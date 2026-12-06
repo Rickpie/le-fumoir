@@ -46,9 +46,9 @@ function AccueilGuide() {
           style={{ background: 'linear-gradient(135deg, var(--f-accent), #8f3f12)', color: '#fff' }}>
           <Rocket size={44} className="shrink-0" />
           <div className="flex-1">
-            <p className="text-xs uppercase tracking-widest font-bold opacity-80">Débutant ? Commence ici</p>
-            <h2 className="text-2xl md:text-3xl">Ma première viande séchée</h2>
-            <p className="opacity-90 text-sm mt-1">14 étapes cochables · 20 minutes de travail · le reste, c'est de l'attente.</p>
+            <p className="text-xs uppercase tracking-widest font-bold opacity-80">Débutant ? Commencez ici</p>
+            <h2 className="text-2xl md:text-3xl">Votre première viande séchée</h2>
+            <p className="opacity-90 text-sm mt-1">14 étapes à cocher · 30 minutes de travail · le reste, c'est de l'attente.</p>
           </div>
           <span className="self-start md:self-center flex items-center gap-2 font-semibold px-4 py-2 rounded-xl" style={{ background: 'rgba(0,0,0,0.2)' }}>
             C'est parti <ArrowRight size={18} />
@@ -58,7 +58,7 @@ function AccueilGuide() {
 
       {/* Parcours */}
       <section className="flex flex-col gap-4">
-        <h2 className="text-2xl" style={{ color: 'var(--f-heading)' }}>Choisis ce que tu prépares</h2>
+        <h2 className="text-2xl" style={{ color: 'var(--f-heading)' }}>Choisissez ce que vous préparez</h2>
         <div className="grid md:grid-cols-3 gap-4">
           {PARCOURS.map(p => {
             const Icone = ICONES_PARCOURS[p.id] || Flame
@@ -195,7 +195,7 @@ function TutoExpress() {
 
   return (
     <div className="flex flex-col gap-6">
-      <Fil elements={[['Ma première viande séchée']]} />
+      <Fil elements={[['Votre première viande séchée']]} />
       <header className="flex flex-col gap-2">
         <p className="text-xs uppercase tracking-widest font-bold" style={{ color: 'var(--f-accent)' }}>Le tuto express</p>
         <h1 className="text-3xl md:text-4xl" style={{ color: 'var(--f-heading)' }}>{EXPRESS.titre.replace(/\s*\(.*\)$/, '')}</h1>

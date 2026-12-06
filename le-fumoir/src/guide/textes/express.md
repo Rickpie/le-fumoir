@@ -1,44 +1,44 @@
 ---
 famille: viande
-titre: Ma première viande séchée (le tuto express)
-statut: brouillon v2
+titre: Votre première viande séchée (le tuto express)
+statut: v3 — vouvoiement
 ---
 
-# Ma première viande séchée
+# Votre première viande séchée
 
-Pas de panique : c'est simple, et tu passeras surtout ton temps à attendre.
-Suis les ordres, coche au fur et à mesure. Chaque étape a son « en savoir plus » si tu veux comprendre.
+C'est plus simple qu'il n'y paraît : 30 minutes de travail en tout, la viande fait le reste.
+Suivez les étapes dans l'ordre et cochez-les au fur et à mesure. Chaque étape renvoie à une page détaillée si vous voulez en savoir plus.
 
-## 🛒 Ta liste de courses
-☐ Une viande fraîche (un magret pour débuter)
-☐ Du sel fin de mer non iodé, du sucre
-☐ Des épices douces pour le salage (poivre, genièvre, laurier…)
-☐ Des épices pour l'enrobage (paprika, curry, poivre… au choix)
-☐ Une machine sous vide et des sachets
-☐ Une balance, une règle, de la ficelle de cuisine
+## 🛒 Ce qu'il vous faut
+☐ Une viande fraîche (un magret, idéal pour débuter)
+☐ Du sel fin de mer non iodé et du sucre
+☐ Des épices pour le salage : poivre, genièvre, laurier…
+☐ Des épices pour l'enrobage final, au choix : paprika, curry, poivre…
+☐ Une machine sous vide et ses sachets
+☐ Une balance, une règle et de la ficelle de cuisine
 
-## Jour 0 — 20 minutes
-☐ **1. Pare ta viande.** Enlève nerfs, excès de gras et tout ce qui pend : un morceau lisse. → *Préparer la viande*
-☐ **2. Pèse-la.** Entre le poids dans la calculatrice, elle te donne le sel, le sucre et les épices.
-☐ **3. Masse-la avec le mélange**, sur toutes les faces.
-☐ **4. Mets-la sous vide**, au frigo.
-☐ **5. Calcule la durée** : épaisseur (cm) ÷ 2 + 1 = nombre de jours. → *Saler sous vide*
-☐ **6. Retourne le sachet chaque jour.**
+## Jour 1 : saler (20 minutes)
+☐ **1. Parez la viande** : retirez les nerfs, l'excès de gras et tout ce qui dépasse, pour obtenir un morceau lisse. → *Préparer la viande*
+☐ **2. Pesez-la**, puis entrez ce poids dans la calculatrice : elle vous donne les quantités de sel, de sucre et d'épices.
+☐ **3. Massez la viande avec ce mélange**, sur toutes ses faces.
+☐ **4. Mettez-la sous vide** et placez-la au réfrigérateur.
+☐ **5. Calculez la durée du salage** : épaisseur en cm ÷ 2, plus 1 = nombre de jours. Exemple : 4 cm → 3 jours. → *Saler sous vide*
+☐ **6. Retournez le sachet une fois par jour.**
 
-## Fin du salage — 10 minutes
-☐ **7. Rince-la à l'eau froide et sèche-la bien.**
-☐ **8. Laisse-la 24 h sur une grille, à l'air libre.** Pressé ? Tu peux passer à la suite.
+## Fin du salage : rincer (10 minutes)
+☐ **7. Rincez la viande à l'eau froide**, puis séchez-la soigneusement.
+☐ **8. Laissez-la reposer 24 h sur une grille, à l'air libre.** Si vous êtes pressé, vous pouvez passer cette étape.
 
-## Le lendemain
-☐ **9. Tu as un fumoir ?** Fume-la 12 h (ou 12 h, repos 12 h, puis encore 12 h pour un goût plus marqué). Pas de fumoir ? Passe. → *Fumer*
-☐ **10. Roule-la dans tes épices préférées**, bien partout. → *Enrober d'épices*
-☐ **11. Pèse-la et note le poids** sur un post-it accroché à la ficelle.
-☐ **12. Pose-la sur une grille au frigo.** → *Faire sécher*
+## Le lendemain : fumer et épicer
+☐ **9. Fumez-la, si vous avez un fumoir** : 12 h de fumée. Pour un goût plus marqué : 12 h de fumée, 12 h de repos, puis encore 12 h de fumée. Sans fumoir, passez directement à l'étape 10. → *Fumer*
+☐ **10. Roulez la viande dans vos épices d'enrobage**, sur toutes les faces. → *Enrober d'épices*
+☐ **11. Pesez-la et notez ce poids de départ** sur une étiquette attachée à la ficelle : c'est lui qui vous dira quand elle est prête.
+☐ **12. Posez-la sur une grille au réfrigérateur.** → *Faire sécher*
 
 ## Pendant le séchage
-☐ **13. Surveille-la et pèse-la régulièrement.** Blanc sans odeur : essuie au vinaigre. Vert, noir, mauvaise odeur, collant : jette. → *Surveiller*
+☐ **13. Regardez-la et pesez-la régulièrement.** Une fine couche blanche sans odeur est normale : essuyez-la au vinaigre. Une moisissure verte ou noire, une mauvaise odeur, une surface collante : jetez la pièce. → *Surveiller*
 
-## Le grand jour
-☐ **14. Elle a perdu 40 % de son poids ?** C'est prêt. (À 30 %, c'est bon aussi, juste plus moelleux.)
+## Quand est-ce prêt ?
+☐ **14. Elle est prête quand elle a perdu 40 % de son poids de départ.** Exemple : 500 g au départ, prête à 300 g. Vous la préférez plus moelleuse ? Arrêtez-vous à 30 % de perte (350 g).
 
-**Et voilà. Bonne dégustation !** 🎉
+**Bonne dégustation !** 🎉

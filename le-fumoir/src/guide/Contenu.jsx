@@ -102,7 +102,7 @@ function Section({ s }) {
       </section>
     )
   }
-  if (t.startsWith("ce qu'il te faut") || t.startsWith('ta liste de courses')) {
+  if (t.startsWith("ce qu'il te faut") || t.startsWith("ce qu'il vous faut") || t.startsWith('ta liste de courses') || t.startsWith('votre liste de courses')) {
     return (
       <section id={s.id} className="rounded-2xl p-5 border scroll-mt-20" style={{ background: 'var(--f-card)', borderColor: 'var(--f-border)' }}>
         <h2 className="flex items-center gap-2 text-xl mb-3" style={{ color: 'var(--f-heading)' }}><PackageCheck size={20} style={{ color: 'var(--f-accent)' }} /> {s.titre}</h2>
