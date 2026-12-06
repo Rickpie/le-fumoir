@@ -7,10 +7,7 @@ statut: brouillon v2 — photos et plan à reprendre de l'ancien site au moment 
 # Fabriquer son fumoir
 
 ## L'essentiel
-Mon fumoir : une caisse en **OSB3** de **50 × 50 cm et 120 cm de haut**, montée sur roulettes. Assez petite pour un balcon, assez haute pour fumer des **filets de poisson entiers**.
-
-## Pourquoi ce modèle ?
-Je n'ai qu'un balcon et une place de parking : il me fallait un fumoir compact, facile à déplacer et à nettoyer, mais capable de fumer de grandes quantités.
+Mon fumoir : une caisse en **OSB3** de **50 × 50 cm et 120 cm de haut**, montée sur roulettes. **Compacte, facile à déplacer et à nettoyer**, mais assez haute pour fumer des **filets de poisson entiers**.
 
 ## Les matériaux
 ### Le caisson (OSB3)
