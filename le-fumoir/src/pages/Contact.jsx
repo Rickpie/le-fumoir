@@ -3,6 +3,10 @@ import { supabase } from '../supabase'
 import SEO from '../components/SEO'
 import { useAntiRobot } from '../hooks/useAntiRobot'
 
+// Même règle que la base (supabase/migrations/20261209_contact_sans_liens.sql) : une adresse e-mail reste acceptée
+const CONTIENT_UN_LIEN = /(https?:\/\/|www\.|[a-z0-9-]+\.[a-z]{2,}\/)/i
+const MESSAGE_LIEN = "Par sécurité, les liens ne sont pas acceptés : retirez l'adresse web de votre message (vous pouvez la décrire avec des mots)."
+
 function Contact() {
   const [emailContact, setEmailContact] = useState('')
   const [chargement, setChargement] = useState(true)
@@ -28,12 +32,16 @@ function Contact() {
     setErreur('')
     // Robot détecté : on fait comme si tout allait bien, sans rien enregistrer
     if (estRobot()) { setEnvoye(true); return }
+    // Pas de lien : c'est ainsi qu'arrivent les arnaques (« document partagé » piégé)
+    if (CONTIENT_UN_LIEN.test(`${nom} ${message}`)) { setErreur(MESSAGE_LIEN); return }
     setEnvoi(true)
     const { error } = await supabase.from('messages_contact').insert({ nom: nom.trim(), email: email.trim(), message: message.trim() })
     setEnvoi(false)
     if (error) {
       setErreur(/trop de messages/i.test(error.message)
         ? 'Trop de messages envoyés depuis cette adresse : réessayez dans une heure.'
+        : /liens interdits/i.test(error.message)
+        ? MESSAGE_LIEN
         : "Le message n'a pas pu être envoyé. Réessayez, ou écrivez-nous directement par e-mail.")
       return
     }
