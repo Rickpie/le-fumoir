@@ -2,7 +2,7 @@ import { Suspense, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import {
   LayoutDashboard, Inbox, Package, Beef, History, Receipt, House, HelpCircle, Mail,
-  Users, Thermometer, FileText, Landmark, Menu, X,
+  Users, Thermometer, FileText, Landmark, Calculator, Menu, X,
 } from 'lucide-react'
 import { useCompteursAdmin } from '../../hooks/useCompteursAdmin'
 import { ONGLETS_CATALOGUE } from './ongletsCatalogue'
@@ -15,6 +15,7 @@ const ADMIN_NAV = [
       { path: '/admin', label: "Aujourd'hui", Icon: LayoutDashboard, exact: true },
       { path: '/admin/commandes', label: 'Commandes', Icon: Package, compteur: 'commandes' },
       { path: '/admin/referentiel', label: 'Catalogue', Icon: Beef, actifSur: ONGLETS_CATALOGUE.map(o => o.path) },
+      { path: '/admin/calcul-rapide', label: 'Calcul rapide', Icon: Calculator },
       { path: '/admin/messages', label: 'Messages', Icon: Inbox, compteur: 'messages' },
       { path: '/admin/clients', label: 'Clients', Icon: Users },
     ],

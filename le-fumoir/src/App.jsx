@@ -53,6 +53,7 @@ const CatalogueLayout = lazy(() => import('./pages/admin/CatalogueLayout'))
 const AdminConservation = lazy(() => import('./pages/admin/AdminConservation'))
 const AdminReleves = lazy(() => import('./pages/admin/AdminReleves'))
 const Comptabilite = lazy(() => import('./pages/admin/compta/Comptabilite'))
+const CalculRapide = lazy(() => import('./pages/admin/calcul/CalculRapide'))
 
 const chargementAdmin = <p className="p-6 text-sm" style={{ color: 'var(--f-muted)' }}>Chargement…</p>
 
@@ -118,6 +119,7 @@ function App() {
           <Route path="facture/libre/:factureId" element={<AdminFacture />} />
           <Route path="parametres-facturation" element={<AdminParametresFacturation />} />
           <Route path="comptabilite" element={<Comptabilite />} />
+          <Route path="calcul-rapide" element={<CalculRapide />} />
           <Route path="clients" element={<Clients />} />
           <Route path="contact" element={<AdminContact />} />
           <Route path="messages" element={<AdminMessages />} />
