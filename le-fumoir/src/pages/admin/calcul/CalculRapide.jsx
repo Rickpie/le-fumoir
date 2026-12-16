@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Plus, Trash2, X } from 'lucide-react'
 import { supabase } from '../../../supabase'
 import { euros } from '../../../utils/montant'
@@ -8,7 +8,7 @@ import { calculerType, calculerInsert, piecesAchetees, cleType } from './calculs
 // Calcul rapide : « j'ai acheté ça, à combien je le revends, et combien me doit chaque client ? »
 // Rien n'est enregistré en base : la saisie reste dans ce navigateur (effaçable d'un clic).
 const CLE = 'fumoir-calcul-rapide'
-const VIDE = { achats: [], ventes: [], inserts: {}, fume: true, seance: '', enLigne: false }
+const VIDE = { achats: [], ventes: [], inserts: {}, seances: {}, fume: true, enLigne: false }
 const id = () => Math.random().toString(36).slice(2, 9)
 
 function Bloc({ titre, aide, children, action }) {
@@ -61,18 +61,18 @@ function CalculRapide() {
     }))
   }, [])
 
-  // Pièces fumées ensemble : celles des ventes s'il y en a, sinon tout ce qui a été acheté
+  // Séances de fumoir : chaque produit est rattaché à une séance (ex. 1 = poisson, 2 = viande) ;
+  // le coût d'une séance se partage entre ses pièces (celles des ventes s'il y en a, sinon tout ce qui a été acheté)
   const lignesVentes = s.ventes.flatMap(v => v.lignes)
-  const piecesVendues = lignesVentes.reduce((t, l) => t + (parseInt(l.qte) || 0), 0)
-  const piecesAchat = s.achats.reduce((t, a) => t + (parseInt(a.qte) || 1) * (parseInt(a.pieces) || 1), 0)
-  const seanceAuto = piecesVendues || piecesAchat || 1
-  const options = { fume: s.fume, enLigne: s.enLigne, piecesSeance: parseInt(s.seance) || seanceAuto }
-
-  const types = useMemo(() => {
-    if (!d) return []
-    const cles = [...new Set(s.achats.filter(a => a.morceauId).map(cleType))]
-    return cles.map(cle => ({ id: cle, ...calculerType(cle, s.achats, d, options) })).filter(t => t.nom)
-  }, [d, s.achats, options.fume, options.enLigne, options.piecesSeance]) // eslint-disable-line react-hooks/exhaustive-deps
+  const cles = [...new Set(s.achats.filter(a => a.morceauId).map(cleType))]
+  const seanceDe = cle => (s.seances || {})[cle] || '1'
+  const nbPieces = cle => (s.ventes.length
+    ? lignesVentes.filter(l => l.morceauId === cle).reduce((n, l) => n + (parseInt(l.qte) || 0), 0)
+    : piecesAchetees(s.achats, cle).length)
+  const piecesParSeance = {}
+  for (const cle of cles) piecesParSeance[seanceDe(cle)] = (piecesParSeance[seanceDe(cle)] || 0) + nbPieces(cle)
+  const options = { fume: s.fume, enLigne: s.enLigne, piecesSeance: 1 }
+  const types = d ? cles.map(cle => ({ id: cle, ...calculerType(cle, s.achats, d, { ...options, piecesSeance: piecesParSeance[seanceDe(cle)] || 1 }) })).filter(x => x.nom) : []
 
   const insertsUtilises = [...new Set(lignesVentes.map(l => l.insertId).filter(Boolean))]
   const prixInsert = iid => (d ? calculerInsert(d.inserts.find(i => i.id === iid), s.inserts[iid], d, options) : null)
@@ -114,13 +114,6 @@ function CalculRapide() {
         <label className="flex items-center gap-2 cursor-pointer">
           <input type="checkbox" checked={s.fume} onChange={e => maj('fume', e.target.checked)} /> Fumé au fumoir
         </label>
-        {s.fume && (
-          <label className="flex items-center gap-2">
-            Pièces dans la même séance
-            <input inputMode="numeric" value={s.seance} onChange={e => maj('seance', e.target.value)} placeholder={String(seanceAuto)}
-              style={{ ...champNombre, width: '64px' }} />
-          </label>
-        )}
         <label className="flex flex-wrap items-center gap-2 max-w-full">
           Paiement
           <select value={s.enLigne ? 'ligne' : 'direct'} onChange={e => maj('enLigne', e.target.value === 'ligne')} style={{ ...styleChamp, width: 'auto', maxWidth: '100%' }}>
@@ -163,11 +156,11 @@ function CalculRapide() {
 
       {/* 2. Prix de revente */}
       {types.length > 0 && (
-        <Bloc titre="2. Prix de revente" aide={`Calculé sur le prix normal (vos promos ne profitent pas au client). Bénéfice = ce qu'il reste une fois tout payé, votre temps compris (${tauxHoraire} €/h).`}>
+        <Bloc titre="2. Prix de revente" aide={`Calculé sur le prix normal (vos promos ne profitent pas au client). Bénéfice = ce qu'il reste une fois tout payé, votre temps compris (${tauxHoraire} €/h).${s.fume ? ' Séance : les produits fumés ensemble (ex. 1 = poisson, 2 = viande) se partagent le coût du fumoir.' : ''}`}>
           <div className="overflow-x-auto">
             <table className="w-full text-sm" style={{ borderCollapse: 'collapse' }}>
               <thead>
-                <tr>{['Produit', 'Pièces', 'Payé / pièce', 'Normal / pièce', 'Revente', 'Bénéfice'].map((h, i) => (
+                <tr>{['Produit', ...(s.fume ? ['Séance'] : []), 'Pièces', 'Payé / pièce', 'Normal / pièce', 'Revente', 'Bénéfice'].map((h, i) => (
                   <th key={h} className={`px-2 py-1.5 text-xs font-semibold uppercase ${i ? 'text-right' : 'text-left'}`} style={{ color: 'var(--f-muted)', borderBottom: '1px solid var(--f-border)' }}>{h}</th>
                 ))}</tr>
               </thead>
@@ -175,6 +168,14 @@ function CalculRapide() {
                 {types.map(t => (
                   <tr key={t.id} style={{ borderBottom: '1px solid var(--f-border)' }}>
                     <td className="px-2 py-2" style={{ color: 'var(--f-heading)' }}>{t.nom}</td>
+                    {s.fume && (
+                      <td className="px-2 py-2 text-right">
+                        <select value={seanceDe(t.id)} onChange={e => maj('seances', o => ({ ...(o || {}), [t.id]: e.target.value }))} aria-label={`Séance de ${t.nom}`}
+                          style={{ ...styleChamp, width: 'auto', padding: '2px 6px' }}>
+                          {[1, 2, 3, 4].map(n => <option key={n} value={String(n)}>{n}</option>)}
+                        </select>
+                      </td>
+                    )}
                     <td className="px-2 py-2 text-right" style={{ color: 'var(--f-text)' }}>{t.nb}</td>
                     <td className="px-2 py-2 text-right whitespace-nowrap" style={{ color: 'var(--f-text)' }}>{euros(t.coutPaye)}</td>
                     <td className="px-2 py-2 text-right whitespace-nowrap" style={{ color: 'var(--f-text)' }}>{euros(t.coutNormal)}</td>
@@ -185,6 +186,11 @@ function CalculRapide() {
               </tbody>
             </table>
           </div>
+          {s.fume && (
+            <p className="text-xs" style={{ color: 'var(--f-muted)' }}>
+              {Object.entries(piecesParSeance).sort().map(([n, nb]) => `Séance ${n} : ${nb} pièce${nb > 1 ? 's' : ''}`).join(' · ')}
+            </p>
+          )}
         </Bloc>
       )}
 
