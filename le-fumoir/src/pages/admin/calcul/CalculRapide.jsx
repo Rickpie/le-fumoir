@@ -121,9 +121,9 @@ function CalculRapide() {
               style={{ ...champNombre, width: '64px' }} />
           </label>
         )}
-        <label className="flex items-center gap-2">
+        <label className="flex flex-wrap items-center gap-2 max-w-full">
           Paiement
-          <select value={s.enLigne ? 'ligne' : 'direct'} onChange={e => maj('enLigne', e.target.value === 'ligne')} style={{ ...styleChamp, width: 'auto' }}>
+          <select value={s.enLigne ? 'ligne' : 'direct'} onChange={e => maj('enLigne', e.target.value === 'ligne')} style={{ ...styleChamp, width: 'auto', maxWidth: '100%' }}>
             <option value="direct">Espèces / Wero (sans frais)</option>
             <option value="ligne">Carte sur le site (frais de paiement)</option>
           </select>
@@ -141,12 +141,15 @@ function CalculRapide() {
         {s.achats.length === 0 && <p className="text-sm" style={{ color: 'var(--f-muted)' }}>Aucun achat pour l'instant.</p>}
         {s.achats.map(a => (
           <div key={a.id} className="grid gap-2 items-end grid-cols-4 sm:grid-cols-[1fr_110px_56px_84px_84px_60px_28px] pb-2 sm:pb-0 border-b sm:border-0" style={{ borderColor: 'var(--f-border)' }}>
-            <Champ label="Produit" className="col-span-4 sm:col-span-1">
+            <Champ label="Produit" className="col-span-3 sm:col-span-1">
               <select value={a.morceauId} onChange={e => majAchat(a.id, 'morceauId', e.target.value)} style={styleChamp}>
                 <option value="">Choisir…</option>
                 {d.morceaux.map(m => <option key={m.id} value={m.id}>{m.nom}</option>)}
               </select>
             </Champ>
+            {/* Croix : à côté du produit sur téléphone, en fin de ligne sur ordinateur */}
+            <button onClick={() => maj('achats', l => l.filter(x => x.id !== a.id))} aria-label="Retirer" title="Retirer"
+              className="pb-2 justify-self-end sm:order-last" style={{ color: 'var(--f-danger)' }}><X size={16} /></button>
             <Champ label="Précision" className="col-span-4 sm:col-span-1">
               <input value={a.precision || ''} onChange={e => majAchat(a.id, 'precision', e.target.value)} placeholder="facultatif" style={styleChamp} />
             </Champ>
@@ -154,8 +157,6 @@ function CalculRapide() {
             <Champ label="Payé (€)"><input inputMode="decimal" value={a.paye} onChange={e => majAchat(a.id, 'paye', e.target.value)} placeholder="0,00" style={champNombre} /></Champ>
             <Champ label="Normal (€)"><input inputMode="decimal" value={a.normal} onChange={e => majAchat(a.id, 'normal', e.target.value)} placeholder={a.paye || 'si promo'} style={champNombre} /></Champ>
             <Champ label="Pièces"><input inputMode="numeric" value={a.pieces} onChange={e => majAchat(a.id, 'pieces', e.target.value)} style={champNombre} /></Champ>
-            <button onClick={() => maj('achats', l => l.filter(x => x.id !== a.id))} aria-label="Retirer" title="Retirer"
-              className="pb-2 col-start-4 sm:col-start-auto justify-self-end" style={{ color: 'var(--f-danger)' }}><X size={16} /></button>
           </div>
         ))}
       </Bloc>
